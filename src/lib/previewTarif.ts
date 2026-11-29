@@ -81,3 +81,20 @@ export function findTarifProspect(slug: string | undefined, secret: string | und
   if (project === undefined || project.slug !== slug || !project.coldIntro || project.tarifTheme === undefined) return undefined;
   return project;
 }
+
+/**
+ * Surcharge du mode sombre de la charte (theme-charte.css de la maquette S-203, :root[data-theme="dark"]) : posee par-dessus les
+ * variables du prospect. Les polices du prospect restent celles de sa palette.
+ */
+export const CHARTE_DARK_VARS: ITarifCssVars = {
+  "--bg": "#16181A",
+  "--surface": "#1E2124",
+  "--surface-2": "#25292C",
+  "--text": "#FAFAF8",
+  "--muted": "#A9AEB3",
+  "--border": "#3A3F44",
+  "--accent": "#8CC4BD",
+  "--on-accent": "#0E1A1A",
+  "--ink": "#FAFAF8",
+  "--danger": "#FF8A80",
+};
