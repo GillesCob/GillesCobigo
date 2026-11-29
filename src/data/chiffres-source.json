@@ -1,0 +1,30 @@
+{
+  "base": {
+    "ar_inclus": { "definition": "Nombre d'allers-retours compris dans l'offre de départ (minimum d'engagement).", "libelle": "Allers-retours inclus", "unite": "AR", "valeur": 2, "date": "2026-11-25" },
+    "prix_ar": { "definition": "Prix facturé pour chaque aller-retour (une salve de demandes du client et une passe de code), y compris pour toute modification après la mise en ligne (nouvelle version).", "libelle": "Prix d'un aller-retour", "unite": "EUR", "valeur": 90, "date": "2026-11-25" },
+    "mise_en_ligne": { "definition": "Prix unique couvrant tout le travail pour que le client ait son site en ligne, quel que soit le cas du domaine.", "libelle": "Mise en ligne", "unite": "EUR", "valeur": 50, "date": "2026-11-25" },
+    "domaine_an": { "definition": "Forfait annuel facturé au client en formule 2 : hébergement du site (chez O2switch, géré par Gilles) et domaine géré par le prestataire, interventions techniques sur le domaine comprises.", "libelle": "Nom de domaine, par an", "unite": "EUR/an", "valeur": 20, "date": "2026-11-24" },
+    "assistance_horaire": { "definition": "Tarif horaire du devis pour un souci technique après la mise en ligne, sur la base du temps estimé.",
+      "libelle": "Assistance après mise en ligne, par heure",
+      "unite": "EUR/h",
+      "valeur": 40,
+      "date": "2026-11-24"
+    },
+    "assistance_minimum": { "definition": "Montant minimum facturé par demande d'assistance après la mise en ligne.",
+      "libelle": "Assistance après mise en ligne, minimum",
+      "unite": "EUR",
+      "valeur": 40,
+      "date": "2026-11-24"
+    },
+    "abonnement_annuel": { "definition": "Abonnement annuel optionnel (hypothèse de test du 29/11, pas un prix définitif) qui inclut l'hébergement du site (chez O2switch, géré par Gilles), la gestion du nom de domaine et la modification du contenu du site à la demande du client (texte, événement, article). Les évolutions (nouvelle page, nouvelle fonction) restent sur devis. Non cumulable avec le forfait « domaine_an » (20 EUR/an, qui inclut aussi l'hébergement par Gilles).",
+      "libelle": "Abonnement annuel",
+      "unite": "EUR/an",
+      "valeur": 120,
+      "date": "2026-11-29"
+    }
+  },
+  "a_fixer": {
+    "facturation_ar_supplementaires": { "libelle": "Facturation des allers-retours supplémentaires" },
+    "plafond_ar_clarification": { "libelle": "Plafond d'un aller-retour de clarification" }
+  }
+}

@@ -71,7 +71,7 @@ describe("PreviewTarif", () => {
     expect(document.querySelector(".brand-name b")).toBeNull();
     expect(screen.getByText("Cave à vin à Dax")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1, name: "Le tarif" })).toBeInTheDocument();
-    expect(screen.getByText("500€", { selector: ".prix" })).toBeInTheDocument();
+    expect(screen.getByText("à partir de 230€", { selector: ".prix" })).toBeInTheDocument();
     const retour = screen.getByRole("link", { name: /Retour à vos deux propositions/ });
     expect(retour).toHaveAttribute("href", "/preview/atelier-fictif/0123456789abcdef");
     expect(retour).not.toHaveAttribute("target");
@@ -94,34 +94,64 @@ describe("PreviewTarif", () => {
     expect(beacon.mock.calls[0]?.[0]).toBe("https://boutiques-api.gillescobigo.com/track");
   });
 
-  it("total : Sérénité 555, domaine seul 520, les deux options se cumulent (575)", async () => {
+  it("totaux : 230 seul, hébergement 250 puis 20 par an, abonnement 350 puis 120 par an, exclusion mutuelle des deux options", async () => {
     const user = userEvent.setup();
     renderAt(OK);
-    const total = () => document.querySelector(".total .m")?.textContent;
-    expect(total()).toBe("500€");
-    const domaine = screen.getByRole("checkbox", { name: /^Nom de domaine, \+20€/ });
-    const serenite = screen.getByRole("checkbox", { name: /^Formule Sérénité, \+55€/ });
+    const today = () => document.querySelector(".totaux .total:not(.suite) .m")?.textContent;
+    const yearly = () => document.querySelector(".totaux .total.suite .m")?.textContent ?? null;
+    expect(today()).toBe("230€");
+    expect(yearly()).toBeNull();
+    const domaine = screen.getByRole("checkbox", { name: /^Hébergement et gestion de votre nom de domaine, \+20€ par an/ });
+    const abo = screen.getByRole("checkbox", { name: /^Abonnement annuel, 120€ par an/ });
     await user.click(domaine);
-    expect(total()).toBe("520€");
-    await user.click(serenite);
-    expect(total()).toBe("575€");
-    expect(domaine).toBeChecked();
+    expect(today()).toBe("250€");
+    expect(yearly()).toBe("20€");
+    await user.click(abo);
+    expect(today()).toBe("350€");
+    expect(yearly()).toBe("120€");
+    expect(abo).toBeChecked();
+    expect(domaine).not.toBeChecked();
+    expect(screen.getByText(", inclus dans l'abonnement")).toBeInTheDocument();
     await user.click(domaine);
-    expect(total()).toBe("555€");
-    await user.click(serenite);
-    expect(total()).toBe("500€");
+    expect(abo).not.toBeChecked();
+    expect(today()).toBe("250€");
+    await user.click(domaine);
+    expect(today()).toBe("230€");
+    expect(yearly()).toBeNull();
   });
 
-  it("une seule bulle d'information ouverte, fermee par un clic ailleurs", async () => {
+  it("une seule bulle d'information ouverte, fermée par un clic ailleurs ou par Échap", async () => {
     const user = userEvent.setup();
     renderAt(OK);
     await user.click(screen.getByRole("button", { name: "Comment ça se passe concrètement ?" }));
     expect(screen.getByText(/Par écrit, vous listez/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Qu'est-ce qu'un nom de domaine ?" }));
+    await user.click(screen.getByRole("button", { name: "Que comprend l'hébergement et la gestion du nom de domaine ?" }));
     expect(screen.queryByText(/Par écrit, vous listez/)).toBeNull();
-    expect(screen.getByText(/Le nom de domaine correspond/)).toBeInTheDocument();
+    expect(screen.getByText("Cette option comprend :")).toBeInTheDocument();
+    expect(document.querySelectorAll(".bulle .b-li")).toHaveLength(5);
+    await user.click(screen.getByRole("button", { name: "Que comprend l'abonnement annuel ?" }));
+    expect(screen.queryByText("Cette option comprend :")).toBeNull();
+    expect(screen.getByText("L'abonnement comprend :")).toBeInTheDocument();
     await user.click(document.body);
-    expect(screen.queryByText(/Le nom de domaine correspond/)).toBeNull();
+    expect(screen.queryByText("L'abonnement comprend :")).toBeNull();
+    const info = screen.getByRole("button", { name: "Que comprend l'abonnement annuel ?" });
+    await user.click(info);
+    await user.keyboard("{Escape}");
+    expect(screen.queryByText("L'abonnement comprend :")).toBeNull();
+    expect(info).toHaveFocus();
+  });
+
+  it("bascule clair/sombre : la préférence est mémorisée et pose la palette sombre", async () => {
+    const user = userEvent.setup();
+    localStorage.removeItem("charte-theme");
+    const { container } = renderAt(OK);
+    const racine = container.querySelector<HTMLElement>(".pt");
+    expect(racine?.getAttribute("data-theme")).toBe("light");
+    await user.click(screen.getByRole("button", { name: "Passer en mode sombre" }));
+    expect(racine?.getAttribute("data-theme")).toBe("dark");
+    expect(racine?.style.getPropertyValue("--bg")).toBe("#16181A");
+    expect(localStorage.getItem("charte-theme")).toBe("dark");
+    localStorage.removeItem("charte-theme");
   });
 
   it("« Besoin de plus d'infos ? » se replie et se deplie ; « Les plus » reste ouvert", async () => {
@@ -138,7 +168,7 @@ describe("PreviewTarif", () => {
   it("modale : Confirmer inactif tant que le champ est vide, un seul envoi avec le total, puis confirmation", async () => {
     const user = userEvent.setup();
     renderAt(OK);
-    await user.click(screen.getByRole("checkbox", { name: /^Formule Sérénité, \+55€/ }));
+    await user.click(screen.getByRole("checkbox", { name: /^Abonnement annuel, 120€ par an/ }));
     await user.click(screen.getByRole("button", { name: /Ça m'intéresse/ }));
     expect(beacon).toHaveBeenCalledTimes(2);
     const confirmer = screen.getByRole("button", { name: "Confirmer", hidden: true });
@@ -148,7 +178,7 @@ describe("PreviewTarif", () => {
     await waitFor(() => expect(screen.getByText("C'est noté !")).toBeInTheDocument());
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
-    expect(body.formule).toBe("555€ (avec Formule Sérénité)");
+    expect(body.formule).toBe("350€ (avec abonnement annuel (120€ par an))");
     expect(body.projet).toBe('Atelier <b>"Fictif"</b>');
   });
 

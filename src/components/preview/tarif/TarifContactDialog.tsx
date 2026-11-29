@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { CheckCircle2, X } from "lucide-react";
-import { CONTACT_ERROR_MESSAGE, sendContactRequest } from "@/lib/boutiquesPricing";
+import { CONTACT_ERROR_MESSAGE, sendTarifContactRequest } from "@/lib/tarifPricing";
 import type { ITarifOptions } from "@/hooks/useTarifOptions";
 
 const MAIL_FALLBACK = "Préfère être contacté par mail";
@@ -33,7 +33,7 @@ export default function TarifContactDialog({ projectName, options, openSignal, c
     if (sending) return;
     setSending(true);
     setFailed(false);
-    const ok = await sendContactRequest({
+    const ok = await sendTarifContactRequest({
       projectName,
       withSubscription: options.withSubscription,
       withDomain: options.withDomain,

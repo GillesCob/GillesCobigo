@@ -1,11 +1,11 @@
 import { LINKEDIN_URL, LINKEDIN_ICON_PATH } from "@/lib/linkedinIcon";
 
-/** Pied de page officiel de la page de prix (meme contenu que PreviewCredit.tsx, couleurs de la maquette S-203). */
-export default function TarifCredit() {
+/** Pied de page officiel de la page de prix (meme contenu que PreviewCredit.tsx, couleurs de la maquette S-203). Logo blanc en mode sombre. */
+export default function TarifCredit({ dark = false }: { dark?: boolean }) {
   return (
     <footer className="credit">
       <a className="credit-gc" href="/" target="_blank" rel="noopener noreferrer">
-        <img src="/images/logo-gc-black.png" alt="" />
+        <img src={dark ? "/images/logo-gc-white.png" : "/images/logo-gc-black.png"} alt="" />
         Réalisé par <span>Gilles Cobigo</span>
       </a>
       <a className="credit-li" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Gilles Cobigo">

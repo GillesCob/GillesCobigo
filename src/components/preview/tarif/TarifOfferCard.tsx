@@ -1,41 +1,82 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import {
-  ADHOC_MODIF_PRICE,
-  BASE_PRICE,
+  AR_INCLUDED,
+  AR_PRICE,
   DOMAIN_PRICE_YEAR,
-  SUBSCRIPTION_INCLUDED_MODIFS,
+  START_PRICE,
   SUBSCRIPTION_PRICE_YEAR,
-} from "@/lib/boutiquesPricing";
+  eur,
+} from "@/lib/tarifPricing";
 import type { ITarifOptions } from "@/hooks/useTarifOptions";
 
-type Popover = "allersRetours" | "domain" | null;
+type Bulle = "AR" | "Domaine" | "Abo";
 
-/** Carte du forfait : contenu, options, total et bouton « Ça m'intéresse » (maquette S-203, montants de lib/boutiquesPricing). */
+const DOMAINE_COMPREND = [
+  "Hébergement de votre site sur mon serveur",
+  "Achat ou transfert de votre adresse web si vous en avez déjà une",
+  "Configuration",
+  "Renouvellement chaque année",
+  "Mises à jour techniques",
+];
+
+const ABO_COMPREND = [
+  "Mise en ligne de votre site",
+  "Gestion de votre adresse web, de l'achat ou du transfert au renouvellement, avec configuration et mises à jour",
+  "Modifications du contenu à votre demande (texte, événement, article)",
+];
+
+function ListeBulle({ items }: { items: string[] }) {
+  return (
+    <span className="b-lst" role="list">
+      {items.map((item) => (
+        <span className="b-li" role="listitem" key={item}>
+          <span className="puce" />
+          <span>{item}</span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Carte du forfait : contenu, options, totaux et bouton « Ça m'intéresse » (maquette S-203 du 29/11, montants de lib/tarifPricing). */
 export default function TarifOfferCard({ options, onInterested }: { options: ITarifOptions; onInterested: () => void }) {
-  const { withSubscription, withDomain, total, toggleDomain, toggleSubscription } = options;
-  // Un seul popover ouvert a la fois, fermeture au clic n'importe ou ailleurs.
-  const [popover, setPopover] = useState<Popover>(null);
+  const { withSubscription, subscriptionActive, domainActive, today, yearly, toggleDomain, toggleSubscription } = options;
+  // Une seule bulle ouverte a la fois, fermee par un clic n'importe ou ailleurs ou par Echap (le focus revient sur son bouton).
+  const [open, setOpen] = useState<Bulle | null>(null);
+  const buttons = useRef<Partial<Record<Bulle, HTMLButtonElement | null>>>({});
 
   useEffect(() => {
-    if (popover === null) return;
-    const close = () => setPopover(null);
+    if (open === null) return;
+    const close = () => setOpen(null);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(null);
+      buttons.current[open]?.focus();
+    };
     document.addEventListener("click", close);
-    return () => document.removeEventListener("click", close);
-  }, [popover]);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-  function togglePopover(name: Exclude<Popover, null>) {
+  function toggle(name: Bulle) {
     return (e: MouseEvent) => {
       e.stopPropagation();
-      setPopover((p) => (p === name ? null : name));
+      setOpen((current) => (current === name ? null : name));
     };
   }
   const stop = (e: MouseEvent) => e.stopPropagation();
+  const register = (name: Bulle) => (el: HTMLButtonElement | null) => {
+    buttons.current[name] = el;
+  };
 
   return (
     <div className="carte">
       <p className="lib">Forfait de base de création d'un site web</p>
-      <p className="prix">{BASE_PRICE}€</p>
+      <p className="prix">{`à partir de ${eur(START_PRICE)}`}</p>
 
       <p className="lib">Comprend :</p>
       <ul className="compris">
@@ -46,23 +87,24 @@ export default function TarifOfferCard({ options, onInterested }: { options: ITa
         <li>
           <span className="puce" />
           <span className="txt">
-            5 allers-retours, pour progresser de la version 1 à la version 6 de votre site
+            <span>{`${AR_INCLUDED} allers-retours pour faire évoluer votre site à partir de vos remarques`}</span>
             <button
               type="button"
               className="info"
+              ref={register("AR")}
               aria-label="Comment ça se passe concrètement ?"
-              aria-expanded={popover === "allersRetours"}
-              onClick={togglePopover("allersRetours")}
+              aria-expanded={open === "AR"}
+              onClick={toggle("AR")}
             >
               ⓘ
             </button>
-            {popover === "allersRetours" && (
+            {open === "AR" && (
               <span className="bulle" onClick={stop}>
                 Par écrit, vous listez les modifications que vous souhaitez apporter sur la version en cours : rédaction de
                 contenu, insertion d'image, modification du design… Tout est personnalisable à la carte !
                 <br />
                 <br />
-                Les corrections sont appliquées puis mises à jour dans la version suivante. La version 6 sera à votre image !
+                Les corrections sont appliquées puis mises à jour dans la version suivante.
               </span>
             )}
           </span>
@@ -77,74 +119,106 @@ export default function TarifOfferCard({ options, onInterested }: { options: ITa
 
       <div className="opt-wrap">
         <label className="opt avec-i">
-          <input type="checkbox" checked={withDomain} onChange={(e) => toggleDomain(e.target.checked)} />
+          <input type="checkbox" checked={domainActive} onChange={(e) => toggleDomain(e.target.checked)} />
           <span className="case" aria-hidden="true">
             <Check strokeWidth={3} />
           </span>
           <span className="corps-opt">
-            <span className="t">Nom de domaine, +{DOMAIN_PRICE_YEAR}€</span>
-            <span className="s">Valable 1 an.</span>
-            {popover === "domain" && (
+            <span className="t">
+              Hébergement et gestion de votre nom de domaine
+              <span className={subscriptionActive ? "inclus" : undefined}>
+                {subscriptionActive ? ", inclus dans l'abonnement" : `, +${eur(DOMAIN_PRICE_YEAR)} par an`}
+              </span>
+            </span>
+            {open === "Domaine" && (
               <span className="bulle domaine" onClick={stop}>
-                Le nom de domaine correspond à l'adresse de votre site (ex. gillescobigo.com). Il ne peut pas être acheté, il
-                est réservé pour une durée valable 1 an, renouvelable.
+                <span className="b-intro">Cette option comprend :</span>
+                <ListeBulle items={DOMAINE_COMPREND} />
+                <span className="b-fin">Vous restez propriétaire de votre adresse web.</span>
               </span>
             )}
           </span>
         </label>
         <button
           type="button"
-          className={`i-btn${popover === "domain" ? " actif" : ""}`}
-          aria-label="Qu'est-ce qu'un nom de domaine ?"
-          aria-expanded={popover === "domain"}
-          onClick={togglePopover("domain")}
+          className={`i-btn${open === "Domaine" ? " actif" : ""}`}
+          ref={register("Domaine")}
+          aria-label="Que comprend l'hébergement et la gestion du nom de domaine ?"
+          aria-expanded={open === "Domaine"}
+          onClick={toggle("Domaine")}
         >
           ⓘ
         </button>
       </div>
 
-      <label className="opt" style={{ marginBottom: 10 }}>
-        <input type="checkbox" checked={withSubscription} onChange={(e) => toggleSubscription(e.target.checked)} />
-        <span className="case" aria-hidden="true">
-          <Check strokeWidth={3} />
-        </span>
-        <span className="corps-opt">
-          <span className="t">Formule Sérénité, +{SUBSCRIPTION_PRICE_YEAR}€</span>
-          <span className="s">{SUBSCRIPTION_INCLUDED_MODIFS} allers-retours supplémentaires, retours sous 48h ouvrées.</span>
-        </span>
-      </label>
+      <div className="opt-wrap">
+        <label className="opt avec-i">
+          <input type="checkbox" checked={withSubscription} onChange={(e) => toggleSubscription(e.target.checked)} />
+          <span className="case" aria-hidden="true">
+            <Check strokeWidth={3} />
+          </span>
+          <span className="corps-opt">
+            <span className="t">{`Abonnement annuel, ${eur(SUBSCRIPTION_PRICE_YEAR)} par an`}</span>
+            <span className="sous">inclut l'hébergement et la gestion du nom de domaine</span>
+            {open === "Abo" && (
+              <span className="bulle abo" onClick={stop}>
+                <span className="b-intro">L'abonnement comprend :</span>
+                <ListeBulle items={ABO_COMPREND} />
+              </span>
+            )}
+          </span>
+        </label>
+        <button
+          type="button"
+          className={`i-btn${open === "Abo" ? " actif" : ""}`}
+          ref={register("Abo")}
+          aria-label="Que comprend l'abonnement annuel ?"
+          aria-expanded={open === "Abo"}
+          onClick={toggle("Abo")}
+        >
+          ⓘ
+        </button>
+      </div>
 
-      <div className="total">
-        <span className="l">Total de la prestation</span>
-        <span className="m">{total}€</span>
+      <div className="totaux" aria-live="polite">
+        <div className="total">
+          <span className="l">À payer aujourd'hui</span>
+          <span className="m" data-testid="total-aujourdhui">{eur(today)}</span>
+        </div>
+        {yearly > 0 && (
+          <div className="total suite">
+            <span className="l">Ensuite, chaque année</span>
+            <span className="m" data-testid="total-annuel">{eur(yearly)}</span>
+          </div>
+        )}
       </div>
 
       <ul className="detail">
         <li>
           <span className="puce" />
-          <span className="n">Création et mise en ligne du site</span>
-          <span className="p">{BASE_PRICE}€</span>
+          <span className="n">{`Site, ${AR_INCLUDED} allers-retours et mise en ligne`}</span>
+          <span className="p">{eur(START_PRICE)}</span>
         </li>
-        {withDomain && (
+        {domainActive && (
           <li>
             <span className="puce" />
-            <span className="n">Nom de domaine</span>
-            <span className="p">{DOMAIN_PRICE_YEAR}€</span>
+            <span className="n">Hébergement et gestion du nom de domaine</span>
+            <span className="p">{`${eur(DOMAIN_PRICE_YEAR)} par an`}</span>
           </li>
         )}
-        {withSubscription && (
+        {subscriptionActive && (
           <li>
             <span className="puce" />
-            <span className="n">Formule Sérénité</span>
-            <span className="p">{SUBSCRIPTION_PRICE_YEAR}€</span>
+            <span className="n">Abonnement annuel (hébergement, nom de domaine et modifications du contenu)</span>
+            <span className="p">{`${eur(SUBSCRIPTION_PRICE_YEAR)} par an`}</span>
           </li>
         )}
       </ul>
 
       <p className="note">
-        Au-delà de la V6 (V7, V8, ...) ou pour toute modification après la mise en ligne : {ADHOC_MODIF_PRICE}€ chacune.
+        Tout aller-retour supplémentaire (nouvelle version du site) : <span>{`${AR_PRICE} €`}</span>.
       </p>
-      <p className="note-s">Évolution plus importante (plusieurs pages, vente en ligne...) : devis à part.</p>
+      <p className="note-s">Évolution plus importante (vente en ligne...) : devis à part.</p>
       <p className="note-s">
         <a href="/cgv-boutiques" target="_blank" rel="noopener noreferrer">
           Voir les conditions générales complètes
