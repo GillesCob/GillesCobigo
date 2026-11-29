@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-401 Documents</title>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: 100vh; min-height: 100dvh; }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3, .cp h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p, .cp dl, .cp ul, .cp ol, .cp figure { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .bloc > * + * { margin-top: 1.25rem; }
+    .cp h3 { font-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.9rem); }
+    .cp button { font: inherit; color: inherit; cursor: pointer; min-height: 2.75rem; }
+
+    /* ===== Filtres (boutons de catégorie), lien de téléchargement et éléments partagés ===== */
+    .chip { font: inherit; cursor: pointer; color: inherit; background: transparent; min-height: 2.75rem; }
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .dl { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0.4rem 1.1rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .dl::after { content: "↓"; margin-left: 0.5rem; }
+    .cp [hidden] { display: none !important; }
+
+    /* ===== ARTISAN : dossier de chantier (pièces en planches à tampon PDF, filtres en onglets carrés) ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .dos-tete { padding-top: clamp(1.75rem, 5vw, 3rem); }
+    .v-artisan .kick { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .dos-tete h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.8rem 0 0.6rem; }
+    .v-artisan .dos-tete > p { max-width: 36rem; color: var(--muted); font-size: 1.1rem; }
+    .v-artisan .chip { padding: 0.3rem 1rem; border: 3px solid var(--text); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; transition: background-color 0.2s, color 0.2s; }
+    .v-artisan .chip:hover { background: var(--surface-2); }
+    .v-artisan .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .v-artisan .pieces { display: grid; gap: 1rem; }
+    .v-artisan .piece { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.75rem 1rem; align-items: start; padding: 1rem; background: var(--surface); border: 3px solid var(--text); border-left-width: 0.9rem; border-left-color: var(--accent); }
+    .v-artisan .pdf { display: grid; place-items: center; width: 4rem; height: 5rem; background: var(--ink); color: var(--on-ink); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; letter-spacing: 0.08em; border-bottom: 0.4rem solid var(--accent); }
+    .v-artisan .piece-cat { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .v-artisan .piece h3 { font-size: 1.35rem; margin: 0.15rem 0 0.4rem; }
+    .v-artisan .piece-meta { margin-top: 0.4rem; color: var(--muted); font-size: 0.95rem; }
+    .v-artisan .dl { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); border: 3px solid var(--text); text-transform: uppercase; letter-spacing: 0.04em; transition: translate 0.2s; }
+    .v-artisan .dl:hover { translate: 0 -2px; }
+
+    /* ===== COMMERCE : registre de la maison (lignes de catalogue, filtres soulignés en petites capitales) ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .tete { padding-block: clamp(2rem, 6vw, 3.5rem) 1.5rem; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::after { content: ""; flex: 0 1 6rem; height: 1px; background: var(--accent); }
+    .v-commerce .tete h2 { margin: 0.7rem 0 0.8rem; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1.1; }
+    .v-commerce .accroche { font-size: 1.15rem; color: var(--muted); max-width: 32rem; }
+    .v-commerce .filtres { gap: 0.4rem 1.4rem; }
+    .v-commerce .chip { padding: 0.3rem 0; border: 0; border-bottom: 2px solid transparent; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+    .v-commerce .chip:hover { color: var(--text); }
+    .v-commerce .chip[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+    .v-commerce .registre { display: grid; margin-bottom: 2.5rem; border-top: 3px double var(--text); }
+    .v-commerce .ligne { display: grid; gap: 0.6rem; padding-block: 1.4rem; border-bottom: 1px solid var(--border); }
+    .v-commerce .depart { display: block; margin-bottom: 0.2rem; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; color: var(--accent); }
+    .v-commerce .ligne h3 { font-size: 1.4rem; }
+    .v-commerce .ligne .desc { margin-top: 0.25rem; color: var(--muted); }
+        .v-commerce .ligne-fin { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.2rem; }
+    .v-commerce .poids { color: var(--muted); font-size: 0.95rem; }
+    .v-commerce .dl { padding-inline: 0; min-height: 2.75rem; color: var(--accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; transition: text-underline-offset 0.2s, color 0.2s; }
+    .v-commerce .dl:hover { color: var(--text); text-underline-offset: 0.5em; }
+
+    /* ===== COURS : affiche du club (bandeau sombre avec filtres, cartes à tampon PDF et ombre décalée) ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .entete { margin-top: clamp(1.5rem, 4vw, 2.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--ink); color: var(--on-ink); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .entete h2 { font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); line-height: 1; }
+    .v-cours .entete > p { margin-top: 0.7rem; color: var(--on-ink-muted); font-size: 1.1rem; max-width: 34rem; }
+    .v-cours .filtres { margin-top: 1.75rem; gap: 0.6rem; }
+    .v-cours .chip { padding: 0.3rem 1.1rem; border: 2px solid var(--on-ink); border-radius: var(--radius-btn); font-weight: 700; color: var(--on-ink); transition: background-color 0.2s, color 0.2s; }
+    .v-cours .chip:hover { background: var(--ink-deep); }
+    .v-cours .chip[aria-pressed="true"] { background: var(--accent-on-ink); border-color: var(--accent-on-ink); color: var(--on-accent-ink); }
+    .v-cours .docs { display: grid; gap: 1.25rem; padding-block: clamp(1.5rem, 4vw, 2.5rem); align-items: stretch; }
+    .v-cours .doc { display: flex; flex-direction: column; align-items: stretch; gap: 0.4rem; padding: 1.1rem 1.1rem 1rem; background: var(--surface); border: 2px solid var(--border); border-top: 0.4rem solid var(--accent); border-radius: var(--radius); }
+    .v-cours .pdf { align-self: flex-start; padding: 0.15rem 0.7rem; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-btn); font-weight: 800; letter-spacing: 0.08em; box-shadow: 0.25rem 0.25rem 0 var(--ink); }
+    .v-cours .doc-cat { margin-top: 0.4rem; font-weight: 700; color: var(--muted); }
+    .v-cours .doc h3 { font-size: 1.3rem; }
+    .v-cours .doc-meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.6rem; }
+    .v-cours .dl { margin-top: auto; color: var(--text); background: var(--surface-2); border: 2px solid var(--field-border); border-radius: var(--radius-btn); transition: background-color 0.2s, color 0.2s; }
+    .v-cours .dl:hover { background: var(--accent); color: var(--on-accent); }
+
+    /* ===== SANTÉ : documents doux (filtres en pastilles, cartes arrondies à pastille PDF) ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .choix { text-align: center; padding-block: clamp(2rem, 6vw, 3.5rem) 1rem; }
+    .v-sante .choix h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); }
+    .v-sante .choix p { max-width: 32rem; margin: 0.8rem auto 0; color: var(--muted); }
+    .v-sante .filtres { justify-content: center; margin-top: 1.5rem; gap: 0.6rem; }
+    .v-sante .chip { padding: 0.4rem 1.3rem; border: 2px solid var(--field-border); border-radius: var(--radius-btn); background: var(--surface); transition: background-color 0.35s, color 0.35s, border-color 0.35s; }
+    .v-sante .chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .v-sante .doux-liste { display: grid; gap: 0.9rem; max-width: 56rem; margin-inline: auto; }
+    .v-sante .doux { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem 1.1rem; align-items: start; padding: 1.25rem 1.35rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .rond { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; background: var(--surface-2); color: var(--accent); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em; }
+    .v-sante .doux h3 { font-size: 1.35rem; }
+    .v-sante .meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; margin-top: 0.15rem; color: var(--muted); }
+    .v-sante .desc { margin-top: 0.3rem; }
+    .v-sante .dl { grid-column: 1 / -1; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-btn); transition: opacity 0.3s; }
+    .v-sante .dl:hover { opacity: 0.88; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v-artisan .chip, .v-artisan .dl, .v-commerce .chip, .v-commerce .dl, .v-cours .chip, .v-cours .dl, .v-sante .chip, .v-sante .dl { transition: none; }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v-artisan .piece { grid-template-rows: auto 1fr; }
+      .v-commerce .ligne { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1rem 2rem; }
+      .v-commerce .ligne-fin { flex-direction: column; align-items: flex-end; gap: 0; }
+      .v-cours .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .v-sante .doux { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+      .v-sante .dl { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="wrap">
+    <header class="dos-tete">
+      <span class="kick">Dossier à télécharger</span>
+      <h2 id="a-t">Documents</h2>
+      <p>Tout ce qu'il faut pour préparer un chantier, en PDF, à imprimer ou à garder sur son téléphone.</p>
+      <div class="filtres reveal" role="group" aria-label="Filtrer par type"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="inscription" aria-pressed="false">Devis</button><button class="chip" type="button" data-filtre="reglement" aria-pressed="false">Garanties</button><button class="chip" type="button" data-filtre="saison" aria-pressed="false">Entretien</button></div>
+    </header>
+    <div class="bloc pieces">
+<article class="piece reveal" data-cat="inscription" style="--i:0"><span class="pdf" aria-hidden="true">PDF</span><div class="piece-corps"><span class="piece-cat">Devis</span><h3>Demande de devis</h3><p>À remplir et à nous renvoyer pour recevoir un devis.</p><p class="piece-meta">2 pages · 120 Ko</p></div><a class="dl" href="#" download aria-label="Télécharger Demande de devis (PDF)">Télécharger<span class="sr-only"> Demande de devis (PDF)</span></a></article>
+<article class="piece reveal" data-cat="inscription" style="--i:1"><span class="pdf" aria-hidden="true">PDF</span><div class="piece-corps"><span class="piece-cat">Devis</span><h3>Accès au logement</h3><p>Pour les locataires : accord du propriétaire avant les travaux.</p><p class="piece-meta">1 page · 85 Ko</p></div><a class="dl" href="#" download aria-label="Télécharger Accès au logement (PDF)">Télécharger<span class="sr-only"> Accès au logement (PDF)</span></a></article>
+<article class="piece reveal" data-cat="reglement" style="--i:2"><span class="pdf" aria-hidden="true">PDF</span><div class="piece-corps"><span class="piece-cat">Garanties</span><h3>Conditions générales de vente</h3><p>Tarifs, délais d'intervention et modalités de règlement.</p><p class="piece-meta">4 pages · 210 Ko</p></div><a class="dl" href="#" download aria-label="Télécharger Conditions générales de vente (PDF)">Télécharger<span class="sr-only"> Conditions générales de vente (PDF)</span></a></article>
+<article class="piece reveal" data-cat="reglement" style="--i:0"><span class="pdf" aria-hidden="true">PDF</span><div class="piece-corps"><span class="piece-cat">Garanties</span><h3>Garanties et assurances</h3><p>Ce qui est couvert après un chantier et comment faire jouer une garantie.</p><p class="piece-meta">6 pages · 260 Ko</p></div><a class="dl" href="#" download aria-label="Télécharger Garanties et assurances (PDF)">Télécharger<span class="sr-only"> Garanties et assurances (PDF)</span></a></article>
+<article class="piece reveal" data-cat="saison" style="--i:1"><span class="pdf" aria-hidden="true">PDF</span><div class="piece-corps"><span class="piece-cat">Entretien</span><h3>Calendrier d'entretien</h3><p>Les dates conseillées pour l'entretien de la chaudière et des radiateurs.</p><p class="piece-meta">2 pages · 150 Ko</p></div><a class="dl" href="#" download aria-label="Télécharger Calendrier d'entretien (PDF)">Télécharger<span class="sr-only"> Calendrier d'entretien (PDF)</span></a></article>
+<article class="piece reveal" data-cat="saison" style="--i:2"><span class="pdf" aria-hidden="true">PDF</span><div class="piece-corps"><span class="piece-cat">Entretien</span><h3>Guide avant l'hiver</h3><p>Purge, vidange, protection des canalisations : les gestes à faire.</p><p class="piece-meta">3 pages · 180 Ko</p></div><a class="dl" href="#" download aria-label="Télécharger Guide avant l'hiver (PDF)">Télécharger<span class="sr-only"> Guide avant l'hiver (PDF)</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap">
+    <header class="tete">
+      <span class="surtitre">À télécharger</span>
+      <h2 id="c-t">Documents</h2>
+      <p class="accroche">Le catalogue, les bons de commande et les conditions de la cave, à télécharger quand vous voulez.</p>
+      <div class="filtres reveal" role="group" aria-label="Filtrer par type"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="inscription" aria-pressed="false">Commander</button><button class="chip" type="button" data-filtre="reglement" aria-pressed="false">Conditions</button><button class="chip" type="button" data-filtre="saison" aria-pressed="false">Catalogues</button></div>
+    </header>
+    <ul class="registre">
+<li class="ligne reveal" data-cat="inscription" style="--i:0"><div class="ligne-corps"><span class="depart">Commander</span><h3>Bon de commande</h3><p class="desc">À remplir et à rapporter à la cave, ou à envoyer par courriel.</p></div><div class="ligne-fin"><span class="poids">PDF · 2 pages · 120 Ko</span><a class="dl" href="#" download aria-label="Télécharger Bon de commande (PDF)">Télécharger<span class="sr-only"> Bon de commande (PDF)</span></a></div></li>
+<li class="ligne reveal" data-cat="inscription" style="--i:1"><div class="ligne-corps"><span class="depart">Commander</span><h3>Formulaire d'abonnement</h3><p class="desc">À remplir pour souscrire l'abonnement.</p></div><div class="ligne-fin"><span class="poids">PDF · 1 page · 85 Ko</span><a class="dl" href="#" download aria-label="Télécharger Formulaire d'abonnement (PDF)">Télécharger<span class="sr-only"> Formulaire d'abonnement (PDF)</span></a></div></li>
+<li class="ligne reveal" data-cat="reglement" style="--i:2"><div class="ligne-corps"><span class="depart">Conditions</span><h3>Conditions de vente et de livraison</h3><p class="desc">Délais, frais de port et retours en cas de bouteille abîmée.</p></div><div class="ligne-fin"><span class="poids">PDF · 4 pages · 210 Ko</span><a class="dl" href="#" download aria-label="Télécharger Conditions de vente et de livraison (PDF)">Télécharger<span class="sr-only"> Conditions de vente et de livraison (PDF)</span></a></div></li>
+<li class="ligne reveal" data-cat="reglement" style="--i:0"><div class="ligne-corps"><span class="depart">Conditions</span><h3>Conditions des cartes cadeaux</h3><p class="desc">Durée de validité et modalités d'utilisation en cave.</p></div><div class="ligne-fin"><span class="poids">PDF · 6 pages · 260 Ko</span><a class="dl" href="#" download aria-label="Télécharger Conditions des cartes cadeaux (PDF)">Télécharger<span class="sr-only"> Conditions des cartes cadeaux (PDF)</span></a></div></li>
+<li class="ligne reveal" data-cat="saison" style="--i:1"><div class="ligne-corps"><span class="depart">Catalogues</span><h3>Carte des vins de la saison</h3><p class="desc">Les nouveautés du mois, par région et par budget.</p></div><div class="ligne-fin"><span class="poids">PDF · 2 pages · 150 Ko</span><a class="dl" href="#" download aria-label="Télécharger Carte des vins de la saison (PDF)">Télécharger<span class="sr-only"> Carte des vins de la saison (PDF)</span></a></div></li>
+<li class="ligne reveal" data-cat="saison" style="--i:2"><div class="ligne-corps"><span class="depart">Catalogues</span><h3>Programme des dégustations</h3><p class="desc">Les soirées et les ateliers de septembre à juin.</p></div><div class="ligne-fin"><span class="poids">PDF · 3 pages · 180 Ko</span><a class="dl" href="#" download aria-label="Télécharger Programme des dégustations (PDF)">Télécharger<span class="sr-only"> Programme des dégustations (PDF)</span></a></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap">
+    <div class="entete reveal"><h2 id="k-t">Documents</h2><p>Inscription, règlement, calendrier : tous les papiers du club au même endroit.</p>
+      <div class="filtres reveal" role="group" aria-label="Filtrer par type"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="inscription" aria-pressed="false">Inscription</button><button class="chip" type="button" data-filtre="reglement" aria-pressed="false">Règlement</button><button class="chip" type="button" data-filtre="saison" aria-pressed="false">Saison</button></div>
+    </div>
+    <div class="bloc docs">
+<article class="doc reveal" data-cat="inscription" style="--i:0"><span class="pdf" aria-hidden="true">PDF</span><span class="doc-cat">Inscription</span><h3>Bulletin d'inscription</h3><p class="desc">À remplir et à rendre au club avec le règlement de la cotisation.</p><p class="doc-meta">2 pages · 120 Ko</p><a class="dl" href="#" download aria-label="Télécharger Bulletin d'inscription (PDF)">Télécharger<span class="sr-only"> Bulletin d'inscription (PDF)</span></a></article>
+<article class="doc reveal" data-cat="inscription" style="--i:1"><span class="pdf" aria-hidden="true">PDF</span><span class="doc-cat">Inscription</span><h3>Autorisation parentale et droit à l'image</h3><p class="desc">Pour les mineurs : autorisation de participer aux cours et de diffuser des photos.</p><p class="doc-meta">1 page · 85 Ko</p><a class="dl" href="#" download aria-label="Télécharger Autorisation parentale et droit à l'image (PDF)">Télécharger<span class="sr-only"> Autorisation parentale et droit à l'image (PDF)</span></a></article>
+<article class="doc reveal" data-cat="reglement" style="--i:2"><span class="pdf" aria-hidden="true">PDF</span><span class="doc-cat">Règlement</span><h3>Règlement intérieur</h3><p class="desc">Les règles de vie du club : accueil, matériel, comportement.</p><p class="doc-meta">4 pages · 210 Ko</p><a class="dl" href="#" download aria-label="Télécharger Règlement intérieur (PDF)">Télécharger<span class="sr-only"> Règlement intérieur (PDF)</span></a></article>
+<article class="doc reveal" data-cat="reglement" style="--i:0"><span class="pdf" aria-hidden="true">PDF</span><span class="doc-cat">Règlement</span><h3>Statuts de l'association</h3><p class="desc">Le cadre officiel de l'association, à consulter à tout moment.</p><p class="doc-meta">6 pages · 260 Ko</p><a class="dl" href="#" download aria-label="Télécharger Statuts de l'association (PDF)">Télécharger<span class="sr-only"> Statuts de l'association (PDF)</span></a></article>
+<article class="doc reveal" data-cat="saison" style="--i:1"><span class="pdf" aria-hidden="true">PDF</span><span class="doc-cat">Saison</span><h3>Calendrier de la saison</h3><p class="desc">Dates des cours, des stages, des galas et des fermetures du club.</p><p class="doc-meta">2 pages · 150 Ko</p><a class="dl" href="#" download aria-label="Télécharger Calendrier de la saison (PDF)">Télécharger<span class="sr-only"> Calendrier de la saison (PDF)</span></a></article>
+<article class="doc reveal" data-cat="saison" style="--i:2"><span class="pdf" aria-hidden="true">PDF</span><span class="doc-cat">Saison</span><h3>Programme des cours</h3><p class="desc">Le contenu de chaque niveau, de septembre à juin.</p><p class="doc-meta">3 pages · 180 Ko</p><a class="dl" href="#" download aria-label="Télécharger Programme des cours (PDF)">Télécharger<span class="sr-only"> Programme des cours (PDF)</span></a></article>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap">
+    <header class="choix">
+      <h2 id="s-t">Documents</h2>
+      <p>Les documents utiles avant votre première venue, à télécharger à votre rythme.</p>
+      <div class="filtres reveal" role="group" aria-label="Filtrer par type"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="inscription" aria-pressed="false">Première visite</button><button class="chip" type="button" data-filtre="reglement" aria-pressed="false">Conditions</button><button class="chip" type="button" data-filtre="saison" aria-pressed="false">Suivi</button></div>
+    </header>
+    <div class="bloc"><div class="doux-liste">
+<article class="doux reveal" data-cat="inscription" style="--i:0"><span class="rond" aria-hidden="true">PDF</span><div class="doux-corps"><h3>Fiche de renseignements</h3><p class="meta"><span>Première visite</span><span>2 pages</span><span>120 Ko</span></p><p class="desc">À remplir avant le premier rendez-vous : antécédents et motif de la consultation.</p></div><a class="dl" href="#" download aria-label="Télécharger Fiche de renseignements (PDF)">Télécharger<span class="sr-only"> Fiche de renseignements (PDF)</span></a></article>
+<article class="doux reveal" data-cat="inscription" style="--i:1"><span class="rond" aria-hidden="true">PDF</span><div class="doux-corps"><h3>Autorisation pour un mineur</h3><p class="meta"><span>Première visite</span><span>1 page</span><span>85 Ko</span></p><p class="desc">Accord d'un parent ou tuteur pour les soins d'un enfant.</p></div><a class="dl" href="#" download aria-label="Télécharger Autorisation pour un mineur (PDF)">Télécharger<span class="sr-only"> Autorisation pour un mineur (PDF)</span></a></article>
+<article class="doux reveal" data-cat="reglement" style="--i:2"><span class="rond" aria-hidden="true">PDF</span><div class="doux-corps"><h3>Conditions de rendez-vous</h3><p class="meta"><span>Conditions</span><span>4 pages</span><span>210 Ko</span></p><p class="desc">Annulation, retard et règlement des séances.</p></div><a class="dl" href="#" download aria-label="Télécharger Conditions de rendez-vous (PDF)">Télécharger<span class="sr-only"> Conditions de rendez-vous (PDF)</span></a></article>
+<article class="doux reveal" data-cat="reglement" style="--i:0"><span class="rond" aria-hidden="true">PDF</span><div class="doux-corps"><h3>Confidentialité des données</h3><p class="meta"><span>Conditions</span><span>6 pages</span><span>260 Ko</span></p><p class="desc">Comment vos informations de santé sont conservées et protégées.</p></div><a class="dl" href="#" download aria-label="Télécharger Confidentialité des données (PDF)">Télécharger<span class="sr-only"> Confidentialité des données (PDF)</span></a></article>
+<article class="doux reveal" data-cat="saison" style="--i:1"><span class="rond" aria-hidden="true">PDF</span><div class="doux-corps"><h3>Conseils après la séance</h3><p class="meta"><span>Suivi</span><span>2 pages</span><span>150 Ko</span></p><p class="desc">Les gestes simples à pratiquer chez soi entre deux rendez-vous.</p></div><a class="dl" href="#" download aria-label="Télécharger Conseils après la séance (PDF)">Télécharger<span class="sr-only"> Conseils après la séance (PDF)</span></a></article>
+<article class="doux reveal" data-cat="saison" style="--i:2"><span class="rond" aria-hidden="true">PDF</span><div class="doux-corps"><h3>Calendrier des ateliers</h3><p class="meta"><span>Suivi</span><span>3 pages</span><span>180 Ko</span></p><p class="desc">Les dates des conférences et des ateliers de l'année.</p></div><a class="dl" href="#" download aria-label="Télécharger Calendrier des ateliers (PDF)">Télécharger<span class="sr-only"> Calendrier des ateliers (PDF)</span></a></article>
+    </div></div>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Mockup : le téléchargement n'est pas branché
+  Array.prototype.forEach.call(document.querySelectorAll(".dl"), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+
+  var calmeF = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var MARGE = 12;
+  // Variante Cours : après un filtre, la barre de filtres est amenée en haut de la vue (jamais vers le haut, pas plus que nécessaire)
+  window.amenerFiltres = function (g) {
+    var comportement = calmeF.matches ? "auto" : "smooth";
+    var haut = g.getBoundingClientRect().top;
+    var sansDefil = false; try { sansDefil = !!window.frameElement && window.frameElement.getAttribute("scrolling") === "no"; } catch (e) {}
+    if (root.hasAttribute("data-embed") && sansDefil) {
+      // iframe à hauteur de contenu (design maître) : le parent fait défiler sa fenêtre
+      try { parent.postMessage({ t: "vue-defiler", y: Math.round(haut + window.scrollY), marge: MARGE, calme: calmeF.matches }, "*"); } catch (e) {}
+      return;
+    }
+    if (haut <= MARGE) { return; }
+    window.scrollTo({ top: window.scrollY + haut - MARGE, behavior: comportement });
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".filtres"), function (g) {
+    var v = g.closest(".variante");
+    var btns = g.querySelectorAll(".chip");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filtre");
+        Array.prototype.forEach.call(btns, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        Array.prototype.forEach.call(v.querySelectorAll("[data-cat]"), function (el) {
+          el.hidden = !(f === "all" || el.getAttribute("data-cat") === f);
+        });
+        if (v && v.classList.contains("v-cours")) { amenerFiltres(g); }
+      });
+    });
+  });
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+</body>
+</html>
