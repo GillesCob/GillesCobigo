@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-404 Contact</title>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: var(--zone-h, 100vh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    /* Le fond du body est recopié par script depuis le jeton --bg de la variante affichée (palette et thème compris), aucune couleur écrite ici */
+    body { background: Canvas; }
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3, .cp h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p, .cp dl, .cp dd, .cp ul, .cp ol, .cp figure { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .cp .ct-ink :focus-visible { outline-color: var(--accent-on-ink); }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .cp button { font: inherit; color: inherit; cursor: pointer; min-height: 2.75rem; }
+    .cp h3 { font-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.9rem); }
+
+    /* ===== Formulaire commun (simulé, aucune action réelle) ===== */
+    .ct-form { display: grid; gap: 1rem; min-width: 0; }
+    .ct-form fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+    .ct-champ { display: grid; gap: 0.35rem; min-width: 0; align-content: start; }
+    .ct-champ > label, .ct-champ > legend, .ct-lib { font-weight: 700; padding: 0; }
+    .ct-champ .fac { font-weight: 400; color: var(--muted); }
+    .ct-champ input[type="text"], .ct-champ input[type="tel"], .ct-champ input[type="email"], .ct-champ select, .ct-champ textarea { display: block; width: 100%; min-width: 0; min-height: 3rem; padding: 0.7rem 0.9rem; border: 2px solid var(--field-border); border-radius: var(--radius-champ, var(--radius-btn)); background: var(--champ-fond, var(--bg)); color: var(--text); font: inherit; font-size: 1rem; line-height: 1.4; }
+    .ct-champ textarea { min-height: 7.5rem; resize: vertical; }
+    .ct-champ select { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; background-image: linear-gradient(45deg, transparent 50%, var(--field-border) 50%), linear-gradient(135deg, var(--field-border) 50%, transparent 50%); background-repeat: no-repeat; background-position: calc(100% - 1.3rem) 50%, calc(100% - 0.95rem) 50%; background-size: 0.35rem 0.35rem, 0.35rem 0.35rem; }
+    .ct-champ input:focus-visible, .ct-champ select:focus-visible, .ct-champ textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+    .ct-champ [aria-invalid="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+    .ct-duo { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+    .ct-erreur { padding: 0.7rem 1rem; border: 2px solid var(--accent); background: var(--surface-2); color: var(--text); font-weight: 700; border-radius: var(--radius-champ, var(--radius-btn)); }
+    .ct-erreur:empty, .ct-statut:empty { display: none; }
+    .ct-statut { color: var(--text); font-weight: 600; }
+    .ct-envoi { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 3rem; padding: 0.6rem 1.5rem; background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); border-radius: var(--radius-btn); font-weight: 800; line-height: 1.2; text-align: center; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .ct-envoi:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .ct-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-block: 0.75rem; }
+    .ct-demo > span { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
+    .ct-demo button { padding: 0.3rem 0.9rem; border: 2px solid var(--field-border); border-radius: 999px; background: var(--bg); color: var(--text); font-size: 0.95rem; font-weight: 600; }
+    .ct-demo button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .ct-ch-err { font-size: 0.95rem; font-weight: 700; color: var(--accent); }
+    .ct-ch-err::before { content: "! "; font-weight: 800; }
+    .ct-ink .ct-ch-err { color: var(--accent-on-ink); }
+    .ct-statut { padding: 0.7rem 1rem 0.7rem 2.6rem; position: relative; border: 2px solid var(--accent); border-radius: var(--radius-champ, var(--radius-btn)); background: var(--surface-2); }
+    .ct-statut::before { content: "\2713"; position: absolute; left: 0.8rem; top: 0.7rem; font-weight: 800; color: var(--accent); }
+    .ct-lien { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
+    .ct-lien:hover { text-decoration-thickness: 3px; }
+    .ct-ink { background: var(--ink); color: var(--on-ink); }
+    .ct-ink .ct-lien { color: var(--accent-on-ink); }
+
+    /* ===== ARTISAN : fiche de demande de devis, appel direct en tuile d'encre, formulaire à rubriques numérotées ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .ct-a { padding-block: clamp(2rem, 5vw, 3.25rem); display: grid; gap: 1.5rem; }
+    .v-artisan .kick { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .ct-a-tete h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.8rem 0 0; }
+    .v-artisan .ct-a-tete p { margin-top: 0.8rem; max-width: 42rem; color: var(--muted); }
+    .v-artisan .ct-a-grille { display: grid; gap: 1.5rem; align-items: start; }
+    .v-artisan .ct-a-appel { display: grid; gap: 0.35rem; padding: 1.25rem 1.4rem; border: 3px solid var(--text); }
+    .v-artisan .ct-a-appel h3 { font-size: 1.6rem; color: var(--accent-on-ink); }
+    .v-artisan .ct-a-appel p { color: var(--on-ink-muted); }
+    .v-artisan .ct-a-appel .ct-tel { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: clamp(2rem, 1.5rem + 2vw, 2.7rem); line-height: 1.1; color: var(--on-ink); text-decoration: none; white-space: nowrap; }
+    .v-artisan .ct-a-appel .ct-tel:hover { color: var(--accent-on-ink); }
+    .v-artisan .ct-a-form { gap: 0; border: 3px solid var(--text); background: var(--surface); --champ-fond: var(--bg); }
+    .v-artisan .ct-a-form legend { float: left; width: 100%; padding: 0.55rem 1.1rem; background: var(--text); color: var(--bg); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: 1.05rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .v-artisan .ct-a-form legend + * { clear: both; }
+    .v-artisan .ct-a-corps { display: grid; gap: 1rem; padding: 1.1rem; }
+    .v-artisan .ct-a-pied { display: grid; gap: 0.8rem; padding: 0 1.1rem 1.25rem; }
+
+    /* ===== COMMERCE : lettre à la boutique, titre italique à gauche, coordonnées à points de conduite, fiche à filet d'accent ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .ct-c { padding-block: clamp(2rem, 6vw, 3.5rem); }
+    .v-commerce .ct-c-grille { display: grid; gap: 2rem; align-items: start; }
+    .v-commerce .surtitre { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .ct-c-texte h2 { margin: 0.5rem 0 1rem; font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem); font-style: italic; }
+    .v-commerce .ct-c-intro { max-width: 32rem; color: var(--muted); }
+    .v-commerce .ct-c-coord { margin-top: 1.5rem; max-width: 32rem; border-top: 1px solid var(--border); }
+    .v-commerce .ct-c-coord > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: 0.35rem 0; border-bottom: 2px dotted var(--field-border); }
+    .v-commerce .ct-c-coord dt { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .v-commerce .ct-c-coord dd { text-align: right; min-width: 0; }
+    .v-commerce .ct-c-form { padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); box-shadow: var(--shadow); }
+
+    /* ===== COURS : panneau d'accueil sombre aux gros boutons d'appel, puis fiche d'inscription à ombre décalée ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .ct-k { padding-block: clamp(2rem, 5vw, 3rem) clamp(2rem, 5vw, 3rem); }
+    .v-cours .ct-k-panneau { display: grid; gap: 0.9rem; justify-items: start; padding: clamp(1.5rem, 4vw, 2.5rem); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .etiq { padding: 0.15rem 0.8rem; background: var(--accent-on-ink); color: var(--on-accent-ink); border-radius: 999px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .v-cours .ct-k-panneau h2 { font-size: clamp(2.2rem, 1.6rem + 3vw, 3.7rem); line-height: 1; color: var(--on-ink); }
+    .v-cours .ct-k-panneau > p { max-width: 36rem; color: var(--on-ink-muted); font-size: 1.1rem; }
+    .v-cours .ct-k-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .v-cours .ct-k-btn { display: grid; gap: 0.05rem; align-content: center; min-height: 3.5rem; padding: 0.5rem 1.3rem; border-radius: var(--radius-btn); background: var(--accent-on-ink); color: var(--on-accent-ink); text-decoration: none; overflow-wrap: anywhere; transition: transform 0.2s; }
+    .v-cours .ct-k-btn b { font-size: 1.1rem; font-weight: 800; line-height: 1.2; }
+    .v-cours .ct-k-btn span { font-size: 0.95rem; font-weight: 600; line-height: 1.2; }
+    .v-cours .ct-k-btn.alt { background: transparent; color: var(--on-ink); border: 2px solid var(--accent-on-ink); }
+    .v-cours .ct-k-btn:hover { transform: translateY(-2px); }
+    .v-cours .ct-k-form { margin-top: 1.75rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--border); --champ-fond: var(--bg); }
+    .v-cours .ct-k-form h3 { font-size: 1.4rem; }
+
+    /* ===== SANTÉ : carte d'accueil douce à gauche, formulaire arrondi à créneaux en pastilles à droite ===== */
+    .v-sante { --radius-champ: 1rem; }
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .ct-s { padding-block: clamp(2rem, 6vw, 3.5rem) clamp(3rem, 7vw, 5rem); }
+    .v-sante .ct-s-grille { display: grid; gap: 1.25rem; align-items: start; }
+    .v-sante .ct-s-carte { display: grid; gap: 0.7rem; justify-items: start; padding: 1.6rem; background: var(--surface-2); border-radius: var(--radius); }
+    .v-sante .ct-s-rond { display: grid; place-items: center; width: 4.5rem; height: 4.5rem; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface); color: var(--accent); }
+    .v-sante .ct-s-rond svg { width: 2rem; height: 2rem; }
+    .v-sante .ct-s-carte h2 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3rem); }
+    .v-sante .ct-s-carte > p { color: var(--muted); }
+    .v-sante .ct-s-form { padding: 1.6rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); --champ-fond: var(--bg); }
+    .v-sante .ct-pastilles { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .v-sante .ct-pastille { position: relative; display: inline-flex; }
+    .v-sante .ct-pastille input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .v-sante .ct-pastille span { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 2px solid var(--field-border); border-radius: 999px; background: var(--bg); color: var(--text); font-weight: 600; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .v-sante .ct-pastille span::before { content: ""; flex: none; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid currentColor; }
+    .v-sante .ct-pastille input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .v-sante .ct-pastille input:checked + span::before { background: currentColor; }
+    .v-sante .ct-pastille input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .v-sante .ct-pastilles[aria-invalid="true"] .ct-pastille span { border-color: var(--accent); }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .v-cours .ct-k-btn:hover { transform: none; }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+    }
+    @media (min-width: 56rem) {
+      .v-artisan .ct-a-grille { grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); gap: 2rem; }
+      .v-commerce .ct-c-grille { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3.5rem; }
+      .v-sante .ct-s-grille { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="wrap ct-a">
+    <header class="ct-a-tete">
+      <span class="kick">Fiche de demande</span>
+      <h2 id="a-t">Demander un devis</h2>
+      <p>Décrivez votre besoin.</p>
+    </header>
+    <div class="ct-a-grille">
+      <aside class="ct-a-appel ct-ink reveal" style="--i:0" aria-labelledby="a-appel">
+        <h3 id="a-appel">Une urgence ?</h3>
+        <a class="ct-tel" href="tel:+33600000000" aria-label="Appeler le 06 00 00 00 00">06 00 00 00 00</a>
+        <p>Ou par courriel :</p>
+        <a class="ct-lien" href="mailto:contact@votremail.fr">contact@votremail.fr</a>
+      </aside>
+      <form class="ct-form ct-a-form reveal" style="--i:1" aria-labelledby="a-t" data-to="contact@votremail.fr" data-sujet="Demande de devis depuis le site" novalidate>
+        <fieldset>
+          <legend>1. Vos coordonnées</legend>
+          <div class="ct-a-corps">
+            <div class="ct-duo">
+              <div class="ct-champ"><label for="a-nom">Nom</label><input id="a-nom" name="nom" type="text" autocomplete="name" required data-libelle="Nom"></div>
+              <div class="ct-champ"><label for="a-tel">Téléphone</label><input id="a-tel" name="tel" type="tel" autocomplete="tel" required data-libelle="Téléphone"></div>
+            </div>
+            <div class="ct-champ"><label for="a-mail">Courriel <span class="fac">(facultatif)</span></label><input id="a-mail" name="mail" type="email" autocomplete="email" data-libelle="Courriel"></div>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Votre besoin</legend>
+          <div class="ct-a-corps">
+            <div class="ct-champ"><label for="a-nature">Nature de la demande</label><select id="a-nature" name="nature" required data-libelle="Nature de la demande"><option value="">Choisir</option><option>Dépannage</option><option>Entretien de chaudière</option><option>Installation ou rénovation</option><option>Autre demande</option></select></div>
+            <div class="ct-champ"><label for="a-msg">Message</label><textarea id="a-msg" name="message" required data-libelle="Message"></textarea></div>
+          </div>
+        </fieldset>
+        <div class="ct-a-pied">
+          <p class="ct-erreur" role="alert"></p>
+          <button class="ct-envoi" type="submit">Envoyer ma demande</button>
+          <p class="ct-statut" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap ct-c">
+    <div class="ct-c-grille">
+      <div class="ct-c-texte reveal" style="--i:0">
+        <span class="surtitre">Une question, une commande</span>
+        <h2 id="c-t">Écrire à la boutique</h2>
+        <p class="ct-c-intro">Commande, réservation d'une dégustation ou conseil pour un repas.</p>
+        <dl class="ct-c-coord">
+          <div><dt>Téléphone</dt><dd><a class="ct-lien" href="tel:+33600000000" aria-label="Appeler le 06 00 00 00 00">06 00 00 00 00</a></dd></div>
+          <div><dt>Courriel</dt><dd><a class="ct-lien" href="mailto:contact@votremail.fr">contact@votremail.fr</a></dd></div>
+        </dl>
+      </div>
+      <form class="ct-form ct-c-form reveal" style="--i:1" aria-labelledby="c-t" data-to="contact@votremail.fr" data-sujet="Message à la boutique depuis le site" novalidate>
+        <p class="ct-erreur" role="alert"></p>
+        <div class="ct-duo">
+          <div class="ct-champ"><label for="c-nom">Nom</label><input id="c-nom" name="nom" type="text" autocomplete="name" required data-libelle="Nom"></div>
+          <div class="ct-champ"><label for="c-mail">Courriel</label><input id="c-mail" name="mail" type="email" autocomplete="email" required data-libelle="Courriel"></div>
+        </div>
+        <div class="ct-champ"><label for="c-objet">Votre demande</label><select id="c-objet" name="objet" required data-libelle="Votre demande"><option value="">Choisir</option><option>Commander des bouteilles</option><option>Réserver une dégustation</option><option>Demander un conseil</option><option>Autre demande</option></select></div>
+        <div class="ct-champ"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required data-libelle="Message"></textarea></div>
+        <button class="ct-envoi" type="submit">Envoyer le message</button>
+        <p class="ct-statut" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap ct-k">
+    <div class="ct-k-panneau ct-ink reveal" style="--i:0">
+      <span class="etiq">Une question ?</span>
+      <h2 id="k-t">Nous contacter</h2>
+      <p>Un renseignement, une inscription ou une autre demande : appelez ou écrivez au club.</p>
+      <div class="ct-k-actions">
+        <a class="ct-k-btn" href="tel:+33600000000" aria-label="Appeler le club au 06 00 00 00 00"><b>Appeler le club</b><span>06 00 00 00 00</span></a>
+        <a class="ct-k-btn alt" href="mailto:contact@votremail.fr" aria-label="Écrire au club à contact@votremail.fr"><b>Écrire au club</b><span>contact@votremail.fr</span></a>
+      </div>
+    </div>
+    <form class="ct-form ct-k-form reveal" style="--i:1" aria-labelledby="k-form" data-to="contact@votremail.fr" data-sujet="Demande de contact depuis le site" novalidate>
+      <h3 id="k-form">Ou écrivez-nous en ligne</h3>
+      <p class="ct-erreur" role="alert"></p>
+      <div class="ct-duo">
+        <div class="ct-champ"><label for="k-nom">Nom</label><input id="k-nom" name="nom" type="text" autocomplete="name" required data-libelle="Nom"></div>
+        <div class="ct-champ"><label for="k-objet">Votre demande</label><select id="k-objet" name="objet" required data-libelle="Votre demande"><option value="">Choisir</option><option>Demander un renseignement</option><option>M'inscrire</option><option>Autre demande</option></select></div>
+      </div>
+      <div class="ct-duo">
+        <div class="ct-champ"><label for="k-mail">Courriel</label><input id="k-mail" name="mail" type="email" autocomplete="email" required data-libelle="Courriel"></div>
+        <div class="ct-champ"><label for="k-tel">Téléphone <span class="fac">(facultatif)</span></label><input id="k-tel" name="tel" type="tel" autocomplete="tel" data-libelle="Téléphone"></div>
+      </div>
+      <div class="ct-champ"><label for="k-msg">Message</label><textarea id="k-msg" name="message" required data-libelle="Message"></textarea></div>
+      <button class="ct-envoi" type="submit">Envoyer ma demande</button>
+      <p class="ct-statut" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap ct-s">
+    <div class="ct-s-grille">
+      <aside class="ct-s-carte reveal" style="--i:0">
+        <span class="ct-s-rond" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>
+        <h2 id="s-t">Prendre rendez-vous</h2>
+        <p>Dites-nous ce qui vous amène et quand vous seriez disponible.</p>
+        <a class="ct-lien" href="tel:+33600000000" aria-label="Appeler le 06 00 00 00 00">06 00 00 00 00</a>
+        <a class="ct-lien" href="mailto:contact@votremail.fr">contact@votremail.fr</a>
+      </aside>
+      <form class="ct-form ct-s-form reveal" style="--i:1" aria-labelledby="s-t" data-to="contact@votremail.fr" data-sujet="Demande de rendez-vous depuis le site" novalidate>
+        <p class="ct-erreur" role="alert"></p>
+        <div class="ct-duo">
+          <div class="ct-champ"><label for="s-nom">Nom</label><input id="s-nom" name="nom" type="text" autocomplete="name" required data-libelle="Nom"></div>
+          <div class="ct-champ"><label for="s-tel">Téléphone</label><input id="s-tel" name="tel" type="tel" autocomplete="tel" required data-libelle="Téléphone"></div>
+        </div>
+        <div class="ct-champ"><label for="s-motif">Motif</label><select id="s-motif" name="motif" required data-libelle="Motif"><option value="">Choisir</option><option>Séance découverte</option><option>Séance de soin</option><option>Enfant et adolescent</option></select></div>
+        <fieldset class="ct-champ">
+          <legend>Créneau souhaité</legend>
+          <div class="ct-pastilles" role="radiogroup" aria-label="Créneau souhaité" data-groupe="creneau">
+            <label class="ct-pastille"><input type="radio" name="creneau" value="Matin" required data-libelle="Créneau souhaité"><span>Matin</span></label>
+            <label class="ct-pastille"><input type="radio" name="creneau" value="Après-midi" data-libelle="Créneau souhaité"><span>Après-midi</span></label>
+            <label class="ct-pastille"><input type="radio" name="creneau" value="Fin de journée" data-libelle="Créneau souhaité"><span>Fin de journée</span></label>
+          </div>
+        </fieldset>
+        <div class="ct-champ"><label for="s-msg">Message <span class="fac">(facultatif)</span></label><textarea id="s-msg" name="message" data-libelle="Message"></textarea></div>
+        <button class="ct-envoi" type="submit">Envoyer ma demande</button>
+        <p class="ct-statut" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Fond du body : recopie du jeton --bg de la variante affichée (palette et thème), jamais une couleur écrite en dur
+  function fondBody() {
+    var v = Array.prototype.filter.call(document.querySelectorAll(".variante"), function (e) { return getComputedStyle(e).display !== "none"; })[0];
+    if (v) { document.body.style.background = getComputedStyle(v).backgroundColor; }
+  }
+  fondBody();
+  var obs = new MutationObserver(fondBody);
+  obs.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-v", "style", "data-palette"] });
+  Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (v) { obs.observe(v, { attributes: true, attributeFilter: ["style"] }); });
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) { mq.addEventListener("change", fondBody); } }
+
+  // Formulaires SIMULES (décision du 23/11) : validation champ par champ, erreurs en français annoncées, puis confirmation « envoyé ».
+  // Aucune action réelle : ni mailto, ni requête réseau, ni suivi, ni stockage. Implémentation unique, partagée par les 4 designs (iframes de cette section).
+  var DELAI_ENVOI = 700;
+  var EXEMPLE = { text: "Alex Exemple", tel: "06 00 00 00 00", email: "alex@exemple.fr", textarea: "Bonjour, je souhaite des informations." };
+  var MAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  Array.prototype.forEach.call(document.querySelectorAll(".ct-form"), function (form) {
+    var err = form.querySelector(".ct-erreur"), statut = form.querySelector(".ct-statut"), bouton = form.querySelector(".ct-envoi");
+    var champs = Array.prototype.slice.call(form.querySelectorAll("input, select, textarea"));
+    var minuteur = 0;
+
+    function cibleErr(c) { return c.type === "radio" ? c.closest(".ct-pastilles") : c; }
+    // Message d'erreur d'un champ, ou chaîne vide s'il est valide (espaces seuls = vide)
+    function messageChamp(c) {
+      var v = c.type === "radio" ? "" : c.value.trim();
+      if (c.type === "radio") { return !c.required || form.querySelector("input[name='" + c.name + "']:checked") ? "" : "À choisir"; }
+      if (!v) { return c.required ? (c.tagName === "SELECT" ? "À choisir" : "Champ à renseigner") : ""; }
+      if (c.type === "email" && !MAIL.test(v)) { return "Adresse de courriel non valide, exemple : nom@domaine.fr"; }
+      if (c.type === "tel" && !/^[0-9+().\s-]{6,}$/.test(v)) { return "Numéro de téléphone non valide"; }
+      return "";
+    }
+    function marque(c, message) {
+      var cible = cibleErr(c);
+      if (!cible) { return; }
+      var zone = c.closest(".ct-champ") || cible.parentNode;
+      var id = (c.type === "radio" ? "g-" + c.name : c.id) + "-err";
+      var p = zone.querySelector("[data-err='" + id + "']");
+      var lies = c.type === "radio" ? cible.querySelectorAll("input") : [c];
+      if (message) {
+        if (!p) { p = document.createElement("p"); p.className = "ct-ch-err"; p.id = id; p.setAttribute("data-err", id); zone.appendChild(p); }
+        p.textContent = message;
+        cible.setAttribute("aria-invalid", "true");
+        Array.prototype.forEach.call(lies, function (l) { l.setAttribute("aria-describedby", id); });
+      } else {
+        if (p) { p.remove(); }
+        cible.removeAttribute("aria-invalid");
+        Array.prototype.forEach.call(lies, function (l) { l.removeAttribute("aria-describedby"); });
+      }
+    }
+    champs.forEach(function (c) {
+      var evt = c.type === "radio" || c.tagName === "SELECT" ? "change" : "input";
+      c.addEventListener(evt, function () { if (!messageChamp(c)) { marque(c, ""); } });
+    });
+    function effacerEtats() {
+      clearTimeout(minuteur);
+      err.textContent = ""; statut.textContent = "";
+      form.removeAttribute("aria-busy");
+      if (bouton) { bouton.disabled = false; }
+      champs.forEach(function (c) { marque(c, ""); });
+    }
+    function soumettre() {
+      effacerEtats();
+      var manquants = [], premier = null;
+      champs.forEach(function (c) {
+        var m = messageChamp(c);
+        marque(c, m);
+        if (m) {
+          var nom = c.getAttribute("data-libelle") || c.name;
+          if (manquants.indexOf(nom) === -1) { manquants.push(nom); }
+          if (!premier) { premier = c; }
+        }
+      });
+      if (premier) {
+        err.textContent = "Le message n'est pas envoyé. À corriger : " + manquants.join(", ") + ".";
+        premier.focus();
+        return;
+      }
+      // Envoi simulé : bref état « en cours », puis confirmation. Rien ne part, rien n'est conservé.
+      form.setAttribute("aria-busy", "true");
+      if (bouton) { bouton.disabled = true; }
+      statut.textContent = "Envoi en cours…";
+      minuteur = setTimeout(function () {
+        form.removeAttribute("aria-busy");
+        if (bouton) { bouton.disabled = false; }
+        statut.textContent = "Message envoyé. Merci.";
+      }, DELAI_ENVOI);
+    }
+    form.addEventListener("submit", function (e) { e.preventDefault(); soumettre(); });
+
+    function remplir() {
+      champs.forEach(function (c) {
+        if (c.type === "radio") { if (!form.querySelector("input[name='" + c.name + "']:checked")) { c.checked = true; } return; }
+        if (c.tagName === "SELECT") { c.selectedIndex = 1; return; }
+        c.value = c.tagName === "TEXTAREA" ? EXEMPLE.textarea : EXEMPLE[c.type] || EXEMPLE.text;
+      });
+    }
+    // Aperçu des états (outil de Gilles, absent des coques de niche) : pilote le vrai code du formulaire
+    form._etat = function (nom) {
+      form.reset(); effacerEtats();
+      if (nom === "erreur") {
+        var mail = form.querySelector("input[type='email']");
+        if (mail) { mail.value = "alex.exemple"; }
+        soumettre();
+      } else if (nom === "ok") { remplir(); soumettre(); }
+    };
+  });
+  // Barre d'états du formulaire : outil de présentation des designs maîtres, masquée dans les coques de niche (?sans-etats=1, posé par appel-sections.js depuis data-sans-etats sur <html>)
+  if (!/[?&]sans-etats=1\b/.test(location.search)) {
+    Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (v) {
+      var form = v.querySelector(".ct-form");
+      if (!form) { return; }
+      var barre = document.createElement("div");
+      barre.className = "wrap ct-demo"; barre.setAttribute("data-mockup", "etats"); barre.setAttribute("role", "group"); barre.setAttribute("aria-label", "Aperçu des états du formulaire");
+      var lib = document.createElement("span"); lib.textContent = "États du formulaire"; barre.appendChild(lib);
+      [["vide", "Vide"], ["erreur", "Erreur de champ"], ["ok", "Message envoyé"]].forEach(function (e, i) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = e[1]; b.setAttribute("data-etat", e[0]); b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+        b.addEventListener("click", function () {
+          Array.prototype.forEach.call(barre.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+          form._etat(e[0]);
+        });
+        barre.appendChild(b);
+      });
+      v.insertBefore(barre, v.firstChild);
+    });
+  }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>

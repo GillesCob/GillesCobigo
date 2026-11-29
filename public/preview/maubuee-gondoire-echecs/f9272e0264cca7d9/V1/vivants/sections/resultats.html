@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S-383 Compétitions et résultats</title>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: block; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3, .cp h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p, .cp dl, .cp ul, .cp ol, .cp figure, .cp table { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .bloc > * + * { margin-top: 1.25rem; }
+    .cp h3 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+    .chip { font: inherit; cursor: pointer; color: inherit; background: transparent; min-height: 2.75rem; }
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .res { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 2rem; height: 2rem; font-weight: 800; font-size: 0.95rem; line-height: 1; border: 2px solid var(--text); }
+    .res.v { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .res.n { background: var(--surface-2); color: var(--text); }
+    .res.d { background: var(--text); color: var(--bg); }
+
+    /* ===== ARTISAN : bandeau d'accent plein, bilan en tableau, jauges, billets de rencontre, fiches ===== */
+    .v-artisan .cp h2, .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .bande { background: var(--accent); color: var(--on-accent); }
+    .v-artisan .bande-inner { padding-block: clamp(2rem, 6vw, 3.5rem) clamp(4.5rem, 9vw, 6rem); }
+    .v-artisan .bande h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.9rem 0 0.75rem; }
+    .v-artisan .bande p { max-width: 36rem; font-size: 1.15rem; }
+    .v-artisan .kick { display: inline-block; padding: 0.3rem 0.7rem; background: var(--on-accent); color: var(--accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .bilan-w { margin-top: -3.25rem; position: relative; }
+    .v-artisan .bilan { width: 100%; border-collapse: collapse; background: var(--surface); border: 3px solid var(--text); box-shadow: 0.5rem 0.5rem 0 var(--text); }
+    .v-artisan .bilan th, .v-artisan .bilan td { padding: 0.85rem 0.75rem; text-align: center; border-bottom: 2px solid var(--border); font-variant-numeric: tabular-nums; }
+    .v-artisan .bilan thead th { background: var(--ink); color: var(--on-ink); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 0; }
+    .v-artisan .bilan thead th:first-child, .v-artisan .bilan tbody th { text-align: left; }
+    .v-artisan .bilan abbr { text-decoration: none; }
+    .v-artisan .bilan tbody th { font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; font-size: 1.1rem; }
+    .v-artisan .bilan tbody th small { display: block; font-family: var(--font-body); font-stretch: normal; font-weight: 600; font-size: 0.8rem; letter-spacing: 0; text-transform: none; color: var(--muted); }
+    .v-artisan .bilan tbody tr:last-child > * { border-bottom: 0; }
+    .v-artisan .bilan .rg { font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .v-artisan .jauges { display: grid; gap: 0.9rem; }
+    .v-artisan .jauges li { display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; gap: 0.25rem 1rem; align-items: center; padding: 0.8rem 1rem; background: var(--surface); border: 2px solid var(--text); border-left: 8px solid var(--border); }
+    .v-artisan .jauges li.nous { border-left-color: var(--accent); }
+    .v-artisan .rk { font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: 2.4rem; line-height: 1; color: var(--accent); }
+    .v-artisan .jb { display: grid; gap: 0.4rem; min-width: 0; }
+    .v-artisan .jb strong { font-family: var(--font-title); font-stretch: condensed; text-transform: uppercase; font-size: 1.2rem; }
+    .v-artisan .tag { justify-self: start; padding: 0.1rem 0.5rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .piste { height: 0.9rem; background: var(--surface-2); border: 2px solid var(--text); }
+    .v-artisan .piste i { display: block; height: 100%; transform-origin: left; background: repeating-linear-gradient(135deg, var(--text) 0 0.35rem, transparent 0.35rem 0.7rem); }
+    .v-artisan .nous .piste i { background: var(--accent); }
+    .v-artisan .jp { text-align: right; line-height: 1.2; }
+    .v-artisan .jp b { font-family: var(--font-title); font-stretch: condensed; font-size: 1.8rem; line-height: 1; }
+    .v-artisan .jp small { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.8rem; }
+    .v-artisan .filtres .chip { padding: 0.3rem 1rem; border: 2px solid var(--text); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.9rem; transition: background-color 0.2s, color 0.2s; }
+    .v-artisan .filtres .chip:hover { background: var(--surface-2); }
+    .v-artisan .filtres .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .v-artisan .tickets { display: grid; gap: 0.8rem; }
+    .v-artisan .ticket { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); border: 2px solid var(--text); background: var(--surface); }
+    .v-artisan .ticket[hidden] { display: none; }
+    .v-artisan .t-date { display: grid; align-content: center; justify-items: center; padding: 0.5rem 0; background: var(--ink); color: var(--on-ink); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; line-height: 1; }
+    .v-artisan .t-date b { font-size: 2rem; color: var(--accent-on-ink); }
+    .v-artisan .t-date span { font-size: 0.85rem; letter-spacing: 0.08em; margin-top: 0.2rem; }
+    .v-artisan .t-corps { padding: 0.8rem 1rem 0.2rem; min-width: 0; }
+    .v-artisan .t-corps h4 { font-size: 1.3rem; }
+    .v-artisan .t-corps p { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+    .v-artisan .cat { display: inline-block; padding: 0.05rem 0.5rem; margin-right: 0.3rem; background: var(--text); color: var(--bg); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .t-score { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem 1rem 0.8rem 5.5rem; margin-top: -0.2rem; }
+    .v-artisan .t-score strong { font-family: var(--font-title); font-stretch: condensed; font-size: 1.7rem; }
+    .v-artisan .fiches { display: grid; gap: 1rem; }
+    .v-artisan .fiche { border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .fiche header { display: grid; padding: 0.7rem 1rem; background: var(--ink); color: var(--on-ink); }
+    .v-artisan .fiche header h4 { font-size: 1.4rem; color: var(--accent-on-ink); }
+    .v-artisan .fiche header span { color: var(--on-ink-muted); font-size: 0.9rem; }
+    .v-artisan .fiche dl { padding: 0.5rem 1rem 0.8rem; }
+    .v-artisan .fiche dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 2px dashed var(--border); }
+    .v-artisan .fiche dl div:last-child { border-bottom: 0; }
+    .v-artisan .fiche dt { color: var(--muted); }
+    .v-artisan .fiche dd { margin: 0; font-weight: 700; text-align: right; }
+
+    /* ===== COMMERCE : carte centrée à filets pointillés, grand livre, classement éditorial, lauriers ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .tete { text-align: center; padding-block: clamp(2.5rem, 7vw, 4.5rem) 2rem; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; justify-content: center; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::before, .v-commerce .surtitre::after { content: ""; width: 2.5rem; height: 1px; background: var(--accent); }
+    .v-commerce .tete h2 { margin: 0.9rem 0; font-size: clamp(2.6rem, 1.8rem + 3.5vw, 4.4rem); font-style: italic; }
+    .v-commerce .orne { display: block; width: 0.6rem; height: 0.6rem; margin: 1rem auto; background: var(--accent); transform: rotate(45deg); }
+    .v-commerce .accroche { font-size: 1.15rem; color: var(--muted); max-width: 34rem; margin-inline: auto; }
+    .v-commerce .carte { max-width: 46rem; margin: 2rem auto 0; padding: 1.75rem 1.5rem; text-align: left; background: var(--surface); border: 1px solid var(--border); box-shadow: inset 0 0 0 0.4rem var(--surface), inset 0 0 0 calc(0.4rem + 1px) var(--border); display: grid; gap: 1.25rem; }
+    .v-commerce .plat { padding-inline: 0.9rem; }
+    .v-commerce .pl-l { display: flex; align-items: baseline; gap: 0.6rem; }
+    .v-commerce .pl-l h3 { font-size: 1.5rem; font-style: italic; flex: 0 1 auto; }
+    .v-commerce .fil { flex: 1 1 1.5rem; min-width: 1rem; border-bottom: 2px dotted var(--field-border); transform: translateY(-0.3rem); }
+    .v-commerce .pl-r { flex: none; font-variant: small-caps; letter-spacing: 0.06em; font-weight: 700; color: var(--accent); text-align: right; }
+    .v-commerce .plat p { color: var(--muted); font-style: italic; margin-top: 0.15rem; }
+    .v-commerce .ct { font-style: italic; text-align: center; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.5rem); }
+    .v-commerce .grand-livre { display: grid; gap: 0.35rem; max-width: 50rem; margin-inline: auto; }
+    .v-commerce .ligne { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--border); }
+    .v-commerce time { flex: none; min-width: 4.5rem; font-variant: small-caps; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; }
+    .v-commerce .nom { flex: 0 1 auto; min-width: 0; }
+    .v-commerce .nom em { color: var(--muted); }
+    .v-commerce .sc { flex: none; font-family: var(--font-title); font-style: italic; font-size: 1.25rem; font-weight: 600; }
+    .v-commerce .ligne .res { align-self: center; border-radius: 50%; width: 1.8rem; height: 1.8rem; }
+    .v-commerce .classe { width: 100%; max-width: 40rem; margin-inline: auto; border-collapse: collapse; }
+    .v-commerce .classe th, .v-commerce .classe td { padding: 0.7rem 0.6rem; text-align: right; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+    .v-commerce .classe thead th { font-family: var(--font-title); font-style: italic; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--text); }
+    .v-commerce .classe thead th:nth-child(2), .v-commerce .classe .club { text-align: left; }
+    .v-commerce .classe tbody th { font-family: var(--font-title); font-style: italic; font-size: 1.5rem; font-weight: 600; text-align: left; color: var(--accent); width: 4rem; }
+    .v-commerce .classe .club { font-size: 1.1rem; }
+    .v-commerce .classe .nous .club { font-family: var(--font-title); font-style: italic; font-weight: 600; font-size: 1.3rem; }
+    .v-commerce .classe .nous > * { background: var(--surface-2); }
+    .v-commerce .laurier { display: grid; gap: 0.2rem; max-width: 40rem; margin-inline: auto; }
+    .v-commerce .laurier li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.1rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+    .v-commerce .mb-n { font-family: var(--font-title); font-style: italic; font-size: 1.25rem; }
+    .v-commerce .mb-s { font-variant: small-caps; letter-spacing: 0.06em; font-weight: 700; text-align: right; }
+    .v-commerce .mb-d { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 0.35rem; }
+    .v-commerce .mb-d i { width: 0.75rem; height: 0.75rem; border-radius: 50%; border: 2px solid var(--accent); }
+    .v-commerce .mb-d i.on { background: var(--accent); }
+    .v-commerce .mb-d i.demi { background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+
+    /* ===== COURS : fil de stickers à défilement, onglets d'équipes, podium, rondes dépliables ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .tete { padding-block: clamp(2.25rem, 6vw, 3.5rem) 1rem; }
+    .v-cours .pastille { display: inline-block; padding: 0.3rem 0.9rem; background: var(--accent); color: var(--on-accent); border-radius: 999px; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; transform: rotate(-2deg); }
+    .v-cours .tete h2 { margin: 0.9rem 0; font-size: clamp(2.4rem, 1.6rem + 3.5vw, 4.2rem); }
+    .v-cours .lead { font-size: 1.15rem; color: var(--muted); max-width: 36rem; }
+    .v-cours .defile { padding-block: 1rem 1.5rem; }
+    .v-cours .defile-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .v-cours .fleches { display: flex; gap: 0.5rem; }
+    .v-cours .fleche { width: 2.75rem; height: 2.75rem; font: inherit; font-size: 1.3rem; font-weight: 800; cursor: pointer; background: var(--surface); color: var(--text); border: 2px solid var(--text); border-radius: 50%; box-shadow: 3px 3px 0 var(--accent); transition: transform 0.2s, box-shadow 0.2s; }
+    .v-cours .fleche:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--accent); }
+    .v-cours .scores { contain: paint; display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem 0.6rem 1.4rem 0.2rem; margin-top: 0.5rem; scrollbar-color: var(--accent) var(--surface-2); }
+    .v-cours .sticker { background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .scores .sticker { flex: 0 0 min(15rem, 76%); scroll-snap-align: start; display: grid; gap: 0.35rem; padding: 1.1rem 1.2rem; align-content: start; }
+    .v-cours .s-n { box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--field-border); }
+    .v-cours .s-d { box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--text); }
+    .v-cours .eq { justify-self: start; padding: 0.1rem 0.6rem; background: var(--ink); color: var(--on-ink); border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+    .v-cours .scores h4 { font-size: 1.25rem; }
+    .v-cours .scores .sc { font-family: var(--font-title); font-weight: 800; font-size: 2.3rem; line-height: 1.1; color: var(--accent); }
+    .v-cours .bas { display: flex; align-items: center; justify-content: space-between; color: var(--muted); }
+    .v-cours .res { border-radius: 0.6rem; }
+    .v-cours .onglets { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .v-cours .onglet { font: inherit; font-weight: 700; cursor: pointer; min-height: 2.75rem; padding: 0.3rem 1.1rem; background: var(--surface); color: var(--text); border: 2px solid var(--text); border-radius: 999px; transition: transform 0.2s, background-color 0.2s; }
+    .v-cours .onglet:hover { transform: translateY(-2px); }
+    .v-cours .onglet[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .v-cours .panneau { display: grid; gap: 1.5rem; padding: 1.5rem; margin-right: var(--mv-ombre); margin-bottom: var(--mv-ombre); }
+    .v-cours .panneau[hidden] { display: none; }
+    .v-cours .lg { color: var(--muted); margin-top: 0.3rem; }
+    .v-cours .kpi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.25rem; }
+    .v-cours .kpi div { padding: 0.7rem 0.5rem; background: var(--surface-2); border-radius: 0.75rem; text-align: center; }
+    .v-cours .kpi dt { font-size: 0.85rem; color: var(--muted); }
+    .v-cours .kpi dd { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: 2rem; line-height: 1.1; color: var(--accent); }
+    .v-cours .pa-d h4 { margin-bottom: 0.6rem; font-size: 1.1rem; }
+    .v-cours .compo { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0.4rem 1rem; }
+    .v-cours .compo li { display: flex; align-items: center; gap: 0.6rem; }
+    .v-cours .nb { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.7rem; height: 1.7rem; background: var(--ink); color: var(--on-ink); border-radius: 50%; font-size: 0.8rem; font-weight: 800; }
+    .v-cours .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 0.6rem; padding-top: 1rem; }
+    .v-cours .marche { display: grid; gap: 0.4rem; justify-items: center; text-align: center; min-width: 0; }
+    .v-cours .mn { font-weight: 800; overflow-wrap: anywhere; }
+    .v-cours .socle { display: grid; align-content: start; justify-items: center; gap: 0.2rem; width: 100%; padding-top: 0.8rem; background: var(--ink); color: var(--on-ink); border-radius: var(--radius) var(--radius) 0 0; }
+    .v-cours .socle b { font-family: var(--font-title); font-size: 2.6rem; line-height: 1; color: var(--accent-on-ink); }
+    .v-cours .m1 .socle { height: 11rem; } .v-cours .m2 .socle { height: 8.5rem; } .v-cours .m3 .socle { height: 7rem; }
+    .v-cours .marche.nous .socle { background: var(--accent); color: var(--on-accent); }
+    .v-cours .marche.nous .socle b { color: var(--on-accent); }
+    .v-cours .reste { display: grid; gap: 0.6rem; margin-top: 1.25rem; }
+    .v-cours .reste li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 0 0.75rem; align-items: center; padding: 0.7rem 1rem; background: var(--surface); border: 2px solid var(--text); border-radius: 0.9rem; }
+    .v-cours .reste .rk { font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; color: var(--accent); }
+    .v-cours .reste .pt { font-weight: 800; }
+    .v-cours .reste small { grid-column: 2 / -1; color: var(--muted); }
+    .v-cours .rondes { display: grid; gap: 0.8rem; }
+    .v-cours .ronde { background: var(--surface); border: 2px solid var(--text); border-radius: 1rem; transition: box-shadow 0.25s; }
+    .v-cours .ronde[open] { box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .ronde summary { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 0.5rem 0.9rem; min-height: 3.25rem; padding: 0.6rem 1rem; cursor: pointer; list-style: none; }
+    .v-cours .ronde summary::-webkit-details-marker { display: none; }
+    .v-cours .rr { padding: 0.1rem 0.7rem; background: var(--ink); color: var(--on-ink); border-radius: 999px; font-size: 0.85rem; font-weight: 700; white-space: nowrap; }
+    .v-cours .ad { font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+    .v-cours .ronde .sc { font-family: var(--font-title); font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .v-cours .rd-corps { padding: 0 1rem 1rem; }
+    .v-cours .rd-corps p { color: var(--muted); margin-bottom: 0.75rem; }
+    .v-cours .echi { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.5rem 1.5rem; }
+    .v-cours .echi li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 0.6rem; }
+    .v-cours .vl { font-weight: 800; }
+
+    /* ===== SANTÉ : ruban de parcours, anneaux, fil de rencontres, classement en cartes douces ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .tete { padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem; }
+    .v-sante .tete h2 { font-size: clamp(2.2rem, 1.6rem + 3vw, 3.6rem); }
+    .v-sante .lead { margin-top: 0.8rem; font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+    .v-sante .parcours { margin-top: 2rem; padding: 1.5rem 1.25rem 1.25rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .eqt { font-weight: 600; color: var(--muted); margin-bottom: 1rem; }
+    .v-sante .ruban { position: relative; display: flex; justify-content: space-between; gap: 0.25rem; }
+    .v-sante .ruban::before { content: ""; position: absolute; left: 8%; right: 8%; top: 1.5rem; height: 3px; background: var(--border); transform-origin: left; }
+    .v-sante .ruban li { position: relative; display: grid; justify-items: center; gap: 0.2rem; flex: 1 1 0; min-width: 0; text-align: center; font-size: 0.9rem; }
+    .v-sante .ruban small { color: var(--muted); }
+    .v-sante .rond { display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; border-radius: 50%; font-weight: 700; font-size: 1.15rem; border: 3px solid var(--accent); background: var(--surface); color: var(--text); }
+    .v-sante .r-v { background: var(--accent); color: var(--on-accent); }
+    .v-sante .r-n { background: var(--surface-2); }
+    .v-sante .r-d { border-style: dashed; border-color: var(--field-border); }
+    .v-sante .cartes-e { display: grid; gap: 1.25rem; }
+    .v-sante .carte-e { display: grid; justify-items: center; gap: 0.4rem; text-align: center; padding: 1.75rem 1.5rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .anneau { width: 6rem; height: 6rem; transform: rotate(-90deg); }
+    .v-sante .anneau circle { fill: none; stroke-width: 3.2; stroke-linecap: round; }
+    .v-sante .anneau .fond { stroke: var(--border); }
+    .v-sante .anneau .arc { stroke: var(--accent); }
+    .v-sante .anneau text { transform: rotate(90deg); transform-origin: 20px 20px; font: 600 8px system-ui, sans-serif; fill: var(--text); stroke: none; }
+    .v-sante .lg { color: var(--accent); font-weight: 600; }
+    .v-sante .cap { color: var(--muted); font-size: 0.95rem; }
+    .v-sante .fil-r { position: relative; display: grid; gap: 1rem; padding-left: 0.2rem; }
+    .v-sante .fil-r::before { content: ""; position: absolute; left: 2.15rem; top: 1rem; bottom: 1rem; width: 3px; background: var(--border); border-radius: 3px; }
+    .v-sante .fil-c { position: relative; display: grid; grid-template-columns: 4.3rem minmax(0, 1fr); gap: 0.2rem 0.9rem; align-items: start; }
+    .v-sante .bulle { position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; width: 4.3rem; height: 4.3rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; line-height: 1.1; font-variant: normal; }
+    .v-sante .bulle b { font-size: 1.5rem; font-weight: 600; }
+    .v-sante .fc { display: grid; gap: 0.5rem; padding: 1rem 1.25rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
+    .v-sante .fc-sc { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .v-sante .fc-corps h4 { font-size: 1.35rem; }
+    .v-sante .eqn, .v-sante .lieu { color: var(--muted); font-size: 0.95rem; }
+    .v-sante .fc-sc strong { font-family: var(--font-title); font-size: 1.6rem; font-weight: 600; }
+    .v-sante .res { border-radius: 50%; }
+    .v-sante .rangs { display: grid; gap: 0.75rem; }
+    .v-sante .rangs li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; gap: 0 1rem; align-items: center; padding: 0.9rem 1.25rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .rangs li.nous { background: var(--surface-2); outline: 2px solid var(--accent); }
+    .v-sante .rangs .rk { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--surface-2); font-weight: 600; font-size: 1.2rem; }
+    .v-sante .rangs .nous .rk { background: var(--accent); color: var(--on-accent); }
+    .v-sante .rangs .nm { font-weight: 600; font-size: 1.1rem; }
+    .v-sante .rangs small { grid-column: 2 / -1; color: var(--muted); }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible), .js .reveal-r:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.pop.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+      @keyframes mv-trace-x { from { transform: scaleX(0); } }
+      @keyframes mv-arche { from { clip-path: inset(100% 0 0 0); } }
+      @keyframes mv-bulle { from { opacity: 0; scale: 0.4; } }
+      @keyframes mv-arc { from { stroke-dasharray: 0 100; } }
+      .v-artisan .jauges li.is-visible .piste i { animation: mv-trace-x 1400ms var(--mv-ease) 300ms backwards; }
+      .v-cours .podium.is-visible .socle { animation: mv-arche 900ms var(--mv-ease) backwards; }
+      .v-cours .podium.is-visible .m1 .socle { animation-delay: 300ms; }
+      .v-cours .podium.is-visible .m3 .socle { animation-delay: 150ms; }
+      .v-sante .reveal.is-visible .anneau .arc { animation: mv-arc 1400ms var(--mv-ease) 300ms backwards; }
+      .v-sante .reveal-r.is-visible { animation: mv-bulle 600ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * 160ms); }
+      .v-sante .ruban.is-visible::before { animation: mv-trace-x 1200ms var(--mv-ease) backwards; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v-artisan .bilan tbody tr, .v-artisan .ticket, .v-artisan .chip, .v-commerce .ligne, .v-cours .sticker, .v-cours .fleche, .v-cours .onglet, .v-cours .ronde, .v-sante .carte-e, .v-sante .rangs li { transition: none; }
+      .v-cours .scores { scroll-behavior: auto; }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .bilan th, .v-artisan .bilan td { padding: 1rem 1.25rem; }
+      .v-artisan .jauges li { grid-template-columns: 4rem minmax(0, 1fr) 9rem; }
+      .v-artisan .ticket { grid-template-columns: 5.5rem minmax(0, 1fr) 15rem; }
+      .v-artisan .t-score { grid-column: auto; padding: 0.8rem 1.25rem; margin-top: 0; justify-content: flex-end; border-left: 2px dashed var(--border); }
+      .v-artisan .fiches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v-cours .panneau { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+      .v-cours .reste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .v-cours .reste li { grid-template-columns: 2.5rem minmax(0, 1fr); }
+      .v-cours .reste .pt { grid-column: 2; }
+      .v-cours .reste small { grid-column: 2; }
+      .v-sante .cartes-e { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v-sante .fil-r::before { left: 2.2rem; }
+    }
+    @media (min-width: 1000px) {
+      .v-artisan .fiches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .v-sante .cartes-e { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .v-sante .fil-r, .v-sante .rangs { max-width: 48rem; }
+    }
+    @media (max-width: 480px) {
+      .v-artisan .jauges li { grid-template-columns: 2.4rem minmax(0, 1fr); }
+      .v-artisan .jp { grid-column: 2; text-align: left; }
+      .v-artisan .bilan th, .v-artisan .bilan td { padding: 0.7rem 0.35rem; }
+      .v-artisan .bilan thead th { font-size: 0.75rem; letter-spacing: 0.02em; }
+      .v-artisan .bilan tbody th { font-size: 1rem; }
+      .v-cours .ronde summary { grid-template-columns: auto minmax(0, 1fr) auto; }
+      .v-cours .ronde summary .res { grid-column: 3; grid-row: 1; }
+      .v-cours .ronde summary .sc { grid-column: 2; grid-row: 2; }
+      .v-cours .ronde summary .rr { grid-row: 1; }
+      .v-cours .echi { grid-template-columns: 1fr; }
+      .v-sante .fil-c { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.2rem 0.7rem; }
+      .v-sante .bulle { width: 3.4rem; height: 3.4rem; font-size: 0.7rem; }
+      .v-sante .bulle b { font-size: 1.2rem; }
+      .v-sante .fil-r::before { left: 1.7rem; }
+      .v-sante .ruban li { font-size: 0.8rem; }
+      .v-sante .rond { width: 2.6rem; height: 2.6rem; }
+      .v-sante .ruban::before { top: 1.3rem; }
+      .v-commerce .carte { padding-inline: 1rem; }
+      .v-commerce .plat { padding-inline: 0.4rem; }
+      .v-cours .podium { gap: 0.35rem; }
+    }
+
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="bande"><div class="wrap bande-inner">
+    <span class="kick">Interclubs</span>
+    <h2 id="a-t">Compétitions et résultats</h2>
+    <p>Quatre équipes engagées : les bilans, le classement de l'équipe 1 et chaque rencontre jouée.</p>
+  </div></div>
+  <div class="wrap bilan-w">
+    <table class="bilan reveal"><caption class="sr-only">Bilan par équipe</caption>
+      <thead><tr><th scope="col">Équipe</th><th scope="col"><abbr title="Rencontres jouées">J</abbr></th><th scope="col"><abbr title="Victoires">V</abbr></th><th scope="col"><abbr title="Nuls">N</abbr></th><th scope="col"><abbr title="Défaites">D</abbr></th><th scope="col">Rang</th></tr></thead>
+      <tbody><tr><th scope="row">Équipe 1<small>Régionale 1</small></th><td>5</td><td>3</td><td>1</td><td>1</td><td class="rg">2e sur 6</td></tr><tr><th scope="row">Équipe 2<small>Départementale 1</small></th><td>4</td><td>3</td><td>0</td><td>1</td><td class="rg">2e sur 8</td></tr><tr><th scope="row">Équipe 3<small>Départementale 2</small></th><td>3</td><td>1</td><td>1</td><td>1</td><td class="rg">5e sur 8</td></tr><tr><th scope="row">Équipe jeunes<small>Interclubs jeunes</small></th><td>2</td><td>2</td><td>0</td><td>0</td><td class="rg">1re sur 6</td></tr></tbody></table>
+  </div>
+  <div class="wrap bloc"><h3>Classement de l'équipe 1</h3><ol class="jauges"><li class="reveal" style="--i:0"><span class="rk">1</span><div class="jb"><strong>Valmont</strong><div class="piste" aria-hidden="true"><i style="width:100.0%"></i></div></div><span class="jp"><b>8</b> pts<small>25 parties</small></span></li><li class="reveal nous" style="--i:1"><span class="rk">2</span><div class="jb"><strong>Notre club</strong><span class="tag">Notre club</span><div class="piste" aria-hidden="true"><i style="width:87.5%"></i></div></div><span class="jp"><b>7</b> pts<small>21,5 parties</small></span></li><li class="reveal" style="--i:2"><span class="rk">3</span><div class="jb"><strong>Brécourt</strong><div class="piste" aria-hidden="true"><i style="width:75.0%"></i></div></div><span class="jp"><b>6</b> pts<small>21 parties</small></span></li><li class="reveal" style="--i:3"><span class="rk">4</span><div class="jb"><strong>Montfaucon</strong><div class="piste" aria-hidden="true"><i style="width:62.5%"></i></div></div><span class="jp"><b>5</b> pts<small>19 parties</small></span></li><li class="reveal" style="--i:4"><span class="rk">5</span><div class="jb"><strong>Plaine-Haute</strong><div class="piste" aria-hidden="true"><i style="width:37.5%"></i></div></div><span class="jp"><b>3</b> pts<small>17,5 parties</small></span></li><li class="reveal" style="--i:5"><span class="rk">6</span><div class="jb"><strong>Sainte-Rose</strong><div class="piste" aria-hidden="true"><i style="width:12.5%"></i></div></div><span class="jp"><b>1</b> pts<small>16 parties</small></span></li></ol></div>
+  <div class="wrap bloc"><h3>Rencontres jouées</h3>
+    <div class="filtres" role="group" aria-label="Filtrer par équipe"><button class="chip" type="button" aria-pressed="true" data-f="0">Toutes</button><button class="chip" type="button" aria-pressed="false" data-f="1">Équipe 1</button><button class="chip" type="button" aria-pressed="false" data-f="2">Équipe 2</button><button class="chip" type="button" aria-pressed="false" data-f="3">Équipe 3</button><button class="chip" type="button" aria-pressed="false" data-f="4">Équipe jeunes</button></div>
+    <ol class="tickets"><li class="ticket reveal" data-t="1" style="--i:0"><div class="t-date"><b>15</b><span>nov</span></div><div class="t-corps"><h4>Montfaucon</h4><p><span class="cat">Équipe 1</span> Ronde 5, à l'extérieur</p></div><div class="t-score"><strong>4,5 : 3,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="2" style="--i:1"><div class="t-date"><b>15</b><span>nov</span></div><div class="t-corps"><h4>Plaine-Haute B</h4><p><span class="cat">Équipe 2</span> Ronde 4, à domicile</p></div><div class="t-score"><strong>3 : 1</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="3" style="--i:2"><div class="t-date"><b>8</b><span>nov</span></div><div class="t-corps"><h4>Sainte-Rose C</h4><p><span class="cat">Équipe 3</span> Ronde 3, à l'extérieur</p></div><div class="t-score"><strong>1 : 3</strong><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></div></li><li class="ticket reveal" data-t="4" style="--i:3"><div class="t-date"><b>8</b><span>nov</span></div><div class="t-corps"><h4>Montfaucon</h4><p><span class="cat">Équipe jeunes</span> Ronde 2, à domicile</p></div><div class="t-score"><strong>3,5 : 0,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="1" style="--i:0"><div class="t-date"><b>25</b><span>oct</span></div><div class="t-corps"><h4>Plaine-Haute</h4><p><span class="cat">Équipe 1</span> Ronde 4, à domicile</p></div><div class="t-score"><strong>5,5 : 2,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="2" style="--i:1"><div class="t-date"><b>25</b><span>oct</span></div><div class="t-corps"><h4>Valmont B</h4><p><span class="cat">Équipe 2</span> Ronde 3, à l'extérieur</p></div><div class="t-score"><strong>2,5 : 1,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="3" style="--i:2"><div class="t-date"><b>18</b><span>oct</span></div><div class="t-corps"><h4>Brécourt B</h4><p><span class="cat">Équipe 3</span> Ronde 2, à domicile</p></div><div class="t-score"><strong>3 : 1</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="4" style="--i:3"><div class="t-date"><b>18</b><span>oct</span></div><div class="t-corps"><h4>Marvil</h4><p><span class="cat">Équipe jeunes</span> Ronde 1, à l'extérieur</p></div><div class="t-score"><strong>3 : 1</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="1" style="--i:0"><div class="t-date"><b>11</b><span>oct</span></div><div class="t-corps"><h4>Valmont</h4><p><span class="cat">Équipe 1</span> Ronde 3, à l'extérieur</p></div><div class="t-score"><strong>3 : 5</strong><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></div></li><li class="ticket reveal" data-t="2" style="--i:1"><div class="t-date"><b>11</b><span>oct</span></div><div class="t-corps"><h4>Marvil</h4><p><span class="cat">Équipe 2</span> Ronde 2, à l'extérieur</p></div><div class="t-score"><strong>1,5 : 2,5</strong><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></div></li><li class="ticket reveal" data-t="1" style="--i:2"><div class="t-date"><b>4</b><span>oct</span></div><div class="t-corps"><h4>Brécourt</h4><p><span class="cat">Équipe 1</span> Ronde 2, à domicile</p></div><div class="t-score"><strong>4 : 4</strong><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></div></li><li class="ticket reveal" data-t="2" style="--i:3"><div class="t-date"><b>4</b><span>oct</span></div><div class="t-corps"><h4>Lanvaux</h4><p><span class="cat">Équipe 2</span> Ronde 1, à domicile</p></div><div class="t-score"><strong>3 : 1</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li><li class="ticket reveal" data-t="3" style="--i:0"><div class="t-date"><b>4</b><span>oct</span></div><div class="t-corps"><h4>Lanvaux B</h4><p><span class="cat">Équipe 3</span> Ronde 1, à l'extérieur</p></div><div class="t-score"><strong>2 : 2</strong><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></div></li><li class="ticket reveal" data-t="1" style="--i:1"><div class="t-date"><b>27</b><span>sept</span></div><div class="t-corps"><h4>Sainte-Rose</h4><p><span class="cat">Équipe 1</span> Ronde 1, à domicile</p></div><div class="t-score"><strong>4,5 : 3,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></li></ol></div>
+  <div class="wrap bloc"><h3>Fiches des équipes</h3><div class="fiches"><article class="fiche reveal" style="--i:0"><header><h4>Équipe 1</h4><span>Régionale 1</span></header><dl><div><dt>Échiquiers</dt><dd>8</dd></div><div><dt>Capitaine</dt><dd>C. Marchand</dd></div><div><dt>Cadence</dt><dd>1 h 30 + 30 s par coup</dd></div></dl></article><article class="fiche reveal" style="--i:1"><header><h4>Équipe 2</h4><span>Départementale 1</span></header><dl><div><dt>Échiquiers</dt><dd>4</dd></div><div><dt>Capitaine</dt><dd>N. Aubry</dd></div><div><dt>Cadence</dt><dd>1 h 30 + 30 s par coup</dd></div></dl></article><article class="fiche reveal" style="--i:2"><header><h4>Équipe 3</h4><span>Départementale 2</span></header><dl><div><dt>Échiquiers</dt><dd>4</dd></div><div><dt>Capitaine</dt><dd>F. Lemaire</dd></div><div><dt>Cadence</dt><dd>1 h 30 + 30 s par coup</dd></div></dl></article><article class="fiche reveal" style="--i:3"><header><h4>Équipe jeunes</h4><span>Interclubs jeunes</span></header><dl><div><dt>Échiquiers</dt><dd>4</dd></div><div><dt>Capitaine</dt><dd>S. Benali</dd></div><div><dt>Cadence</dt><dd>50 min + 10 s par coup</dd></div></dl></article></div></div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap tete">
+    <p class="surtitre">Interclubs</p>
+    <h2 id="c-t">Compétitions et résultats</h2>
+    <span class="orne" aria-hidden="true"></span>
+    <p class="accroche">Les équipes du club, leurs rencontres et le classement.</p>
+    <ul class="carte"><li class="plat reveal" style="--i:0"><div class="pl-l"><h3>Équipe 1</h3><span class="fil" aria-hidden="true"></span><span class="pl-r">Régionale 1</span></div><p>Capitaine C. Marchand, 8 échiquiers.</p></li><li class="plat reveal" style="--i:1"><div class="pl-l"><h3>Équipe 2</h3><span class="fil" aria-hidden="true"></span><span class="pl-r">Départementale 1</span></div><p>Capitaine N. Aubry, 4 échiquiers.</p></li><li class="plat reveal" style="--i:2"><div class="pl-l"><h3>Équipe 3</h3><span class="fil" aria-hidden="true"></span><span class="pl-r">Départementale 2</span></div><p>Capitaine F. Lemaire, 4 échiquiers.</p></li><li class="plat reveal" style="--i:3"><div class="pl-l"><h3>Équipe jeunes</h3><span class="fil" aria-hidden="true"></span><span class="pl-r">Interclubs jeunes</span></div><p>Capitaine S. Benali, 4 échiquiers.</p></li></ul>
+  </div>
+  <div class="wrap bloc"><h3 class="ct">Les rencontres</h3><ol class="grand-livre"><li class="ligne reveal" style="--i:0"><time>15 nov</time><span class="nom">Équipe 1 contre Montfaucon <em>(ext.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">4,5 : 3,5</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li class="ligne reveal" style="--i:1"><time>15 nov</time><span class="nom">Équipe 2 contre Plaine-Haute B <em>(dom.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">3 : 1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li class="ligne reveal" style="--i:2"><time>8 nov</time><span class="nom">Équipe 3 contre Sainte-Rose C <em>(ext.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">1 : 3</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li class="ligne reveal" style="--i:3"><time>8 nov</time><span class="nom">Équipe jeunes contre Montfaucon <em>(dom.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">3,5 : 0,5</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li class="ligne reveal" style="--i:0"><time>25 oct</time><span class="nom">Équipe 1 contre Plaine-Haute <em>(dom.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">5,5 : 2,5</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li class="ligne reveal" style="--i:1"><time>25 oct</time><span class="nom">Équipe 2 contre Valmont B <em>(ext.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">2,5 : 1,5</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li class="ligne reveal" style="--i:2"><time>18 oct</time><span class="nom">Équipe 3 contre Brécourt B <em>(dom.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">3 : 1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li class="ligne reveal" style="--i:3"><time>18 oct</time><span class="nom">Équipe jeunes contre Marvil <em>(ext.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">3 : 1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li class="ligne reveal" style="--i:0"><time>11 oct</time><span class="nom">Équipe 1 contre Valmont <em>(ext.)</em></span><span class="fil" aria-hidden="true"></span><span class="sc">3 : 5</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li></ol></div>
+  <div class="wrap bloc"><h3 class="ct">Le classement de l'équipe 1</h3>
+    <table class="classe reveal"><caption class="sr-only">Classement de l'équipe 1</caption><thead><tr><th scope="col">Rang</th><th scope="col">Club</th><th scope="col">Points</th><th scope="col">Parties</th></tr></thead><tbody><tr><th scope="row">1</th><td class="club">Valmont</td><td>8</td><td>25</td></tr><tr class="nous"><th scope="row">2</th><td class="club">Notre club</td><td>7</td><td>21,5</td></tr><tr><th scope="row">3</th><td class="club">Brécourt</td><td>6</td><td>21</td></tr><tr><th scope="row">4</th><td class="club">Montfaucon</td><td>5</td><td>19</td></tr><tr><th scope="row">5</th><td class="club">Plaine-Haute</td><td>3</td><td>17,5</td></tr><tr><th scope="row">6</th><td class="club">Sainte-Rose</td><td>1</td><td>16</td></tr></tbody></table></div>
+  <div class="wrap bloc"><h3 class="ct">Les meilleurs scores de l'équipe 1</h3><ol class="laurier"><li class="reveal" style="--i:0"><span class="mb-n">A. Fontaine</span><span class="mb-d" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="mb-s">4 sur 5</span></li><li class="reveal" style="--i:1"><span class="mb-n">J. Roussel</span><span class="mb-d" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="demi"></i><i class=""></i></span><span class="mb-s">3,5 sur 5</span></li><li class="reveal" style="--i:2"><span class="mb-n">L. Vidal</span><span class="mb-d" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="demi"></i><i class=""></i></span><span class="mb-s">3,5 sur 5</span></li><li class="reveal" style="--i:3"><span class="mb-n">M. Delorme</span><span class="mb-d" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="mb-s">3 sur 5</span></li><li class="reveal" style="--i:4"><span class="mb-n">T. Garnier</span><span class="mb-d" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="demi"></i><i class=""></i><i class=""></i></span><span class="mb-s">2,5 sur 5</span></li></ol></div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap tete">
+    <span class="pastille">Interclubs</span>
+    <h2 id="k-t">Compétitions et résultats</h2>
+    <p class="lead">Les derniers scores, les équipes, le podium du classement et chaque ronde en détail.</p>
+  </div>
+  <div class="wrap defile">
+    <div class="defile-bar"><h3>Derniers scores</h3><div class="fleches"><button class="fleche" type="button" data-d="-1" aria-label="Scores précédents">&#8592;</button><button class="fleche" type="button" data-d="1" aria-label="Scores suivants">&#8594;</button></div></div>
+    <ul class="scores" tabindex="0" role="region" aria-label="Derniers scores, défilement horizontal"><li class="sticker s-v reveal pop" style="--i:0"><span class="eq">Équipe 1</span><h4>Montfaucon</h4><p class="sc">4,5 : 3,5</p><p class="bas"><time>15 nov</time><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></p></li><li class="sticker s-v reveal pop" style="--i:1"><span class="eq">Équipe 2</span><h4>Plaine-Haute B</h4><p class="sc">3 : 1</p><p class="bas"><time>15 nov</time><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></p></li><li class="sticker s-d reveal pop" style="--i:2"><span class="eq">Équipe 3</span><h4>Sainte-Rose C</h4><p class="sc">1 : 3</p><p class="bas"><time>8 nov</time><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></p></li><li class="sticker s-v reveal pop" style="--i:3"><span class="eq">Équipe jeunes</span><h4>Montfaucon</h4><p class="sc">3,5 : 0,5</p><p class="bas"><time>8 nov</time><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></p></li><li class="sticker s-v reveal pop" style="--i:0"><span class="eq">Équipe 1</span><h4>Plaine-Haute</h4><p class="sc">5,5 : 2,5</p><p class="bas"><time>25 oct</time><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></p></li><li class="sticker s-v reveal pop" style="--i:1"><span class="eq">Équipe 2</span><h4>Valmont B</h4><p class="sc">2,5 : 1,5</p><p class="bas"><time>25 oct</time><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></p></li><li class="sticker s-v reveal pop" style="--i:2"><span class="eq">Équipe 3</span><h4>Brécourt B</h4><p class="sc">3 : 1</p><p class="bas"><time>18 oct</time><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></p></li></ul>
+  </div>
+  <div class="wrap bloc"><h3>Les équipes</h3><div class="onglets" role="tablist" aria-label="Choisir une équipe"><button class="onglet" role="tab" type="button" id="o1" aria-controls="p1" aria-selected="true">Équipe 1</button><button class="onglet" role="tab" type="button" id="o2" aria-controls="p2" aria-selected="false">Équipe 2</button><button class="onglet" role="tab" type="button" id="o3" aria-controls="p3" aria-selected="false">Équipe 3</button><button class="onglet" role="tab" type="button" id="o4" aria-controls="p4" aria-selected="false">Équipe jeunes</button></div><div class="panneau sticker" role="tabpanel" id="p1" aria-labelledby="o1"><div class="pa-g"><h3>Équipe 1</h3><p class="lg">Régionale 1, capitaine C. Marchand</p><dl class="kpi"><div><dt>Victoires</dt><dd>3</dd></div><div><dt>Nuls</dt><dd>1</dd></div><div><dt>Défaites</dt><dd>1</dd></div></dl></div><div class="pa-d"><h4>Composition</h4><ol class="compo"><li><span class="nb">1</span>M. Delorme</li><li><span class="nb">2</span>A. Fontaine</li><li><span class="nb">3</span>J. Roussel</li><li><span class="nb">4</span>T. Garnier</li><li><span class="nb">5</span>C. Marchand</li><li><span class="nb">6</span>L. Vidal</li><li><span class="nb">7</span>P. Morel</li><li><span class="nb">8</span>É. Caron</li></ol></div></div><div class="panneau sticker" role="tabpanel" id="p2" aria-labelledby="o2"><div class="pa-g"><h3>Équipe 2</h3><p class="lg">Départementale 1, capitaine N. Aubry</p><dl class="kpi"><div><dt>Victoires</dt><dd>3</dd></div><div><dt>Nuls</dt><dd>0</dd></div><div><dt>Défaites</dt><dd>1</dd></div></dl></div><div class="pa-d"><h4>Composition</h4><ol class="compo"><li><span class="nb">1</span>R. Colin</li><li><span class="nb">2</span>B. Lopez</li><li><span class="nb">3</span>V. Henry</li><li><span class="nb">4</span>N. Aubry</li></ol></div></div><div class="panneau sticker" role="tabpanel" id="p3" aria-labelledby="o3"><div class="pa-g"><h3>Équipe 3</h3><p class="lg">Départementale 2, capitaine F. Lemaire</p><dl class="kpi"><div><dt>Victoires</dt><dd>1</dd></div><div><dt>Nuls</dt><dd>1</dd></div><div><dt>Défaites</dt><dd>1</dd></div></dl></div><div class="pa-d"><h4>Composition</h4><ol class="compo"><li><span class="nb">1</span>F. Lemaire</li><li><span class="nb">2</span>D. Giraud</li><li><span class="nb">3</span>O. Pons</li><li><span class="nb">4</span>Y. Masson</li></ol></div></div><div class="panneau sticker" role="tabpanel" id="p4" aria-labelledby="o4"><div class="pa-g"><h3>Équipe jeunes</h3><p class="lg">Interclubs jeunes, capitaine S. Benali</p><dl class="kpi"><div><dt>Victoires</dt><dd>2</dd></div><div><dt>Nuls</dt><dd>0</dd></div><div><dt>Défaites</dt><dd>0</dd></div></dl></div><div class="pa-d"><h4>Composition</h4><ol class="compo"><li><span class="nb">1</span>Zoé B.</li><li><span class="nb">2</span>Noé L.</li><li><span class="nb">3</span>Inès R.</li><li><span class="nb">4</span>Hugo T.</li></ol></div></div></div>
+  <div class="wrap bloc"><h3>Le podium de l'équipe 1</h3><ol class="podium"><li class="marche m2 nous"><span class="mn">Notre club</span><div class="socle"><b>2</b><span>7 pts</span></div></li><li class="marche m1"><span class="mn">Valmont</span><div class="socle"><b>1</b><span>8 pts</span></div></li><li class="marche m3"><span class="mn">Brécourt</span><div class="socle"><b>3</b><span>6 pts</span></div></li></ol><ol class="reste"><li class="reveal" style="--i:0"><span class="rk">4</span><span class="nm">Montfaucon</span><span class="pt">5 pts</span><small>19 parties</small></li><li class="reveal" style="--i:1"><span class="rk">5</span><span class="nm">Plaine-Haute</span><span class="pt">3 pts</span><small>17,5 parties</small></li><li class="reveal" style="--i:2"><span class="rk">6</span><span class="nm">Sainte-Rose</span><span class="pt">1 pts</span><small>16 parties</small></li></ol></div>
+  <div class="wrap bloc"><h3>Ronde par ronde, équipe 1</h3><div class="rondes"><details class="ronde" name="ronde"><summary><span class="rr">Ronde 1</span><span class="ad">Sainte-Rose</span><span class="sc">4,5 : 3,5</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></summary><div class="rd-corps"><p>27 sept, à domicile. Résultat par échiquier :</p><ol class="echi"><li><span class="nb">1</span><span class="jn">M. Delorme</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">2</span><span class="jn">A. Fontaine</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">3</span><span class="jn">J. Roussel</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">4</span><span class="jn">T. Garnier</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">5</span><span class="jn">C. Marchand</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">6</span><span class="jn">L. Vidal</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">7</span><span class="jn">P. Morel</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">8</span><span class="jn">É. Caron</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li></ol></div></details><details class="ronde" name="ronde"><summary><span class="rr">Ronde 2</span><span class="ad">Brécourt</span><span class="sc">4 : 4</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></summary><div class="rd-corps"><p>4 oct, à domicile. Résultat par échiquier :</p><ol class="echi"><li><span class="nb">1</span><span class="jn">M. Delorme</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">2</span><span class="jn">A. Fontaine</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">3</span><span class="jn">J. Roussel</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">4</span><span class="jn">T. Garnier</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">5</span><span class="jn">C. Marchand</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">6</span><span class="jn">L. Vidal</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">7</span><span class="jn">P. Morel</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">8</span><span class="jn">É. Caron</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li></ol></div></details><details class="ronde" name="ronde"><summary><span class="rr">Ronde 3</span><span class="ad">Valmont</span><span class="sc">3 : 5</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></summary><div class="rd-corps"><p>11 oct, à l'extérieur. Résultat par échiquier :</p><ol class="echi"><li><span class="nb">1</span><span class="jn">M. Delorme</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">2</span><span class="jn">A. Fontaine</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">3</span><span class="jn">J. Roussel</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">4</span><span class="jn">T. Garnier</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">5</span><span class="jn">C. Marchand</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">6</span><span class="jn">L. Vidal</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">7</span><span class="jn">P. Morel</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">8</span><span class="jn">É. Caron</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li></ol></div></details><details class="ronde" name="ronde"><summary><span class="rr">Ronde 4</span><span class="ad">Plaine-Haute</span><span class="sc">5,5 : 2,5</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></summary><div class="rd-corps"><p>25 oct, à domicile. Résultat par échiquier :</p><ol class="echi"><li><span class="nb">1</span><span class="jn">M. Delorme</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">2</span><span class="jn">A. Fontaine</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">3</span><span class="jn">J. Roussel</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">4</span><span class="jn">T. Garnier</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">5</span><span class="jn">C. Marchand</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">6</span><span class="jn">L. Vidal</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">7</span><span class="jn">P. Morel</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">8</span><span class="jn">É. Caron</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li></ol></div></details><details class="ronde" name="ronde" open><summary><span class="rr">Ronde 5</span><span class="ad">Montfaucon</span><span class="sc">4,5 : 3,5</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></summary><div class="rd-corps"><p>15 nov, à l'extérieur. Résultat par échiquier :</p><ol class="echi"><li><span class="nb">1</span><span class="jn">M. Delorme</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">2</span><span class="jn">A. Fontaine</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">3</span><span class="jn">J. Roussel</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">4</span><span class="jn">T. Garnier</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li><li><span class="nb">5</span><span class="jn">C. Marchand</span><span class="vl">1</span><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></li><li><span class="nb">6</span><span class="jn">L. Vidal</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">7</span><span class="jn">P. Morel</span><span class="vl">½</span><span class="res n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span></li><li><span class="nb">8</span><span class="jn">É. Caron</span><span class="vl">0</span><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></li></ol></div></details></div></div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap tete">
+    <h2 id="s-t">Compétitions et résultats</h2>
+    <p class="lead">Le parcours des équipes du club, rencontre après rencontre.</p>
+    <div class="parcours"><p class="eqt">Équipe 1, régionale 1</p><ol class="ruban"><li class="reveal-r" style="--i:0"><span class="rond r-v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span><b>Ronde 1</b><small>27 sept</small></li><li class="reveal-r" style="--i:1"><span class="rond r-n"><span aria-hidden="true">N</span><span class="sr-only">Nul</span></span><b>Ronde 2</b><small>4 oct</small></li><li class="reveal-r" style="--i:2"><span class="rond r-d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span><b>Ronde 3</b><small>11 oct</small></li><li class="reveal-r" style="--i:3"><span class="rond r-v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span><b>Ronde 4</b><small>25 oct</small></li><li class="reveal-r" style="--i:4"><span class="rond r-v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span><b>Ronde 5</b><small>15 nov</small></li></ol></div>
+  </div>
+  <div class="wrap bloc"><h3>Nos équipes</h3><div class="cartes-e"><article class="carte-e reveal" style="--i:0"><svg class="anneau" viewBox="0 0 40 40" role="img" aria-label="70 % des points obtenus"><circle class="fond" cx="20" cy="20" r="15.9155" pathLength="100"/><circle class="arc" cx="20" cy="20" r="15.9155" pathLength="100" style="stroke-dasharray:70 100"/><text x="20" y="20" text-anchor="middle" dominant-baseline="central">70 %</text></svg><h3>Équipe 1</h3><p class="lg">Régionale 1</p><p>7 points sur 10, 3 victoires, 1 nuls, 1 défaites.</p><p class="cap">Capitaine C. Marchand</p></article><article class="carte-e reveal" style="--i:1"><svg class="anneau" viewBox="0 0 40 40" role="img" aria-label="75 % des points obtenus"><circle class="fond" cx="20" cy="20" r="15.9155" pathLength="100"/><circle class="arc" cx="20" cy="20" r="15.9155" pathLength="100" style="stroke-dasharray:75 100"/><text x="20" y="20" text-anchor="middle" dominant-baseline="central">75 %</text></svg><h3>Équipe 2</h3><p class="lg">Départementale 1</p><p>6 points sur 8, 3 victoires, 0 nuls, 1 défaites.</p><p class="cap">Capitaine N. Aubry</p></article><article class="carte-e reveal" style="--i:2"><svg class="anneau" viewBox="0 0 40 40" role="img" aria-label="50 % des points obtenus"><circle class="fond" cx="20" cy="20" r="15.9155" pathLength="100"/><circle class="arc" cx="20" cy="20" r="15.9155" pathLength="100" style="stroke-dasharray:50 100"/><text x="20" y="20" text-anchor="middle" dominant-baseline="central">50 %</text></svg><h3>Équipe 3</h3><p class="lg">Départementale 2</p><p>3 points sur 6, 1 victoires, 1 nuls, 1 défaites.</p><p class="cap">Capitaine F. Lemaire</p></article><article class="carte-e reveal" style="--i:3"><svg class="anneau" viewBox="0 0 40 40" role="img" aria-label="100 % des points obtenus"><circle class="fond" cx="20" cy="20" r="15.9155" pathLength="100"/><circle class="arc" cx="20" cy="20" r="15.9155" pathLength="100" style="stroke-dasharray:100 100"/><text x="20" y="20" text-anchor="middle" dominant-baseline="central">100 %</text></svg><h3>Équipe jeunes</h3><p class="lg">Interclubs jeunes</p><p>4 points sur 4, 2 victoires, 0 nuls, 0 défaites.</p><p class="cap">Capitaine S. Benali</p></article></div></div>
+  <div class="wrap bloc"><h3>Les dernières rencontres</h3><ol class="fil-r"><li class="fil-c reveal" style="--i:0"><time class="bulle"><b>15</b>nov</time><div class="fc"><div class="fc-corps"><p class="eqn">Équipe 1, ronde 5</p><h4>Montfaucon</h4><p class="lieu">À l'extérieur</p></div><div class="fc-sc"><strong>4,5 : 3,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></div></li><li class="fil-c reveal" style="--i:1"><time class="bulle"><b>15</b>nov</time><div class="fc"><div class="fc-corps"><p class="eqn">Équipe 2, ronde 4</p><h4>Plaine-Haute B</h4><p class="lieu">À domicile</p></div><div class="fc-sc"><strong>3 : 1</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></div></li><li class="fil-c reveal" style="--i:2"><time class="bulle"><b>8</b>nov</time><div class="fc"><div class="fc-corps"><p class="eqn">Équipe 3, ronde 3</p><h4>Sainte-Rose C</h4><p class="lieu">À l'extérieur</p></div><div class="fc-sc"><strong>1 : 3</strong><span class="res d"><span aria-hidden="true">D</span><span class="sr-only">Défaite</span></span></div></div></li><li class="fil-c reveal" style="--i:0"><time class="bulle"><b>8</b>nov</time><div class="fc"><div class="fc-corps"><p class="eqn">Équipe jeunes, ronde 2</p><h4>Montfaucon</h4><p class="lieu">À domicile</p></div><div class="fc-sc"><strong>3,5 : 0,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></div></li><li class="fil-c reveal" style="--i:1"><time class="bulle"><b>25</b>oct</time><div class="fc"><div class="fc-corps"><p class="eqn">Équipe 1, ronde 4</p><h4>Plaine-Haute</h4><p class="lieu">À domicile</p></div><div class="fc-sc"><strong>5,5 : 2,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></div></li><li class="fil-c reveal" style="--i:2"><time class="bulle"><b>25</b>oct</time><div class="fc"><div class="fc-corps"><p class="eqn">Équipe 2, ronde 3</p><h4>Valmont B</h4><p class="lieu">À l'extérieur</p></div><div class="fc-sc"><strong>2,5 : 1,5</strong><span class="res v"><span aria-hidden="true">V</span><span class="sr-only">Victoire</span></span></div></div></li></ol></div>
+  <div class="wrap bloc"><h3>Classement de l'équipe 1</h3><ol class="rangs"><li class="reveal" style="--i:0"><span class="rk">1</span><span class="nm">Valmont</span><span class="pt"><b>8</b> points</span><small>25 parties</small></li><li class="reveal nous" style="--i:1"><span class="rk">2</span><span class="nm">Notre club</span><span class="pt"><b>7</b> points</span><small>21,5 parties</small></li><li class="reveal" style="--i:2"><span class="rk">3</span><span class="nm">Brécourt</span><span class="pt"><b>6</b> points</span><small>21 parties</small></li><li class="reveal" style="--i:3"><span class="rk">4</span><span class="nm">Montfaucon</span><span class="pt"><b>5</b> points</span><small>19 parties</small></li><li class="reveal" style="--i:4"><span class="rk">5</span><span class="nm">Plaine-Haute</span><span class="pt"><b>3</b> points</span><small>17,5 parties</small></li><li class="reveal" style="--i:5"><span class="rk">6</span><span class="nm">Sainte-Rose</span><span class="pt"><b>1</b> points</span><small>16 parties</small></li></ol></div>
+</section>
+</main>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal, .reveal-r, .podium, .ruban, .jauges li");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Artisan : filtre des rencontres par équipe
+  var chips = document.querySelectorAll(".v-artisan .filtres .chip");
+  Array.prototype.forEach.call(chips, function (b) {
+    b.addEventListener("click", function () {
+      var f = b.getAttribute("data-f");
+      Array.prototype.forEach.call(chips, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      Array.prototype.forEach.call(document.querySelectorAll(".v-artisan .ticket"), function (t) {
+        t.hidden = f !== "0" && t.getAttribute("data-t") !== f;
+      });
+    });
+  });
+
+  // Cours : flèches du fil de scores
+  var piste = document.querySelector(".v-cours .scores");
+  Array.prototype.forEach.call(document.querySelectorAll(".v-cours .fleche"), function (b) {
+    b.addEventListener("click", function () {
+      if (!piste) { return; }
+      piste.scrollBy({ left: Number(b.getAttribute("data-d")) * (piste.clientWidth * 0.8), behavior: reduce ? "auto" : "smooth" });
+    });
+  });
+
+  // Cours : onglets d'équipes
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".v-cours .onglet"));
+  var pans = Array.prototype.slice.call(document.querySelectorAll(".v-cours .panneau"));
+  function choisir(i, focus) {
+    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); t.tabIndex = k === i ? 0 : -1; });
+    pans.forEach(function (p, k) { p.hidden = k !== i; });
+    if (focus) { tabs[i].focus(); }
+  }
+  if (tabs.length) {
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { choisir(i, false); });
+      t.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); choisir((i + 1) % tabs.length, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); choisir((i + tabs.length - 1) % tabs.length, true); }
+      });
+    });
+    choisir(0, false);
+  }
+
+  // Liens vides et intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+
+</script>
+</body>
+</html>

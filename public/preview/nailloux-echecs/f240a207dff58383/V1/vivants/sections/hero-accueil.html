@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-414 Hero</title>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: var(--zone-h, 100vh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+    /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
+    html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    html[data-embed][data-v="cours"] body { background: #f7f5fb; }
+    html[data-embed][data-v="sante"] body { background: #f3f7f6; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
+      :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #110d1d; }
+      :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
+    }
+    :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
+    :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #110d1d; }
+    :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
+    :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #f7f5fb; }
+    :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
+
+    /* ===== Base commune (reprise des socles des 4 designs maîtres) ===== */
+    .cp h1, .cp h2, .cp h3 { font-family: var(--font-title); line-height: 1.15; margin: 0 0 0.75rem; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p { margin: 0 0 1rem; overflow-wrap: break-word; }
+    .cp dl, .cp dd, .cp ul, .cp figure { margin: 0; }
+    .cp ul { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .cp img { display: block; max-width: 100%; height: auto; }
+    .wrap { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 2rem); }
+    .cp a:not(.btn) { color: inherit; }
+    .tel { white-space: nowrap; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.4rem; border: 2px solid transparent; border-radius: var(--radius-btn); font: inherit; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn svg { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .btn-outline { background: transparent; color: var(--text); border-color: var(--text); }
+    .btn-outline:hover { background: var(--text); color: var(--bg); }
+    @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
+    @media (max-width: 30rem) { .btn-row .btn { width: 100%; } }
+    .band-dark { --accent: var(--accent-on-ink); --on-accent: var(--on-accent-ink); --text: var(--on-ink); --muted: var(--on-ink-muted); --bg: var(--ink); background: var(--ink); color: var(--on-ink); }
+    .band-dark .btn-outline { color: var(--on-ink); border-color: var(--on-ink); }
+    .band-dark .btn-outline:hover { background: var(--on-ink); color: var(--ink); }
+    .ph { position: relative; margin: 0; overflow: hidden; background: var(--surface-2); }
+    .ph img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ===== ARTISAN : fiche chantier (bandeau sombre, trame de plan qui se trace, fiche « En bref », photo balayée) ===== */
+    .v-artisan { --mv-masque-duree: 900ms; --mv-zoom-arrivee: 1.14; --mv-trace-duree: 1400ms; }
+    .v-artisan h1, .v-artisan h2 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan h1 { font-size: clamp(2.4rem, 1.4rem + 4.5vw, 4.6rem); line-height: 1; }
+    .v-artisan .btn { text-transform: uppercase; letter-spacing: 0.04em; }
+    .v-artisan .tag { display: inline-block; margin-bottom: 1rem; padding: 0.3rem 0.7rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .chantier { position: relative; overflow: clip; background-color: var(--ink); }
+    .v-artisan .chantier::before, .v-artisan .chantier::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-size: 2rem 2rem; }
+    .v-artisan .chantier::before { background-image: linear-gradient(color-mix(in srgb, var(--on-ink) 8%, transparent) 1px, transparent 1px); transform-origin: left center; }
+    .v-artisan .chantier::after { background-image: linear-gradient(90deg, color-mix(in srgb, var(--on-ink) 8%, transparent) 1px, transparent 1px); transform-origin: center top; }
+    .v-artisan .chantier-grid { position: relative; z-index: 1; display: grid; gap: 2rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
+    .v-artisan .chantier-grid > * { min-width: 0; }
+    .v-artisan .chantier .lead { max-width: 36rem; color: var(--on-ink); font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); }
+    .v-artisan .chantier .btn-primary { min-height: 3.5rem; font-size: 1.1rem; }
+    .v-artisan .chantier-droite { display: grid; gap: 1.25rem; }
+    .v-artisan .fiche { border: 3px solid var(--accent-on-ink); background: var(--ink-deep); }
+    .v-artisan .fiche h2 { margin: 0; padding: 0.9rem 1.25rem; background: var(--accent-on-ink); color: var(--on-accent-ink); font-size: 1.15rem; }
+    .v-artisan .fiche dl { padding: 0.5rem 1.25rem 1rem; }
+    .v-artisan .fiche dt { margin-top: 0.75rem; color: var(--on-ink-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .fiche dd { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 700; overflow-wrap: break-word; }
+    .v-artisan .chantier-photo { aspect-ratio: 4 / 3; border: 3px solid var(--accent-on-ink); background: var(--ink-deep); }
+
+    /* ===== COMMERCE : vitrine éditoriale (serif de presse, photo en arche, cachet « depuis », titre mot par mot) ===== */
+    .v-commerce { --mv-arche-duree: 1100ms; --mv-zoom-duree: 1600ms; --mv-cachet-angle: 8deg; }
+    .v-commerce h1 { font-weight: 600; letter-spacing: -0.01em; font-size: clamp(2.3rem, 1.4rem + 4vw, 4.2rem); overflow-wrap: anywhere; }
+    .v-commerce .kicker { display: block; margin-bottom: 0.75rem; font-family: var(--font-title); font-style: italic; font-size: 1.1rem; color: var(--accent); }
+    .v-commerce .vitrine { position: relative; padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); overflow: clip; }
+    .v-commerce .vitrine-grid { display: grid; gap: 0; justify-items: center; text-align: center; }
+    .v-commerce .vitrine-grid > * { min-width: 0; max-width: 100%; }
+    .v-commerce .vitrine-texte { width: 100%; padding-block: 1.5rem; border-top: 3px double var(--text); display: flex; flex-direction: column; align-items: center; }
+    .v-commerce .lead { max-width: 38rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); }
+    .v-commerce .btn-row { justify-content: center; }
+    .v-commerce .vitrine-photo { position: relative; width: 100%; margin-top: 1rem; margin-bottom: 4.5rem; }
+    .v-commerce .vitrine-photo .ph { aspect-ratio: 4 / 3; border-radius: 0; box-shadow: var(--shadow); }
+    .v-commerce .vitrine-photo .ph img { object-position: 50% 62%; }
+    .v-commerce .cachet { position: absolute; left: 50%; bottom: 0; translate: -50% 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 6.5rem; height: 6.5rem; margin: 0; border-radius: 50%; background: var(--ink); color: var(--on-ink); text-align: center; font-family: var(--font-title); line-height: 1.1; box-shadow: var(--shadow); rotate: var(--mv-cachet-angle); outline: 1px dashed var(--on-ink-muted); outline-offset: -0.4rem; }
+    .v-commerce .cachet small { font-size: 0.8rem; font-style: italic; }
+    .v-commerce .cachet strong { font-size: 1.15rem; }
+    .v-commerce .mot { display: inline-block; max-width: 100%; overflow: hidden; vertical-align: bottom; padding-bottom: 0.14em; margin-bottom: -0.14em; }
+    .v-commerce .mot > span { display: inline-block; }
+
+    /* ===== COURS ET LOISIRS : affiche (photo plein cadre voilée, bord bas en diagonale, titre mot par mot, macaron) ===== */
+    .v-cours { --mv-zoom: 1.06; --mv-pop-ease: cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .v-cours h1 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(2.6rem, 1.4rem + 5.5vw, 5.2rem); line-height: 0.98; }
+    .v-cours .affiche { position: relative; isolation: isolate; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--mv-diag)), 0 100%); }
+    .v-cours .affiche .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+    .v-cours .affiche::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 88%, transparent), color-mix(in srgb, var(--ink) 80%, transparent)); }
+    .v-cours .affiche-inner { position: relative; padding-block: clamp(3rem, 9vw, 7rem) calc(clamp(3rem, 9vw, 7rem) + var(--mv-diag)); }
+    .v-cours .affiche h1 { max-width: 14ch; }
+    .v-cours .affiche .lead { max-width: 34rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); }
+    .v-cours .surtitre { display: inline-block; margin-bottom: 1rem; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--accent-on-ink); color: var(--on-accent-ink); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em; }
+    .v-cours .faits { margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 44rem; }
+    .v-cours .faits li { padding: 0.5rem 1rem; border: 2px solid var(--on-ink-muted); border-radius: 999px; font-weight: 700; }
+    .v-cours .mot { display: inline-block; max-width: 100%; overflow: hidden; vertical-align: top; padding-block: 0.06em 0.12em; margin-block: -0.06em -0.12em; }
+    .v-cours .mot > span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+    .v-cours .macaron { display: none; }
+    @media (min-width: 48rem) {
+      .v-cours .affiche::before { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 94%, transparent) 0%, color-mix(in srgb, var(--ink) 82%, transparent) 55%, color-mix(in srgb, var(--ink) 55%, transparent) 100%); }
+      .v-cours .affiche-inner { display: flex; flex-direction: column; justify-content: center; min-height: 28rem; }
+    }
+    @media (min-width: 64rem) {
+      .v-cours .macaron { position: absolute; right: clamp(1rem, 4vw, 2rem); bottom: calc(var(--mv-diag) + 2.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 9.5rem; height: 9.5rem; padding: 1rem; border-radius: 50%; background: var(--accent-on-ink); color: var(--on-accent-ink); border: 3px solid var(--on-ink); text-align: center; font-family: var(--font-title); font-weight: 800; line-height: 1.05; rotate: -9deg; }
+      .v-cours .macaron strong { display: block; font-size: 1.9rem; }
+      .v-cours .macaron span { font-size: 0.95rem; }
+    }
+
+    /* ===== SANTÉ ET BIEN-ÊTRE : accueil apaisé (fond photo très voilé, portrait cerclé d'un anneau qui se trace, repères) ===== */
+    .v-sante { --mv-voile: 0.9; --mv-zoom-duree: 1800ms; --mv-anneau-duree: 1400ms; --mv-respiration-duree: 1600ms; --mv-respiration-echelle: 1.02; }
+    :root[data-theme="dark"] .v-sante { --mv-voile: 0.8; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-sante { --mv-voile: 0.8; } }
+    .v-sante h1 { font-weight: 500; letter-spacing: 0; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); }
+    .v-sante .kicker { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--accent); font-weight: 600; overflow-wrap: anywhere; }
+    .v-sante .accueil { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2.5rem, 7vw, 5.5rem); text-align: center; background: radial-gradient(ellipse at 50% 0%, var(--surface-2), transparent 70%); }
+    .v-sante .hero-bg { position: absolute; inset: -9rem 0 -1rem; z-index: -1; pointer-events: none; opacity: var(--mv-voile); -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); }
+    .v-sante .hero-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 28rem 80% at 50% 50%, color-mix(in srgb, var(--bg) 94%, transparent) 65%, color-mix(in srgb, var(--bg) 55%, transparent) 85%, transparent 100%); opacity: 1; }
+    .v-sante .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+    .v-sante .portrait-wrap { position: relative; width: clamp(9rem, 30vw, 13rem); aspect-ratio: 1; margin: 0 auto 2rem; }
+    .v-sante .portrait-wrap::before { content: ""; position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%); z-index: -1; }
+    .v-sante .portrait { width: 100%; height: 100%; border-radius: 50%; border: 6px solid var(--surface); box-shadow: var(--shadow); background: var(--surface-2); overflow: hidden; }
+    .v-sante .portrait svg { width: 100%; height: 100%; }
+    .v-sante .anneau { position: absolute; inset: -0.7rem; width: calc(100% + 1.4rem); height: calc(100% + 1.4rem); max-width: none; transform: rotate(-90deg); pointer-events: none; overflow: visible; }
+    .v-sante .anneau circle { fill: none; stroke-linecap: round; }
+    .v-sante .anneau .piste { stroke: var(--border); stroke-width: 0.8; }
+    .v-sante .anneau .trace { stroke: var(--accent); stroke-width: 1.4; }
+    .v-sante .mono-fond { stop-color: var(--surface-2); }
+    .v-sante .mono-fond-2 { stop-color: var(--surface); }
+    .v-sante .mono-cercle { fill: none; stroke: var(--border); stroke-width: 1; }
+    .v-sante .mono-picto { fill: var(--accent); }
+    .v-sante .mono-lettres { fill: var(--accent); font-family: var(--font-title); font-weight: 500; letter-spacing: 0.04em; }
+    .v-sante .profession { margin: -0.25rem 0 1rem; font-size: 1.2rem; color: var(--muted); }
+    .v-sante .lead { max-width: 36rem; margin-inline: auto; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.2rem); }
+    .v-sante .btn-row { justify-content: center; }
+    .v-sante .reperes-rapides { margin: 2rem auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .v-sante .reperes-rapides li { padding: 0.45rem 1rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 0.95rem; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      /* Artisan : trame qui se trace, photo balayée */
+      .v-artisan .chantier::before { animation: mv-trace-x var(--mv-trace-duree) var(--mv-ease) backwards; }
+      .v-artisan .chantier::after { animation: mv-trace-y var(--mv-trace-duree) var(--mv-ease) 250ms backwards; }
+      @keyframes mv-trace-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+      @keyframes mv-trace-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+      .js .v-artisan .mask::after { content: ""; position: absolute; inset: -1px; z-index: 3; background: var(--accent-on-ink); transform: translateX(0); pointer-events: none; transition: transform var(--mv-masque-duree) var(--mv-ease); }
+      .js .v-artisan .mask.is-visible::after { transform: translateX(101%); }
+      .js .v-artisan .mask img { transform: scale(var(--mv-zoom-arrivee)); transition: transform calc(var(--mv-masque-duree) * 2) var(--mv-ease); }
+      .js .v-artisan .mask.is-visible img { transform: none; }
+      /* Commerce : photo qui se dévoile, cachet qui tourne, titre mot par mot */
+      .js .v-commerce .masque .mv-img { clip-path: inset(100% 0 0 0); transform: scale(var(--mv-zoom)); transition: clip-path var(--mv-arche-duree) var(--mv-ease), transform var(--mv-zoom-duree) var(--mv-ease); }
+      .js .v-commerce .masque.is-visible .mv-img { clip-path: inset(0); transform: none; }
+      .js .v-commerce .vitrine-photo .cachet { opacity: 0; rotate: -140deg; scale: 0.6; transition: rotate 1.2s var(--mv-ease) 0.9s, scale 1s var(--mv-ease) 0.9s, opacity 0.5s ease 0.9s; }
+      .js .v-commerce .vitrine-photo.is-visible .cachet { opacity: 1; rotate: var(--mv-cachet-angle); scale: 1; }
+      .js .v-commerce .groupe .mot > span { transform: translateY(105%); transition: transform 0.8s var(--mv-ease) calc(0.15s + var(--i, 0) * 70ms); }
+      .js .v-commerce .groupe.is-visible .mot > span { transform: none; }
+      /* Cours : titre mot par mot, photo qui se pose, macaron qui rebondit */
+      .js .v-cours .mot > span { translate: 0 110%; }
+      .js .v-cours .affiche.is-visible .mot > span { translate: 0 0; transition: translate 0.7s var(--mv-ease); transition-delay: calc(0.1s + var(--i, 0) * 0.08s); }
+      .js .v-cours .affiche .hero-bg { scale: calc(var(--mv-zoom) + 0.06); }
+      .js .v-cours .affiche.is-visible .hero-bg { scale: 1; transition: scale 1.8s var(--mv-ease); }
+      .js .v-cours .affiche .hero-haut { opacity: 0; }
+      .js .v-cours .affiche.is-visible .hero-haut { opacity: 1; transition: opacity 0.5s ease; transition-delay: calc(0.35s + var(--i, 0) * 0.1s); }
+      .js .v-cours .affiche .macaron { scale: 0.6; opacity: 0; }
+      .js .v-cours .affiche.is-visible .macaron { scale: 1; opacity: 1; transition: scale 0.6s var(--mv-pop-ease) 0.9s, opacity 0.3s ease 0.9s; }
+      /* Santé : arrivée en douceur, fond qui se pose, anneau qui se trace, portrait qui respire trois fois */
+      .v-sante .hero-in { animation: sv-entree calc(var(--mv-duree) + 200ms) var(--mv-ease) backwards; animation-delay: calc(250ms + var(--i, 0) * var(--mv-pas)); }
+      .v-sante .hero-bg { animation: sv-fond 1600ms ease backwards; }
+      .v-sante .hero-bg img { animation: sv-zoom var(--mv-zoom-duree) var(--mv-ease) backwards; }
+      .v-sante .portrait-wrap { animation: sv-respire var(--mv-respiration-duree) ease-in-out 1500ms 3; }
+      .v-sante .portrait-wrap::before { animation: sv-halo var(--mv-respiration-duree) ease-in-out 1500ms 3; }
+      .v-sante .portrait { animation: sv-entree var(--mv-duree) var(--mv-ease) backwards; }
+      .v-sante .anneau .trace { stroke-dasharray: 1; animation: sv-anneau var(--mv-anneau-duree) var(--mv-ease) 300ms backwards; }
+      @keyframes sv-entree { from { opacity: 0; transform: translateY(var(--mv-decalage)); } }
+      @keyframes sv-fond { from { opacity: 0; } }
+      @keyframes sv-zoom { from { transform: scale(var(--mv-zoom)); } }
+      @keyframes sv-respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(var(--mv-respiration-echelle)); } }
+      @keyframes sv-halo { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.05); } }
+      @keyframes sv-anneau { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 52rem) {
+      .v-commerce .vitrine-photo .ph { aspect-ratio: 21 / 8; }
+        }
+    @media (min-width: 56rem) {
+      .v-artisan .chantier-grid { grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+    }
+    @media (max-width: 30rem) {
+      .v-commerce .cachet { width: 5.5rem; height: 5.5rem; }
+      .v-commerce .vitrine-photo { margin-bottom: 4rem; }
+      }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="chantier band-dark">
+    <div class="wrap chantier-grid">
+      <div>
+        <span class="tag reveal">Plombier chauffagiste</span>
+        <h1 id="a-t" class="reveal" style="--i:1">Larrieu Plomberie Chauffage</h1>
+        <p class="lead reveal" style="--i:2">Dépannage, salle de bain, plancher chauffant et pompe à chaleur. Un seul interlocuteur, du premier appel à la réception du chantier.</p>
+        <div class="btn-row reveal" style="--i:3">
+          <a class="btn btn-primary" href="#">Demander un devis</a>
+        </div>
+      </div>
+      <div class="chantier-droite">
+        <aside class="fiche reveal" style="--i:2" aria-labelledby="a-fiche">
+          <h2 id="a-fiche">En bref</h2>
+          <dl>
+            <dt>Zone d'intervention</dt><dd>Dax et 30 km autour</dd>
+            <dt>Clientèle</dt><dd>Particuliers et copropriétés</dd>
+            <dt>Délai d'intervention</dt><dd>Dépannage sous 24 heures en semaine</dd>
+            <dt>Spécialités</dt><dd>Plomberie et chauffage</dd>
+          </dl>
+        </aside>
+        <figure class="ph chantier-photo mask"><img src="../assets/artisan/chantier-geste-evier.jpg" width="1200" height="900" alt="Un plombier serre un raccord sous un évier" decoding="async"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="vitrine">
+    <div class="wrap vitrine-grid">
+      <div class="vitrine-texte">
+        <span class="kicker reveal">Cave et épicerie fine à Dax</span>
+        <h1 id="c-t" class="groupe"><span class="mot"><span style="--i:0">La</span></span> <span class="mot"><span style="--i:1">Cave</span></span> <span class="mot"><span style="--i:2">Voûtée</span></span></h1>
+        <p class="lead reveal" style="--i:2">Des bouteilles choisies une à une, des conseils sans façon et des produits de producteurs indépendants.</p>
+        <div class="btn-row reveal" style="--i:3">
+          <a class="btn btn-primary" href="#">Découvrir la sélection</a>
+        </div>
+      </div>
+      <div class="vitrine-photo masque">
+        <figure class="ph"><img class="mv-img" src="../assets/commerce/vitrine-arche-etagere-ardoise.webp" width="1600" height="2800" alt="Étagère en bois garnie de bocaux et de bouteilles devant un grand tableau noir" decoding="async"></figure>
+        <p class="cachet"><small>à</small><strong>Dax</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="affiche band-dark">
+    <img class="hero-bg" src="../assets/cours-loisirs/boxe-gant-noir-ring-hero.webp" width="1920" height="1280" alt="Un gant de boxe noir posé sur le tapis d'un ring, cordes en arrière-plan" decoding="async">
+    <div class="wrap affiche-inner">
+      <span class="surtitre hero-haut" style="--i:0">Boxe éducative, anglaise et cardio à Dax</span>
+      <h1 id="k-t"><span class="mot"><span style="--i:0">Boxing</span></span> <span class="mot"><span style="--i:1">Club</span></span> <span class="mot"><span style="--i:2">de</span></span> <span class="mot"><span style="--i:3">l'Adour</span></span></h1>
+      <p class="lead hero-haut" style="--i:2">Un club où l'on vient apprendre, transpirer et progresser à son rythme, des premiers gants jusqu'à la compétition.</p>
+      <div class="btn-row hero-haut" style="--i:3">
+        <a class="btn btn-primary" href="#">Réserver un cours d'essai</a>
+        <a class="btn btn-outline" href="#">Voir le planning</a>
+      </div>
+      <ul class="faits">
+        <li class="hero-haut" style="--i:4">Espace cardio</li>
+        <li class="hero-haut" style="--i:5">12 cours par semaine</li>
+        <li class="hero-haut" style="--i:6">Vestiaires et douches</li>
+      </ul>
+      <div class="macaron"><strong>Ring</strong><span>sur place</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="accueil">
+    <div class="hero-bg" aria-hidden="true"><img src="../assets/sante-bien-etre/cabinet-salle-de-soin-800.webp" srcset="../assets/sante-bien-etre/cabinet-salle-de-soin-800.webp 800w, ../assets/sante-bien-etre/cabinet-salle-de-soin-fond-1600.webp 1600w" sizes="100vw" width="1600" height="1066" alt="" decoding="async"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="portrait-wrap">
+        <svg class="anneau" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><circle class="piste" cx="50" cy="50" r="48.5"/><circle class="trace" cx="50" cy="50" r="48.5" pathLength="1"/></svg>
+        <figure class="portrait">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Monogramme du cabinet" preserveAspectRatio="xMidYMid slice">
+            <defs><linearGradient id="mono-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="mono-fond"/><stop offset="1" class="mono-fond-2"/></linearGradient></defs>
+            <rect width="200" height="200" fill="url(#mono-g)"/>
+            <circle class="mono-cercle" cx="100" cy="100" r="78"/><circle class="mono-cercle" cx="100" cy="100" r="58"/>
+            <text class="mono-lettres" x="100" y="100" font-size="64" text-anchor="middle" dominant-baseline="central">OP</text>
+          </svg>
+        </figure>
+      </div>
+      <span class="kicker hero-in" style="--i:1">Ostéopathe à Dax</span>
+      <h1 id="s-t" class="hero-in" style="--i:2">Cabinet d'ostéopathie des Pins</h1>
+      <p class="profession hero-in" style="--i:3">Approche douce</p>
+      <p class="lead hero-in" style="--i:4">Un temps d'écoute, un examen précis et des gestes adaptés à votre rythme. Chaque séance commence par comprendre ce qui vous amène.</p>
+      <div class="btn-row hero-in" style="--i:5">
+        <a class="btn btn-primary" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Prendre rendez-vous</a>
+      </div>
+      <ul class="reperes-rapides hero-in" style="--i:6" aria-label="Repères du cabinet"><li>Écoute</li><li>Examen précis</li><li>Gestes adaptés</li></ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal, .mask, .masque, .groupe, .affiche");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Logo de niche : si le contenu de la niche fournit un pictogramme (pictoLogo, tracé SVG sur 100 x 100), il remplace les initiales du monogramme ; sans lui, le monogramme reste inchangé
+  var picto = window.CONTENU_NICHE && window.CONTENU_NICHE.pictoLogo, lettres = document.querySelector(".v-sante .mono-lettres");
+  if (picto && lettres) {
+    var ns = "http://www.w3.org/2000/svg", g = document.createElementNS(ns, "path");
+    g.setAttribute("d", picto); g.setAttribute("fill-rule", "evenodd"); g.setAttribute("class", "mono-picto"); g.setAttribute("transform", "translate(58 58) scale(0.84)");
+    lettres.parentNode.replaceChild(g, lettres);
+    var mono = g.closest("svg"); if (mono) { mono.setAttribute("aria-label", "Logo du club : un cavalier"); }
+  }
+
+  // Parallaxe du fond (variante santé intégrée dans un design maître) : le parent transmet le défilement de la page, le fond descend de 30 % du défilement (il se déplace donc plus lentement que le contenu), borné pour ne jamais découvrir son bord haut (le fond dépasse de 9 rem au-dessus du cadre) ; aucun mouvement si l'utilisateur réduit les animations
+  var accueil = document.querySelector(".v-sante .accueil"), fond = accueil && accueil.querySelector(".hero-bg");
+  if (root.getAttribute("data-embed") && root.getAttribute("data-v") === "sante" && fond && !reduce) {
+    var dernier = -1;
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (e.source !== parent || !d || d.t !== "vue-scroll" || typeof d.y !== "number") { return; }
+      var rem = parseFloat(getComputedStyle(root).fontSize) || 16;
+      var t = Math.round(Math.min(Math.max(d.y, 0), accueil.offsetHeight) * 0.3 * 10) / 10;
+      t = Math.min(t, rem * 8.5);
+      if (t === dernier) { return; }
+      dernier = t;
+      fond.style.transform = "translate3d(0," + t + "px,0)";
+    });
+    try { parent.postMessage({ t: "vue-parallaxe" }, "*"); } catch (x) { /* hors design maître */ }
+  }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>
