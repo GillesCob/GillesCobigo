@@ -82,7 +82,7 @@ export default function CGVBoutiques() {
       <div className="flex-1 px-6 md:px-12 py-14 md:py-20">
         <div className="max-w-2xl mx-auto">
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Conditions générales de vente</h1>
-          <p className="text-sm text-muted-foreground mb-10">Création de site vitrine pour professionnels locaux</p>
+          <p className="text-sm text-muted-foreground mb-10">Création de site vitrine pour associations et professionnels locaux</p>
 
           <div className="space-y-8 text-sm text-foreground/90 leading-relaxed">
             <section>
