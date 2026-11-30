@@ -10,12 +10,13 @@ function readInitialTheme(): CharteTheme {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "dark" || saved === "light") return saved;
   } catch {
-    // stockage indisponible (navigation privee) : repli sur la preference systeme
+    // stockage indisponible (navigation privee) : repli sur le mode clair
   }
-  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  // Mode clair par defaut, comme la page d'arrivee des prospects : la preference systeme n'est plus suivie.
+  return "light";
 }
 
-/** Bascule clair/sombre de la page de prix (maquette S-203) : preference systeme par defaut, choix manuel memorise. */
+/** Bascule clair/sombre de la page de prix (maquette S-203) : mode clair par defaut, choix manuel memorise. */
 export function useCharteTheme(): { theme: CharteTheme; toggle: () => void } {
   const [theme, setTheme] = useState<CharteTheme>(readInitialTheme);
   const toggle = useCallback(() => {
