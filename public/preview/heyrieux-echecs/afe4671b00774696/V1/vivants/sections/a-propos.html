@@ -148,6 +148,7 @@
     .v-cours .barre span { display: block; border-radius: 999px; background: var(--accent); }
     .v-cours .barre span:nth-child(even) { background: var(--text); }
     .v-cours .seance { display: grid; gap: 1.25rem; padding-right: var(--mv-ombre); }
+    .v-cours .barre + .seance { margin-top: 1.25rem; }
     .v-cours .etape { height: 100%; padding: 1.25rem; }
     .v-cours .etape .duree { display: block; font-family: var(--font-title); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent); margin-bottom: 0.5rem; }
     .v-cours .etape p { color: var(--muted); }
@@ -244,6 +245,11 @@
     @media print { .v-artisan .chantier::before, .v-artisan .chantier::after { display: none; } }
 
     /* ===== Points de rupture (vraie largeur de cadre) ===== */
+    /* Mobile : bande du cabinet en empilement (libellé au-dessus, texte en dessous), sinon un libellé long écrase la colonne de texte */
+    @media (max-width: 699px) {
+      .v-sante .cabinet .horaires { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; }
+      .v-sante .cabinet .horaires dd + dt { margin-top: 0.6rem; }
+    }
     @media (min-width: 700px) {
       .wrap { padding-inline: 2rem; }
       .v-artisan .etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); }

@@ -589,6 +589,66 @@ window.CONTENU_NICHE = {
   },
   "documents": {
    "Devis": "Inscription"
+  },
+  "article": {
+   "Chantiers": "Tournois",
+   "Une pompe à chaleur posée en deux jours à Dax": "Un tournoi interne bouclé en deux jours",
+   "Pompe à chaleur installée contre un mur de maison": "Pièces d'échecs disposées sur un échiquier pendant un tournoi",
+   "Mardi matin, l'équipe est arrivée chez un couple de Dax avec une ancienne chaudière au fioul à remplacer et un objectif simple. La maison devait être chauffée avant la nuit du lendemain.": "Samedi matin, vingt-quatre joueurs du club se sont installés dans la salle pour la première ronde du tournoi interne d'automne. L'objectif était simple : jouer les quatre rondes avant la fin du dimanche.",
+   "Premier jour, la dépose et l'unité extérieure": "Samedi, deux rondes et un classement serré",
+   "La chaudière a été déconnectée puis sortie par le garage. Le socle béton de l'unité extérieure a ensuite été coulé côté jardin, à l'abri des vents dominants, et l'unité fixée dessus sur des plots antivibratiles.": "Les parties se sont jouées à la cadence de trente minutes par joueur. Après deux rondes, six joueurs étaient à égalité de points, et la tension est montée d'un cran.",
+   "Deuxième jour, raccordement et mise en service": "Dimanche, les deux dernières rondes",
+   "Les liaisons frigorifiques ont été tirées et raccordées au ballon. Le circuit a été purgé puis testé sous pression avant le réglage de la régulation pièce par pièce.": "Les arbitres bénévoles ont refait les appariements à chaque ronde. La dernière partie s'est terminée en fin d'après-midi, sous les applaudissements des spectateurs.",
+   "Les propriétaires ont reçu leur attestation de mise en service et un carnet d'entretien. Un contrôle est prévu au bout d'un an.": "Le classement final a été affiché le soir même et les coupes remises autour d'un goûter. Compte rendu des bénévoles du club.",
+   "Fiche du chantier": "Fiche du tournoi",
+   "Équipe": "Participants",
+   "2 techniciens": "24 joueurs",
+   "Purger ses radiateurs avant l'hiver, la méthode en cinq minutes": "Reprise des cours d'initiation le mercredi",
+   "Dégustations": "Tournois",
+   "14 novembre 2026": "19 novembre 2026",
+   "Soirée accords mets et vins, jeudi 4 décembre": "Un tournoi interne bouclé en deux jours",
+   "Bouteilles couchées sur une étagère en bois": "Pièces d'échecs disposées sur un échiquier pendant un tournoi",
+   "Le jeudi 4 décembre à 19 h, la cave se transforme en table pour une soirée. Quatre assiettes préparées par le cuisinier du quartier, quatre vins choisis pour leur répondre.": "Samedi matin, vingt-quatre joueurs du club se sont installés dans la salle pour la première ronde du tournoi interne d'automne. L'objectif était simple : jouer les quatre rondes avant la fin du dimanche.",
+   "Un bon accord ne cherche pas à impressionner. Il donne simplement envie de reprendre l'autre.": "Une bonne partie ne se gagne pas sur un coup d'éclat. Elle se gagne en restant attentif jusqu'au dernier coup.",
+   "Chaque service est présenté par le caviste et le cuisinier, qui racontent ce qui a guidé le choix. Les questions sont les bienvenues entre deux assiettes.": "Les parties se sont jouées à la cadence de trente minutes par joueur, avec des appariements refaits à chaque ronde par les arbitres bénévoles. La dernière s'est terminée en fin d'après-midi, sous les applaudissements des spectateurs.",
+   "Au programme": "Le déroulement",
+   "Une terrine de campagne": "Ronde 1",
+   "un blanc sec de la région": "samedi, 10 h",
+   "Un poisson rôti": "Ronde 2",
+   "un blanc de caractère": "samedi, 14 h",
+   "Un plat mijoté": "Ronde 3",
+   "un rouge souple": "dimanche, 10 h",
+   "Un fromage affiné": "Ronde 4",
+   "un vin doux": "dimanche, 14 h",
+   "Jeudi 4 décembre, 19 h, à la cave.": "Prochain tournoi interne au printemps.",
+   "Places limitées à vingt couverts, réservation au comptoir ou par téléphone.": "Inscription auprès du bureau du club. Compte rendu des bénévoles du club.",
+   "Une vigneronne du Jurançon en visite à la cave": "Reprise des cours d'initiation le mercredi",
+   "Les vins nouveaux sont arrivés": "Une journée portes ouvertes pour découvrir le club",
+   "Un couloir remis à neuf à Saint-Pierre-du-Mont": "Une journée portes ouvertes pour découvrir le club",
+   "Compétitions": "Tournois",
+   "17 novembre 2026": "19 novembre 2026",
+   "Trois boxeurs du club en finale départementale": "Un tournoi interne bouclé en deux jours",
+   "Gants de boxe en cuir posés côte à côte": "Pièces d'échecs disposées sur un échiquier pendant un tournoi",
+   "Samedi, trois licenciés du club montent sur le ring de la finale départementale. Deux jeunes et un adulte, qualifiés au terme d'une saison de combats régulière.": "Samedi matin, vingt-quatre joueurs du club se sont installés dans la salle pour la première ronde du tournoi interne d'automne. L'objectif était simple : jouer les quatre rondes avant la fin du dimanche.",
+   "Une préparation de plusieurs semaines": "Samedi, deux rondes et un classement serré",
+   "Trois séances par semaine, du travail au sac et des rounds de sparring encadrés par les éducateurs. Les derniers entraînements ont surtout servi à soigner la récupération.": "Les parties se sont jouées à la cadence de trente minutes par joueur. Après deux rondes, six joueurs étaient à égalité de points, et la tension est montée d'un cran.",
+   "Le déplacement": "Dimanche, les deux dernières rondes",
+   "Le club organise le trajet en minibus. Les familles qui veulent venir encourager les boxeurs peuvent s'inscrire auprès des éducateurs.": "Les arbitres bénévoles ont refait les appariements à chaque ronde. La dernière partie s'est terminée en fin d'après-midi, sous les applaudissements des spectateurs. Compte rendu des bénévoles du club.",
+   "Finale samedi, à la salle des sports": "24 joueurs, quatre rondes en deux jours",
+   "Départ du minibus à 13 h devant le club": "Cadence de trente minutes par joueur",
+   "Inscription des supporters auprès des éducateurs": "Classement final affiché le dimanche soir",
+   "Un stage des vacances de Noël annoncé": "Reprise des cours d'initiation le mercredi",
+   "Conseils au quotidien": "Tournois",
+   "18 novembre 2026": "19 novembre 2026",
+   "Bien dormir quand le dos tire": "Un tournoi interne bouclé en deux jours",
+   "Mains posées sur le dos d'un patient": "Pièces d'échecs disposées sur un échiquier pendant un tournoi",
+   "Se réveiller avec le dos raide n'est pas une fatalité. Quelques ajustements simples suffisent souvent à améliorer les nuits.": "Samedi matin, vingt-quatre joueurs du club se sont installés dans la salle pour la première ronde du tournoi interne d'automne. L'objectif était simple : jouer les quatre rondes avant la fin du dimanche.",
+   "La position": "Samedi, deux rondes et un classement serré",
+   "Sur le côté, un coussin entre les genoux garde le bassin dans l'axe. Sur le dos, un coussin sous les genoux relâche le bas du dos. Sur le ventre, la nuque reste tournée trop longtemps, la position est donc à éviter.": "Les parties se sont jouées à la cadence de trente minutes par joueur. Après deux rondes, six joueurs étaient à égalité de points, et la tension est montée d'un cran.",
+   "L'oreiller et le matelas": "Dimanche, les deux dernières rondes",
+   "L'oreiller doit garder la nuque dans le prolongement de la colonne, ni trop haut ni trop plat. Inutile de changer de matelas à la première gêne. Vérifiez d'abord qu'il ne s'affaisse pas.": "Les arbitres bénévoles ont refait les appariements à chaque ronde. La dernière partie s'est terminée en fin d'après-midi, sous les applaudissements des spectateurs.",
+   "Si la douleur réveille la nuit ou dure plus de quelques jours, un bilan permet d'en comprendre l'origine.": "Le prochain tournoi interne aura lieu au printemps, inscription auprès du bureau du club. Compte rendu des bénévoles du club.",
+   "Cervicales : trois gestes simples face à l'écran": "Reprise des cours d'initiation le mercredi"
   }
  },
  "jeux": {
@@ -628,6 +688,12 @@ window.CONTENU_NICHE = {
     "geste-mains-poignet.webp": "vivants/assets/banque/echecs/echecs-33-1600.webp"
    },
    "sections": {
+    "article": {
+     "pompe-a-chaleur.jpg": "vivants/assets/banque/echecs/echecs-11-1600.webp",
+     "rayon-bouteilles-couchees.webp": "vivants/assets/banque/echecs/echecs-11-1600.webp",
+     "boxe-gants-vintage-cuir.webp": "vivants/assets/banque/echecs/echecs-11-1600.webp",
+     "geste-mains-dos.webp": "vivants/assets/banque/echecs/echecs-11-1600.webp"
+    },
     "hero-accueil": {
      "chantier-geste-evier.jpg": "vivants/assets/banque/echecs/echecs-04-1600.webp",
      "vitrine-arche-etagere-ardoise.webp": "vivants/assets/banque/echecs/echecs-04-1600.webp",
@@ -680,6 +746,12 @@ window.CONTENU_NICHE = {
     "geste-mains-poignet.webp": "vivants/assets/banque/echecs/echecs-29-1600.webp"
    },
    "sections": {
+    "article": {
+     "pompe-a-chaleur.jpg": "vivants/assets/banque/echecs/echecs-20-1600.webp",
+     "rayon-bouteilles-couchees.webp": "vivants/assets/banque/echecs/echecs-20-1600.webp",
+     "boxe-gants-vintage-cuir.webp": "vivants/assets/banque/echecs/echecs-20-1600.webp",
+     "geste-mains-dos.webp": "vivants/assets/banque/echecs/echecs-20-1600.webp"
+    },
     "hero-accueil": {
      "chantier-geste-evier.jpg": "vivants/assets/banque/echecs/echecs-05-1600.webp",
      "vitrine-arche-etagere-ardoise.webp": "vivants/assets/banque/echecs/echecs-23-1600.webp",
@@ -761,7 +833,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-artisan .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
@@ -841,7 +913,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-commerce .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
@@ -876,7 +948,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-sante .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
@@ -939,7 +1011,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-cours .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
@@ -1880,12 +1952,11 @@ window.CONTENU_NICHE = {
     "n": 5
    },
    {
-    "s": ".v-artisan .lire",
-    "retirer": true
-   },
-   {
     "s": ".v-artisan a.lien-carte",
-    "degrouper": true
+    "attr": {
+     "href": "@page:article",
+     "target": "_top"
+    }
    },
    {
     "s": ".v-commerce .une .rubrique",
@@ -2004,12 +2075,11 @@ window.CONTENU_NICHE = {
     ]
    },
    {
-    "s": ".v-commerce .lire",
-    "retirer": true
-   },
-   {
     "s": ".v-commerce a.lien-carte",
-    "degrouper": true
+    "attr": {
+     "href": "@page:article",
+     "target": "_top"
+    }
    },
    {
     "s": ".v-sante .accroche",
@@ -2178,12 +2248,11 @@ window.CONTENU_NICHE = {
     ]
    },
    {
-    "s": ".v-sante .lire",
-    "retirer": true
-   },
-   {
     "s": ".v-sante a.lien-carte",
-    "degrouper": true
+    "attr": {
+     "href": "@page:article",
+     "target": "_top"
+    }
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(1) .rub",
@@ -2333,12 +2402,11 @@ window.CONTENU_NICHE = {
     ]
    },
    {
-    "s": ".v-cours .lire",
-    "retirer": true
-   },
-   {
     "s": ".v-cours a.lien-carte",
-    "degrouper": true
+    "attr": {
+     "href": "@page:article",
+     "target": "_top"
+    }
    }
   ],
   "tarifs": [
@@ -3595,6 +3663,22 @@ window.CONTENU_NICHE = {
     ]
    }
   ],
-  "probleme-du-jour": []
+  "probleme-du-jour": [],
+  "article": [
+   {
+    "s": "a.retour",
+    "attr": {
+     "href": "@page:actualites",
+     "target": "_top"
+    }
+   },
+   {
+    "s": "a.voisin",
+    "attr": {
+     "href": "@page:article",
+     "target": "_top"
+    }
+   }
+  ]
  }
 };

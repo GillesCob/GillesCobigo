@@ -2,7 +2,8 @@
    Les templates de niche n'ont pas cet attribut : ils gardent l'ancienne navbar. Héritage plus tard : ajouter data-navbar sur leur <html>. */
 
 /* Socle commun : grille en-tête, menu replié (<details>) sous la largeur « bureau » */
-html[data-navbar] .header-inner { display: grid; align-items: center; column-gap: 0.5rem; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand menu actions"; }
+html[data-navbar] .header-inner { display: grid; align-items: center; column-gap: 0.5rem; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "brand actions menu"; }
+/* Bouton du menu replié toujours à droite (décision de Gilles du 30/11 : pouce droit) ; le panneau ouvert occupe toute la largeur sous la barre. */
 html[data-navbar] .brand { grid-area: brand; }
 html[data-navbar] .header-actions { grid-area: actions; }
 html[data-navbar] .nav-menu { grid-area: menu; }
@@ -41,7 +42,7 @@ html[data-navbar="artisan"] .nav-liste a[aria-current] { border-left-color: var(
 }
 
 /* COMMERCE : logo centré, liens centrés en petites capitales sous le logo, ornements losanges */
-html[data-navbar="commerce"] .header-inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "menu brand actions"; }
+html[data-navbar="commerce"] .header-inner { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "actions brand menu"; }
 html[data-navbar="commerce"] .brand { justify-self: center; }
 html[data-navbar="commerce"] .brand-text { text-align: left; }
 html[data-navbar="commerce"] .nav-liste { border-radius: 0.25rem; border-top: 3px double var(--accent); text-align: center; padding: 0.35rem 0; }

@@ -351,9 +351,10 @@
     Array.prototype.forEach.call(items, function (el) { io.observe(el); });
   }
 
-  // Échiquier : rendu depuis la position FEN, coups joués par case de départ et d'arrivée
+  // Échiquier : rendu depuis la position FEN, coups joués par case de départ et d'arrivée (notation UCI, ex. e2e4, e7e8q)
   var GLYPHE = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
   var FICHIERS = "abcdefgh";
+  var LETTRE_FR = { k: "R", q: "D", r: "T", b: "F", n: "C" };
   function lire(fen) {
     var pos = {}; var rangs = fen.split(" ")[0].split("/");
     rangs.forEach(function (rg, i) {
@@ -364,37 +365,107 @@
     });
     return pos;
   }
-  function dessiner(el, pos, surligne) {
+  function blanc(p) { return p === p.toUpperCase(); }
+  // Joue un coup sur la position (roque, prise en passant et promotion compris) ; renvoie la case de la pièce prise éventuelle
+  function jouer(pos, uci) {
+    var de = uci.slice(0, 2), vers = uci.slice(2, 4), p = pos[de], t = p.toLowerCase(), prise = pos[vers] ? vers : null;
+    var df = FICHIERS.indexOf(vers[0]) - FICHIERS.indexOf(de[0]);
+    if (t === "p" && df !== 0 && !pos[vers]) { prise = vers[0] + de[1]; delete pos[prise]; }
+    if (t === "k" && Math.abs(df) === 2) {
+      var tDe = (df > 0 ? "h" : "a") + de[1], tVers = (df > 0 ? "f" : "d") + de[1];
+      pos[tVers] = pos[tDe]; delete pos[tDe];
+    }
+    pos[vers] = uci.length > 4 ? (blanc(p) ? uci[4].toUpperCase() : uci[4].toLowerCase()) : p;
+    delete pos[de];
+    return prise;
+  }
+  // La pièce p posée en de atteint-elle la case vers (déplacement géométrique, chemin libre) ?
+  function atteint(pos, de, vers, p) {
+    var df = FICHIERS.indexOf(vers[0]) - FICHIERS.indexOf(de[0]), dr = +vers[1] - +de[1], t = p.toLowerCase(), ax = Math.abs(df), ay = Math.abs(dr);
+    if (!ax && !ay) { return false; }
+    if (t === "p") { return dr === (blanc(p) ? 1 : -1) && ax === 1; }
+    if (t === "n") { return ax * ay === 2; }
+    if (t === "k") { return Math.max(ax, ay) === 1; }
+    var diag = ax === ay, droit = !ax || !ay;
+    if ((t === "b" && !diag) || (t === "r" && !droit) || (t === "q" && !diag && !droit)) { return false; }
+    var sx = Math.sign(df), sy = Math.sign(dr), f = FICHIERS.indexOf(de[0]) + sx, r = +de[1] + sy;
+    while (FICHIERS[f] + r !== vers) { if (pos[FICHIERS[f] + r]) { return false; } f += sx; r += sy; }
+    return true;
+  }
+  function attaquee(pos, cible, parBlancs) {
+    return Object.keys(pos).some(function (c) { return blanc(pos[c]) === parBlancs && atteint(pos, c, cible, pos[c]); });
+  }
+  // Notation algébrique française (R, D, T, F, C) de chaque coup de la solution, calculée en rejouant la solution depuis la position
+  function notation(fen, coups, mat) {
+    var pos = lire(fen);
+    return coups.map(function (uci, i) {
+      var de = uci.slice(0, 2), vers = uci.slice(2, 4), p = pos[de];
+      if (!p) { throw new Error("coup illisible"); }
+      var t = p.toLowerCase(), df = FICHIERS.indexOf(vers[0]) - FICHIERS.indexOf(de[0]), s;
+      var prend = !!pos[vers] || (t === "p" && df !== 0);
+      if (t === "k" && Math.abs(df) === 2) { s = df > 0 ? "O-O" : "O-O-O"; }
+      else if (t === "p") { s = (prend ? de[0] + "x" : "") + vers + (uci.length > 4 ? "=" + LETTRE_FR[uci[4]] : ""); }
+      else {
+        var autres = Object.keys(pos).filter(function (c) { return c !== de && pos[c] === p && atteint(pos, c, vers, p); }), dis = "";
+        if (autres.length) {
+          if (!autres.some(function (c) { return c[0] === de[0]; })) { dis = de[0]; }
+          else if (!autres.some(function (c) { return c[1] === de[1]; })) { dis = de[1]; }
+          else { dis = de; }
+        }
+        s = LETTRE_FR[t] + dis + (prend ? "x" : "") + vers;
+      }
+      jouer(pos, uci);
+      var roi = Object.keys(pos).filter(function (c) { return pos[c] === (blanc(p) ? "k" : "K"); })[0];
+      if (roi && attaquee(pos, roi, blanc(p))) { s += mat && i === coups.length - 1 ? "#" : "+"; }
+      return s;
+    });
+  }
+  function dessiner(el, pos, surligne, retourne) {
     var h = "";
-    for (var r = 8; r >= 1; r--) {
-      for (var f = 0; f < 8; f++) {
+    for (var i = 0; i < 8; i++) {
+      for (var j = 0; j < 8; j++) {
+        var r = retourne ? i + 1 : 8 - i, f = retourne ? 7 - j : j;
         var c = FICHIERS[f] + r, p = pos[c];
         var cls = "sq" + ((f + r) % 2 === 1 ? "" : " d") + (surligne && surligne.indexOf(c) > -1 ? " hl" : "");
-        h += '<div class="' + cls + '">' + (f === 0 ? '<span class="co r" aria-hidden="true">' + r + "</span>" : "") + (r === 1 ? '<span class="co f" aria-hidden="true">' + FICHIERS[f] + "</span>" : "") + (p ? '<span class="pc ' + (p === p.toLowerCase() ? "b" : "w") + '" aria-hidden="true">' + GLYPHE[p.toLowerCase()] + "︎</span>" : "") + "</div>";
+        h += '<div class="' + cls + '">' + (j === 0 ? '<span class="co r" aria-hidden="true">' + r + "</span>" : "") + (i === 7 ? '<span class="co f" aria-hidden="true">' + FICHIERS[f] + "</span>" : "") + (p ? '<span class="pc ' + (p === p.toLowerCase() ? "b" : "w") + '" aria-hidden="true">' + GLYPHE[p.toLowerCase()] + "︎</span>" : "") + "</div>";
       }
     }
     el.innerHTML = h;
   }
+  var echiquiers = [];
   Array.prototype.forEach.call(document.querySelectorAll(".board"), function (el) {
-    var fen = el.getAttribute("data-fen"), coups = el.getAttribute("data-sol").split(" "), san = el.getAttribute("data-san").split("|");
-    var section = el.closest(".variante"), pos0 = lire(fen), pos = Object.assign({}, pos0), n = 0;
+    var fen, coups, san, trait, pos0, pos, n;
+    var section = el.closest(".variante");
     var sol = section.querySelector(".sol"), etat = section.querySelector(".etat");
     var bPas = section.querySelector("[data-act=pas]"), bReset = section.querySelector("[data-act=reset]"), bIndice = section.querySelector("[data-act=indice]"), bListe = section.querySelector("[data-act=liste]");
-    function ligne(i) { var li = document.createElement("li"), blanc = i % 2 === 0; li.innerHTML = "<b>" + san[i] + "</b><span>" + (blanc ? "Les blancs" : "Les noirs") + "</span>"; return li; }
+    function ligne(i) { var li = document.createElement("li"), blancs = (i % 2 === 0) === (trait === "w"); li.innerHTML = "<b>" + san[i] + "</b><span>" + (blancs ? "Les blancs" : "Les noirs") + "</span>"; return li; }
     function puce(i) { var li = document.createElement("li"); li.textContent = san[i]; return li; }
-    dessiner(el, pos, null);
+    // (Re)pose un problème sur l'échiquier et remet les commandes à l'état initial
+    function poser() {
+      fen = el.getAttribute("data-fen"); coups = el.getAttribute("data-sol").split(" "); san = el.getAttribute("data-san").split("|");
+      trait = fen.split(" ")[1] === "b" ? "b" : "w"; pos0 = lire(fen); pos = Object.assign({}, pos0); n = 0;
+      el.setAttribute("aria-label", "Échiquier du problème, trait aux " + (trait === "w" ? "blancs" : "noirs"));
+      dessiner(el, pos, null, trait === "b");
+      if (sol) { sol.innerHTML = ""; sol.hidden = true; }
+      if (etat) { etat.hidden = true; }
+      if (bListe) { if (bListe.hasAttribute("data-libelle-ferme")) { bListe.textContent = bListe.getAttribute("data-libelle-ferme"); } bListe.setAttribute("aria-expanded", "false"); }
+      if (bReset) { bReset.hidden = true; }
+      if (bPas) { bPas.disabled = false; } if (bIndice) { bIndice.disabled = false; }
+    }
+    poser();
+    echiquiers.push(poser);
     if (bListe) {
       bListe.addEventListener("click", function () {
         var ouvrir = sol.hidden;
         if (!bListe.hasAttribute("data-libelle-ferme")) { bListe.setAttribute("data-libelle-ferme", bListe.textContent); }
         sol.hidden = !ouvrir; bListe.setAttribute("aria-expanded", ouvrir ? "true" : "false");
         bListe.textContent = ouvrir ? "Masquer la solution" : bListe.getAttribute("data-libelle-ferme");
-        if (ouvrir) { sol.innerHTML = ""; san.forEach(function (_, i) { sol.appendChild(ligne(i)); }); dessiner(el, pos, [coups[0].slice(0, 2), coups[0].slice(2, 4)]); } else { dessiner(el, pos, null); }
+        if (ouvrir) { sol.innerHTML = ""; san.forEach(function (_, i) { sol.appendChild(ligne(i)); }); dessiner(el, pos, [coups[0].slice(0, 2), coups[0].slice(2, 4)], trait === "b"); } else { dessiner(el, pos, null, trait === "b"); }
       });
     }
     if (bIndice) {
       bIndice.addEventListener("click", function () {
-        dessiner(el, pos, [coups[n].slice(0, 2)]);
+        dessiner(el, pos, [coups[n].slice(0, 2)], trait === "b");
         etat.hidden = false; etat.textContent = "Indice : la pièce à jouer est sur la case " + coups[n].slice(0, 2) + ".";
       });
     }
@@ -402,8 +473,8 @@
       bPas.addEventListener("click", function () {
         if (n >= coups.length) { return; }
         var de = coups[n].slice(0, 2), vers = coups[n].slice(2, 4);
-        pos[vers] = pos[de]; delete pos[de];
-        dessiner(el, pos, [de, vers]);
+        jouer(pos, coups[n]);
+        dessiner(el, pos, [de, vers], trait === "b");
         sol.hidden = false; sol.appendChild(puce(n)); n++;
         if (bReset) { bReset.hidden = false; }
         etat.hidden = false;
@@ -412,14 +483,47 @@
         if (bIndice) { bIndice.disabled = n >= coups.length; }
       });
     }
-    if (bReset) {
-      bReset.addEventListener("click", function () {
-        pos = Object.assign({}, pos0); n = 0; dessiner(el, pos, null);
-        sol.innerHTML = ""; sol.hidden = true; etat.hidden = true; bReset.hidden = true;
-        if (bPas) { bPas.disabled = false; } if (bIndice) { bIndice.disabled = false; }
-      });
-    }
+    if (bReset) { bReset.addEventListener("click", poser); }
   });
+
+  // Problème du jour Lichess (API publique, appel navigateur autorisé par CORS) : chargé à chaque visite ; erreur réseau, délai de 4 s dépassé ou réponse invalide : le problème déjà affiché (secours) reste
+  var THEMES = { advancedPawn: "Pion avancé", advantage: "Avantage", attackingF2F7: "Attaque sur f2 ou f7", attraction: "Attraction", backRankMate: "Mat du couloir", bishopEndgame: "Finale de Fous", capturingDefender: "Capturez le défenseur", castling: "Roque", clearance: "Dégagement", crushing: "Écrasant", defensiveMove: "Coup défensif", deflection: "Déviation", discoveredAttack: "Attaque à la découverte", discoveredCheck: "Échec à la découverte", doubleCheck: "Échec double", endgame: "Finale", enPassant: "Prise en passant", equality: "Égalité", exposedKing: "Roi exposé", fork: "Fourchette", hangingPiece: "Pièce en prise", interference: "Interception", intermezzo: "Coup intermédiaire", kingsideAttack: "Attaque sur l'aile roi", knightEndgame: "Finale de Cavaliers", long: "Long", mate: "Mat", mateIn1: "Mat en 1", mateIn2: "Mat en 2", mateIn3: "Mat en 3", mateIn4: "Mat en 4", mateIn5: "Mat en 5 ou plus", middlegame: "Milieu de jeu", oneMove: "Un coup", opening: "Ouverture", pawnEndgame: "Finale de pions", pin: "Clouage", promotion: "Promotion", queenEndgame: "Finale de Dames", queenRookEndgame: "Dames et Tours", queensideAttack: "Attaque sur l'aile dame", quietMove: "Coup silencieux", rookEndgame: "Finale de Tours", sacrifice: "Sacrifice", short: "Court", skewer: "Enfilade", smotheredMate: "Mat à l'étouffée", trappedPiece: "Pièce enfermée", underPromotion: "Sous-promotion", veryLong: "Très long", xRayAttack: "Attaque « rayons X »", zugzwang: "Zugzwang" };
+  function milliers(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function texte(el, v) { if (el) { el.textContent = v; } }
+  function afficherDuJour(d) {
+    var pz = d && d.puzzle, fen = pz && pz.fen, coups = pz && pz.solution;
+    if (!pz || !/^\w{3,10}$/.test(pz.id || "") || typeof fen !== "string" || !/^([1-8pnbrqkPNBRQK]+\/){7}[1-8pnbrqkPNBRQK]+ [wb] /.test(fen) || !Array.isArray(coups) || !coups.length || !coups.every(function (c) { return /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(c); })) { return; }
+    var themes = (pz.themes || []).filter(function (t) { return THEMES[t]; }).map(function (t) { return THEMES[t]; });
+    var san;
+    try { san = notation(fen, coups, (pz.themes || []).some(function (t) { return /^mate/.test(t); })); } catch (e) { return; }
+    var noirs = fen.split(" ")[1] === "b", cote = noirs ? "noirs" : "blancs", note = typeof pz.rating === "number" ? milliers(pz.rating) : null;
+    Array.prototype.forEach.call(document.querySelectorAll(".board"), function (b) { b.setAttribute("data-fen", fen); b.setAttribute("data-sol", coups.join(" ")); b.setAttribute("data-san", san.join("|")); });
+    echiquiers.forEach(function (poser) { poser(); });
+    Array.prototype.forEach.call(document.querySelectorAll("a.lien-source"), function (a) { a.href = "https://lichess.org/training/" + pz.id; });
+    // Fiche du problème de chaque gabarit : trait, difficulté, thèmes, nombre de parties
+    Array.prototype.forEach.call(document.querySelectorAll(".cartouche dl > div"), function (l) {
+      var k = (l.querySelector("dt") || {}).textContent, v = l.querySelector("dd");
+      if (k === "Trait") { texte(v, noirs ? "Aux noirs" : "Aux blancs"); }
+      else if (k === "Difficulté" && note) { texte(v, note); }
+      else if (k === "Thèmes" && themes.length) { texte(v, themes.slice(0, 3).join(", ")); }
+      else if (k === "Jouée" && typeof pz.plays === "number") { texte(v, milliers(pz.plays) + " fois"); }
+    });
+    var notes = document.querySelectorAll(".v-commerce .notes b");
+    texte(notes[0], "aux " + cote); if (note) { texte(notes[1], note); } if (themes.length) { texte(notes[2], themes.slice(0, 3).join(", ")); }
+    var chips = document.querySelectorAll(".v-cours .chips li");
+    texte(chips[0], "Trait aux " + cote); if (note) { texte(chips[1], "Difficulté " + note); }
+    if (themes.length) { for (var i = 2; i < chips.length; i++) { if (themes[i - 2]) { texte(chips[i], themes[i - 2]); } else { chips[i].remove(); } } }
+    var past = document.querySelectorAll(".v-sante .pastilles li b");
+    texte(past[0], noirs ? "Noirs" : "Blancs"); if (note) { texte(past[1], note); } if (themes.length) { texte(past[2], themes[0]); }
+  }
+  if (window.fetch) {
+    var ctl = window.AbortController ? new AbortController() : null, expire = false;
+    var minuterie = setTimeout(function () { expire = true; if (ctl) { ctl.abort(); } }, 4000);
+    fetch("https://lichess.org/api/puzzle/daily", { headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
+      .then(function (d) { clearTimeout(minuterie); if (!expire) { afficherDuJour(d); } })
+      .catch(function () { clearTimeout(minuterie); });
+  }
 
   // Intégration dans un design maître (hauteur, thème, jetons)
   var embed = root.getAttribute("data-embed");

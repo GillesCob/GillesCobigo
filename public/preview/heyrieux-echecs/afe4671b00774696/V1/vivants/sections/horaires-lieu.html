@@ -170,10 +170,34 @@
       .v-cours .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .v-cours .acces-ligne { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
       .v-sante .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* Ordinateur : le tableau horaires tient dans sa colonne (créneaux sur plusieurs lignes, jour sur une seule) */
+      .v-artisan .cols > :first-child { container-type: inline-size; }
+      .v-artisan .horaires th { width: 1%; white-space: nowrap; }
+      .v-artisan .horaires td { white-space: normal; overflow-wrap: break-word; }
+    }
+    /* Colonne trop étroite pour trois cellules côte à côte (≥ 700 px seulement) : même empilement que sur mobile */
+    @container (max-width: 460px) {
+      .v-artisan .horaires, .v-artisan .horaires tbody, .v-artisan .horaires tr, .v-artisan .horaires th, .v-artisan .horaires td { display: block; width: auto; }
+      .v-artisan .horaires tr + tr { border-top: 3px solid var(--text); }
+      .v-artisan .horaires th, .v-artisan .horaires td { border-top: 0; border-right: 0; padding-block: 0.25rem; }
+      .v-artisan .horaires th { padding-top: 0.7rem; }
+      .v-artisan .horaires td { overflow-wrap: anywhere; }
+      .v-artisan .horaires tr > :last-child { padding-bottom: 0.7rem; }
+    }
+    /* Mobile : chaque ligne du tableau horaires passe en bloc empilé (jour, puis créneaux), sans défilement horizontal */
+    @media (max-width: 699px) {
+      .v-artisan .horaires, .v-artisan .horaires tbody, .v-artisan .horaires tr, .v-artisan .horaires th, .v-artisan .horaires td { display: block; width: auto; }
+      .v-artisan .horaires tr + tr { border-top: 3px solid var(--text); }
+      .v-artisan .horaires th, .v-artisan .horaires td { border-top: 0; border-right: 0; padding-block: 0.25rem; }
+      .v-artisan .horaires th { padding-top: 0.7rem; }
+      .v-artisan .horaires td { white-space: normal; overflow-wrap: anywhere; }
+      .v-artisan .horaires tr > :last-child { padding-bottom: 0.7rem; }
     }
     @media (max-width: 480px) {
       .v-artisan .horaires th { width: auto; font-size: 1.05rem; padding-inline: 0.6rem; }
       .v-artisan .horaires td { padding-inline: 0.6rem; }
+      .v-sante .doux { padding: 1.1rem 0.9rem; }
+      .v-sante .lignes > div { border-radius: 1rem; padding: 0.65rem 0.9rem; }
     }
   </style>
 </head>
