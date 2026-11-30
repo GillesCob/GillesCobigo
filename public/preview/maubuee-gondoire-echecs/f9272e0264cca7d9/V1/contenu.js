@@ -945,7 +945,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .btn-outline",
-    "texte": "Voir l'agenda"
+    "texte": "Voir les évènements"
    },
    {
     "s": ".v-cours .btn-outline",

@@ -755,7 +755,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-artisan .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
@@ -835,7 +835,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-commerce .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
@@ -870,7 +870,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-sante .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
@@ -933,13 +933,13 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-cours .btn-primary",
     "attr": {
-     "href": "@page:contact",
+     "href": "@page:contact#formulaire-contact",
      "target": "_top"
     }
    },
    {
     "s": ".v-cours .btn-outline",
-    "texte": "Voir l'agenda"
+    "texte": "Voir les évènements"
    },
    {
     "s": ".v-cours .btn-outline",
