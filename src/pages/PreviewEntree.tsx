@@ -78,7 +78,7 @@ export default function PreviewEntree({ prospect, secret }: { prospect: IPreview
         <p className="principe">
           Voici deux propositions. La première s'inspire de votre site actuel dans un nouveau design. La seconde part de la même base et y ajoute des idées de contenu.{" "}
           <span className="ajuste">
-            Vous n'avez pas à en valider une telle quelle : on ajuste ensemble jusqu'à la version qui vous ressemble.
+            Vous n'avez pas à en valider une telle quelle : on ajustera ensemble jusqu'à la version qui vous ressemble.
           </span>
         </p>
 
