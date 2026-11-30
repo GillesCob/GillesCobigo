@@ -387,6 +387,19 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
     .v-cours .tableau-texte .voir-plus-agenda { margin-top: 0.75rem; color: var(--accent-on-ink); }
     .v-cours .tableau-texte .voir-plus-agenda:hover { color: #fff; }
     .v-sante .entree-texte .voir-plus-agenda { margin-top: 0.5rem; }
+    /* Santé, accueil sur mobile (retour de Gilles du 30/11) : titre, accroche, prochain rendez-vous, puis « Voir plus » ; sur ordinateur, le bouton reste sous l'accroche, à côté de la carte */
+    @media (max-width: 699px) {
+      html.mode-apercu .v-sante .wrap.entree { row-gap: 0; }
+      html.mode-apercu .v-sante .entree-texte { display: contents; }
+      html.mode-apercu .v-sante .entree > .prochain { margin-top: 1.25rem; }
+      html.mode-apercu .v-sante .entree-texte .voir-plus-agenda { order: 1; justify-self: start; margin-top: 0.75rem; }
+      /* Cours, même principe (retour de Gilles du 30/11) : surtitre, titre, accroche, affiche du prochain rendez-vous, puis « Voir plus » */
+      html.mode-apercu .v-cours .tableau-inner { row-gap: 0; }
+      html.mode-apercu .v-cours .tableau-texte { display: contents; }
+      html.mode-apercu .v-cours .tableau-texte .surtitre { justify-self: start; }
+      html.mode-apercu .v-cours .tableau-inner > .poster { margin-top: 1.25rem; }
+      html.mode-apercu .v-cours .tableau-texte .voir-plus-agenda { order: 1; justify-self: start; margin-top: 0.25rem; }
+    }
     @media (prefers-reduced-motion: reduce) { .v-commerce .mois a.jour-ev { transition: none; } }
     /* Cours et Santé (S-676, 28/11) : classes posées par le script du mode club seulement */
     .v-cours .poster .lire { color: var(--accent-on-ink); }

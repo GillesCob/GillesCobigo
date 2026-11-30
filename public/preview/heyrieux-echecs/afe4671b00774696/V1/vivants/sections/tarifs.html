@@ -137,9 +137,16 @@
       .v-cours .tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .v-sante .formules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    /* Artisan sur mobile : chaque ligne devient un bloc encadré distinct, le prix posé en bas de son libellé (retour de Gilles du 30/11, ordinateur inchangé) */
+    @media (max-width: 699px) {
+      .v-artisan .table { display: grid; gap: 1rem; border: 0; background: none; }
+      .v-artisan .table .ligne, .v-artisan .table .ligne:first-child { border: 3px solid var(--text); background: var(--surface); }
+      .v-artisan .table .lib { padding: 1.1rem 1.1rem 1rem; }
+      .v-artisan .table .lib p { margin-top: 0.4rem; }
+    }
     @media (max-width: 480px) {
       .v-artisan .table .ligne { grid-template-columns: minmax(0, 1fr); }
-      .v-artisan .table .px { border-left: 0; border-top: 3px solid var(--text); justify-content: flex-start; }
+      .v-artisan .table .px { border-left: 0; border-top: 3px solid var(--text); flex-direction: row; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; gap: 0.2rem 0.6rem; padding: 0.75rem 1.1rem; }
       .v-sante .formule { grid-template-columns: minmax(0, 1fr); justify-items: start; }
       .v-sante .anneau { grid-row: auto; }
     }

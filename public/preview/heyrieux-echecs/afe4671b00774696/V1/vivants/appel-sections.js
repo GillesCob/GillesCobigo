@@ -416,7 +416,8 @@
     if (sectionsPage.length && !pageActu) {
       liste = [];
       sectionsPage.forEach(function (tok) {
-        var pt = tok.split(":"), sx = (m.sections || []).filter(function (x) { return x.id === pt[0]; })[0];
+        // Un id absent des sections est cherché dans les pages du manifeste (ex. « article », S-407 : page article.html d'un club, la même pour toutes ses actualités)
+        var pt = tok.split(":"), sx = (m.sections || []).concat(m.pages || []).filter(function (x) { return x.id === pt[0]; })[0];
         if (sx) { liste.push(sx); modes[sx.id] = pt[1] || ""; }
       });
     }
