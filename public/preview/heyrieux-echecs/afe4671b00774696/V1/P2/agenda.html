@@ -11,8 +11,8 @@
   <meta property="og:title" content="Heyrieux Échecs, échecs à Heyrieux" data-slot="og-titre">
   <meta property="og:description" content="[Description courte pour le partage]" data-slot="og-description">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="../../../../../../../Portfolio/mockups/favicon.png">
-  <link rel="apple-touch-icon" href="../../../../../../../Portfolio/mockups/favicon.png">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
   <meta name="robots" content="noindex">
   <script>
     (function () {
@@ -86,6 +86,7 @@ html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; 
     /* Bandeaux fixes du funnel (42 px) : en-tête collant et ancres décalés, jamais d'élément fixe ici */
     html { scroll-padding-top: calc(5.5rem + var(--decalage-haut)); }
     /* Atterrissage des ancres : scroll-padding-top de html seul (un scroll-margin en plus se cumulerait) */
+    body { padding-top: var(--decalage-haut); }
     .site-header { top: var(--decalage-haut); }
     .proposal { padding-bottom: calc(0.25rem + var(--decalage-bas)); }
     .site-footer { padding-bottom: 0; }

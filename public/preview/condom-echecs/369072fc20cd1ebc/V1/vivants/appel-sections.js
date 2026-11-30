@@ -59,7 +59,7 @@
     ".nav-sections a[aria-disabled=\"true\"] { color: var(--muted); font-weight: 400; cursor: default; user-select: none; }" +
     ".header-inner.nav-bas { flex-wrap: wrap; row-gap: 0; } .header-inner.nav-bas .brand { order: 1; } .header-inner.nav-bas .header-actions { order: 2; } .header-inner.nav-bas .nav-sections { order: 3; flex: 1 0 100%; justify-content: flex-start; margin-inline: -0.35rem; padding-bottom: 0.35rem; }" +
     "@media (max-width: 40rem) { .nav-sections a { padding: 0.5rem 0.55rem; font-size: 0.9rem; } }";
-  css.textContent = "#main-content { min-height: 60vh; } .section-appelee { scroll-margin-top: 0; }" + (navMaitre ? "" : cssNavAncienne) +
+  css.textContent = "#main-content { min-height: 60vh; } #main-content.page-plein { flex: none; min-height: 0; } html.page-plein { background: var(--ink-deep, var(--bg)); } html.page-plein body { min-height: 0; } html.page-plein .site-footer { margin-top: 0; } .section-appelee { scroll-margin-top: 0; }" + (navMaitre ? "" : cssNavAncienne) +
     " .brand-logo-picto { padding: 0.45rem; border-style: solid; border-color: var(--border); background: var(--surface-2); color: var(--accent); }";
   document.head.appendChild(css);
   // Pictogramme du logo de la navbar : sur un template de niche qui porte data-picto-logo sur <html>, le tracé SVG « pictoLogo » du fichier de contenu (data-contenu) remplace les initiales ; sans cet attribut, sans contenu ou sans pictoLogo, les initiales restent.
@@ -85,9 +85,20 @@
     var hdr = document.querySelector(".site-header");
     return hdr ? Math.round(hdr.getBoundingClientRect().height + (parseFloat(getComputedStyle(hdr).top) || 0)) : 0;
   }
-  function destination(cible) {
+  // Ancre interne d'une section (champ « ancres » du manifeste, ex. formulaire-contact de la section contact) : l'adresse page.html#<ancre> fait défiler jusqu'à l'élément [data-ancre="<ancre>"] visible dans l'iframe de la section, pas seulement jusqu'au haut de la section.
+  var ancresInternes = {}, MARGE_ANCRE = 16;
+  function sectionDe(id) { return document.getElementById(id) || (ancresInternes[id] ? document.getElementById(ancresInternes[id]) : null); }
+  function decalageInterne(sec, ancre) {
+    var f = sec.querySelector("iframe");
+    try {
+      var els = f && f.contentDocument ? f.contentDocument.querySelectorAll("[data-ancre=\"" + ancre + "\"]") : [];
+      for (var i = 0; i < els.length; i++) { if (els[i].getClientRects().length) { return Math.max(0, els[i].getBoundingClientRect().top - MARGE_ANCRE); } }
+    } catch (e) { /* iframe d'une autre origine : haut de la section */ }
+    return null; // élément pas encore rendu (iframe en cours de chargement) : haut de la section en attendant
+  }
+  function destination(cible, ancre) {
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    return Math.max(0, Math.min(max, window.scrollY + cible.getBoundingClientRect().top - bas()));
+    return Math.max(0, Math.min(max, window.scrollY + cible.getBoundingClientRect().top + (ancre ? decalageInterne(cible, ancre) || 0 : 0) - bas()));
   }
   var rafId = 0;
   // Entrée de navbar verrouillée pendant le défilement déclenché par un clic : le suivi de section active ne souligne que cette entrée, jamais celles traversées. majNav et idsNav sont posés par la navbar du design maître.
@@ -95,21 +106,22 @@
   function deverrouiller() { if (verrou) { verrou = null; if (majNav) { majNav(); } } }
   function arreter() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } deverrouiller(); }
   function defilerVers(id) {
-    var cible = document.getElementById(id);
+    var cible = sectionDe(id), ancre = cible && cible.id !== id ? id : null;
     arreter();
     if (!cible) { return; }
+    id = cible.id;
     chargerJusqua(cible);
     if (idsNav[id]) { verrou = id; if (majNav) { majNav(); } }
     var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     var depart = window.scrollY, debut = performance.now(), stable = 0;
     // Durée proportionnelle à la distance, bornée (400 à 900 ms)
-    var duree = calme ? 0 : Math.min(900, Math.max(400, Math.abs(destination(cible) - depart) * 0.4));
+    var duree = calme ? 0 : Math.min(900, Math.max(400, Math.abs(destination(cible, ancre) - depart) * 0.4));
     function pas(t) {
-      var fin = destination(cible), p = duree ? Math.min(1, (t - debut) / duree) : 1;
+      var fin = destination(cible, ancre), p = duree ? Math.min(1, (t - debut) / duree) : 1;
       var e = 1 - Math.pow(1 - p, 3); // easeOutCubic
       window.scrollTo({ top: depart + (fin - depart) * e, behavior: "instant" });
       // Après l'animation, on suit encore la cible jusqu'à ce que la mise en page soit stable (iframes qui finissent de charger), 4 s au plus
-      stable = p < 1 || Math.abs(fin - window.scrollY) > 1 ? 0 : stable + 1;
+      stable = p < 1 || Math.abs(fin - window.scrollY) > 1 || (ancre && decalageInterne(cible, ancre) === null) ? 0 : stable + 1;
       rafId = stable < 20 && t - debut < 4000 ? requestAnimationFrame(pas) : 0;
       if (!rafId) { deverrouiller(); } // fin du défilement (stable ou plafond de 4 s) : le suivi de section reprend la main
     }
@@ -121,13 +133,13 @@
     var a = e.target.closest && e.target.closest("a[href^=\"#\"]");
     if (!a || a.classList.contains("skip-link") || a.getAttribute("href").length < 2) { return; } // le lien d'évitement garde le comportement natif (déplace le focus)
     var id = a.getAttribute("href").slice(1);
-    if (!document.getElementById(id)) { return; }
+    if (!sectionDe(id)) { return; }
     e.preventDefault();
     try { history.replaceState(null, "", "#" + id); } catch (x) { /* file:// */ }
     defilerVers(id);
   });
   // Changement d'ancre dans l'URL sans rechargement : même défilement que le clic
-  window.addEventListener("hashchange", function () { var id = location.hash.slice(1); if (id && document.getElementById(id)) { defilerVers(id); } });
+  window.addEventListener("hashchange", function () { var id = location.hash.slice(1); if (id && sectionDe(id)) { defilerVers(id); } });
   // Navigation complète du site type (ordre et libellés propres au template, lus dans le manifeste) ; une entrée est cliquable seulement si sa section est validée
   // Navbar propre au design maître (data-navbar) : une barre « bureau » (<nav>) et un menu replié (<details name="menu-site">, un seul name sur la page) construits avec les mêmes liens ; le CSS (navbar-maitres.css) montre l'un ou l'autre selon la largeur. aria-current="location" sur l'entrée de la section visible.
   function construireNavMaitre(entrees, validees) {
@@ -267,7 +279,8 @@
     // Parallaxe du fond du hero (variante santé) : la section s'inscrit, le parent lui transmet sa position par rapport à la fenêtre (un seul écouteur passif, une image à la fois)
     if (d && d.t === "vue-parallaxe") { frames.forEach(function (f) { if (f.contentWindow === e.source && parFrames.indexOf(f) < 0) { parFrames.push(f); } }); parDemarrer(); return; }
     if (!d || d.t !== "vue-h") { return; }
-    frames.forEach(function (f) { if (f.contentWindow === e.source && !f.hautFixe && !f.plein) { f.style.height = d.h + "px"; } });
+    frames.forEach(function (f) { if (f.contentWindow === e.source && !f.hautFixe && !f.plein) { f.style.minHeight = "0"; f.style.height = d.h + "px"; } /* la réserve min-height des CSS de page (24rem, avant chargement) tombe dès que la section a rendu sa vraie hauteur : plus de bande vide (29/11) */ });
+    ajusterPied();
   });
   var parFrames = [], parRaf = 0, parOn = false;
   function parEnvoyer() {
@@ -291,11 +304,13 @@
   // Mode hauteur fixe (variante Commerce, largeur ordinateur) : l'iframe prend la hauteur de la fenêtre moins la navbar, la section ne renvoie pas de hauteur de contenu
   function ajusterFixe() {
     var hdr = document.querySelector(".site-header"), ftr = document.querySelector(".site-footer");
+    var rsv = document.querySelector(".reserve-haut"); // bandeau réservé au-dessus de la navbar (navbar Commerce), compté aussi (28/11)
+    var pad = parseFloat(getComputedStyle(document.body).paddingTop) || 0; // réserve haute du funnel, comptée aussi (29/11)
     frames.forEach(function (f) {
       if (f.plein) {
         f.hautFixe = true;
-        var rsv = document.querySelector(".reserve-haut"); // bandeau réservé au-dessus de la navbar (navbar Commerce), compté aussi (28/11)
-        f.style.height = Math.max(320, window.innerHeight - (hdr ? hdr.offsetHeight : 0) - (ftr ? ftr.offsetHeight : 0) - (rsv ? rsv.offsetHeight : 0)) + "px";
+        var mc = document.getElementById("main-content"); if (mc) { mc.classList.add("page-plein"); root.classList.add("page-plein"); }
+        f.style.height = Math.max(320, window.innerHeight - pad - (hdr ? hdr.offsetHeight : 0) - (ftr ? ftr.offsetHeight : 0) - (rsv ? rsv.offsetHeight : 0)) + "px";
         return;
       }
       var fixe = !!f.fixeDemande && tpl === "commerce" && window.innerWidth >= 1000;
@@ -303,8 +318,19 @@
       if (fixe) { f.style.height = Math.max(480, window.innerHeight - (hdr ? hdr.offsetHeight : 0)) + "px"; }
     });
   }
-  window.addEventListener("resize", ajusterFixe);
-  window.addEventListener("load", function () { setTimeout(ajusterFixe, 400); });
+  // Page courte (largeur ordinateur, aucune section pleine) : le pied de page suit le contenu au lieu d'être repoussé en bas de la fenêtre, sans bande vide (29/11). Mesure avec les classes posées, retirées si le contenu dépasse la fenêtre.
+  function ajusterPied() {
+    var mc = document.getElementById("main-content"), ftr = document.querySelector(".site-footer");
+    if (!mc || !ftr || frames.some(function (f) { return f.plein; })) { return; }
+    var court = false;
+    if (window.innerWidth >= 1000) {
+      mc.classList.add("page-plein"); root.classList.add("page-plein");
+      court = ftr.getBoundingClientRect().bottom + window.scrollY <= window.innerHeight + 1;
+    }
+    mc.classList.toggle("page-plein", court); root.classList.toggle("page-plein", court);
+  }
+  window.addEventListener("resize", function () { ajusterFixe(); ajusterPied(); });
+  window.addEventListener("load", function () { setTimeout(function () { ajusterFixe(); ajusterPied(); }, 400); });
 
   // Chargement échelonné des sections (mesuré le 23/11 : les 11 iframes partaient ensemble et se disputaient la bande passante, chacune avec son fichier de contenu et ses images, la section visible attendait les autres).
   // 1) une section qui entre dans la fenêtre se charge tout de suite ; 2) les autres se chargent à raison de 2 à la fois, de la plus proche de la fenêtre à la plus éloignée, dès la page chargée (le cache sert les fichiers communs) ; 3) un clic d'ancre charge la cible puis ce qui la précède.
@@ -403,11 +429,12 @@
       if (!cible && !main) { return; }
       var sec = document.createElement("section");
       sec.id = s.id;
+      (s.ancres || []).forEach(function (a) { ancresInternes[a] = s.id; });
       sec.className = "section-appelee";
-      sec.setAttribute("aria-label", s.titre);
+      sec.setAttribute("aria-label", emp.titre || s.titre);
       var f = document.createElement("iframe");
-      f.title = s.titre;
-      f.srcPlan = base + s.fichier + "?embed=" + encodeURIComponent(emp.embed) + (root.hasAttribute("data-sans-etats") ? "&sans-etats=1" : "") + (contenuUrl ? "&contenu=" + encodeURIComponent(contenuUrl) + "&jeu=" + encodeURIComponent(jeu) + "&accueil=" + encodeURIComponent(accueilUrl) + "&actualite=" + encodeURIComponent(actuUrl) : "") + (modes[s.id] ? "&mode=" + encodeURIComponent(modes[s.id]) : "") + (Object.keys(liensPages).length ? "&pages=" + encodeURIComponent(JSON.stringify(liensPages)) : "");
+      f.title = emp.titre || s.titre;
+      f.srcPlan = base + s.fichier + "?embed=" + encodeURIComponent(emp.embed) + (root.hasAttribute("data-sans-etats") ? "&sans-etats=1" : "") + (contenuUrl ? "&contenu=" + encodeURIComponent(contenuUrl) + "&jeu=" + encodeURIComponent(jeu) + "&accueil=" + encodeURIComponent(accueilUrl) + "&actualite=" + encodeURIComponent(actuUrl) : "") + (modes[s.id] ? "&mode=" + encodeURIComponent(modes[s.id]) : "") + (Object.keys(liensPages).length ? "&pages=" + encodeURIComponent(JSON.stringify(liensPages)) : "") + (modes[s.id] === "page" && /[?&]evenement=(\w+)/.test(location.search) ? "&evenement=" + /[?&]evenement=(\w+)/.exec(location.search)[1] : "");
       f.setAttribute("scrolling", "no");
       f.addEventListener("load", function () { envoyer(f); });
       f.addEventListener("load", finChargement);
@@ -422,6 +449,6 @@
     if (navPages && navMaitre) { construireNav(navPages, validees); } else construireNav(ordonnerEntrees(((m.navigation || {})[tpl] || []).filter(function (e) { return exclus.indexOf(e.section) < 0; }), validees, (m.sections || []).map(function (s) { return s.id; })), validees);
     ajusterFixe();
     demarrerFond();
-    if (location.hash.length > 1 && document.getElementById(location.hash.slice(1))) { defilerVers(location.hash.slice(1)); }
+    if (location.hash.length > 1 && sectionDe(location.hash.slice(1))) { defilerVers(location.hash.slice(1)); }
   }).catch(function () { /* manifeste indisponible : aucune section appelée */ });
 })();

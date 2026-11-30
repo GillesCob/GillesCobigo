@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../contenu-niche.js" data-tete></script>
   <title>S-382 Agenda et évènements</title>
-  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
-  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
   <script>(function(){var m=/[?&]embed=(\w+)/.exec(location.search);if(m){document.documentElement.setAttribute("data-embed",m[1]);}var k=/[?&]mode=(\w+)/.exec(location.search);if(k){document.documentElement.classList.add("mode-"+k[1]);}})();</script>
   <script>
     document.documentElement.classList.add("js");
@@ -374,6 +374,20 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
     .v-artisan .agenda-defile { border: 3px solid var(--text); }
     .v-artisan .agenda-defile .tableau thead th { position: sticky; top: 0; z-index: 1; }
     .v-commerce .programme .detail-vide { display: none; }
+    /* Commerce, accueil (?mode=apercu) : « Voir plus » général de la section sous la carte « À la une », et jours à évènement du calendrier en liens vers la page Agenda (évènement mis en avant à l'arrivée) */
+    .v-commerce .voir-plus-agenda { margin-top: 0.5rem; }
+    .v-commerce .mois a.jour-ev { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 700; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .v-commerce .mois a.jour-ev:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .v-commerce .mois a.jour-ev.une-j { background: transparent; color: var(--accent); }
+    .v-commerce .mois a.jour-ev.une-j:hover { background: var(--text); color: var(--bg); }
+    html.mode-apercu .v-commerce .mois a.jour-ev { width: 1.9rem; height: 1.9rem; font-size: 0.9rem; }
+    .v-commerce .programme li.sel { box-shadow: inset 4px 0 0 var(--accent); }
+    /* Artisan, Cours et Santé, accueil (?mode=apercu) : « Voir plus » général posé hors de la carte du prochain rendez-vous */
+    .v-artisan .voir-plus-agenda { margin-top: 0.5rem; }
+    .v-cours .tableau-texte .voir-plus-agenda { margin-top: 0.75rem; color: var(--accent-on-ink); }
+    .v-cours .tableau-texte .voir-plus-agenda:hover { color: #fff; }
+    .v-sante .entree-texte .voir-plus-agenda { margin-top: 0.5rem; }
+    @media (prefers-reduced-motion: reduce) { .v-commerce .mois a.jour-ev { transition: none; } }
     /* Cours et Santé (S-676, 28/11) : classes posées par le script du mode club seulement */
     .v-cours .poster .lire { color: var(--accent-on-ink); }
     .v-cours .poster .lire:hover { color: #fff; }
@@ -433,20 +447,20 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
     html.mode-page .v-artisan .ap > .bloc:last-child, html.mode-page .v-sante .ap > .bloc:last-child { padding-top: 0; }
     html.mode-page .v-commerce .une-corps { margin-bottom: 1rem; }
     @media (min-width: 1000px) { html.mode-page[data-embed="commerce"] .v-commerce .une-corps { margin-bottom: 0.6rem; } }
-    /* ?mode=page : la page ne défile pas, seule la liste défile (28/11). Largeur ordinateur : la section occupe la hauteur de son cadre (vue-plein : fenêtre moins navbar et pied de page) et la liste prend la place restante ; en dessous de 1000 px, la liste n'a plus de défilement propre (un seul défilement, celui de la page) */
+    /* ?mode=page, design COMMERCE seul (décision de Gilles 29/11, « retour à l'ancien fonctionnement pour celui-ci », exception à la règle « aucun défilement interne » des trois autres designs) : largeur ordinateur, la section occupe la hauteur de son cadre (vue-plein : fenêtre moins bandeau, navbar et pied de page), le calendrier reste fixe et seule la liste des évènements défile ; en dessous de 1000 px, un seul défilement, celui de la page */
     @media (min-width: 1000px) {
-      html.mode-page[data-embed], html.mode-page[data-embed] body { height: 100vh; height: 100dvh; overflow: hidden; }
-      html.mode-page[data-embed="artisan"] .v-artisan, html.mode-page[data-embed="commerce"] .v-commerce, html.mode-page[data-embed="cours"] .v-cours, html.mode-page[data-embed="sante"] .v-sante, html.mode-page[data-embed] .variante > .ap { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
-      html.mode-page[data-embed] .variante > .ap > * { flex: none; }
-      html.mode-page[data-embed] .bloc { padding-block: 1.25rem; }
-      html.mode-page[data-embed]:not([data-embed="commerce"]) .variante > .ap > .bloc:last-child { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-      html.mode-page[data-embed] .ap > .bloc:last-child > *, html.mode-page[data-embed] .v-sante .mois-groupe > * { flex: none; }
-      html.mode-page[data-embed] .v-sante .ap > .bloc:last-child > .mois-groupe { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
-      html.mode-page[data-embed] .ap > .bloc:last-child > .agenda-defile, html.mode-page[data-embed] .ap .mois-groupe > .agenda-defile { flex: 1 1 auto; min-height: 6rem; max-height: none; }
+      html.mode-page[data-embed="commerce"], html.mode-page[data-embed="commerce"] body { height: 100vh; height: 100dvh; overflow: hidden; }
+      html.mode-page[data-embed="commerce"] .v-commerce, html.mode-page[data-embed="commerce"] .v-commerce .ap { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+      html.mode-page[data-embed="commerce"] .v-commerce .ap > * { flex: none; }
+      html.mode-page[data-embed="commerce"] .bloc { padding-block: 1.25rem; }
     }
     @media (max-width: 999px) {
       html.mode-page .agenda-defile, html.mode-page .v-commerce .droite { max-height: none; overflow: visible; }
     }
+    /* Artisan, Cours et Santé (décision de Gilles 29/11, remplace « sans double défilement à partir de 1000 px » de S-676) : aucun défilement interne ni hauteur liée à la fenêtre, à toute largeur ; la hauteur de la section suit le nombre d'évènements, la page défile normalement */
+    html.mode-page:not([data-embed="commerce"]) .agenda-defile, html.mode-page:not([data-embed="commerce"]) .v-commerce .droite { max-height: none; overflow: visible; }
+    /* Section embarquée : aucun fond propre sur le document du cadre, le fond de la section (--bg) et celui de la page parente sont les seuls visibles (29/11) */
+    html.js[data-embed] body { background: transparent; }
   </style>
 </head>
 <body>
@@ -581,7 +595,7 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
             <div class="wrap tableau-inner">
               <div class="tableau-texte">
                 <span class="surtitre">Le club</span>
-                <h2 id="t-cours">Agenda et évènements</h2>
+                <h2 id="t-cours">Évènements</h2>
                 <p class="accroche">Tournois, stages et temps forts du club de boxe de l'Adour.</p>
                 <div class="filtres reveal" role="group" aria-label="Filtrer par type"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="competitions" aria-pressed="false">Compétitions</button><button class="chip" type="button" data-filtre="stages" aria-pressed="false">Stages</button><button class="chip" type="button" data-filtre="club" aria-pressed="false">Club</button></div>
               </div>
@@ -692,7 +706,9 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
         var pd = q(".fiche-corps > p:not(.quand)", art); if (pr.detail) { txt(pd, pr.detail); } else { ret(pd); }
         if (!pr.quand) { ret(q(".fiche .quand", art)); }
         var btn = q(".fiche .btn", art);
-        if (mode === "apercu") { voirPlus(btn); } else { ret(btn); }
+        /* « Voir plus » général de la section, posé sous la fiche (la fiche n'a plus de lien dédié) */
+        ret(btn);
+        if (mode === "apercu") { var vpa = el("a", "btn voir-plus-agenda"); voirPlus(vpa); vpa.appendChild(el("span", "sr-only", " : tous les rendez-vous")); q(".fiche", art).parentNode.appendChild(vpa); }
         ret(blocs[1]);
         if (mode === "apercu" || !(A.liste || []).length) { ret(blocs[2]); } else {
           txt(q("h3", blocs[2]), A.listeTitre || "Tous les rendez-vous");
@@ -719,7 +735,17 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
           (A.liste || []).slice(0, 4).forEach(function (e, i) { cibles[ids[i]] = e.titre; });
           qa(".cal .mois button", com).forEach(function (b) {
             var id = b.getAttribute("data-ev"), t = cibles[id];
-            if (t) { b.setAttribute("aria-label", b.textContent + " décembre : " + t + (id === "e19" ? ", à la une" : "")); }
+            /* Jour sans rendez-vous du club derrière lui : plus de surbrillance (un jour en surbrillance mène toujours quelque part) */
+            if (!t) { var vide = el("span", "j", b.textContent); b.parentNode.replaceChild(vide, b); return; }
+            var lib = b.textContent + " décembre : " + t + (id === "e19" ? ", à la une" : "");
+            b.setAttribute("aria-label", lib);
+            /* Accueil : le jour devient un lien vers la page Agenda, l'évènement est mis en avant à l'arrivée (paramètre ?evenement=, lu par appel-sections.js puis par cette section en mode page) */
+            if (mode === "apercu" && P.agenda) {
+              var lien = el("a", "jour-ev" + (b.classList.contains("une-j") ? " une-j" : ""), b.textContent);
+              lien.setAttribute("href", plus + (plus.indexOf("?") < 0 ? "?" : "&") + "evenement=" + id);
+              lien.setAttribute("target", "_top"); lien.setAttribute("aria-label", lib);
+              b.parentNode.replaceChild(lien, b);
+            }
           });
         })();
         var une = q(".une-corps", com);
@@ -729,7 +755,12 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
         var lire = q(".lire", une);
         var dr = q(".droite", com), h3p = q(":scope > h3", dr), ol = q("ol.programme", dr);
         if (mode === "apercu" || !(A.liste || []).length) {
-          if (mode === "apercu") { voirPlus(lire); } else { ret(lire); }
+          /* « Voir plus » général de la section (vers la page Agenda), posé sous la carte « À la une » ; la carte garde son propre contenu sans lien dédié */
+          ret(lire);
+          if (mode === "apercu") {
+            var vp = el("a", "lire voir-plus-agenda"); voirPlus(vp); vp.appendChild(el("span", "sr-only", " : tous les rendez-vous"));
+            une.parentNode.insertBefore(vp, une.nextSibling);
+          }
           ret(h3p); ret(ol);
           dr.removeAttribute("tabindex"); dr.removeAttribute("role"); dr.removeAttribute("aria-label");
         } else {
@@ -749,7 +780,7 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
       if (cou) {
         /* Cours et loisirs : bandeau sombre (filtres retirés, catégories propres au template), affiche = prochain événement, rangées datées = liste */
         var tt = q(".tableau-texte", cou);
-        txt(q(".surtitre", tt), A.tag); txt(q("h2", tt), A.titre); txt(q(".accroche", tt), A.intro);
+        txt(q(".surtitre", tt), A.tag); txt(q("h2", tt), "Évènements"); txt(q(".accroche", tt), A.intro);
         ret(q(".filtres", tt));
         var po = q(".poster", cou), pcorps = q(".poster-corps", po);
         if (pr.rubrique) { txt(q(".rub", po), pr.rubrique); } else { ret(q(".rub", po)); }
@@ -759,7 +790,8 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
         var pq = q(".quand", po), dqc = [pr.date, pr.quand].filter(Boolean).join(" · ");
         if (dqc) { txt(pq, dqc); } else { ret(pq); }
         var pdc = q(".poster-corps > p:not(.gros):not(.quand)", po); if (pr.detail) { txt(pdc, pr.detail); } else { ret(pdc); }
-        if (mode === "apercu") { var ac = el("a", "lire"); voirPlus(ac); pcorps.appendChild(ac); }
+        /* « Voir plus » général de la section, posé dans l'en-tête sous l'accroche (l'affiche n'a plus de lien dédié) */
+        if (mode === "apercu") { var ac = el("a", "lire voir-plus-agenda"); voirPlus(ac); ac.appendChild(el("span", "sr-only", " : tous les rendez-vous")); tt.appendChild(ac); }
         var bc = q(".wrap.bloc", cou);
         if (mode === "apercu" || !(A.liste || []).length) { ret(bc); } else {
           var ul = q("ul.rangs", bc); ul.textContent = "";
@@ -791,7 +823,8 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
         txt(q(".prochain-corps h3", pc), pr.titre || "");
         var pds = q(".prochain-corps > p:not(.pastille)", pc), dqs = [pr.quand, pr.detail].filter(Boolean).join(" · ");
         if (dqs) { txt(pds, dqs); } else { ret(pds); }
-        if (mode === "apercu") { var as = el("a", "lire"); voirPlus(as); q(".prochain-corps", pc).appendChild(as); }
+        /* « Voir plus » général de la section, posé sous l'accroche (la carte n'a plus de lien dédié) */
+        if (mode === "apercu") { var as = el("a", "lire voir-plus-agenda"); voirPlus(as); as.appendChild(el("span", "sr-only", " : tous les rendez-vous")); q(".entree-texte", san).appendChild(as); }
         var bs = qa(".ap > .wrap.bloc", san);
         ret(bs[0]);
         if (mode === "apercu" || !(A.liste || []).length) { ret(bs[1]); } else {
@@ -915,9 +948,25 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
       } else if (!embarque) {
         var haut = gauche && gauche.classList.contains("fixe") ? gauche.offsetHeight + 8 : 16;
         window.scrollTo({ top: window.scrollY + cible.getBoundingClientRect().top - haut, behavior: comportement });
+      } else {
+        // Section embarquée sous 1000 px : la page parente défile (même message que les filtres de la variante Cours)
+        try { parent.postMessage({ t: "vue-defiler", y: Math.round(cible.getBoundingClientRect().top + window.scrollY), marge: 16, calme: calme.matches }, "*"); } catch (e) {}
       }
     });
   });
+  // Arrivée depuis un jour de l'accueil (?evenement=e12, transmis par appel-sections.js) : l'évènement est mis en avant et amené dans la vue, comme au clic sur son jour du calendrier ; le focus lui est donné pour les lecteurs d'écran
+  var arrivee = /[?&]evenement=(\w+)/.exec(location.search);
+  if (arrivee && document.documentElement.classList.contains("mode-page")) {
+    var jour = Array.prototype.filter.call(btns, function (x) { return x.getAttribute("data-ev") === arrivee[1]; })[0];
+    var vise = document.getElementById(arrivee[1]);
+    if (jour && vise) {
+      setTimeout(function () {
+        jour.click();
+        vise.setAttribute("tabindex", "-1");
+        try { vise.focus({ preventScroll: true }); } catch (e) {}
+      }, 450);
+    }
+  }
 })();
 </script>
 
@@ -926,7 +975,7 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
   var KEY = "s382-vue", root = document.documentElement;
   var embed = root.getAttribute("data-embed");
   if (embed) {
-    var post = function () { if (root.classList.contains("mode-page") && window.innerWidth >= 1000) { try { parent.postMessage({ t: "vue-plein", v: embed }, "*"); } catch (e) {} return; } if (embed === "commerce" && window.innerWidth >= 1000 && !root.classList.contains("mode-apercu")) { try { parent.postMessage({ t: "vue-fixe", v: embed }, "*"); } catch (e) {} return; } try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    var post = function () { if (root.classList.contains("mode-page") && embed === "commerce" && window.innerWidth >= 1000) { try { parent.postMessage({ t: "vue-plein", v: embed }, "*"); } catch (e) {} return; } if (embed === "commerce" && window.innerWidth >= 1000 && !root.classList.contains("mode-apercu") && !root.classList.contains("mode-page")) { try { parent.postMessage({ t: "vue-fixe", v: embed }, "*"); } catch (e) {} return; } try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
     if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
     window.addEventListener("load", post);
     window.addEventListener("message", function (e) {

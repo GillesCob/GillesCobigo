@@ -96,7 +96,8 @@
           "embed": "sante"
         },
         "cours": {
-          "embed": "cours"
+          "embed": "cours",
+          "titre": "Évènements"
         }
       }
     },
@@ -205,6 +206,9 @@
       "numero": "S-404",
       "titre": "Contact",
       "fichier": "contact.html",
+      "ancres": [
+        "formulaire-contact"
+      ],
       "emplacements": {
         "commerce": {
           "embed": "commerce"

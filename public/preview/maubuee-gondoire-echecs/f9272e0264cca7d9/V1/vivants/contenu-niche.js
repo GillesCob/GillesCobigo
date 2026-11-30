@@ -70,12 +70,13 @@
     // Opérations d'un club (table "operations" du fichier de contenu : { <id de section>: [ op, ... ] }, écrite par clubs/construire-contenu.mjs ; absente, rien ne change). Chaque op vise des éléments par sélecteur (s) :
     // { retirer: true, remonter?: "<sélecteur de l'ancêtre à retirer>" } ; { garder: [indices] } retire les autres éléments trouvés ; { n: i } restreint à l'élément i ;
     // { texte: "..." } remplace le premier nœud de texte de l'élément (ou son contenu s'il n'en a pas), { texte: ["a", "b"] } remplace les nœuds de texte non vides dans l'ordre ;
-    // { attr: { nom: valeur } } (valeur « @page:<nom> » = adresse absolue d'une page du site, lue dans ?pages=) ; { degrouper: true } remplace l'élément par son contenu ; { classe: "x" } ajoute une classe ; { cloner: k } insère k copies après l'élément.
+    // { attr: { nom: valeur } } (valeur « @page:<nom> » ou « @page:<nom>#<ancre> » = adresse absolue d'une page du site, lue dans ?pages=) ; { degrouper: true } remplace l'élément par son contenu ; { classe: "x" } ajoute une classe ; { cloner: k } insère k copies après l'élément.
     var OPS = (C.operations || {})[id];
     if (OPS) {
       var mp = /[?&]pages=([^&]+)/.exec(location.search), PAGES = {};
       try { PAGES = mp ? JSON.parse(decodeURIComponent(mp[1])) : {}; } catch (er) { PAGES = {}; }
-      var valeur = function (v) { var m = /^@page:(.+)$/.exec(v); return m ? (PAGES[m[1]] || "#") : v; };
+      // « @page:<nom>#<ancre> » : adresse de la page, son ancre éventuelle remplacée par <ancre> (ex. @page:contact#formulaire-contact)
+      var valeur = function (v) { var m = /^@page:([^#]+)(#.+)?$/.exec(v); return m ? (PAGES[m[1]] ? (m[2] ? PAGES[m[1]].split("#")[0] + m[2] : PAGES[m[1]]) : "#") : v; };
       OPS.forEach(function (op) {
         var els = Array.prototype.slice.call(document.querySelectorAll(op.s));
         if (typeof op.n === "number") { els = els.slice(op.n, op.n + 1); }
