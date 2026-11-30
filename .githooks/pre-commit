@@ -5,9 +5,9 @@
 # MOCKUP_DIFF_CHECKED=1 doit etre pose explicitement avant `git commit`, jamais par defaut.
 #
 # Exception (21/11, Gilles) : un commit qui ne contient QUE des apercus generes par la chaine de nuit Sites
-# (ajouts sous public/preview/<slug>/<secret de 16 hex>/, plus l'entree src/data/previewProjects.ts) n'a pas
-# de mockup vault a comparer : le controle est ignore. Tout autre fichier indexe, une modification ou une
-# suppression d'un apercu existant (versions envoyees gelees), ou un melange, garde le controle ci-dessus.
+# (ajouts, mises a jour ou retraits sous public/preview/<slug>/<secret de 16 hex>/, plus l'entree
+# src/data/previewProjects.ts) n'a pas de mockup vault a comparer : le controle est ignore (mises a jour et
+# retraits admis le 30/11, Gilles). Tout autre fichier indexe, ou un melange, garde le controle ci-dessus.
 FUNNEL_PATTERN='^src/components/preview/|^src/pages/PreviewHome\.tsx$|^src/pages/CaseStudyRound\.tsx$|^src/components/ui/dialog\.tsx$|^public/preview/'
 APERCU_GENERE='^public/preview/[a-z0-9][a-z0-9-]*/[0-9a-f]{16}/[^[:cntrl:]]+$'
 FICHIER_ENTREES='src/data/previewProjects.ts'
@@ -24,7 +24,7 @@ while IFS= read -r -d '' meta && IFS= read -r -d '' chemin; do
   if [[ $chemin =~ $FUNNEL_PATTERN ]]; then funnel=1; fi
   if [ "$chemin" = "$FICHIER_ENTREES" ]; then
     [ "$statut" = "M" ] || que_des_apercus=0
-  elif [ "$statut" = "A" ] && { [ "$mode" = "100644" ] || [ "$mode" = "100755" ]; } && [[ $chemin =~ $APERCU_GENERE ]]; then
+  elif [[ $chemin =~ $APERCU_GENERE ]] && { [ "$statut" = "D" ] || { { [ "$statut" = "A" ] || [ "$statut" = "M" ]; } && { [ "$mode" = "100644" ] || [ "$mode" = "100755" ]; }; }; }; then
     apercus=1
   else
     que_des_apercus=0
