@@ -284,6 +284,28 @@ export default function CGVBoutiques() {
                 toujours compris dans ce que vous avez déjà payé, sans devis ni limite de durée.
               </p>
             </section>
+
+            <section id="parrainage">
+              <h2 className="text-base font-semibold text-foreground mb-2">9. Parrainage</h2>
+              <p>Chaque client dispose d'un code de parrainage personnel.</p>
+              <p className="mt-2">
+                Un nouveau client qui utilise ce code (le filleul) bénéficie d'une remise de 10 % sur la création
+                de son site, appliquée sur sa facture.
+              </p>
+              <p className="mt-2">
+                Le client qui a transmis le code (le parrain) reçoit un avoir de 20€ par parrainage validé. Un
+                parrainage est validé lorsque le filleul a réglé l'intégralité de la création de son site. Chaque
+                cinquième parrainage validé (5e, 10e, 15e, etc.) donne un avoir de 40€ au lieu de 20€. Le nombre de
+                parrainages n'est pas plafonné et aucun délai n'est imposé pour atteindre ces paliers.
+              </p>
+              <p className="mt-2">
+                L'avoir est imputable sur toute facture du parrain (abonnement, gestion du nom de domaine ou toute
+                autre prestation). Il n'est pas remboursable en espèces.
+              </p>
+              <p className="mt-2">
+                Les avantages du parrainage ne sont cumulables avec aucune autre offre ou promotion.
+              </p>
+            </section>
           </div>
         </div>
       </div>
