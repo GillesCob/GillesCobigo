@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { DOMAIN_PRICE_YEAR, SUBSCRIPTION_PRICE_YEAR, eur } from "@/lib/tarifPricing";
+import { DOMAIN_PRICE_YEAR, SUBSCRIPTION_PRICE_YEAR, START_PRICE, eur } from "@/lib/tarifPricing";
 
 // Page publique des CGV du flux "Boutiques" (prospection a froid de commerces locaux, cf
 // Projets/Boutiques/ dans le vault). Contenu porte depuis le mockup de reference
@@ -13,21 +13,14 @@ import { DOMAIN_PRICE_YEAR, SUBSCRIPTION_PRICE_YEAR, eur } from "@/lib/tarifPric
 
 // Tarif (decision du 25/11/2026) : 2 allers-retours (V1 et V2, V0 = version gratuite envoyee) a 90€
 // chacun + mise en ligne 50€ (deploiement technique, pas un round de conception) = a partir de 230€.
+// Les 2 allers-retours sont inclus dans la creation (30/11) : plus de scenario d'arret avant la V2.
 // Aller-retour supplementaire ou modification apres la mise en ligne : 90€, sans plafond ni palier.
-const BASE_STEPS = ["V1", "V2"];
-const MISE_EN_LIGNE_VALUE = 50;
-const ROUND_VALUE = 90;
-const BASE_TOTAL = ROUND_VALUE * BASE_STEPS.length + MISE_EN_LIGNE_VALUE;
-const BASE_ACQUIS = BASE_STEPS.map((_, i) => Math.round(ROUND_VALUE * (i + 1)));
-// Abonnement annuel optionnel (article 5, valide par Gilles le 30/11) : montants lus dans lib/tarifPricing (chiffres-source.json),
-// memes valeurs que la page de prix S-203. Contenu repris du modele eco du 29/11 (point M) et de la clause d'usage raisonnable
-// du brouillon de CGV (article 8 du brouillon).
-
-type Scenario = "none" | "domain";
+// Niveaux 2 (domaine, 20€/an) et 3 (abonnement, 120€/an) : montants lus dans lib/tarifPricing (chiffres-source.json),
+// non cumulables, memes valeurs que la page de prix S-203. Contenu de l'abonnement repris du modele eco du 29/11
+// (point M) et de la clause d'usage raisonnable du brouillon de CGV (article 8 du brouillon).
+const BASE_TOTAL = START_PRICE;
 
 export default function CGVBoutiques() {
-  const [scenario, setScenario] = useState<Scenario>("none");
-
   // Scroll vers l'ancre au chargement (20/08, lien depuis la checklist "Appel" de
   // Boutiques/suivi.html vers /cgv-boutiques#remboursement) : sur une navigation complete
   // (nouvel onglet), le scroll natif du navigateur tente de s'executer avant que React ait
@@ -68,14 +61,21 @@ export default function CGVBoutiques() {
     };
   }, []);
 
-  const total = scenario === "domain" ? BASE_TOTAL + 20 : BASE_TOTAL;
-  const domainPart = scenario === "domain" ? 20 : 0;
-
-  const rows: { label: string; acquis: number }[] = BASE_STEPS.map((label, i) => ({
-    label,
-    acquis: BASE_ACQUIS[i] + domainPart,
-  }));
-  rows.push({ label: "Mise en ligne", acquis: total });
+  const levels = [
+    { label: "1. Création seule, sans option", today: BASE_TOTAL, detail: "", yearly: 0 },
+    {
+      label: "2. Option : hébergement et gestion de votre nom de domaine par le prestataire",
+      today: BASE_TOTAL + DOMAIN_PRICE_YEAR,
+      detail: ` (${eur(BASE_TOTAL)} + ${eur(DOMAIN_PRICE_YEAR)})`,
+      yearly: DOMAIN_PRICE_YEAR,
+    },
+    {
+      label: "3. Option : abonnement annuel (hébergement, nom de domaine et modifications de contenu)",
+      today: BASE_TOTAL + SUBSCRIPTION_PRICE_YEAR,
+      detail: ` (${eur(BASE_TOTAL)} + ${eur(SUBSCRIPTION_PRICE_YEAR)})`,
+      yearly: SUBSCRIPTION_PRICE_YEAR,
+    },
+  ];
 
   return (
     <div className="min-h-dvh bg-background flex flex-col relative">
@@ -211,73 +211,38 @@ export default function CGVBoutiques() {
             <section id="remboursement">
               <h2 className="text-base font-semibold text-foreground mb-2">6. Durée et résiliation</h2>
               <p>
-                Le forfait est réglé à la signature et se répartit en 90€ par aller-retour et 50€ pour
-                la mise en ligne (détail dans le tableau ci-dessous).
+                {`Le forfait de création (${eur(BASE_TOTAL)}) est réglé à la signature. Il comprend la création du site, les 2 allers-retours (V1 et V2) et la mise en ligne : les 2 allers-retours sont inclus dans la création et ne se dissocient pas du forfait.`}
               </p>
               <p className="mt-2">
-                En cas d'arrêt avant la mise en ligne, seuls les allers-retours déjà livrés sont dus, le reste est
-                remboursé au prorata.
+                Chaque nouvel aller-retour demandé au-delà des 2 inclus, ou chaque modification du site après la
+                mise en ligne, est facturé 90€, sauf les modifications de contenu comprises dans l'abonnement
+                annuel (article 5).
               </p>
-              <p className="mt-2">
-                Il n'est pas nécessaire d'aller jusqu'à la V2 pour être mis en ligne : dès qu'une version
-                vous convient, elle peut être mise en ligne moyennant les 50€ de mise en ligne, les allers-retours
-                restants étant alors remboursés comme pour tout arrêt anticipé.
-              </p>
-              <p className="mt-2 mb-4">
-                Une prestation arrêtée de manière anticipée reste facturée au tarif du forfait, soit 90€ par
-                aller-retour déjà livré. Chaque nouvel aller-retour demandé au-delà des 2 inclus (V1 et V2), ou
-                chaque modification du site après la mise en ligne, est facturé 90€.
-              </p>
-
-              <div className="inline-flex rounded-md border border-border overflow-hidden mb-4">
-                <button
-                  type="button"
-                  onClick={() => setScenario("none")}
-                  className={`px-3 py-1.5 text-xs font-medium transition-colors ${
-                    scenario === "none" ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Sans nom de domaine (230€)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setScenario("domain")}
-                  className={`px-3 py-1.5 text-xs font-medium border-l border-border transition-colors ${
-                    scenario === "domain" ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  Avec hébergement et nom de domaine (250€)
-                </button>
-              </div>
+              <p className="mt-2 mb-4">Trois niveaux sont possibles. Les deux options ne se cumulent pas.</p>
 
               <table className="w-full text-sm mb-2">
                 <thead>
                   <tr className="text-left text-muted-foreground border-b border-border">
-                    <th className="font-medium py-1.5 pr-2">Version livrée</th>
-                    <th className="font-medium py-1.5 pr-2">Acquis (non remboursable)</th>
-                    <th className="font-medium py-1.5">Remboursable si arrêt</th>
+                    <th className="font-medium py-1.5 pr-2">Niveau</th>
+                    <th className="font-medium py-1.5 pr-2">À payer à la signature</th>
+                    <th className="font-medium py-1.5">Ensuite, chaque année</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {rows.map((row) => {
-                    const acquis = Math.round(row.acquis);
-                    return (
-                      <tr key={row.label} className="border-b border-border/60">
-                        <td className="py-1.5 pr-2">{row.label}</td>
-                        <td className="py-1.5 pr-2">{acquis}€</td>
-                        <td className="py-1.5">{total - acquis}€</td>
-                      </tr>
-                    );
-                  })}
+                  {levels.map((level) => (
+                    <tr key={level.label} className="border-b border-border/60">
+                      <td className="py-1.5 pr-2">{level.label}</td>
+                      <td className="py-1.5 pr-2">{`${eur(level.today)}${level.detail}`}</td>
+                      <td className="py-1.5">{eur(level.yearly)}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
 
               <details className="text-xs text-muted-foreground">
-                <summary className="cursor-pointer list-none text-foreground hover:underline">+ d'infos sur ce calcul</summary>
+                <summary className="cursor-pointer list-none text-foreground hover:underline">+ d'infos sur ce tableau</summary>
                 <p className="mt-2">
-                  Montants arrondis à l'euro. Les 50€ de mise en ligne correspondent au déploiement
-                  technique, pas à une version de conception. Les 20€ d'hébergement et de nom de domaine sont acquis
-                  dès la signature, indépendamment de la suite.
+                  {`Les 50€ de mise en ligne correspondent au déploiement technique, pas à une version de conception. Les ${eur(DOMAIN_PRICE_YEAR)} d'hébergement et de nom de domaine sont acquis dès la signature, indépendamment de la suite. La colonne « Ensuite, chaque année » vaut si l'option est reconduite (article 5).`}
                 </p>
               </details>
             </section>
