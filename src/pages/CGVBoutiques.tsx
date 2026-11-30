@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { DOMAIN_PRICE_YEAR, SUBSCRIPTION_PRICE_YEAR, eur } from "@/lib/tarifPricing";
 
 // Page publique des CGV du flux "Boutiques" (prospection a froid de commerces locaux, cf
 // Projets/Boutiques/ dans le vault). Contenu porte depuis le mockup de reference
@@ -18,6 +19,9 @@ const MISE_EN_LIGNE_VALUE = 50;
 const ROUND_VALUE = 90;
 const BASE_TOTAL = ROUND_VALUE * BASE_STEPS.length + MISE_EN_LIGNE_VALUE;
 const BASE_ACQUIS = BASE_STEPS.map((_, i) => Math.round(ROUND_VALUE * (i + 1)));
+// Abonnement annuel optionnel (article 5, valide par Gilles le 30/11) : montants lus dans lib/tarifPricing (chiffres-source.json),
+// memes valeurs que la page de prix S-203. Contenu repris du modele eco du 29/11 (point M) et de la clause d'usage raisonnable
+// du brouillon de CGV (article 8 du brouillon).
 
 type Scenario = "none" | "domain";
 
@@ -110,7 +114,7 @@ export default function CGVBoutiques() {
                 <li>À partir de 230€ : 2 allers-retours à 90€ et la mise en ligne à 50€.</li>
                 <li>Aller-retour supplémentaire, ou modification du site après la mise en ligne : 90€, sans plafond.</li>
                 <li>Gestion de votre nom de domaine par le prestataire : 20€/an, renouvellement et gestion technique compris.</li>
-                <li>Gestion de votre nom de domaine par vos soins : toute demande technique fait l'objet d'un devis, à partir de 40€ (article 8).</li>
+                <li>Gestion de votre nom de domaine par vos soins : toute demande technique fait l'objet d'un devis, à partir de 40€ (article 9).</li>
                 <li>Toute évolution ou projet plus ambitieux : devis séparé.</li>
               </ul>
               <p className="text-xs text-muted-foreground mt-2">TVA non applicable, art. 293 B du CGI.</p>
@@ -158,8 +162,41 @@ export default function CGVBoutiques() {
               </p>
             </section>
 
+            <section id="abonnement">
+              <h2 className="text-base font-semibold text-foreground mb-2">5. Abonnement annuel</h2>
+              <p>
+                L'abonnement annuel est optionnel : votre site peut être réalisé sans abonnement. Dans ce cas, toute
+                modification du site après la mise en ligne est facturée conformément à l'article 2 (tarifs).
+              </p>
+              <p className="mt-2">{`L'abonnement coûte ${eur(SUBSCRIPTION_PRICE_YEAR)} par an. Il comprend :`}</p>
+              <ul className="list-disc list-outside pl-5 space-y-1 mt-2">
+                <li>l'hébergement de votre site par le prestataire</li>
+                <li>
+                  la gestion de votre nom de domaine, de l'achat ou du transfert au renouvellement, avec configuration
+                  et mises à jour
+                </li>
+                <li>les modifications du contenu de votre site à votre demande (texte, événement, article)</li>
+              </ul>
+              <p className="mt-2">
+                Les évolutions du site (nouvelle page, nouvelle fonctionnalité) ne sont pas comprises dans
+                l'abonnement et font l'objet d'un devis.
+              </p>
+              <p className="mt-2">
+                {`L'abonnement inclut l'hébergement et la gestion de votre nom de domaine : il ne se cumule pas avec le forfait de gestion du nom de domaine à ${eur(DOMAIN_PRICE_YEAR)} par an.`}
+              </p>
+              <p className="mt-2">
+                La première année de l'abonnement est réglée avec la création du site, puis l'abonnement est facturé
+                chaque année.
+              </p>
+              <h3 className="font-semibold text-foreground mt-3">Usage raisonnable des modifications incluses</h3>
+              <p className="mt-1">
+                Les modifications de contenu incluses dans l'abonnement sont illimitées en principe. Toute demande
+                abusive ou dépassant un usage normal peut être refusée ou facturée par le prestataire.
+              </p>
+            </section>
+
             <section id="remboursement">
-              <h2 className="text-base font-semibold text-foreground mb-2">5. Durée et résiliation</h2>
+              <h2 className="text-base font-semibold text-foreground mb-2">6. Durée et résiliation</h2>
               <p>
                 Le forfait est réglé à la signature et se répartit en 90€ par aller-retour et 50€ pour
                 la mise en ligne (détail dans le tableau ci-dessous).
@@ -233,7 +270,7 @@ export default function CGVBoutiques() {
             </section>
 
             <section>
-              <h2 className="text-base font-semibold text-foreground mb-2">6. Contenus fournis par le client</h2>
+              <h2 className="text-base font-semibold text-foreground mb-2">7. Contenus fournis par le client</h2>
               <p>
                 Les textes, photos et autres contenus intégrés au site sont ceux que vous fournissez. Vous
                 garantissez disposer des droits nécessaires sur ces contenus (droits d'auteur, droit à l'image)
@@ -243,7 +280,7 @@ export default function CGVBoutiques() {
             </section>
 
             <section id="donnees-confidentialite">
-              <h2 className="text-base font-semibold text-foreground mb-2">7. Données et confidentialité</h2>
+              <h2 className="text-base font-semibold text-foreground mb-2">8. Données et confidentialité</h2>
               <p>
                 Le prestataire (Gilles Cobigo) traite deux types de données personnelles vous concernant :
                 celles que vous transmettez via le formulaire de contact du site (nom, email, message), et un
@@ -265,7 +302,7 @@ export default function CGVBoutiques() {
             </section>
 
             <section id="assistance">
-              <h2 className="text-base font-semibold text-foreground mb-2">8. Assistance après la mise en ligne</h2>
+              <h2 className="text-base font-semibold text-foreground mb-2">9. Assistance après la mise en ligne</h2>
               <p>
                 Si vous gérez vous-même votre nom de domaine, tout souci technique (domaine, DNS, mail, site qui
                 ne fonctionne plus...) fait l'objet d'un devis, facturé 40€ de l'heure avec un minimum de 40€ par
@@ -286,7 +323,7 @@ export default function CGVBoutiques() {
             </section>
 
             <section id="parrainage">
-              <h2 className="text-base font-semibold text-foreground mb-2">9. Parrainage</h2>
+              <h2 className="text-base font-semibold text-foreground mb-2">10. Parrainage</h2>
               <p>Chaque client dispose d'un code de parrainage personnel.</p>
               <p className="mt-2">
                 Un nouveau client qui utilise ce code (le filleul) bénéficie d'une remise de 10 % sur la création
