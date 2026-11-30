@@ -112,8 +112,9 @@ export default function CGVBoutiques() {
               <h2 className="text-base font-semibold text-foreground mb-2">2. Tarifs</h2>
               <ul className="list-disc list-outside pl-5 space-y-1">
                 <li>À partir de 230€ : 2 allers-retours à 90€ et la mise en ligne à 50€.</li>
-                <li>Aller-retour supplémentaire, ou modification du site après la mise en ligne : 90€, sans plafond.</li>
-                <li>Gestion de votre nom de domaine par le prestataire : 20€/an, renouvellement et gestion technique compris.</li>
+                <li>Aller-retour supplémentaire, ou modification du site après la mise en ligne : 90€, sans plafond, sauf les modifications de contenu comprises dans l'abonnement annuel (article 5).</li>
+                <li>{`Hébergement et gestion de votre nom de domaine par le prestataire : ${eur(DOMAIN_PRICE_YEAR)}/an, renouvellement et gestion technique compris.`}</li>
+                <li>{`Abonnement annuel, optionnel : ${eur(SUBSCRIPTION_PRICE_YEAR)}/an (article 5).`}</li>
                 <li>Gestion de votre nom de domaine par vos soins : toute demande technique fait l'objet d'un devis, à partir de 40€ (article 9).</li>
                 <li>Toute évolution ou projet plus ambitieux : devis séparé.</li>
               </ul>
@@ -133,15 +134,22 @@ export default function CGVBoutiques() {
             <section>
               <h2 className="text-base font-semibold text-foreground mb-2">4. Nom de domaine</h2>
               <p>Deux possibilités existent pour votre nom de domaine.</p>
-              <h3 className="font-semibold text-foreground mt-3">1. Vous gérez vous-même votre nom de domaine</h3>
+              <h3 className="font-semibold text-foreground mt-3">1. Vous gérez vous-même votre hébergement et votre nom de domaine</h3>
               <p className="mt-1">
                 Vous gardez votre nom de domaine sur le site où vous l'avez acheté (votre registrar) et vous le
-                gérez vous-même.
+                gérez vous-même. Vous créez votre propre compte chez l'hébergeur de votre choix, selon le jeu
+                d'instructions fourni par le prestataire, qui met votre site en ligne.
+              </p>
+              <p className="mt-2">
+                Ensuite, vous êtes seul responsable de l'hébergement, du paramétrage de votre compte et du
+                maintien de votre site dans le temps. Dans la limite permise par la loi, le prestataire décline
+                toute responsabilité à ce sujet, sauf intervention demandée et rémunérée.
               </p>
               <p className="mt-2">Tout besoin technique est facturé conformément à l'article 2 (tarifs).</p>
-              <h3 className="font-semibold text-foreground mt-3">2. Le prestataire gère votre nom de domaine</h3>
+              <h3 className="font-semibold text-foreground mt-3">2. Le prestataire héberge votre site et gère votre nom de domaine</h3>
               <p className="mt-1">
-                Le forfait de l'article 2 couvre le renouvellement du domaine et sa gestion technique.
+                Le forfait de l'article 2 couvre l'hébergement de votre site par le prestataire, le renouvellement
+                du domaine et sa gestion technique.
               </p>
               <p className="mt-2">
                 Il s'applique que le prestataire achète le domaine pour votre compte ou que vous le fassiez
@@ -233,7 +241,7 @@ export default function CGVBoutiques() {
                     scenario === "domain" ? "bg-secondary text-secondary-foreground" : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  Avec nom de domaine (250€)
+                  Avec hébergement et nom de domaine (250€)
                 </button>
               </div>
 
@@ -263,7 +271,7 @@ export default function CGVBoutiques() {
                 <summary className="cursor-pointer list-none text-foreground hover:underline">+ d'infos sur ce calcul</summary>
                 <p className="mt-2">
                   Montants arrondis à l'euro. Les 50€ de mise en ligne correspondent au déploiement
-                  technique, pas à une version de conception. Les 20€ du nom de domaine sont acquis
+                  technique, pas à une version de conception. Les 20€ d'hébergement et de nom de domaine sont acquis
                   dès la signature, indépendamment de la suite.
                 </p>
               </details>
@@ -313,8 +321,8 @@ export default function CGVBoutiques() {
                 à un nouveau devis.
               </p>
               <p className="mt-2">
-                Si le prestataire gère votre nom de domaine (20€ par an), ses interventions techniques sont
-                comprises dans ce forfait.
+                Si le prestataire héberge votre site et gère votre nom de domaine (forfait annuel de l'article 2 ou
+                abonnement annuel de l'article 5), ses interventions techniques sont comprises dans ce forfait ou cet abonnement.
               </p>
               <p className="mt-2">
                 Un problème lié à la mise en place réalisée par le prestataire (défaut de sa livraison) est
@@ -336,7 +344,7 @@ export default function CGVBoutiques() {
                 parrainages n'est pas plafonné et aucun délai n'est imposé pour atteindre ces paliers.
               </p>
               <p className="mt-2">
-                L'avoir est imputable sur toute facture du parrain (abonnement, gestion du nom de domaine ou toute
+                L'avoir est imputable sur toute facture du parrain (abonnement, hébergement et gestion du nom de domaine ou toute
                 autre prestation). Il n'est pas remboursable en espèces.
               </p>
               <p className="mt-2">
