@@ -16,6 +16,16 @@
   // Navbar : appel-sections.js construit la navigation depuis le manifeste de ce dossier, sans insérer de section dans l'aperçu
   r.setAttribute("data-sections-base", "./");
   r.setAttribute("data-sections-page", "-");
+  // Textes d'exemple d'un club d'échecs (identité : nom, réseaux du pied de page), comme sur les pages de club en ligne
+  r.setAttribute("data-contenu", "../../../designs-niches/echecs/contenu.js");
+  // Boutons de navigation d'une vraie page de club (P2 : Accueil, Le club et les cours, Agenda, Problème du jour, Accès et contact), construits par appel-sections.js comme sur les pages en ligne
+  r.setAttribute("data-nav-pages", JSON.stringify([
+    { libelle: "Accueil", href: "#", courant: true },
+    { libelle: "Le club et les cours", href: "#", courant: false },
+    { libelle: "Agenda", href: "#", courant: false },
+    { libelle: "Problème du jour", href: "#", courant: false },
+    { libelle: "Accès et contact", href: "#", courant: false }
+  ]));
   var html = "";
   Array.prototype.forEach.call(d.head.querySelectorAll('link[rel="stylesheet"], style, script:not([src]):not([type])'), function (el) {
     if (el.tagName === "LINK") { html += '<link rel="stylesheet" href="' + new URL(el.getAttribute("href"), page).href + '">'; }
