@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-382 Agenda et évènements</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>(function(){var m=/[?&]embed=(\w+)/.exec(location.search);if(m){document.documentElement.setAttribute("data-embed",m[1]);}var k=/[?&]mode=(\w+)/.exec(location.search);if(k){document.documentElement.classList.add("mode-"+k[1]);}})();</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("s382-theme"); if (t === "dark" || t === "light") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: hidden; }
+    html { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; background: #eeeeea; color: #1b1b1b; }
+    :root[data-theme="dark"] body { background: #0e0e10; color: #ececec; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #0e0e10; color: #ececec; } }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; padding: 0.75rem clamp(1rem, 2vw, 2rem); }
+    .bar h1 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .num { font: 700 0.85rem/1 ui-monospace, Menlo, monospace; padding: 0.35rem 0.55rem; border: 2px solid currentColor; }
+    .theme-btn { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+    .theme-btn:hover { background: rgba(128, 128, 128, 0.25); }
+    .compare { display: grid; gap: 1.25rem; padding: 0 clamp(1rem, 2vw, 2rem) 2rem; grid-template-columns: 1fr; }
+
+    /* ===== Jetons des 4 design maîtres (valeurs reprises de designs-maitres/vivants/*.html) ===== */
+    .variante { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+  </style>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+
+    /* ===== Base commune aux 4 variantes ===== */
+    .v-label { margin: 0; }
+    .ap h2, .ap h3, .ap h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .ap p, .ap dl, .ap ul, .ap ol, .ap figure { margin: 0; }
+    .ap ul, .ap ol { list-style: none; padding: 0; }
+    .ap a { color: var(--accent); }
+    .ap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ap :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .bloc > * + * { margin-top: 1.25rem; }
+
+    /* ===== Filtres (boutons de catégorie) et éléments partagés ===== */
+    .chip { font: inherit; cursor: pointer; color: inherit; background: transparent; min-height: 2.75rem; }
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .lire { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--accent); text-underline-offset: 0.25em; text-decoration-thickness: 2px; transition: text-underline-offset 0.2s, color 0.2s; }
+    .lire:hover { color: var(--text); text-underline-offset: 0.5em; }
+    .ac time { color: var(--muted); }
+    .ac [hidden] { display: none !important; }
+
+    /* ===== ARTISAN : planning de chantier (en-tête clair à liseré hachuré et compteur de dates, fiche du prochain rendez-vous, semainier, tableau des dates à venir) ===== */
+    .v-artisan .ap h2, .v-artisan .ap h3, .v-artisan .ap h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .btn { text-transform: uppercase; letter-spacing: 0.04em; }
+    .v-artisan .planche { background: var(--surface-2); border-bottom: 4px solid var(--text); }
+    .v-artisan .planche-inner { display: grid; gap: 1.5rem; align-items: center; padding-block: clamp(2rem, 6vw, 3.5rem); }
+    .v-artisan .planche-inner > * { min-width: 0; }
+    .v-artisan .planche h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.9rem 0; }
+    .v-artisan .compte { display: grid; justify-items: start; gap: 0.35rem; width: fit-content; padding: 1rem 1.4rem; background: var(--accent); color: var(--on-accent); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; line-height: 1; }
+    .v-artisan .compte b { font-size: clamp(3.6rem, 2.6rem + 4vw, 5.6rem); }
+    .v-artisan .compte span { font-size: 0.95rem; letter-spacing: 0.08em; }
+    .v-artisan .tag { display: inline-block; padding: 0.3rem 0.7rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .lead { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); max-width: 36rem; color: var(--muted); }
+    .v-artisan .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+    .v-artisan .cat { padding: 0.15rem 0.6rem; background: var(--text); color: var(--bg); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .fiche { display: grid; border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .fiche-date { display: grid; align-content: center; justify-items: start; gap: 0.35rem; padding: 1.25rem 1.5rem; background: var(--ink); color: var(--on-ink); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; line-height: 1; }
+    .v-artisan .fiche-date b { font-size: clamp(3.6rem, 2.6rem + 4vw, 5.6rem); color: var(--accent-on-ink); }
+    .v-artisan .fiche-date span { font-size: 1rem; letter-spacing: 0.08em; color: var(--on-ink-muted); }
+    .v-artisan .fiche-corps { display: grid; gap: 0.75rem; align-content: center; justify-items: start; padding: 1.5rem; }
+    .v-artisan .fiche-corps h4 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
+    .v-artisan .fiche-corps p { color: var(--muted); }
+    .v-artisan .fiche-corps .quand { color: var(--text); font-weight: 700; }
+    .v-artisan .semaines { display: grid; gap: 1.25rem; }
+    .v-artisan .semaine { display: grid; gap: 1rem; padding: 1.1rem 1.25rem; background: var(--surface); border: 2px solid var(--text); border-left: 8px solid var(--accent); }
+    .v-artisan .sem-t { display: flex; flex-wrap: nowrap; white-space: nowrap; align-items: baseline; gap: 0.2rem 0.8rem; margin: 0; font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: 1.3rem; text-transform: uppercase; }
+    .v-artisan .sem-t span { font-size: 0.9rem; letter-spacing: 0.06em; color: var(--muted); }
+    .v-artisan .frise-j { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .v-artisan .frise-j li { padding: 0.35rem 0; text-align: center; border: 1px solid var(--border); margin-left: -1px; background: var(--surface-2); color: var(--muted); font-weight: 700; line-height: 1.25; transition: background-color 0.3s, color 0.3s; }
+    .v-artisan .frise-j li small { display: block; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .frise-j li.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .v-artisan .evts { display: grid; gap: 0.9rem; }
+    .v-artisan .evt { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.3rem 1.1rem; padding-top: 0.9rem; border-top: 2px dashed var(--border); }
+    .v-artisan .evt-jour { font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; color: var(--accent); line-height: 1.15; }
+    .v-artisan .evt-corps { display: grid; gap: 0.3rem; min-width: 0; }
+    .v-artisan .evt-corps h4 { font-size: 1.3rem; }
+    .v-artisan .evt-corps p { color: var(--muted); }
+    .v-artisan .tableau { width: 100%; border-collapse: collapse; background: var(--surface); border: 3px solid var(--text); }
+    .v-artisan .tableau th, .v-artisan .tableau td { padding: 0.9rem 1rem; text-align: left; vertical-align: top; border-bottom: 2px solid var(--border); }
+    .v-artisan .tableau thead th { background: var(--ink); color: var(--on-ink); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 0; }
+    .v-artisan .tableau tbody th { font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+    .v-artisan .tableau tbody tr:last-child > * { border-bottom: 0; }
+    .v-artisan .tableau td strong { font-family: var(--font-title); font-stretch: condensed; font-size: 1.15rem; text-transform: uppercase; }
+
+    /* ===== COMMERCE : gazette de la cave (titre italique à gauche au-dessus du calendrier mensuel cliquable, soirée à la une encadrée, programme sans cadre) ===== */
+    .v-commerce .ap h2, .v-commerce .ap h3, .v-commerce .ap h4 { font-weight: 600; }
+    .v-commerce .tete { padding-block: clamp(2rem, 6vw, 3.5rem) 1rem; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::before { content: ""; flex: none; width: 2.5rem; height: 1px; background: var(--accent); }
+    .v-commerce .gauche h2 { margin: 0.9rem 0; font-size: clamp(2.6rem, 1.8rem + 3.5vw, 4.4rem); font-style: italic; }
+    .v-commerce .accroche { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+    .v-commerce .une { display: grid; gap: 2rem; align-items: center; }
+    .v-commerce .une > * { min-width: 0; margin-top: 0; }
+    .v-commerce .gauche > .cal { margin-top: 2rem; }
+    .v-commerce .droite > h3 { font-size: 1.8rem; font-style: italic; margin-bottom: 0.75rem; }
+    .v-commerce .une-corps { padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--accent); margin-bottom: 2rem; display: grid; gap: 0.8rem; justify-items: start; transition: outline-color 0.3s; outline: 2px solid transparent; outline-offset: 0.75rem; }
+    .v-commerce .une-corps.sel { outline-color: var(--accent); }
+    .v-commerce .une-corps h3 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); font-style: italic; }
+    .v-commerce .une-corps p { color: var(--muted); font-size: 1.1rem; }
+    .v-commerce time { font-variant: small-caps; letter-spacing: 0.06em; font-size: 1rem; }
+    .v-commerce .rubrique { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .mois-bloc { display: grid; gap: 2.5rem; align-items: start; }
+    .v-commerce .mois-bloc > * { min-width: 0; margin-top: 0; }
+    .v-commerce .cal h3 { font-size: 1.8rem; font-style: italic; }
+    .v-commerce .mois { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 1rem; }
+    .v-commerce .mois th { padding: 0.4rem 0; font-family: var(--font-title); font-style: italic; font-weight: 600; font-size: 0.95rem; color: var(--muted); border-bottom: 1px solid var(--border); }
+    .v-commerce .mois td { height: 3.25rem; padding: 0; text-align: center; border-bottom: 1px solid var(--border); }
+    .v-commerce .mois .j { color: var(--muted); }
+    .v-commerce .mois button { font: inherit; font-weight: 700; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s, scale 0.2s; }
+    .v-commerce .mois button:hover, .v-commerce .mois button.sel { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .v-commerce .mois button.une-j { background: transparent; color: var(--accent); }
+    .v-commerce .mois button.une-j:hover, .v-commerce .mois button.une-j.sel { background: var(--text); color: var(--bg); }
+    .v-commerce .droite { padding: 1rem; margin: -1rem; }
+    .v-commerce .droite:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    @media (min-width: 1000px) {
+      .v-commerce .gauche { position: sticky; top: 1.5rem; }
+      .v-commerce .droite { max-height: min(38rem, calc(100vh - 4rem)); overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+      html[data-embed] .v-commerce .droite { max-height: 38rem; }
+      .v-commerce .droite::-webkit-scrollbar { width: 6px; }
+      .v-commerce .droite::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+    }
+    @media (max-width: 999px) { .v-commerce .gauche.fixe { position: sticky; top: 0; z-index: 2; background: var(--bg); } }
+    /* Commerce embarqué, largeur ordinateur : la section occupe exactement la hauteur de son cadre (100vh du cadre), page fixe, colonne de gauche fixe, seule la colonne de droite défile */
+    @media (min-width: 1000px) {
+      html[data-embed="commerce"], html[data-embed="commerce"] body { height: 100vh; height: 100dvh; overflow: hidden; }
+      html[data-embed="commerce"] .v-commerce, html[data-embed="commerce"] .v-commerce .ap { height: 100vh; height: 100dvh; overflow: hidden; }
+      html[data-embed="commerce"] .v-commerce .wrap.bloc { height: 100%; padding-block: clamp(0.75rem, 3vh, 2rem); }
+      html[data-embed="commerce"] .v-commerce .mois-bloc { height: 100%; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+      html[data-embed="commerce"] .v-commerce .gauche { position: static; align-self: center; min-height: 0; }
+      html[data-embed="commerce"] .v-commerce .gauche h2 { margin-block: clamp(0.3rem, 1.6vh, 0.9rem); font-size: clamp(1.9rem, 6.2vh, 4.4rem); line-height: 1.05; }
+      html[data-embed="commerce"] .v-commerce .accroche { font-size: clamp(0.95rem, 2vh, 1.15rem); }
+      html[data-embed="commerce"] .v-commerce .gauche > .cal { margin-top: clamp(0.6rem, 2.4vh, 2rem); }
+      html[data-embed="commerce"] .v-commerce .cal h3 { font-size: clamp(1.3rem, 3.2vh, 1.8rem); }
+      html[data-embed="commerce"] .v-commerce .mois { margin-top: clamp(0.3rem, 1vh, 1rem); }
+      html[data-embed="commerce"] .v-commerce .mois td { height: clamp(2.3rem, 5.4vh, 3.25rem); }
+      html[data-embed="commerce"] .v-commerce .mois button { width: clamp(2.1rem, 4.8vh, 2.75rem); height: clamp(2.1rem, 4.8vh, 2.75rem); }
+      html[data-embed="commerce"] .v-commerce .legende { margin-top: clamp(0.4rem, 1.4vh, 1rem); }
+      html[data-embed="commerce"] .v-commerce .droite { height: 100%; max-height: none; margin: 0 -1rem; padding: 0.35rem 1rem 0.5rem; min-height: 0; }
+      html[data-embed="commerce"] .v-commerce .une-corps { outline-offset: 0.3rem; margin-bottom: 1.25rem; }
+    }
+    .v-commerce .legende { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1rem; font-size: 0.95rem; color: var(--muted); }
+    .v-commerce .legende i { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent); vertical-align: -0.1rem; }
+    .v-commerce .legende i.creux { background: transparent; }
+    .v-commerce .programme { display: grid; gap: 0.5rem; }
+    .v-commerce .programme li { display: grid; gap: 0.35rem; padding: 1rem 0.75rem; border-top: 3px solid var(--accent); transition: background-color 0.3s; }
+    .v-commerce .programme li.sel { background: var(--surface-2); }
+    .v-commerce .programme h4 { font-size: 1.45rem; }
+    .v-commerce .programme p { color: var(--muted); }
+    .v-commerce .programme .rubrique { margin: 0; }
+
+    /* ===== COURS ET LOISIRS : affiche du club (bandeau sombre à plat avec filtres et affiche du gala, tableau d'affichage en rangées datées à ombre décalée) ===== */
+    .v-cours .ap h2, .v-cours .ap h3, .v-cours .ap h4 { font-weight: 800; }
+    .v-cours .affiche { position: relative; isolation: isolate; overflow: hidden; color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--mv-diag)), 0 100%); }
+    .v-cours .affiche .hero-bg { position: absolute; inset: 0; z-index: -2; }
+    .v-cours .affiche::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 88%, transparent), color-mix(in srgb, var(--ink) 80%, transparent)); }
+    .v-cours .affiche-inner { padding-block: clamp(3rem, 9vw, 5.5rem) calc(clamp(3rem, 9vw, 5.5rem) + var(--mv-diag)); }
+    .v-cours .surtitre { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--accent-on-ink); color: var(--on-accent-ink); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-cours .affiche h2 { margin: 1rem 0; max-width: 14ch; font-size: clamp(2.5rem, 1.5rem + 4.2vw, 4.6rem); text-transform: uppercase; letter-spacing: 0.01em; }
+    .v-cours .affiche .accroche { max-width: 34rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--on-ink); }
+    .v-cours .filtres { margin-top: 1.75rem; gap: 0.6rem; }
+    .v-cours .chip { padding: 0.4rem 1rem; border: 2px solid var(--on-ink-muted); border-radius: 999px; font-weight: 800; color: #fff; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+    .v-cours .chip:hover { transform: translateY(-2px); background: color-mix(in srgb, #fff 16%, transparent); }
+    .v-cours .chip[aria-pressed="true"] { background: var(--accent-on-ink); border-color: var(--accent-on-ink); color: var(--on-accent-ink); }
+    .v-cours .poster { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: 24rem; margin-right: var(--mv-ombre); margin-bottom: var(--mv-ombre); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); background: var(--ink-deep); color: #fff; }
+    .v-cours .poster-photo { position: absolute; inset: 0; z-index: -2; }
+    .v-cours .poster::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--ink-deep) 84%, transparent), color-mix(in srgb, var(--ink-deep) 92%, transparent)); }
+    .v-cours .poster-corps { display: grid; gap: 0.6rem; justify-items: start; padding: clamp(1.25rem, 4vw, 2.5rem); }
+    .v-cours .poster .gros { margin: 0; font-family: var(--font-title); font-weight: 800; font-size: clamp(3.5rem, 2rem + 6vw, 7rem); line-height: 0.95; text-transform: uppercase; color: var(--accent-on-ink); }
+    .v-cours .poster h3 { font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem); text-transform: uppercase; color: #fff; }
+    .v-cours .poster p { color: var(--on-ink); }
+    .v-cours .poster .quand { font-weight: 800; color: #fff; }
+    .v-cours .poster .rub { background: var(--accent-on-ink); border-color: var(--accent-on-ink); color: var(--on-accent-ink); }
+    .v-cours .cartes { display: grid; gap: 1.5rem; padding-right: var(--mv-ombre); padding-bottom: var(--mv-ombre); }
+    .v-cours .cartes > li { min-width: 0; }
+    .v-cours .sticker { background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .carte { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+    .v-cours .carte figure { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-bottom: 2px solid var(--text); background: var(--surface-2); }
+    .v-cours .carte-corps { display: grid; gap: 0.5rem; align-content: start; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }
+    .v-cours .carte h3 { font-size: 1.35rem; }
+    .v-cours .carte p { color: var(--muted); }
+    .v-cours .carte .quand { color: var(--text); font-weight: 800; }
+    .v-cours .date-pastille { position: absolute; left: 0.75rem; top: 0.75rem; padding: 0.3rem 0.7rem; border-radius: 0.5rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; rotate: -3deg; }
+    .v-cours .date-pastille time { color: var(--on-accent); }
+    .v-cours .poster .gros time { color: inherit; }
+    .v-cours .gros-jour { display: flex; align-items: baseline; gap: 0.5rem; }
+    .v-cours .gros-jour strong { font-family: var(--font-title); font-size: 3rem; line-height: 1; color: var(--accent); }
+    .v-cours .gros-jour span { font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .v-cours .rub { display: inline-block; justify-self: start; padding: 0.15rem 0.7rem; border: 2px solid var(--text); border-radius: 999px; background: var(--surface-2); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .v-cours .tableau-tete { background: var(--ink-deep); color: #fff; border-bottom: 6px solid var(--accent-on-ink); }
+    .v-cours .tableau-inner { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2rem, 6vw, 3.5rem); }
+    .v-cours .tableau-inner > * { min-width: 0; }
+    .v-cours .tableau-texte .surtitre { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--accent-on-ink); color: var(--on-accent-ink); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-cours .tableau-texte h2 { margin: 1rem 0; font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4rem); text-transform: uppercase; }
+    .v-cours .tableau-texte .accroche { color: var(--on-ink); max-width: 30rem; }
+    .v-cours .tableau-texte .filtres { margin-top: 1.5rem; gap: 0.6rem; }
+    .v-cours .tableau-tete .poster { min-height: 20rem; margin-bottom: var(--mv-ombre); }
+    .v-cours [hidden] { display: none !important; }
+    .v-cours .rangs { display: grid; gap: 1.1rem; padding-right: var(--mv-ombre); padding-bottom: var(--mv-ombre); }
+    .v-cours .rang { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.4rem 1.25rem; align-items: center; padding: 1rem 1.25rem; }
+    .v-cours .rang-date { display: grid; justify-items: center; gap: 0; padding: 0.5rem 0.25rem; border-radius: 0.5rem; background: var(--accent); color: var(--on-accent); text-align: center; line-height: 1; }
+    .v-cours .rang-date strong { font-family: var(--font-title); font-size: 1.9rem; }
+    .v-cours .rang-date strong { white-space: nowrap; }
+    .v-cours .rang-date strong.plage { font-size: 1.15rem; letter-spacing: -0.01em; padding-block: 0.4rem 0.2rem; }
+    .v-cours .rang-date span, .v-cours .rang-date time { font-size: 0.85rem; font-weight: 800; text-transform: uppercase; color: var(--on-accent); }
+    .v-cours .rang-corps { display: grid; gap: 0.25rem; min-width: 0; }
+    .v-cours .rang-corps h3 { font-size: 1.35rem; }
+    .v-cours .rang-corps p { color: var(--muted); }
+    .v-cours .rang-corps .quand { color: var(--text); font-weight: 800; }
+    .v-cours .rang .rub { grid-column: 2; }
+
+    /* ===== SANTE ET BIEN-ETRE : carnet apaisé (entrée à deux colonnes avec prochain rendez-vous daté, cycle en quatre séances, fil de rendez-vous par mois) ===== */
+    .v-sante .ap h2, .v-sante .ap h3, .v-sante .ap h4 { font-weight: 600; }
+    .v-sante .accueil { position: relative; isolation: isolate; text-align: center; padding-block: clamp(2.5rem, 7vw, 4rem); }
+    .v-sante .accueil::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 60% at 50% 30%, var(--surface-2), transparent 100%); }
+    .v-sante .rond-wrap { position: relative; width: 6.5rem; aspect-ratio: 1; margin: 0 auto 1.5rem; }
+    .v-sante .rond-photo { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 4px solid var(--surface); box-shadow: var(--shadow); background: var(--surface-2); }
+    .v-sante .anneau { position: absolute; inset: -0.6rem; width: calc(100% + 1.2rem); height: calc(100% + 1.2rem); overflow: visible; }
+    .v-sante .anneau circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+    .v-sante .accueil h2 { font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.4rem); }
+    .v-sante .accroche { max-width: 34rem; margin: 0.9rem auto 0 !important; font-size: 1.15rem; color: var(--muted); }
+    .v-sante .epingle { display: grid; gap: 0; max-width: 50rem; margin-inline: auto; overflow: hidden; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .epingle-photo { aspect-ratio: 3 / 2; background: var(--surface-2); }
+    .v-sante .epingle-corps { display: grid; gap: 0.6rem; align-content: center; justify-items: start; padding: 1.5rem; }
+    .v-sante .epingle-corps h3 { font-size: 1.5rem; }
+    .v-sante .epingle-corps p { color: var(--muted); }
+    .v-sante .pastille { justify-self: start; padding: 0.2rem 0.8rem; border-radius: 999px; background: var(--surface-2); color: var(--text) !important; font-size: 0.85rem; font-weight: 600; }
+    .v-sante .pastille b { color: var(--accent); font-weight: 600; }
+    .v-sante .entree { display: grid; gap: 1.75rem; align-items: center; padding-block: clamp(2rem, 6vw, 3.5rem); }
+    .v-sante .entree > * { min-width: 0; margin-top: 0; }
+    .v-sante .entree h2 { font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.4rem); }
+    .v-sante .entree .accroche { margin: 0.9rem 0 0 !important; max-width: 30rem; font-size: 1.15rem; color: var(--muted); }
+    .v-sante .prochain { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; padding: 1.5rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .disque { display: grid; place-content: center; justify-items: center; width: 4.75rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-title); line-height: 1; }
+    .v-sante .disque b { font-size: 2rem; font-weight: 600; }
+    .v-sante .disque span { font-size: 0.85rem; }
+    .v-sante .prochain-corps { display: grid; gap: 0.6rem; justify-items: start; min-width: 0; }
+    .v-sante .prochain-corps h3 { font-size: 1.4rem; }
+    .v-sante .prochain-corps p { color: var(--muted); }
+    .v-sante .cycle-carte { display: grid; gap: 1.75rem; padding: 2rem 1.25rem; text-align: center; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .cycle-carte > h3 { font-size: 1.6rem; }
+    .v-sante .cycle-carte > p { max-width: 34rem; margin-inline: auto; color: var(--muted); }
+    .v-sante .cycle { position: relative; display: grid; gap: 1.75rem; }
+    .v-sante .cycle li { position: relative; z-index: 1; display: grid; justify-items: center; gap: 0.35rem; padding-inline: 0.5rem; }
+    .v-sante .cycle .rond { display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: 0.4rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-title); font-size: 1.6rem; font-weight: 600; box-shadow: var(--shadow); }
+    .v-sante .cycle h4 { font-size: 1.15rem; }
+    .v-sante .cycle p { color: var(--muted); }
+    .v-sante .mois-liste { display: grid; gap: 2.5rem; }
+    .v-sante .mois-groupe > h3 { margin-bottom: 1.25rem; font-size: 1.6rem; }
+    .v-sante .fil { position: relative; display: grid; gap: 1.25rem; padding-left: 2.25rem; }
+    .v-sante .fil::before { content: ""; position: absolute; left: calc(0.6rem - 1px); top: 1.5rem; bottom: 1.5rem; width: 2px; background: var(--border); }
+    .v-sante .fil li { position: relative; }
+    .v-sante .fil li::before { content: ""; position: absolute; left: -2.25rem; top: 1.45rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--accent); border: 4px solid var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+    .v-sante .fil-carte { display: grid; gap: 0.45rem; justify-items: start; height: 100%; padding: 1.25rem 1.5rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .fil-carte h4 { font-size: 1.25rem; }
+    .v-sante .fil-carte p { color: var(--muted); }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible), .js .masque:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.pop.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+      @keyframes mv-trace-x { from { transform: scaleX(0); } }
+      @keyframes mv-trace-y { from { transform: scaleY(0); } }
+      @keyframes mv-zoom { from { scale: var(--mv-zoom); } }
+      @keyframes mv-arche { from { clip-path: inset(100% 0 0 0); } }
+      @keyframes mv-jour { from { transform: scaleY(0.2); opacity: 0; } }
+      @keyframes mv-anneau { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+      /* Artisan : jours du semainier qui se remplissent */
+      .v-artisan .semaine.is-visible .frise-j li.on { animation: mv-jour 700ms var(--mv-ease) 350ms backwards; transform-origin: bottom; }
+      /* Cours : héros et affiche qui dézooment, cartes qui rebondissent */
+      .v-cours .affiche .hero-bg img { scale: 1; animation: mv-zoom 1800ms var(--mv-ease) backwards; --mv-zoom: 1.12; }
+      .v-cours .poster.is-visible .poster-photo img { animation: mv-zoom 1800ms var(--mv-ease) backwards; --mv-zoom: 1.1; }
+      /* Santé : cartes qui apparaissent en fondu */
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn, .lire, .chip, .v-artisan .frise-j li, .v-artisan .tableau tbody tr, .v-commerce .mois button, .v-commerce .programme li, .v-commerce .une-corps, .v-cours .sticker, .v-sante .fil-carte { transition: none; }
+    }
+
+    /* ===== Points de rupture (vraie largeur de cadre) ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .planche-inner { grid-template-columns: auto minmax(0, 1fr); gap: 2.5rem; }
+      .v-artisan .fiche { grid-template-columns: 15rem minmax(0, 1fr); }
+      .v-artisan .semaines { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+      .v-cours .rang { grid-template-columns: 6.5rem minmax(0, 1fr) auto; }
+      .v-cours .rang .rub { grid-column: auto; }
+      .v-sante .entree { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3rem; }
+      .v-sante .epingle { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+      .v-sante .epingle-photo { aspect-ratio: auto; min-height: 12rem; }
+      .v-sante .cycle { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .v-sante .cycle::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 2rem; height: 2px; background: var(--border); }
+      .v-sante .cycle-carte { padding: 2.5rem 2rem; }
+    }
+    @media (min-width: 1000px) {
+      .bloc { padding-block: 3.5rem; }
+      .v-commerce .une { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+      .v-commerce .mois-bloc { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 4rem; }
+      .v-cours .tableau-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+      .v-sante .mois-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem; }
+    }
+    @media (max-width: 699px) {
+      .v-artisan .evt { grid-template-columns: minmax(0, 1fr); }
+      .v-artisan .tableau, .v-artisan .tableau tbody, .v-artisan .tableau tr, .v-artisan .tableau th, .v-artisan .tableau td { display: block; }
+      .v-artisan .tableau thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .v-artisan .tableau tbody tr { padding: 0.9rem 1rem; border-bottom: 2px solid var(--border); }
+      .v-artisan .tableau tbody tr:last-child { border-bottom: 0; }
+      .v-artisan .tableau th, .v-artisan .tableau td { padding: 0.1rem 0; border: 0; }
+    }
+    @media (max-width: 420px) {
+      .v-artisan .semaine { padding: 1rem; }
+      .v-artisan .frise-j li small { font-size: 0.65rem; letter-spacing: 0.04em; }
+    }
+    @media (min-width: 900px) { .compare { grid-template-columns: 1fr; } }
+
+
+/* ===== Vue ordinateur / mobile : chaque variante dans son propre cadre (vrais points de rupture) ===== */
+.bar-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.vue-tpl { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
+.vue-tpl button { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.vue-tpl button:hover { background: rgba(128, 128, 128, 0.25); }
+.vue-tpl button[aria-pressed="true"] { background: #1b1b1b; color: #eeeeea; box-shadow: none; }
+:root[data-theme="dark"] .vue-tpl button[aria-pressed="true"] { background: #ececec; color: #0e0e10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vue-tpl button[aria-pressed="true"] { background: #ececec; color: #0e0e10; } }
+.stage.off { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
+.vue-mode { display: flex; }
+.vue-mode button { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.vue-mode button + button { margin-left: -2px; }
+.vue-mode button:hover { background: rgba(128, 128, 128, 0.25); }
+.vue-mode button[aria-pressed="true"] { background: #1b1b1b; color: #eeeeea; box-shadow: none; }
+.vue { display: flex; flex-direction: column; gap: 1.25rem; padding: 0 clamp(1rem, 2vw, 2rem) 2rem; }
+.vue[data-mode="mobile"] { flex-direction: row; align-items: flex-start; column-gap: 20px; }
+.stage { position: relative; overflow: hidden; flex: none; }
+.stage iframe { display: block; border: 0; background: transparent; transform-origin: 0 0; max-width: none; }
+.viewer .compare { display: none; }
+html[data-embed] .bar { display: none; }
+html[data-embed] body { min-height: 0; }
+html[data-embed] .compare { display: block; padding: 0; gap: 0; }
+html[data-embed] .variante { border: 0; }
+:root[data-theme="dark"] .vue-mode button[aria-pressed="true"] { background: #ececec; color: #0e0e10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vue-mode button[aria-pressed="true"] { background: #ececec; color: #0e0e10; } }
+html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"] .variante:not(.v-commerce), html[data-embed="cours"] .variante:not(.v-cours), html[data-embed="sante"] .variante:not(.v-sante) { display: none; }
+  </style>
+  <style>
+    /* ===== Mode club (?mode=apercu|page + "agendaClub" du fichier de contenu) : aperçu = prochain événement + « Voir plus », page = liste complète à défilement interne. Sans ce paramètre, aucune de ces règles ne s'applique. ===== */
+    .agenda-defile { max-height: 28rem; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+    .agenda-defile:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+    .agenda-defile::-webkit-scrollbar { width: 6px; }
+    .agenda-defile::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+    .v-artisan .agenda-defile .tableau { border: 0; }
+    .v-artisan .agenda-defile { border: 3px solid var(--text); }
+    .v-artisan .agenda-defile .tableau thead th { position: sticky; top: 0; z-index: 1; }
+    .v-commerce .programme .detail-vide { display: none; }
+    /* Commerce, accueil (?mode=apercu) : « Voir plus » général de la section sous la carte « À la une », et jours à évènement du calendrier en liens vers la page Agenda (évènement mis en avant à l'arrivée) */
+    .v-commerce .voir-plus-agenda { margin-top: 0.5rem; }
+    .v-commerce .mois a.jour-ev { display: inline-flex; align-items: center; justify-content: center; font: inherit; font-weight: 700; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); text-decoration: none; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .v-commerce .mois a.jour-ev:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .v-commerce .mois a.jour-ev.une-j { background: transparent; color: var(--accent); }
+    .v-commerce .mois a.jour-ev.une-j:hover { background: var(--text); color: var(--bg); }
+    html.mode-apercu .v-commerce .mois a.jour-ev { width: 1.9rem; height: 1.9rem; font-size: 0.9rem; }
+    .v-commerce .programme li.sel { box-shadow: inset 4px 0 0 var(--accent); }
+    /* Artisan, Cours et Santé, accueil (?mode=apercu) : « Voir plus » général posé hors de la carte du prochain rendez-vous */
+    .v-artisan .voir-plus-agenda { margin-top: 0.5rem; }
+    .v-cours .tableau-texte .voir-plus-agenda { margin-top: 0.75rem; color: var(--accent-on-ink); }
+    .v-cours .tableau-texte .voir-plus-agenda:hover { color: #fff; }
+    .v-sante .entree-texte .voir-plus-agenda { margin-top: 0.5rem; }
+    /* Santé, accueil sur mobile (retour de Gilles du 30/11) : titre, accroche, prochain rendez-vous, puis « Voir plus » ; sur ordinateur, le bouton reste sous l'accroche, à côté de la carte */
+    @media (max-width: 699px) {
+      html.mode-apercu .v-sante .wrap.entree { row-gap: 0; }
+      html.mode-apercu .v-sante .entree-texte { display: contents; }
+      html.mode-apercu .v-sante .entree > .prochain { margin-top: 1.25rem; }
+      html.mode-apercu .v-sante .entree-texte .voir-plus-agenda { order: 1; justify-self: start; margin-top: 0.75rem; }
+      /* Cours, même principe (retour de Gilles du 30/11) : surtitre, titre, accroche, affiche du prochain rendez-vous, puis « Voir plus » */
+      html.mode-apercu .v-cours .tableau-inner { row-gap: 0; }
+      html.mode-apercu .v-cours .tableau-texte { display: contents; }
+      html.mode-apercu .v-cours .tableau-texte .surtitre { justify-self: start; }
+      html.mode-apercu .v-cours .tableau-inner > .poster { margin-top: 1.25rem; }
+      html.mode-apercu .v-cours .tableau-texte .voir-plus-agenda { order: 1; justify-self: start; margin-top: 0.25rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { .v-commerce .mois a.jour-ev { transition: none; } }
+    /* Cours et Santé (S-676, 28/11) : classes posées par le script du mode club seulement */
+    .v-cours .poster .lire { color: var(--accent-on-ink); }
+    .v-cours .poster .lire:hover { color: #fff; }
+    .v-cours .rang-date strong.libre { white-space: normal; font-size: 0.95rem; line-height: 1.15; overflow-wrap: anywhere; padding-block: 0.35rem; }
+    .v-sante .prochain.sans-disque { grid-template-columns: minmax(0, 1fr); }
+    .v-sante .agenda-defile { padding: 0.5rem 0.75rem 1.5rem 0.25rem; }
+    @media (min-width: 1000px) {
+      html.mode-apercu[data-embed="commerce"], html.mode-apercu[data-embed="commerce"] body, html.mode-apercu[data-embed="commerce"] .v-commerce, html.mode-apercu[data-embed="commerce"] .v-commerce .ap, html.mode-apercu[data-embed="commerce"] .v-commerce .wrap.bloc, html.mode-apercu[data-embed="commerce"] .v-commerce .mois-bloc { height: auto; overflow: visible; }
+      html.mode-apercu[data-embed="commerce"] .v-commerce .mois-bloc { grid-template-rows: auto; align-items: center; }
+      html.mode-apercu[data-embed="commerce"] .v-commerce .gauche { position: static; align-self: center; }
+      html.mode-apercu[data-embed="commerce"] .v-commerce .droite { height: auto; max-height: none; overflow: visible; margin: -1rem; padding: 1rem; }
+      html.mode-apercu[data-embed="commerce"] .v-commerce .gauche h2 { font-size: clamp(2.6rem, 1.8rem + 3.5vw, 4.4rem); }
+    }
+    /* Bloc de page d'accueil compacté (?mode=apercu, retour de Gilles du 28/11 : environ deux fois moins haut), style de chaque design gardé ; même en-tête et même prochain événement compactés en ?mode=page, pour que la liste tienne dans la fenêtre */
+    html.mode-apercu .bloc { padding-block: 1.25rem; }
+    html.mode-apercu .bloc > * + * { margin-top: 0.75rem; }
+    html.mode-apercu .v-artisan .planche-inner, html.mode-page .v-artisan .planche-inner { gap: 1.25rem; padding-block: 1.25rem; }
+    html.mode-apercu .v-artisan .planche h2, html.mode-page .v-artisan .planche h2 { margin: 0.4rem 0; font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); }
+    html.mode-apercu .v-artisan .lead, html.mode-page .v-artisan .lead { font-size: 1rem; }
+    html.mode-apercu .v-artisan .compte, html.mode-page .v-artisan .compte { padding: 0.6rem 0.9rem; }
+    html.mode-apercu .v-artisan .compte b, html.mode-apercu .v-artisan .fiche-date b, html.mode-page .v-artisan .compte b, html.mode-page .v-artisan .fiche-date b { font-size: clamp(2.2rem, 1.8rem + 1.4vw, 3rem); }
+    html.mode-apercu .v-artisan .compte span, html.mode-page .v-artisan .compte span { font-size: 0.8rem; }
+    html.mode-apercu .v-artisan .fiche-date, html.mode-page .v-artisan .fiche-date { padding: 0.75rem 1rem; }
+    html.mode-apercu .v-artisan .fiche-corps, html.mode-page .v-artisan .fiche-corps { gap: 0.45rem; padding: 1rem 1.25rem; }
+    html.mode-apercu .v-artisan .fiche-corps h4, html.mode-page .v-artisan .fiche-corps h4 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); }
+    html.mode-apercu .v-commerce .gauche > .cal, html.mode-apercu[data-embed="commerce"] .v-commerce .gauche > .cal { margin-top: 0.75rem; }
+    html.mode-apercu .v-commerce .cal h3, html.mode-apercu[data-embed="commerce"] .v-commerce .cal h3 { font-size: 1.25rem; }
+    html.mode-apercu .v-commerce .mois, html.mode-apercu[data-embed="commerce"] .v-commerce .mois { margin-top: 0.4rem; }
+    html.mode-apercu .v-commerce .mois th { padding: 0.2rem 0; font-size: 0.85rem; }
+    html.mode-apercu .v-commerce .mois td, html.mode-apercu[data-embed="commerce"] .v-commerce .mois td { height: 2.2rem; }
+    html.mode-apercu .v-commerce .mois button, html.mode-apercu[data-embed="commerce"] .v-commerce .mois button { width: 1.9rem; height: 1.9rem; font-size: 0.9rem; }
+    html.mode-apercu .v-commerce .legende, html.mode-apercu[data-embed="commerce"] .v-commerce .legende { margin-top: 0.4rem; font-size: 0.85rem; }
+    html.mode-apercu .v-commerce .gauche h2, html.mode-apercu[data-embed="commerce"] .v-commerce .gauche h2, html.mode-page .v-commerce .gauche h2, html.mode-page[data-embed="commerce"] .v-commerce .gauche h2 { margin: 0.4rem 0; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.8rem); }
+    html.mode-apercu .v-commerce .accroche, html.mode-page .v-commerce .accroche { font-size: 1rem; }
+    html.mode-apercu .v-commerce .mois-bloc { gap: 1.25rem; }
+    html.mode-apercu .v-commerce .une-corps, html.mode-page .v-commerce .une-corps { gap: 0.5rem; padding: 1rem 1.25rem; margin-bottom: 0; }
+    html.mode-apercu .v-commerce .une-corps h3, html.mode-page .v-commerce .une-corps h3 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem); }
+    html.mode-apercu .v-commerce .une-corps p, html.mode-page .v-commerce .une-corps p { font-size: 1rem; }
+    html.mode-apercu .v-cours .tableau-inner, html.mode-page .v-cours .tableau-inner { gap: 1.25rem; padding-block: 1.25rem; }
+    html.mode-apercu .v-cours .tableau-texte h2, html.mode-page .v-cours .tableau-texte h2 { margin: 0.5rem 0; font-size: clamp(1.8rem, 1.3rem + 1.8vw, 2.6rem); }
+    html.mode-apercu .v-cours .tableau-texte .accroche, html.mode-page .v-cours .tableau-texte .accroche { font-size: 1rem; }
+    html.mode-apercu .v-cours .tableau-tete .poster, html.mode-page .v-cours .tableau-tete .poster { min-height: 0; }
+    html.mode-apercu .v-cours .poster-corps, html.mode-page .v-cours .poster-corps { gap: 0.35rem; padding: 1rem 1.25rem; }
+    html.mode-apercu .v-cours .poster .gros, html.mode-page .v-cours .poster .gros { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.8rem); }
+    html.mode-apercu .v-cours .poster h3, html.mode-page .v-cours .poster h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); }
+    html.mode-apercu .v-cours .poster-corps > p:not(.gros):not(.quand), html.mode-page .v-cours .poster-corps > p:not(.gros):not(.quand) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+    html.mode-apercu .v-sante .entree, html.mode-page .v-sante .entree { gap: 1.25rem; padding-block: 1.25rem; }
+    html.mode-apercu .v-sante .entree h2, html.mode-page .v-sante .entree h2 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); }
+    html.mode-apercu .v-sante .entree .accroche, html.mode-page .v-sante .entree .accroche { margin-top: 0.4rem !important; font-size: 1rem; }
+    html.mode-apercu .v-sante .prochain, html.mode-page .v-sante .prochain { gap: 0.9rem; padding: 1rem; }
+    html.mode-apercu .v-sante .disque, html.mode-page .v-sante .disque { width: 3.5rem; }
+    html.mode-apercu .v-sante .disque b, html.mode-page .v-sante .disque b { font-size: 1.5rem; }
+    html.mode-apercu .v-sante .disque span, html.mode-page .v-sante .disque span { font-size: 0.75rem; }
+    html.mode-apercu .v-sante .prochain-corps, html.mode-page .v-sante .prochain-corps { gap: 0.4rem; }
+    html.mode-apercu .v-sante .prochain-corps h3, html.mode-page .v-sante .prochain-corps h3 { font-size: 1.15rem; }
+    /* Titre de la liste (« Les autres rendez-vous… », ?mode=page) : marge haute réduite de moitié (28/11) */
+    html.mode-page .v-artisan .ap > .bloc:last-child, html.mode-page .v-sante .ap > .bloc:last-child { padding-top: 0; }
+    html.mode-page .v-commerce .une-corps { margin-bottom: 1rem; }
+    @media (min-width: 1000px) { html.mode-page[data-embed="commerce"] .v-commerce .une-corps { margin-bottom: 0.6rem; } }
+    /* ?mode=page, design COMMERCE seul (décision de Gilles 29/11, « retour à l'ancien fonctionnement pour celui-ci », exception à la règle « aucun défilement interne » des trois autres designs) : largeur ordinateur, la section occupe la hauteur de son cadre (vue-plein : fenêtre moins bandeau, navbar et pied de page), le calendrier reste fixe et seule la liste des évènements défile ; en dessous de 1000 px, un seul défilement, celui de la page */
+    @media (min-width: 1000px) {
+      html.mode-page[data-embed="commerce"], html.mode-page[data-embed="commerce"] body { height: 100vh; height: 100dvh; overflow: hidden; }
+      html.mode-page[data-embed="commerce"] .v-commerce, html.mode-page[data-embed="commerce"] .v-commerce .ap { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+      html.mode-page[data-embed="commerce"] .v-commerce .ap > * { flex: none; }
+      html.mode-page[data-embed="commerce"] .bloc { padding-block: 1.25rem; }
+    }
+    @media (max-width: 999px) {
+      html.mode-page .agenda-defile, html.mode-page .v-commerce .droite { max-height: none; overflow: visible; }
+    }
+    /* Artisan, Cours et Santé (décision de Gilles 29/11, remplace « sans double défilement à partir de 1000 px » de S-676) : aucun défilement interne ni hauteur liée à la fenêtre, à toute largeur ; la hauteur de la section suit le nombre d'évènements, la page défile normalement */
+    html.mode-page:not([data-embed="commerce"]) .agenda-defile, html.mode-page:not([data-embed="commerce"]) .v-commerce .droite { max-height: none; overflow: visible; }
+    /* Section embarquée : aucun fond propre sur le document du cadre, le fond de la section (--bg) et celui de la page parente sont les seuls visibles (29/11) */
+    html.js[data-embed] body { background: transparent; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <h1><span class="num" id="s382">S-382</span> Section Agenda et évènements</h1>
+    <button class="theme-btn" type="button" id="theme" aria-pressed="false"><span>Thème clair / sombre</span></button>
+  </header>
+
+  <main>
+    <h2 class="sr-only">Variantes de la section Agenda et évènements, une par template</h2>
+    <div class="compare">
+
+            <!-- Template 1 : Artisan (planning de chantier) -->
+      <article class="variante v-artisan" aria-labelledby="n-artisan">
+        <p class="v-label sr-only" id="n-artisan">Artisan</p>
+        <section class="ap ac" aria-labelledby="t-artisan">
+          <header class="planche">
+            <div class="wrap planche-inner">
+              <p class="compte" aria-hidden="true"><b>8</b><span>dates à noter</span></p>
+              <div>
+                <span class="tag">Planning de l'entreprise</span>
+                <h2 id="t-artisan">Agenda et évènements</h2>
+                <p class="lead">Salon, ateliers et visites de chantier : les prochaines dates à noter.</p>
+              </div>
+            </div>
+          </header>
+          <div class="wrap bloc">
+            <h3 class="reveal">Prochain rendez-vous</h3>
+            <article class="fiche reveal">
+              <div class="fiche-date" aria-hidden="true"><b>27</b><span>au 29 novembre</span></div>
+              <div class="fiche-corps">
+                <div class="meta"><span class="cat">Salon</span><time datetime="2026-11-27">Du vendredi 27 au dimanche 29 novembre 2026</time></div>
+                <h4>Salon de l'habitat de Mont-de-Marsan</h4>
+                <p class="quand">De 10h à 19h · Parc des expositions de Mont-de-Marsan</p>
+                <p>Retrouvez l'équipe sur son stand : maquettes de chauffage, échantillons de radiateurs et démonstration d'une pompe à chaleur en fonctionnement.</p>
+                <a class="btn" href="#">Ajouter à mon calendrier<span class="sr-only"> : Salon de l'habitat</span></a>
+              </div>
+            </article>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Les rendez-vous suivants</h3>
+            <div class="semaines">
+              <article class="semaine reveal">
+                <p class="sem-t">Du 30 novembre<span>au 6 décembre</span></p>
+                <ol class="frise-j" aria-hidden="true">
+                  <li><small>Lun</small>30</li><li><small>Mar</small>1</li><li class="on"><small>Mer</small>2</li><li><small>Jeu</small>3</li><li><small>Ven</small>4</li><li class="on"><small>Sam</small>5</li><li><small>Dim</small>6</li>
+                </ol>
+                <ul class="evts">
+                  <li class="evt"><p class="evt-jour"><time datetime="2026-12-02">Mer. 2 déc.</time><br>18h30 à 20h</p><div class="evt-corps"><span class="cat">Atelier</span><h4>Purger et équilibrer ses radiateurs</h4><p>Démonstration pas à pas, à refaire chez soi dès le lendemain.</p></div></li>
+                  <li class="evt"><p class="evt-jour"><time datetime="2026-12-05">Sam. 5 déc.</time><br>9h30 à 17h</p><div class="evt-corps"><span class="cat">Portes ouvertes</span><h4>Journée portes ouvertes salle de bain</h4><p>Douches à l'italienne, meubles et robinetterie à essayer sur place.</p></div></li>
+                </ul>
+              </article>
+              <article class="semaine reveal" style="--i:1">
+                <p class="sem-t">Du 7<span>au 13 décembre</span></p>
+                <ol class="frise-j" aria-hidden="true">
+                  <li><small>Lun</small>7</li><li class="on"><small>Mar</small>8</li><li><small>Mer</small>9</li><li><small>Jeu</small>10</li><li><small>Ven</small>11</li><li class="on"><small>Sam</small>12</li><li><small>Dim</small>13</li>
+                </ol>
+                <ul class="evts">
+                  <li class="evt"><p class="evt-jour"><time datetime="2026-12-08">Mar. 8 déc.</time><br>9h à 12h</p><div class="evt-corps"><span class="cat">Conseil</span><h4>Matinée aides à la rénovation énergétique</h4><p>Un conseiller répond aux questions sur les dossiers et les délais.</p></div></li>
+                  <li class="evt"><p class="evt-jour"><time datetime="2026-12-12">Sam. 12 déc.</time><br>10h à 12h</p><div class="evt-corps"><span class="cat">Visite de chantier</span><h4>Chantier ouvert : pompe à chaleur à Saint-Paul-lès-Dax</h4><p>Installation en cours chez un particulier, visite commentée par le chef d'équipe.</p></div></li>
+                </ul>
+              </article>
+            </div>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Plus tard</h3>
+            <table class="tableau reveal">
+              <caption class="sr-only">Rendez-vous à venir</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Évènement</th><th scope="col">Type</th><th scope="col">Heure</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><time datetime="2027-01-13">Mer. 13 janvier</time></th><td><strong>Premiers gestes en cas de fuite</strong></td><td>Atelier</td><td>18h30 à 20h</td></tr>
+                <tr><th scope="row"><time datetime="2027-01-21">Jeu. 21 janvier</time></th><td><strong>Soirée avec les architectes et maîtres d'œuvre du secteur</strong></td><td>Rencontre</td><td>19h à 21h</td></tr>
+                <tr><th scope="row"><time datetime="2027-02-06">Sam. 6 février</time></th><td><strong>Journée portes ouvertes pompes à chaleur</strong></td><td>Portes ouvertes</td><td>9h à 16h</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </article>
+
+      <!-- Template 2 : Commerce (gazette de la cave) -->
+      <article class="variante v-commerce" aria-labelledby="n-commerce">
+        <p class="v-label sr-only" id="n-commerce">Commerce</p>
+        <section class="ap ac" aria-labelledby="t-commerce">
+          <div class="wrap bloc">
+            <div class="mois-bloc">
+              <div class="gauche">
+            <p class="surtitre reveal">Le calendrier de la cave</p>
+            <h2 id="t-commerce" class="reveal" style="--i:1">Agenda et évènements</h2>
+            <p class="accroche reveal" style="--i:2">Dégustations, soirées et marchés : tous les rendez-vous, jour par jour.</p>
+              <div class="cal reveal">
+                <h3>Décembre 2026</h3>
+                <table class="mois">
+                  <caption class="sr-only">Calendrier de décembre 2026, les jours à évènement sont des boutons</caption>
+                  <thead><tr><th scope="col" abbr="lundi">L</th><th scope="col" abbr="mardi">M</th><th scope="col" abbr="mercredi">M</th><th scope="col" abbr="jeudi">J</th><th scope="col" abbr="vendredi">V</th><th scope="col" abbr="samedi">S</th><th scope="col" abbr="dimanche">D</th></tr></thead>
+                  <tbody>
+                    <tr><td></td><td><span class="j">1</span></td><td><span class="j">2</span></td><td><span class="j">3</span></td><td><span class="j">4</span></td><td><button type="button" data-ev="e5" aria-label="5 décembre : dégustation des vins nouveaux, 15h à 18h">5</button></td><td><span class="j">6</span></td></tr>
+                    <tr><td><span class="j">7</span></td><td><span class="j">8</span></td><td><span class="j">9</span></td><td><button type="button" data-ev="e10" aria-label="10 décembre : soirée fromages et vins du Sud-Ouest, 18h30 à 20h">10</button></td><td><span class="j">11</span></td><td><button type="button" data-ev="e12" aria-label="12 décembre : marché des producteurs de Noël, 10h à 18h">12</button></td><td><span class="j">13</span></td></tr>
+                    <tr><td><span class="j">14</span></td><td><span class="j">15</span></td><td><button type="button" data-ev="e16" aria-label="16 décembre : lire une étiquette, 18h30 à 19h45">16</button></td><td><span class="j">17</span></td><td><span class="j">18</span></td><td><button type="button" class="une-j" data-ev="e19" aria-label="19 décembre : la grande dégustation des bulles, à la une, 14h à 19h">19</button></td><td><span class="j">20</span></td></tr>
+                    <tr><td><span class="j">21</span></td><td><span class="j">22</span></td><td><span class="j">23</span></td><td><span class="j">24</span></td><td><span class="j">25</span></td><td><span class="j">26</span></td><td><span class="j">27</span></td></tr>
+                    <tr><td><span class="j">28</span></td><td><span class="j">29</span></td><td><span class="j">30</span></td><td><span class="j">31</span></td><td></td><td></td><td></td></tr>
+                  </tbody>
+                </table>
+                <p class="legende"><span><i></i>Jour d'évènement</span><span><i class="creux"></i>À la une</span></p>
+              </div>
+              </div>
+              <div class="droite" tabindex="0" role="region" aria-label="Programme des évènements de décembre, zone défilante">
+                <div class="une-corps reveal" id="e19">
+                <p class="rubrique">À la une</p>
+                <time datetime="2026-12-19">Samedi 19 décembre 2026 · 14h à 19h</time>
+                <h3>La grande dégustation des bulles de fin d'année</h3>
+                <p>Champagnes de vignerons, crémants et pétillants naturels à goûter au comptoir, avec les producteurs venus présenter leurs cuvées de fête.</p>
+                <a class="lire" href="#">Ajouter à mon agenda<span class="sr-only"> : dégustation des bulles</span></a>
+              </div>
+                <h3 class="reveal">Au programme</h3>
+                <ol class="programme">
+                  <li class="reveal" id="e5" style="--i:0"><p class="rubrique">Dégustation</p><time datetime="2026-12-05T15:00">Samedi 5 décembre · 15h à 18h</time><h4>Les vins nouveaux, avec le vigneron</h4><p>Quatre cuvées du millésime à goûter, présentées par celui qui les a faites.</p></li>
+                  <li class="reveal" id="e10" style="--i:1"><p class="rubrique">Soirée</p><time datetime="2026-12-10T18:30">Jeudi 10 décembre · 18h30 à 20h</time><h4>Fromages et vins du Sud-Ouest</h4><p>Six accords commentés autour d'un plateau de fromages fermiers.</p></li>
+                  <li class="reveal" id="e12" style="--i:2"><p class="rubrique">Marché</p><time datetime="2026-12-12T10:00">Samedi 12 décembre · 10h à 18h</time><h4>Le marché des producteurs de Noël</h4><p>Foie gras, confits, miels et chocolats de producteurs landais, devant la cave.</p></li>
+                  <li class="reveal" id="e16" style="--i:3"><p class="rubrique">Atelier</p><time datetime="2026-12-16T18:30">Mercredi 16 décembre · 18h30 à 19h45</time><h4>Lire une étiquette sans se tromper</h4><p>Appellation, millésime, mentions : le décryptage en trois bouteilles.</p></li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Template 3 : Cours et loisirs (affiche du club) -->
+      <article class="variante v-cours" aria-labelledby="n-cours">
+        <p class="v-label sr-only" id="n-cours">Cours et loisirs</p>
+        <section class="ap ac" aria-labelledby="t-cours">
+          <div class="tableau-tete">
+            <div class="wrap tableau-inner">
+              <div class="tableau-texte">
+                <span class="surtitre">Le club</span>
+                <h2 id="t-cours">Évènements</h2>
+                <p class="accroche">Tournois, stages et temps forts du club de boxe de l'Adour.</p>
+                <div class="filtres reveal" role="group" aria-label="Filtrer par type"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="competitions" aria-pressed="false">Compétitions</button><button class="chip" type="button" data-filtre="stages" aria-pressed="false">Stages</button><button class="chip" type="button" data-filtre="club" aria-pressed="false">Club</button></div>
+              </div>
+              <article class="poster reveal">
+              <figure class="poster-photo" aria-hidden="true"><img src="../assets/cours-loisirs/boxe-ring-cordes-bandage.webp" width="1920" height="1280" alt="" loading="lazy" decoding="async"></figure>
+              <div class="poster-corps">
+                <span class="rub">Club</span>
+                <p class="gros"><time datetime="2026-12-14">14 déc.</time></p>
+                <h3>Le gala de Noël</h3>
+                <p class="quand">De 19h à 22h · Salle des fêtes de Saint-Pierre-du-Mont</p>
+                <p>Six combats d'exhibition, la démonstration des plus jeunes et le tirage de la tombola du club.</p>
+              </div>
+            </article>
+            </div>
+          </div>
+          <div class="wrap bloc">
+            <ul class="rangs">
+              <li class="reveal pop" style="--i:0" data-cat="competitions"><article class="rang sticker"><p class="rang-date"><strong>28</strong><span><time datetime="2026-11-28">nov.</time></span></p><div class="rang-corps"><h3>Tournoi des jeunes</h3><p class="quand">Samedi · 14h à 18h</p><p>Une quarantaine de jeunes boxeurs de la région sur le ring du gymnase.</p></div><span class="rub">Compétitions</span></article></li>
+              <li class="reveal pop" style="--i:1" data-cat="stages"><article class="rang sticker"><p class="rang-date"><strong>06</strong><span><time datetime="2026-12-06">décembre</time></span></p><div class="rang-corps"><h3>Stage de perfectionnement</h3><p class="quand">Dimanche · 9h à 17h</p><p>Une journée de travail technique avec un entraîneur invité.</p></div><span class="rub">Stages</span></article></li>
+              <li class="reveal pop" style="--i:2" data-cat="club"><article class="rang sticker"><p class="rang-date"><strong>20</strong><span><time datetime="2026-12-20">décembre</time></span></p><div class="rang-corps"><h3>Remise des ceintures</h3><p class="quand">Dimanche · 15h</p><p>Les passages de grade du trimestre, devant les familles.</p></div><span class="rub">Club</span></article></li>
+              <li class="reveal pop" style="--i:3" data-cat="stages"><article class="rang sticker"><p class="rang-date"><strong class="plage">21 au 23</strong><span><time datetime="2026-12-21">déc.</time></span></p><div class="rang-corps"><h3>Stage des vacances</h3><p class="quand">Lundi au mercredi · 10h à 12h</p><p>Trois matinées de technique et de condition physique pour les 10-16 ans.</p></div><span class="rub">Stages</span></article></li>
+              <li class="reveal pop" style="--i:4" data-cat="club"><article class="rang sticker"><p class="rang-date"><strong>09</strong><span><time datetime="2027-01-09">janvier 2027</time></span></p><div class="rang-corps"><h3>Journée découverte</h3><p class="quand">Samedi · 14h à 17h</p><p>Gants prêtés, séance d'initiation ouverte à tous les âges.</p></div><span class="rub">Club</span></article></li>
+              <li class="reveal pop" style="--i:5" data-cat="competitions"><article class="rang sticker"><p class="rang-date"><strong>17</strong><span><time datetime="2027-01-17">janvier 2027</time></span></p><div class="rang-corps"><h3>Championnat régional</h3><p class="quand">Dimanche · 9h · Gymnase de Mont-de-Marsan</p><p>Quatre boxeurs du club engagés dans les catégories amateurs.</p></div><span class="rub">Compétitions</span></article></li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <!-- Template 4 : Santé et bien-être (carnet apaisé) -->
+      <article class="variante v-sante" aria-labelledby="n-sante">
+        <p class="v-label sr-only" id="n-sante">Santé et bien-être</p>
+        <section class="ap ac" aria-labelledby="t-sante">
+          <div class="wrap entree">
+            <div class="entree-texte">
+              <h2 id="t-sante" class="reveal">Agenda et évènements</h2>
+              <p class="accroche reveal" style="--i:1">Conférences, ateliers et cycles de séances, à partager en douceur.</p>
+            </div>
+            <aside class="prochain reveal" style="--i:2" aria-label="Prochain rendez-vous">
+              <p class="disque" aria-hidden="true"><b>1</b><span>déc.</span></p>
+              <div class="prochain-corps"><p class="pastille"><b>Prochain rendez-vous</b> · <time datetime="2026-12-01">mardi 1er décembre 2026</time></p><h3>Conférence : le dos de l'enfant, ce qu'il faut surveiller</h3><p>De 19h à 20h30, à la salle des fêtes de Saint-Pierre-du-Mont. Julie Fabre présente les postures du quotidien et les signes qui méritent un avis.</p></div>
+            </aside>
+          </div>
+          <div class="wrap bloc">
+            <section class="cycle-carte reveal" aria-labelledby="t-cycle">
+              <h3 id="t-cycle">Cycle « Dos en mouvement »</h3>
+              <p>Quatre jeudis de suite, de 18h30 à 19h30 : un geste à retenir à chaque séance.</p>
+              <ol class="cycle">
+                <li><span class="rond" aria-hidden="true">1</span><time datetime="2027-01-07">Jeudi 7 janvier</time><h4>Respirer et relâcher</h4></li>
+                <li><span class="rond" aria-hidden="true">2</span><time datetime="2027-01-14">Jeudi 14 janvier</time><h4>Assouplir le bas du dos</h4></li>
+                <li><span class="rond" aria-hidden="true">3</span><time datetime="2027-01-21">Jeudi 21 janvier</time><h4>Détendre les épaules</h4></li>
+                <li><span class="rond" aria-hidden="true">4</span><time datetime="2027-01-28">Jeudi 28 janvier</time><h4>Bouger au quotidien</h4></li>
+              </ol>
+            </section>
+          </div>
+          <div class="wrap bloc">
+            <div class="mois-liste">
+              <section class="mois-groupe" aria-labelledby="m-dec">
+                <h3 id="m-dec" class="reveal">Décembre 2026</h3>
+                <ol class="fil">
+                  <li class="reveal" style="--i:0"><article class="fil-carte"><p class="pastille"><b>Atelier</b> · <time datetime="2026-12-12">samedi 12 décembre</time></p><h4>Parents et bébé : massage et portage</h4><p>De 10h à 11h30. Les gestes simples pour apaiser un nourrisson.</p></article></li>
+                  <li class="reveal" style="--i:1"><article class="fil-carte"><p class="pastille"><b>Atelier</b> · <time datetime="2026-12-17">jeudi 17 décembre</time></p><h4>Auto-massages pour passer l'hiver</h4><p>De 18h30 à 19h30. Cinq minutes par jour pour garder le dos souple.</p></article></li>
+                </ol>
+              </section>
+              <section class="mois-groupe" aria-labelledby="m-fev">
+                <h3 id="m-fev" class="reveal">Février 2027</h3>
+                <ol class="fil">
+                  <li class="reveal" style="--i:0"><article class="fil-carte"><p class="pastille"><b>Conférence</b> · <time datetime="2027-02-03">mercredi 3 février</time></p><h4>Mal de dos au travail : s'installer autrement</h4><p>De 19h à 20h30. Le poste de travail, l'écran et les pauses qui comptent.</p></article></li>
+                  <li class="reveal" style="--i:1"><article class="fil-carte"><p class="pastille"><b>Atelier</b> · <time datetime="2027-02-13">samedi 13 février</time></p><h4>Parents et bébé : le sommeil du nourrisson</h4><p>De 10h à 11h30. Les positions et les rituels qui aident à l'endormissement.</p></article></li>
+                </ol>
+              </section>
+            </div>
+          </div>
+        </section>
+      </article>
+
+    </div>
+  </main>
+
+<script src="../contenu-niche.js"></script>
+  <script>
+    /* Mode club : « agendaClub » du fichier de contenu (écrit par clubs/construire-contenu.mjs depuis club.json) { tag, titre, intro, prochain { rubrique, date, datetime, titre, quand, detail, jourB, jourSpan }, listeTitre, liste [{ rubrique, date, titre, detail }], voirPlus }.
+       ?mode=apercu : prochain événement + lien « Voir plus » vers la page Agenda (?pages=, clé agenda) ; ?mode=page : prochain événement + liste complète à défilement interne. Variantes Artisan et Commerce, puis Cours et loisirs et Santé et bien-être (S-676, 28/11 : seuls les éléments existants du template sont repris, filtres et cycle fictifs retirés). Texte uniquement (textContent), aucune donnée injectée en HTML. */
+    (function () {
+      var mm = /[?&]mode=(\w+)/.exec(location.search), C = window.CONTENU_NICHE, A = C && C.agendaClub;
+      if (!mm || !A) { return; }
+      var mode = mm[1], mp = /[?&]pages=([^&]+)/.exec(location.search), P = {};
+      try { P = mp ? JSON.parse(decodeURIComponent(mp[1])) : {}; } catch (e) { P = {}; }
+      var plus = P.agenda || "#";
+      function q(sel, r) { return (r || document).querySelector(sel); }
+      function qa(sel, r) { return Array.prototype.slice.call((r || document).querySelectorAll(sel)); }
+      function txt(el, t) { if (el) { el.textContent = t; } }
+      function ret(el) { if (el && el.parentNode) { el.parentNode.removeChild(el); } }
+      function el(tag, cls, t) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (t !== undefined) { e.textContent = t; } return e; }
+      function voirPlus(a) { a.textContent = A.voirPlus || "Voir plus"; a.setAttribute("href", plus); a.setAttribute("target", "_top"); }
+      function defilant(zone, etiquette) { zone.setAttribute("tabindex", "0"); zone.setAttribute("role", "region"); zone.setAttribute("aria-label", etiquette); }
+      var pr = A.prochain || {};
+      var art = q(".v-artisan");
+      if (art) {
+        var cpt = q(".compte", art);
+        if (cpt) { txt(q("b", cpt), String(1 + (A.liste || []).length)); txt(q("span", cpt), A.compteLibelle || "rendez-vous"); }
+        txt(q(".planche .tag", art), A.tag); txt(q(".planche h2", art), A.titre); txt(q(".planche .lead", art), A.intro);
+        var blocs = qa(".bloc", art);
+        txt(q("h3", blocs[0]), A.prochainTitre || "Prochain rendez-vous");
+        txt(q(".fiche-date b", art), pr.jourB || ""); txt(q(".fiche-date span", art), pr.jourSpan || "");
+        txt(q(".fiche .cat", art), pr.rubrique || "");
+        var t0 = q(".fiche time", art); if (pr.date) { txt(t0, pr.date); if (pr.datetime) { t0.setAttribute("datetime", pr.datetime); } else { t0.removeAttribute("datetime"); } } else { ret(t0); }
+        txt(q(".fiche h4", art), pr.titre || ""); txt(q(".fiche .quand", art), pr.quand || "");
+        var pd = q(".fiche-corps > p:not(.quand)", art); if (pr.detail) { txt(pd, pr.detail); } else { ret(pd); }
+        if (!pr.quand) { ret(q(".fiche .quand", art)); }
+        var btn = q(".fiche .btn", art);
+        /* « Voir plus » général de la section, posé sous la fiche (la fiche n'a plus de lien dédié) */
+        ret(btn);
+        if (mode === "apercu") { var vpa = el("a", "btn voir-plus-agenda"); voirPlus(vpa); vpa.appendChild(el("span", "sr-only", " : tous les rendez-vous")); q(".fiche", art).parentNode.appendChild(vpa); }
+        ret(blocs[1]);
+        if (mode === "apercu" || !(A.liste || []).length) { ret(blocs[2]); } else {
+          txt(q("h3", blocs[2]), A.listeTitre || "Tous les rendez-vous");
+          txt(q("caption", blocs[2]), A.listeTitre || "Tous les rendez-vous");
+          qa("thead th", blocs[2]).forEach(function (th, i) { txt(th, ["Date", "Évènement", "Type", "Détail"][i]); });
+          var tb = q("tbody", blocs[2]); tb.textContent = "";
+          A.liste.forEach(function (e) {
+            var tr = el("tr"), th = el("th"), tm = el("time", "", e.date || ""); th.setAttribute("scope", "row"); th.appendChild(tm);
+            var td1 = el("td"); td1.appendChild(el("strong", "", e.titre || ""));
+            tr.appendChild(th); tr.appendChild(td1); tr.appendChild(el("td", "", e.rubrique || "")); tr.appendChild(el("td", "", e.detail || ""));
+            tb.appendChild(tr);
+          });
+          var tab = q(".tableau", blocs[2]), zone = el("div", "agenda-defile reveal");
+          tab.classList.remove("reveal"); tab.parentNode.insertBefore(zone, tab); zone.appendChild(tab);
+          defilant(zone, "Liste des rendez-vous, zone défilante");
+        }
+      }
+      var com = q(".v-commerce");
+      if (com) {
+        txt(q(".surtitre", com), A.tag); txt(q(".gauche h2", com), A.titre); txt(q(".accroche", com), A.intro);
+        /* Calendrier du template S-382 conservé (Décembre 2026, jours à évènement illustratifs) : chaque jour renvoie vers un rendez-vous du club (le 19 vers « À la une », les autres vers les 4 premiers de la liste). */
+        (function () {
+          var cibles = { e19: pr.titre }, ids = ["e5", "e10", "e12", "e16"], jours = { e5: "5", e10: "10", e12: "12", e16: "16" };
+          (A.liste || []).slice(0, 4).forEach(function (e, i) { cibles[ids[i]] = e.titre; });
+          qa(".cal .mois button", com).forEach(function (b) {
+            var id = b.getAttribute("data-ev"), t = cibles[id];
+            /* Jour sans rendez-vous du club derrière lui : plus de surbrillance (un jour en surbrillance mène toujours quelque part) */
+            if (!t) { var vide = el("span", "j", b.textContent); b.parentNode.replaceChild(vide, b); return; }
+            var lib = b.textContent + " décembre : " + t + (id === "e19" ? ", à la une" : "");
+            b.setAttribute("aria-label", lib);
+            /* Accueil : le jour devient un lien vers la page Agenda, l'évènement est mis en avant à l'arrivée (paramètre ?evenement=, lu par appel-sections.js puis par cette section en mode page) */
+            if (mode === "apercu" && P.agenda) {
+              var lien = el("a", "jour-ev" + (b.classList.contains("une-j") ? " une-j" : ""), b.textContent);
+              lien.setAttribute("href", plus + (plus.indexOf("?") < 0 ? "?" : "&") + "evenement=" + id);
+              lien.setAttribute("target", "_top"); lien.setAttribute("aria-label", lib);
+              b.parentNode.replaceChild(lien, b);
+            }
+          });
+        })();
+        var une = q(".une-corps", com);
+        txt(q(".rubrique", une), pr.rubrique || ""); var t1 = q("time", une), dq = [pr.date, pr.quand].filter(Boolean).join(" · ");
+        if (dq) { txt(t1, dq); if (pr.datetime) { t1.setAttribute("datetime", pr.datetime); } else { t1.removeAttribute("datetime"); } } else { ret(t1); }
+        txt(q("h3", une), pr.titre || ""); var pu = q("p:not(.rubrique)", une); if (pr.detail) { txt(pu, pr.detail); } else { ret(pu); }
+        var lire = q(".lire", une);
+        var dr = q(".droite", com), h3p = q(":scope > h3", dr), ol = q("ol.programme", dr);
+        if (mode === "apercu" || !(A.liste || []).length) {
+          /* « Voir plus » général de la section (vers la page Agenda), posé sous la carte « À la une » ; la carte garde son propre contenu sans lien dédié */
+          ret(lire);
+          if (mode === "apercu") {
+            var vp = el("a", "lire voir-plus-agenda"); voirPlus(vp); vp.appendChild(el("span", "sr-only", " : tous les rendez-vous"));
+            une.parentNode.insertBefore(vp, une.nextSibling);
+          }
+          ret(h3p); ret(ol);
+          dr.removeAttribute("tabindex"); dr.removeAttribute("role"); dr.removeAttribute("aria-label");
+        } else {
+          ret(lire); txt(h3p, A.listeTitre || "Tous les rendez-vous");
+          ol.textContent = "";
+          A.liste.forEach(function (e, i) {
+            var li = el("li", "reveal is-visible"); li.style.setProperty("--i", String(i));
+            if (i < 4) { li.id = ["e5", "e10", "e12", "e16"][i]; }
+            li.appendChild(el("p", "rubrique", e.rubrique || "")); li.appendChild(el("time", "", e.date || ""));
+            li.appendChild(el("h4", "", e.titre || "")); if (e.detail) { li.appendChild(el("p", "", e.detail)); }
+            ol.appendChild(li);
+          });
+          defilant(dr, "Programme des rendez-vous, zone défilante");
+        }
+      }
+      var cou = q(".v-cours");
+      if (cou) {
+        /* Cours et loisirs : bandeau sombre (filtres retirés, catégories propres au template), affiche = prochain événement, rangées datées = liste */
+        var tt = q(".tableau-texte", cou);
+        txt(q(".surtitre", tt), A.tag); txt(q("h2", tt), "Évènements"); txt(q(".accroche", tt), A.intro);
+        ret(q(".filtres", tt));
+        var po = q(".poster", cou), pcorps = q(".poster-corps", po);
+        if (pr.rubrique) { txt(q(".rub", po), pr.rubrique); } else { ret(q(".rub", po)); }
+        var gt = q(".gros time", po);
+        if (pr.jourB) { txt(gt, pr.jourB); if (pr.datetime) { gt.setAttribute("datetime", pr.datetime); } else { gt.removeAttribute("datetime"); } } else { ret(q(".gros", po)); }
+        txt(q("h3", po), pr.titre || "");
+        var pq = q(".quand", po), dqc = [pr.date, pr.quand].filter(Boolean).join(" · ");
+        if (dqc) { txt(pq, dqc); } else { ret(pq); }
+        var pdc = q(".poster-corps > p:not(.gros):not(.quand)", po); if (pr.detail) { txt(pdc, pr.detail); } else { ret(pdc); }
+        /* « Voir plus » général de la section, posé dans l'en-tête sous l'accroche (l'affiche n'a plus de lien dédié) */
+        if (mode === "apercu") { var ac = el("a", "lire voir-plus-agenda"); voirPlus(ac); ac.appendChild(el("span", "sr-only", " : tous les rendez-vous")); tt.appendChild(ac); }
+        var bc = q(".wrap.bloc", cou);
+        if (mode === "apercu" || !(A.liste || []).length) { ret(bc); } else {
+          var ul = q("ul.rangs", bc); ul.textContent = "";
+          A.liste.forEach(function (e, i) {
+            var li = el("li", "reveal pop"), ar = el("article", "rang sticker"), d = el("p", "rang-date"), co = el("div", "rang-corps");
+            li.style.setProperty("--i", String(i));
+            /* Date « 4 octobre 2026 » ou « 14 et 15 novembre 2026 » : jour(s) en gros, mois en dessous, comme le template ; sinon texte libre (« le mardi », « Non précisée ») */
+            var m = /^(\d{1,2}(?:\s+(?:et|au)\s+\d{1,2})?)\s+(.+)$/.exec(e.date || "");
+            if (m) { d.appendChild(el("strong", /\D/.test(m[1]) ? "plage" : "", m[1])); d.appendChild(el("span", "", m[2])); }
+            else { d.appendChild(el("strong", "libre", e.date || "")); }
+            co.appendChild(el("h3", "", e.titre || "")); if (e.detail) { co.appendChild(el("p", "quand", e.detail)); }
+            ar.appendChild(d); ar.appendChild(co); if (e.rubrique) { ar.appendChild(el("span", "rub", e.rubrique)); }
+            li.appendChild(ar); ul.appendChild(li);
+          });
+          var zc = el("div", "agenda-defile"); ul.parentNode.insertBefore(zc, ul); zc.appendChild(ul);
+          defilant(zc, (A.listeTitre || "Tous les rendez-vous") + ", zone défilante");
+        }
+      }
+      var san = q(".v-sante");
+      if (san) {
+        /* Santé et bien-être : entrée à deux colonnes = prochain événement, cycle retiré (fictif), fil de rendez-vous = liste (un seul groupe, dates en texte libre) */
+        txt(q(".entree h2", san), A.titre); txt(q(".entree .accroche", san), A.intro);
+        var pc = q(".prochain", san), dsq = q(".disque", pc), jb = pr.jourB || "", js = pr.jourSpan || "";
+        /* Disque de 4,75 rem : jour court seulement (4 signes au plus, libellé dessous de 6 au plus), sinon retiré, la date reste dans la pastille */
+        if (jb && jb.length <= 4) { txt(q("b", dsq), jb); if (js && js.length <= 6) { txt(q("span", dsq), js); } else { ret(q("span", dsq)); } } else { ret(dsq); pc.classList.add("sans-disque"); }
+        var pas = q(".prochain-corps .pastille", pc); pas.textContent = "";
+        pas.appendChild(el("b", "", A.prochainTitre || "Prochain rendez-vous"));
+        if (pr.date) { var tp = el("time", "", pr.date); if (pr.datetime) { tp.setAttribute("datetime", pr.datetime); } pas.appendChild(document.createTextNode(" · ")); pas.appendChild(tp); }
+        txt(q(".prochain-corps h3", pc), pr.titre || "");
+        var pds = q(".prochain-corps > p:not(.pastille)", pc), dqs = [pr.quand, pr.detail].filter(Boolean).join(" · ");
+        if (dqs) { txt(pds, dqs); } else { ret(pds); }
+        /* « Voir plus » général de la section, posé sous l'accroche (la carte n'a plus de lien dédié) */
+        if (mode === "apercu") { var as = el("a", "lire voir-plus-agenda"); voirPlus(as); as.appendChild(el("span", "sr-only", " : tous les rendez-vous")); q(".entree-texte", san).appendChild(as); }
+        var bs = qa(".ap > .wrap.bloc", san);
+        ret(bs[0]);
+        if (mode === "apercu" || !(A.liste || []).length) { ret(bs[1]); } else {
+          var ml = q(".mois-liste", bs[1]), grp = q(".mois-groupe", ml), fil = q("ol.fil", grp);
+          bs[1].insertBefore(grp, ml); ret(ml);
+          txt(q("h3", grp), A.listeTitre || "Tous les rendez-vous");
+          fil.textContent = "";
+          A.liste.forEach(function (e, i) {
+            var li = el("li", "reveal"), ca = el("article", "fil-carte"), pa = el("p", "pastille");
+            li.style.setProperty("--i", String(i));
+            pa.appendChild(el("b", "", e.rubrique || "")); if (e.date) { pa.appendChild(document.createTextNode(" · ")); pa.appendChild(el("time", "", e.date)); }
+            ca.appendChild(pa); ca.appendChild(el("h4", "", e.titre || "")); if (e.detail) { ca.appendChild(el("p", "", e.detail)); }
+            li.appendChild(ca); fil.appendChild(li);
+          });
+          var zs = el("div", "agenda-defile"); fil.parentNode.insertBefore(zs, fil); zs.appendChild(fil);
+          defilant(zs, (A.listeTitre || "Tous les rendez-vous") + ", zone défilante");
+        }
+      }
+    })();
+  </script>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var items = document.querySelectorAll(".reveal, .reveal-frise, .masque, .mask");
+      function compter(el) {
+        var fin = parseInt(el.getAttribute("data-count"), 10);
+        if (reduce || isNaN(fin)) { return; }
+        var t0 = null;
+        function pas(t) {
+          if (t0 === null) { t0 = t; }
+          var p = Math.min(1, (t - t0) / 1200);
+          el.textContent = String(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) { requestAnimationFrame(pas); }
+        }
+        el.textContent = "0";
+        requestAnimationFrame(pas);
+      }
+      function montrer(el) {
+        el.classList.add("is-visible");
+        Array.prototype.forEach.call(el.querySelectorAll("[data-count]"), compter);
+      }
+      if (reduce || !("IntersectionObserver" in window)) {
+        Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { montrer(en.target); io.unobserve(en.target); } });
+        }, { rootMargin: "0px", threshold: 0.01 });
+        Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('a[href="#"]'), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+      var btn = document.getElementById("theme"), r = document.documentElement;
+      function courant() { var t = r.getAttribute("data-theme"); return t || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+      function maj() { btn.setAttribute("aria-pressed", courant() === "dark" ? "true" : "false"); }
+      btn.addEventListener("click", function () {
+        var n = courant() === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", n);
+        try { localStorage.setItem("s382-theme", n); } catch (e) {}
+        maj();
+      });
+      maj();
+    })();
+  </script>
+<script>
+(function () {
+  var calmeF = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var MARGE = 12;
+  // Variante Cours : après un filtre, la barre de filtres est amenée en haut de la vue (jamais vers le haut, pas plus que nécessaire)
+  window.amenerFiltres = function (g) {
+    var comportement = calmeF.matches ? "auto" : "smooth";
+    var el = document.documentElement;
+    var haut = g.getBoundingClientRect().top;
+    var sansDefil = false; try { sansDefil = !!window.frameElement && window.frameElement.getAttribute("scrolling") === "no"; } catch (e) {}
+    if (document.documentElement.hasAttribute("data-embed") && sansDefil) {
+      // iframe à hauteur de contenu (design maître) : le parent fait défiler sa fenêtre
+      try { parent.postMessage({ t: "vue-defiler", y: Math.round(haut + window.scrollY), marge: MARGE, calme: calmeF.matches }, "*"); } catch (e) {}
+      return;
+    }
+    if (haut <= MARGE) { return; }
+    window.scrollTo({ top: window.scrollY + haut - MARGE, behavior: comportement });
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".filtres"), function (g) {
+    var v = g.closest(".variante");
+    var btns = g.querySelectorAll(".chip");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filtre");
+        Array.prototype.forEach.call(btns, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        Array.prototype.forEach.call(v.querySelectorAll("[data-cat]"), function (el) {
+          el.hidden = !(f === "all" || el.getAttribute("data-cat") === f);
+        });
+        if (v && v.classList.contains("v-cours")) { amenerFiltres(g); }
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll(".v-commerce .mois button");
+  var droite = document.querySelector(".v-commerce .droite");
+  var gauche = document.querySelector(".v-commerce .gauche");
+  var large = window.matchMedia("(min-width: 1000px)");
+  var calme = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var embarque = document.documentElement.hasAttribute("data-embed");
+  if (droite) { Array.prototype.forEach.call(droite.querySelectorAll(".reveal"), function (el) { el.classList.add("is-visible"); }); }
+  function fixer() { if (gauche) { gauche.classList.remove("fixe"); if (!large.matches && !embarque && gauche.offsetHeight <= window.innerHeight / 3) { gauche.classList.add("fixe"); } } }
+  fixer(); window.addEventListener("resize", fixer);
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener("click", function () {
+      var id = b.getAttribute("data-ev");
+      Array.prototype.forEach.call(document.querySelectorAll(".v-commerce .sel"), function (x) { x.classList.remove("sel"); });
+      b.classList.add("sel");
+      var cible = document.getElementById(id);
+      if (!cible) { return; }
+      cible.classList.add("sel");
+      var comportement = calme.matches ? "auto" : "smooth";
+      if (large.matches && droite) {
+        var delta = cible.getBoundingClientRect().top - droite.getBoundingClientRect().top - 16;
+        droite.scrollTo({ top: droite.scrollTop + delta, behavior: comportement });
+      } else if (!embarque) {
+        var haut = gauche && gauche.classList.contains("fixe") ? gauche.offsetHeight + 8 : 16;
+        window.scrollTo({ top: window.scrollY + cible.getBoundingClientRect().top - haut, behavior: comportement });
+      } else {
+        // Section embarquée sous 1000 px : la page parente défile (même message que les filtres de la variante Cours)
+        try { parent.postMessage({ t: "vue-defiler", y: Math.round(cible.getBoundingClientRect().top + window.scrollY), marge: 16, calme: calme.matches }, "*"); } catch (e) {}
+      }
+    });
+  });
+  // Arrivée depuis un jour de l'accueil (?evenement=e12, transmis par appel-sections.js) : l'évènement est mis en avant et amené dans la vue, comme au clic sur son jour du calendrier ; le focus lui est donné pour les lecteurs d'écran
+  var arrivee = /[?&]evenement=(\w+)/.exec(location.search);
+  if (arrivee && document.documentElement.classList.contains("mode-page")) {
+    var jour = Array.prototype.filter.call(btns, function (x) { return x.getAttribute("data-ev") === arrivee[1]; })[0];
+    var vise = document.getElementById(arrivee[1]);
+    if (jour && vise) {
+      setTimeout(function () {
+        jour.click();
+        vise.setAttribute("tabindex", "-1");
+        try { vise.focus({ preventScroll: true }); } catch (e) {}
+      }, 450);
+    }
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = "s382-vue", root = document.documentElement;
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { if (root.classList.contains("mode-page") && embed === "commerce" && window.innerWidth >= 1000) { try { parent.postMessage({ t: "vue-plein", v: embed }, "*"); } catch (e) {} return; } if (embed === "commerce" && window.innerWidth >= 1000 && !root.classList.contains("mode-apercu") && !root.classList.contains("mode-page")) { try { parent.postMessage({ t: "vue-fixe", v: embed }, "*"); } catch (e) {} return; } try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+    return;
+  }
+  var src = document.querySelector(".compare, .grille");
+  if (!src) { return; }
+  var vars = Array.prototype.map.call(src.querySelectorAll(".variante"), function (a) {
+    var m = /(?:^|\s)v-(\w+)/.exec(a.className), l = a.querySelector(".v-label, .nom");
+    return { k: m[1], label: l ? l.textContent : m[1] };
+  });
+  var mode = "desktop";
+  try { var saved = localStorage.getItem(KEY); if (saved === "desktop" || saved === "mobile") { mode = saved; } } catch (e) {}
+  root.classList.add("viewer");
+  var vue = document.createElement("div");
+  vue.className = "vue";
+  var stages = vars.map(function (v) {
+    var s = document.createElement("div"); s.className = "stage";
+    var f = document.createElement("iframe"); f.title = v.label; f.src = "?embed=" + v.k; f.setAttribute("scrolling", "no");
+    s.appendChild(f); vue.appendChild(s);
+    f.addEventListener("load", sendTheme);
+    return { el: s, f: f, h: 700, k: v.k };
+  });
+  src.parentNode.insertBefore(vue, src);
+  function sendTheme() {
+    stages.forEach(function (s) { try { s.f.contentWindow.postMessage({ t: "vue-theme", v: root.getAttribute("data-theme") }, "*"); } catch (e) {} });
+  }
+  function layout() {
+    var cs = getComputedStyle(vue);
+    var avail = vue.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var gap = parseFloat(cs.columnGap) || 20;
+    var W, s;
+    if (mode === "desktop") { W = Math.max(1280, avail); s = Math.min(1, avail / W); }
+    else { W = 390; s = Math.min(1, avail / W); }
+    // Commerce en vue ordinateur : hauteur fixe = hauteur restante de la fenêtre (page sans défilement), seul le programme défile dans le cadre
+    var fixe = Math.floor((window.innerHeight - (vue.getBoundingClientRect().top + window.scrollY) - parseFloat(cs.paddingBottom)) / s);
+    stages.forEach(function (g) {
+      if (g.k === "commerce" && mode === "desktop") { g.h = Math.max(480, fixe); }
+      g.f.style.width = W + "px"; g.f.style.height = g.h + "px";
+      g.f.style.transform = "scale(" + s + ")";
+      g.el.style.width = Math.floor(W * s) + "px"; g.el.style.height = Math.ceil(g.h * s) + "px";
+    });
+  }
+  var tpl = 0, tplBtns = [];
+  function setTpl(i, focus) {
+    tpl = i;
+    stages.forEach(function (g, k) { g.el.classList.toggle("off", k !== i); });
+    tplBtns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    if (focus) { tplBtns[i].focus(); }
+  }
+  function setMode(m) {
+    mode = m; vue.setAttribute("data-mode", m);
+    Array.prototype.forEach.call(group.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+    try { localStorage.setItem(KEY, m); } catch (e) {}
+    layout();
+  }
+  var theme = document.getElementById("theme");
+  var actions = document.createElement("div"); actions.className = "bar-actions";
+  var group = document.createElement("div"); group.className = "vue-mode"; group.setAttribute("role", "group"); group.setAttribute("aria-label", "Affichage");
+  [["desktop", "Ordinateur"], ["mobile", "Mobile"]].forEach(function (p) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-mode", p[0]); b.textContent = p[1];
+    b.addEventListener("click", function () { setMode(p[0]); });
+    group.appendChild(b);
+  });
+  var gt = document.createElement("div"); gt.className = "vue-tpl"; gt.setAttribute("role", "group"); gt.setAttribute("aria-label", "Template");
+  vars.forEach(function (v, i) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = v.label;
+    b.addEventListener("click", function () { setTpl(i, false); });
+    b.addEventListener("keydown", function (e) {
+      var n = vars.length, k = e.key;
+      if (k === "ArrowRight" || k === "ArrowDown") { setTpl((i + 1) % n, true); }
+      else if (k === "ArrowLeft" || k === "ArrowUp") { setTpl((i + n - 1) % n, true); }
+      else if (k === "Home") { setTpl(0, true); }
+      else if (k === "End") { setTpl(n - 1, true); }
+      else { return; }
+      e.preventDefault();
+    });
+    tplBtns.push(b); gt.appendChild(b);
+  });
+  actions.appendChild(gt);
+  actions.appendChild(group);
+  setTpl(0, false);
+  if (theme) { theme.parentNode.insertBefore(actions, theme); actions.appendChild(theme); theme.addEventListener("click", sendTheme); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (d && d.t === "vue-defiler" && typeof d.y === "number") {
+      // Une variante demande de faire défiler cette page pour amener sa barre de filtres en haut de la vue (jamais vers le haut)
+      stages.forEach(function (g) {
+        if (g.f.contentWindow !== e.source) { return; }
+        var defiler = function () {
+          var barre = document.querySelector(".bar"), nb = 0;
+          if (barre && /^(sticky|fixed)$/.test(getComputedStyle(barre).position)) { nb = barre.getBoundingClientRect().bottom; }
+          var r = g.f.getBoundingClientRect(), sc = g.f.offsetWidth ? r.width / g.f.offsetWidth : 1;
+          var haut = r.top + d.y * sc;
+          if (haut <= nb + d.marge + 1) { return; }
+          window.scrollTo({ top: window.scrollY + haut - nb - d.marge, behavior: d.calme ? "auto" : "smooth" });
+        };
+        defiler();
+        // La hauteur de la variante suit le contenu avec un léger retard : second passage une fois la page réajustée
+        setTimeout(defiler, 350);
+      });
+      return;
+    }
+    if (!d || d.t !== "vue-h") { return; }
+    stages.forEach(function (g) { if (g.f.contentWindow === e.source && !(g.k === "commerce" && mode === "desktop")) { g.h = d.h; } });
+    layout();
+  });
+  window.addEventListener("resize", layout);
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
