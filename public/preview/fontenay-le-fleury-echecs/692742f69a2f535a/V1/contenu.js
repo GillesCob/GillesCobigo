@@ -929,7 +929,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .kicker",
-    "texte": "Club d'échecs à Fontenay-le-Fleury"
+    "retirer": true
    },
    {
     "s": ".v-sante h1",
@@ -937,7 +937,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Fontenay-le-Fleury"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1092,18 +1092,22 @@ window.CONTENU_NICHE = {
     "texte": "Saison 2026-2027, à la Maison des Associations."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mardi, 17h30 à 18h15",
+    "texte": "Mardi\n17h30 – 18h15",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "Enfants dès 7 ans, cours débutants",
+    "texte": "Enfants dès 7 ans, cours débutants",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mardi, 18h30 à 19h30",
+    "texte": "Mardi\n18h30 – 19h30",
     "n": 1
    },
    {
@@ -1113,7 +1117,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mardi, 19h30 à 20h30",
+    "texte": "Mardi\n19h30 – 20h30",
     "n": 2
    },
    {

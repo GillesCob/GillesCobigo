@@ -949,7 +949,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Surgères"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1104,8 +1104,12 @@ window.CONTENU_NICHE = {
     "texte": "Pas de séance pendant les vacances scolaires et les jours fériés."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mardi, 18h30 à 19h30",
+    "texte": "Mardi\n18h30 – 19h30",
     "n": 0
    },
    {
@@ -1115,7 +1119,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mardi, 18h30 à 20h00",
+    "texte": "Mardi\n18h30 – 20h00",
     "n": 1
    },
    {
@@ -1125,7 +1129,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 16h00 à 17h00",
+    "texte": "Mercredi\n16h00 – 17h00",
     "n": 2
    },
    {

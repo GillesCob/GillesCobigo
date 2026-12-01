@@ -949,7 +949,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Saint-Étienne-du-Rouvray"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1104,8 +1104,12 @@ window.CONTENU_NICHE = {
     "texte": "Deux salles de la commune, le vendredi soir et le samedi après-midi."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Vendredi, 18h30 à 21h00",
+    "texte": "Vendredi\n18h30 – 21h00",
     "n": 0
    },
    {
@@ -1115,7 +1119,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Samedi, 14h00 à 16h00",
+    "texte": "Samedi\n14h00 – 16h00",
     "n": 1
    },
    {
@@ -1125,7 +1129,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Dimanche, 18h30 à 20h30",
+    "texte": "Dimanche\n18h30 – 20h30",
     "n": 2
    },
    {

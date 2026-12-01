@@ -943,7 +943,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Salon-de-Provence"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1098,8 +1098,12 @@ window.CONTENU_NICHE = {
     "texte": "Cours enfants et club ouvert aux adultes, au Cercle des Arts et Métiers."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 14h30 à 16h30",
+    "texte": "Mercredi\n14h30 – 16h30",
     "n": 0
    },
    {
@@ -1109,7 +1113,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 16h30 à 18h00",
+    "texte": "Mercredi\n16h30 – 18h00",
     "n": 1
    },
    {
@@ -1119,7 +1123,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Vendredi, 16h00 à 19h00",
+    "texte": "Vendredi\n16h00 – 19h00",
     "n": 2
    },
    {

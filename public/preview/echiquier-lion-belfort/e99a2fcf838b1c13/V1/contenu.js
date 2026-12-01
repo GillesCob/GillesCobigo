@@ -1001,7 +1001,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .kicker",
-    "texte": "Club d'échecs à Belfort"
+    "texte": "Club d'échecs"
    },
    {
     "s": ".v-sante h1",
@@ -1009,7 +1009,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Belfort"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1164,8 +1164,12 @@ window.CONTENU_NICHE = {
     "texte": "Saison 2026-2027, à Belfort et à Valdoie."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Lundi, 19h00 à 20h30",
+    "texte": "Lundi\n19h00 – 20h30",
     "n": 0
    },
    {
@@ -1175,7 +1179,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mardi, 17h30 à 19h00",
+    "texte": "Mardi\n17h30 – 19h00",
     "n": 1
    },
    {
@@ -1185,7 +1189,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mardi, 18h00 à 19h30",
+    "texte": "Mardi\n18h00 – 19h30",
     "n": 2
    },
    {

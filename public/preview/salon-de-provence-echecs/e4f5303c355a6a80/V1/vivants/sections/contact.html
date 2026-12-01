@@ -63,6 +63,9 @@
     .ct-statut::before { content: "\2713"; position: absolute; left: 0.8rem; top: 0.7rem; font-weight: 800; color: var(--accent); }
     .ct-lien { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }
     .ct-lien:hover { text-decoration-thickness: 3px; }
+    /* Adresse e-mail (4 designs) : jamais coupée ; trop longue pour la largeur, sa taille de police est réduite par le script « ajusterMails » jusqu'à tenir sur une ligne, sans débordement (retour de Gilles du 01/12, S-998) */
+    .cp a.ct-lien[href^="mailto:"], .v-cours .ct-k-btn[href^="mailto:"] > span { white-space: nowrap; overflow-wrap: normal; word-break: normal; min-width: 0; max-width: 100%; }
+    .v-cours .ct-k-btn[href^="mailto:"] { min-width: 0; max-width: 100%; }
     .ct-ink { background: var(--ink); color: var(--on-ink); }
     .ct-ink .ct-lien { color: var(--accent-on-ink); }
 
@@ -322,6 +325,23 @@
   obs.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-v", "style", "data-palette"] });
   Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (v) { obs.observe(v, { attributes: true, attributeFilter: ["style"] }); });
   if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) { mq.addEventListener("change", fondBody); } }
+
+  // Adresses e-mail sur une seule ligne : si l'adresse dépasse la largeur disponible, sa taille de police est réduite d'autant (recalcul au redimensionnement et au chargement des polices)
+  var MAILS = '.cp a.ct-lien[href^="mailto:"], .v-cours .ct-k-btn[href^="mailto:"] > span';
+  function ajusterMails() {
+    Array.prototype.forEach.call(document.querySelectorAll(MAILS), function (el) {
+      el.style.fontSize = "";
+      for (var k = 0; k < 6 && el.clientWidth > 0 && el.scrollWidth > el.clientWidth; k++) {
+        var fs = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = Math.max(1, fs * el.clientWidth / el.scrollWidth - 0.25).toFixed(2) + "px";
+      }
+    });
+  }
+  ajusterMails();
+  window.addEventListener("resize", ajusterMails);
+  window.addEventListener("load", ajusterMails);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajusterMails); }
+  new MutationObserver(ajusterMails).observe(root, { attributes: true, attributeFilter: ["data-v"] });
 
   // Formulaires SIMULES (décision du 23/11) : validation champ par champ, erreurs en français annoncées, puis confirmation « envoyé ».
   // Aucune action réelle : ni mailto, ni requête réseau, ni suivi, ni stockage. Implémentation unique, partagée par les 4 designs (iframes de cette section).
