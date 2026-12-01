@@ -116,10 +116,10 @@
     });
   }
 
-  // Appel d'attention sur le bouton Couleurs : trois halos de 800 ms à la première visite de la proposition, puis plus jamais.
+  // Appel d'attention sur le bouton Couleurs : cinq halos de 800 ms à la première visite de la proposition, puis plus jamais.
   // localStorage (et non sessionStorage) : « première visite » doit survivre à la fermeture de l'onglet ; clé par proposition (data-cle).
   // Rien si prefers-reduced-motion: reduce, si le stockage est indisponible (sinon l'animation rejouerait à chaque page) ou si le bouton est masqué.
-  // Halo en box-shadow (aucun effet sur la mise en page), couleur du pictogramme du bouton, donc lisible dans les deux modes et sur toutes les palettes.
+  // Halo en box-shadow (aucun effet sur la mise en page), couleur d'accent de la palette courante (opacité 0.9 au départ), lisible dans les deux modes et sur toutes les palettes.
   (function attirerOeil() {
     if (!palBtn || typeof palBtn.animate !== "function") { return; }
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
@@ -129,11 +129,15 @@
       localStorage.setItem(cleVu, "1");
     } catch (e) { return; }
     if (!palBtn.getClientRects().length) { return; }
-    var rgb = (getComputedStyle(palBtn).color.match(/\d+(\.\d+)?/g) || ["0", "0", "0"]).slice(0, 3).join(", ");
+    // Jeton d'accent de la palette courante (hexadécimal), repli sur la couleur du bouton ; opacité de départ 0.9 (contraste >= 4.5:1 contre le fond de la barre sur les 8 palettes, clair et sombre)
+    var hex = (getComputedStyle(root).getPropertyValue("--accent") || "").trim();
+    var rgb = /^#[0-9a-f]{6}$/i.test(hex)
+      ? [1, 3, 5].map(function (i) { return parseInt(hex.slice(i, i + 2), 16); }).join(", ")
+      : (getComputedStyle(palBtn).color.match(/\d+(\.\d+)?/g) || ["0", "0", "0"]).slice(0, 3).join(", ");
     var anim = palBtn.animate([
-      { boxShadow: "0 0 0 0 rgba(" + rgb + ", 0.55)" },
+      { boxShadow: "0 0 0 0 rgba(" + rgb + ", 0.9)" },
       { boxShadow: "0 0 0 0.6rem rgba(" + rgb + ", 0)" }
-    ], { duration: 800, iterations: 3, delay: 500, easing: "ease-out" });
+    ], { duration: 800, iterations: 5, delay: 500, easing: "ease-out" });
     function arreter() {
       anim.cancel();
       ["pointerdown", "keydown", "focus"].forEach(function (t) { palBtn.removeEventListener(t, arreter); });
