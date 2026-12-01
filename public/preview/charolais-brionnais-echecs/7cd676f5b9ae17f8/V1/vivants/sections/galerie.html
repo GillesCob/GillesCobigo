@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-399 Problème du jour</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: 100vh; min-height: var(--zone-h, 100dvh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+    /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
+    html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    html[data-embed][data-v="cours"] body { background: #f7f5fb; }
+    html[data-embed][data-v="sante"] body { background: #f3f7f6; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
+      :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #110d1d; }
+      :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
+    }
+    :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
+    :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #110d1d; }
+    :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
+    :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #f7f5fb; }
+    :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
+
+
+    /* ===== Éléments partagés ===== */
+    .chip { font: inherit; cursor: pointer; color: inherit; background: transparent; min-height: 2.75rem; }
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .cp [hidden] { display: none !important; }
+    .cp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .cp figure { margin: 0; }
+
+    /* ===== ARTISAN : planches de chantier sous un en-tête à bande hachurée ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .tete { padding-top: clamp(1.75rem, 5vw, 3rem); }
+    .v-artisan .bande { height: 0.7rem; background: repeating-linear-gradient(135deg, var(--accent) 0 1rem, var(--text) 1rem 2rem); }
+    .v-artisan .kick { display: inline-block; margin-top: 1.25rem; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .tete h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.8rem 0 0.6rem; }
+    .v-artisan .tete p { max-width: 34rem; color: var(--muted); font-size: 1.1rem; }
+    .v-artisan .filtres { margin-top: 1.5rem; gap: 0.6rem; }
+    .v-artisan .chip { padding: 0.4rem 1rem; border: 3px solid var(--text); font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; transition: background-color 0.2s, color 0.2s; }
+    .v-artisan .chip:hover { background: var(--surface-2); }
+    .v-artisan .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .v-artisan .planches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-block: 1.5rem 2.5rem; }
+    .v-artisan .planche { position: relative; display: grid; grid-template-rows: auto auto; border: 3px solid var(--text); background: var(--surface); overflow: hidden; }
+    .v-artisan .planche .cadre { aspect-ratio: 4 / 3; overflow: hidden; background: var(--ink-deep); }
+    .v-artisan .planche .cadre img { transition: transform 0.5s var(--mv-ease); }
+    .v-artisan .planche:hover .cadre img { transform: scale(1.05); }
+    .v-artisan .planche figcaption { padding: 0.6rem 0.8rem 0.8rem; border-top: 3px solid var(--text); font-size: 0.95rem; }
+    .v-artisan .planche figcaption b { display: block; font-family: var(--font-title); font-stretch: condensed; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.08em; color: var(--accent); }
+
+    /* ===== COMMERCE : planche de cave, mosaïque éditoriale en colonnes, légendes en italique ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .tete { padding-block: clamp(2rem, 6vw, 3.5rem) 1.5rem; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::after { content: ""; flex: 0 1 6rem; height: 1px; background: var(--accent); }
+    .v-commerce .tete h2 { margin: 0.7rem 0 0.8rem; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1.1; }
+    .v-commerce .accroche { font-size: 1.15rem; color: var(--muted); max-width: 32rem; }
+    .v-commerce .filtres { margin-top: 1.5rem; gap: 0.2rem 1.6rem; border-top: 3px double var(--text); padding-top: 0.4rem; }
+    .v-commerce .chip { padding: 0.3rem 0; border: 0; border-bottom: 2px solid transparent; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+    .v-commerce .chip:hover { color: var(--text); }
+    .v-commerce .chip[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+    .v-commerce .mosaique { columns: 2; column-gap: 1rem; padding-block: 1.5rem 3rem; }
+    .v-commerce .photo { break-inside: avoid; margin-bottom: 1.25rem; }
+    .v-commerce .photo .cadre { overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-commerce .photo img { height: auto; transition: transform 0.6s var(--mv-ease); }
+    .v-commerce .photo:hover img { transform: scale(1.03); }
+    .v-commerce .photo figcaption { margin-top: 0.55rem; font-style: italic; color: var(--muted); font-size: 0.95rem; }
+    .v-commerce .photo figcaption b { font-style: normal; font-variant: small-caps; letter-spacing: 0.08em; color: var(--accent); margin-right: 0.4rem; }
+
+    /* ===== COURS ET LOISIRS : en-tête sombre à filtres, photos en polaroïds inclinés à ombre décalée ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .entete { margin-top: clamp(1.5rem, 4vw, 2.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--ink); color: var(--on-ink); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .entete h2 { font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); line-height: 1; }
+    .v-cours .entete p { margin-top: 0.7rem; color: var(--on-ink-muted); font-size: 1.1rem; max-width: 34rem; }
+    .v-cours .filtres { margin-top: 1.5rem; gap: 0.6rem; }
+    .v-cours .chip { padding: 0.4rem 1rem; border: 2px solid var(--on-ink-muted); border-radius: 999px; font-weight: 800; color: #fff; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+    .v-cours .chip:hover { transform: translateY(-2px); background: color-mix(in srgb, #fff 16%, transparent); }
+    .v-cours .chip[aria-pressed="true"] { background: var(--accent-on-ink); border-color: var(--accent-on-ink); color: var(--on-accent-ink); }
+    .v-cours .polaroids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; padding-block: clamp(2rem, 5vw, 3rem); align-items: start; }
+    .v-cours .polaroid { padding: 0.55rem 0.55rem 0.9rem; background: #fff; color: #1b1530; border-radius: calc(var(--radius) * 0.4); box-shadow: 0.35rem 0.35rem 0 var(--accent); rotate: -2deg; transition: rotate 0.3s, translate 0.3s; }
+    .v-cours .polaroid:nth-child(even) { rotate: 1.8deg; box-shadow: 0.35rem 0.35rem 0 var(--ink); }
+    .v-cours .polaroid:nth-child(3n) { rotate: -0.8deg; }
+    .v-cours .polaroid:hover { rotate: 0deg; translate: 0 -0.35rem; }
+    .v-cours .polaroid .cadre { aspect-ratio: 1 / 1; overflow: hidden; border-radius: calc(var(--radius) * 0.25); }
+    .v-cours .polaroid figcaption { margin-top: 0.6rem; font-weight: 800; font-size: 1.05rem; line-height: 1.25; }
+    .v-cours .polaroid figcaption span { display: block; margin-top: 0.15rem; font-weight: 600; font-size: 0.85rem; color: #514a66; }
+
+    /* ===== SANTÉ : galerie douce en rail à accroche, photos aux grands arrondis ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .choix { text-align: center; padding-block: clamp(2rem, 6vw, 3.5rem) 1rem; }
+    .v-sante .choix h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); }
+    .v-sante .choix p { max-width: 32rem; margin: 0.8rem auto 0; color: var(--muted); }
+    .v-sante .rail-zone { position: relative; }
+    .v-sante .rail { display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.25rem 1.25rem 2.75rem; margin-inline: -1.25rem; scroll-padding-inline: 1.25rem; scrollbar-width: thin; scrollbar-color: var(--field-border) transparent; }
+    .v-sante .vue { flex: 0 0 min(82%, 26rem); scroll-snap-align: center; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .v-sante .vue .cadre { aspect-ratio: 4 / 3; overflow: hidden; }
+    .v-sante .vue img { transition: transform 0.8s var(--mv-ease); }
+    .v-sante .vue:hover img { transform: scale(var(--mv-zoom)); }
+    .v-sante .vue figcaption { padding: 1rem 1.25rem 1.25rem; }
+    .v-sante .vue figcaption b { display: block; font-family: var(--font-title); font-size: 1.2rem; font-weight: 600; }
+    .v-sante .vue figcaption span { color: var(--muted); }
+    .v-sante .nav { display: flex; justify-content: center; gap: 0.8rem; padding-bottom: 2.5rem; }
+    .v-sante .nav button { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--field-border); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 1.3rem; line-height: 1; transition: background-color 0.3s, color 0.3s; }
+    .v-sante .nav button:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+    /* ===== Image agrandie (lightbox) : dialogue natif, couleurs par les jetons de la variante ===== */
+    .cp .zoom { display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+    .cp .zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .cp .lb { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 1rem; border: 0; background: color-mix(in srgb, var(--ink-deep) 90%, transparent); color: var(--on-ink); align-items: center; justify-content: center; overflow: hidden; }
+    .cp .lb[open] { display: flex; }
+    .cp .lb::backdrop { background: transparent; }
+    .cp .lb img { display: block; flex: none; width: min(calc(100vw - 2rem), calc((100vh - 2rem) * var(--r, 1.5))); width: min(calc(100vw - 2rem), calc((100dvh - 2rem) * var(--r, 1.5))); height: auto; aspect-ratio: var(--r, 1.5); object-fit: contain; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .cp .lb-fermer { position: absolute; top: 0.75rem; right: 0.75rem; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--field-border); border-radius: var(--radius-btn); background: var(--surface); color: var(--text); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .cp .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; padding: 0; border: 2px solid var(--field-border); border-radius: var(--radius-btn); background: var(--surface); color: var(--text); font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+    .cp .lb-prec { left: 0.75rem; }
+    .cp .lb-suiv { right: 0.75rem; }
+    .cp .lb-nav:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .cp .lb-nav:focus-visible { outline: 3px solid var(--accent-on-ink); outline-offset: 2px; }
+    .cp .lb-fermer:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .cp .lb-fermer:focus-visible { outline: 3px solid var(--accent-on-ink); outline-offset: 2px; }
+    .cp .lb img { max-width: calc(100vw - 9rem); }
+    @media (max-width: 640px) {
+      .cp .lb { padding-block: 4rem; }
+      .cp .lb img { max-width: none; width: min(calc(100vw - 2rem), calc((100dvh - 8.5rem) * var(--r, 1.5))); }
+      .cp .lb-nav { top: auto; bottom: 0.75rem; transform: none; }
+      .cp .lb-prec { left: calc(50% - 3.5rem); }
+      .cp .lb-suiv { right: calc(50% - 3.5rem); }
+    }
+    @media (prefers-reduced-motion: no-preference) { .cp .lb[open] { animation: lb-fondu 0.25s ease-out; } @keyframes lb-fondu { from { opacity: 0; } } }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .chip, .v-artisan .planche .cadre img, .v-commerce .photo img, .v-cours .polaroid, .v-sante .vue img, .v-sante .nav button { transition: none; }
+      .v-sante .rail { scroll-behavior: auto; }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .planches { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+      .v-commerce .mosaique { columns: 3; column-gap: 1.25rem; width: calc(100% * 2 / 3); margin-inline: auto; }
+      .v-cours .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+      .v-sante .rail { margin-inline: -2rem; padding-inline: 2rem; scroll-padding-inline: 2rem; }
+      .v-sante .vue { flex-basis: 24rem; scroll-snap-align: start; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="bande" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="tete">
+      <span class="kick">Réalisations</span>
+      <h2 id="a-t">Galerie</h2>
+      <p>Des chantiers pris sur le vif : ce qui a été posé, réparé ou rénové.</p>
+      <div class="filtres" role="group" aria-label="Filtrer par type"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="Chantiers" aria-pressed="false">Chantiers</button><button class="chip" type="button" data-filtre="Équipements" aria-pressed="false">Équipements</button></div>
+    </header>
+    <div class="planches">
+      <figure class="planche reveal" style="--i:1" data-cat="Chantiers"><div class="cadre"><img src="../assets/artisan/chantier-geste-evier.jpg" width="1200" height="900" alt="Plombier au travail sous un évier" loading="lazy" decoding="async"></div><figcaption><b>Chantiers</b>Fuite sous un évier, réparée sur place</figcaption></figure>
+      <figure class="planche reveal" style="--i:2" data-cat="Équipements"><div class="cadre"><img src="../assets/artisan/pompe-a-chaleur.jpg" width="720" height="480" alt="Pompe à chaleur installée contre un mur de maison" loading="lazy" decoding="async"></div><figcaption><b>Équipements</b>Pompe à chaleur posée contre la façade</figcaption></figure>
+      <figure class="planche reveal" style="--i:3" data-cat="Chantiers"><div class="cadre"><img src="../assets/artisan/plancher-chauffant.jpg" width="1600" height="1067" alt="Réseau de plancher chauffant posé au sol" loading="lazy" decoding="async"></div><figcaption><b>Chantiers</b>Plancher chauffant avant la chape</figcaption></figure>
+      <figure class="planche reveal" style="--i:0" data-cat="Équipements"><div class="cadre"><img src="../assets/artisan/isolation-laine.jpg" width="720" height="480" alt="Rouleau de laine isolante déroulé entre des solives" loading="lazy" decoding="async"></div><figcaption><b>Équipements</b>Isolation des combles en laine déroulée</figcaption></figure>
+      <figure class="planche reveal" style="--i:1" data-cat="Équipements"><div class="cadre"><img src="../assets/artisan/radiateur-fonte.jpg" width="720" height="480" alt="Radiateur en fonte devant un mur clair" loading="lazy" decoding="async"></div><figcaption><b>Équipements</b>Radiateur en fonte remis en service</figcaption></figure>
+      <figure class="planche reveal" style="--i:2" data-cat="Chantiers"><div class="cadre"><img src="../assets/artisan/reseau-tuyaux.jpg" width="540" height="720" alt="Tuyaux isolés dans une cloison en chantier" loading="lazy" decoding="async"></div><figcaption><b>Chantiers</b>Réseau de tuyaux isolés dans la cloison</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap">
+    <header class="tete">
+      <span class="surtitre">En images</span>
+      <h2 id="c-t">Galerie</h2>
+      <p class="accroche">La boutique, la cave et les rayons, comme on les trouve en poussant la porte.</p>
+      <div class="filtres" role="group" aria-label="Filtrer par lieu"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="Boutique" aria-pressed="false">Boutique</button><button class="chip" type="button" data-filtre="Cave" aria-pressed="false">Cave</button><button class="chip" type="button" data-filtre="Rayons" aria-pressed="false">Rayons</button></div>
+    </header>
+    <div class="mosaique">
+      <figure class="photo reveal" style="--i:0" data-cat="Cave"><div class="cadre"><img src="../assets/commerce/maison-cave-voutee.webp" width="730" height="1100" alt="Cave voûtée en pierre" loading="lazy" decoding="async"></div><figcaption><b>Cave</b>La cave voûtée en pierre</figcaption></figure>
+      <figure class="photo reveal" style="--i:1" data-cat="Boutique"><div class="cadre"><img src="../assets/commerce/galerie-devanture.webp" width="1400" height="929" alt="Devanture de la boutique" loading="lazy" decoding="async"></div><figcaption><b>Boutique</b>La devanture sur la rue</figcaption></figure>
+      <figure class="photo reveal" style="--i:2" data-cat="Rayons"><div class="cadre"><img src="../assets/commerce/rayon-bouteilles-couchees.webp" width="750" height="1000" alt="Bouteilles couchées sur une étagère en bois" loading="lazy" decoding="async"></div><figcaption><b>Rayons</b>Bouteilles couchées sur le bois</figcaption></figure>
+      <figure class="photo reveal" style="--i:0" data-cat="Rayons"><div class="cadre"><img src="../assets/commerce/rayon-bouchons.webp" width="733" height="1100" alt="Bouchons de liège alignés dans un présentoir" loading="lazy" decoding="async"></div><figcaption><b>Rayons</b>Le présentoir de bouchons</figcaption></figure>
+      <figure class="photo reveal" style="--i:1" data-cat="Boutique"><div class="cadre"><img src="../assets/commerce/galerie-cafe-latte.webp" width="1400" height="933" alt="Tasse de café latte sur le comptoir" loading="lazy" decoding="async"></div><figcaption><b>Boutique</b>Un café sur le comptoir</figcaption></figure>
+      <figure class="photo reveal" style="--i:2" data-cat="Cave"><div class="cadre"><img src="../assets/commerce/rayon-mur-bouteilles.webp" width="618" height="1100" alt="Mur de bouteilles de vin dans la cave" loading="lazy" decoding="async"></div><figcaption><b>Cave</b>Le mur de bouteilles</figcaption></figure>
+      <figure class="photo reveal" style="--i:0" data-cat="Rayons"><div class="cadre"><img src="../assets/commerce/bandeau-bocaux-etagere.webp" width="1600" height="1200" alt="Étagère de bocaux et de conserves" loading="lazy" decoding="async"></div><figcaption><b>Rayons</b>Bocaux et conserves en rayon</figcaption></figure>
+      <figure class="photo reveal" style="--i:1" data-cat="Rayons"><div class="cadre"><img src="../assets/commerce/rayon-epicerie.webp" width="1000" height="1500" alt="Rayon d'épicerie fine" loading="lazy" decoding="async"></div><figcaption><b>Rayons</b>Le rayon d'épicerie fine</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap">
+    <div class="entete reveal">
+      <h2 id="k-t">Galerie</h2>
+      <p>Les séances, la salle et le matériel du club en images.</p>
+      <div class="filtres" role="group" aria-label="Filtrer par thème"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Tout</button><button class="chip" type="button" data-filtre="Séances" aria-pressed="false">Séances</button><button class="chip" type="button" data-filtre="Le ring" aria-pressed="false">Le ring</button><button class="chip" type="button" data-filtre="Matériel" aria-pressed="false">Matériel</button></div>
+    </div>
+    <div class="polaroids">
+      <figure class="polaroid reveal" style="--i:0" data-cat="Séances"><div class="cadre"><img src="../assets/cours-loisirs/boxe-frappe-sac-noir-blanc.webp" width="1443" height="1920" alt="Boxeur frappant dans un sac de frappe" loading="lazy" decoding="async"></div><figcaption>Travail au sac<span>En plein travail</span></figcaption></figure>
+      <figure class="polaroid reveal" style="--i:1" data-cat="Le ring"><div class="cadre"><img src="../assets/cours-loisirs/boxe-ring-cordes-bandage.webp" width="1920" height="1280" alt="Bras ganté appuyé sur le coin d'un ring de boxe, cordes au premier plan" loading="lazy" decoding="async"></div><figcaption>Un coin du ring<span>La salle</span></figcaption></figure>
+      <figure class="polaroid reveal" style="--i:2" data-cat="Séances"><div class="cadre"><img src="../assets/cours-loisirs/boxe-coup-de-pied-sparring.webp" width="1536" height="1920" alt="Deux boxeurs pendant un sparring" loading="lazy" decoding="async"></div><figcaption>Sparring<span>Séance de la semaine</span></figcaption></figure>
+      <figure class="polaroid reveal" style="--i:0" data-cat="Matériel"><div class="cadre"><img src="../assets/cours-loisirs/boxe-gants-vintage-cuir.webp" width="1920" height="1280" alt="Gants de boxe en cuir posés côte à côte" loading="lazy" decoding="async"></div><figcaption>Les gants en cuir<span>Matériel du club</span></figcaption></figure>
+      <figure class="polaroid reveal" style="--i:1" data-cat="Le ring"><div class="cadre"><img src="../assets/cours-loisirs/boxe-gant-noir-ring-hero.webp" width="1920" height="1280" alt="Gant de boxe noir posé sur un ring" loading="lazy" decoding="async"></div><figcaption>Avant le combat<span>La salle</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap">
+    <header class="choix">
+      <h2 id="s-t">Galerie</h2>
+      <p>Le cabinet et les gestes qui y sont pratiqués, dans le calme.</p>
+    </header>
+    <div class="rail-zone">
+      <div class="rail" id="rail" role="region" aria-label="Photos du cabinet, défilement horizontal" tabindex="0">
+        <figure class="vue"><div class="cadre"><img src="../assets/sante-bien-etre/cabinet-salle-de-soin-1600.webp" width="1600" height="1066" alt="Salle de soin du cabinet" loading="lazy" decoding="async"></div><figcaption><b>La salle de soin</b><span>Lumineuse et au calme</span></figcaption></figure>
+        <figure class="vue"><div class="cadre"><img src="../assets/sante-bien-etre/geste-epaule-paysage.webp" width="1400" height="934" alt="Mains posées sur l'épaule d'un patient" loading="lazy" decoding="async"></div><figcaption><b>Un geste sur l'épaule</b><span>Détente des tensions</span></figcaption></figure>
+        <figure class="vue"><div class="cadre"><img src="../assets/sante-bien-etre/geste-mains-dos.webp" width="800" height="1200" alt="Mains posées sur le dos d'un patient" loading="lazy" decoding="async"></div><figcaption><b>Un geste sur le dos</b><span>Soin en douceur</span></figcaption></figure>
+        <figure class="vue"><div class="cadre"><img src="../assets/sante-bien-etre/geste-mains-lombaires.webp" width="800" height="1200" alt="Mains posées sur le bas du dos" loading="lazy" decoding="async"></div><figcaption><b>Les lombaires</b><span>Un appui précis</span></figcaption></figure>
+        <figure class="vue"><div class="cadre"><img src="../assets/sante-bien-etre/geste-mains-poignet.webp" width="800" height="1200" alt="Mains tenant un poignet pendant un soin" loading="lazy" decoding="async"></div><figcaption><b>Le poignet</b><span>Mobilité retrouvée</span></figcaption></figure>
+      </div>
+      <div class="nav"><button type="button" id="prec" aria-label="Photo précédente">&#8249;</button><button type="button" id="suiv" aria-label="Photo suivante">&#8250;</button></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Santé : flèches du rail de photos
+  var rail = document.getElementById("rail");
+  function pas(s) { var v = rail.querySelector(".vue"); var d = (v ? v.getBoundingClientRect().width : 300) + 20; rail.scrollBy({ left: s * d, behavior: reduce ? "auto" : "smooth" }); }
+  document.getElementById("prec").addEventListener("click", function () { pas(-1); });
+  document.getElementById("suiv").addEventListener("click", function () { pas(1); });
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script>
+(function () {
+  var calmeF = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var MARGE = 12;
+  // Variante Cours : après un filtre, la barre de filtres est amenée en haut de la vue (jamais vers le haut, pas plus que nécessaire)
+  window.amenerFiltres = function (g) {
+    var comportement = calmeF.matches ? "auto" : "smooth";
+    var el = document.documentElement;
+    var haut = g.getBoundingClientRect().top;
+    var sansDefil = false; try { sansDefil = !!window.frameElement && window.frameElement.getAttribute("scrolling") === "no"; } catch (e) {}
+    if (document.documentElement.hasAttribute("data-embed") && sansDefil) {
+      // iframe à hauteur de contenu (design maître) : le parent fait défiler sa fenêtre
+      try { parent.postMessage({ t: "vue-defiler", y: Math.round(haut + window.scrollY), marge: MARGE, calme: calmeF.matches }, "*"); } catch (e) {}
+      return;
+    }
+    if (haut <= MARGE) { return; }
+    window.scrollTo({ top: window.scrollY + haut - MARGE, behavior: comportement });
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".filtres"), function (g) {
+    var v = g.closest(".variante");
+    var btns = g.querySelectorAll(".chip");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filtre");
+        Array.prototype.forEach.call(btns, function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        Array.prototype.forEach.call(v.querySelectorAll("[data-cat]"), function (el) {
+          el.hidden = !(f === "all" || el.getAttribute("data-cat") === f);
+        });
+        if (v && v.classList.contains("v-cours")) { amenerFiltres(g); }
+      });
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  // Image agrandie : chaque image devient un bouton qui ouvre un dialogue (pleine fenêtre, fermeture par clic extérieur, Échap ou bouton)
+  Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (v) {
+    var dlg = document.createElement("dialog");
+    dlg.className = "lb"; dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", "Image agrandie");
+    var big = document.createElement("img");
+    var x = document.createElement("button");
+    x.type = "button"; x.className = "lb-fermer"; x.setAttribute("aria-label", "Fermer l'image agrandie"); x.innerHTML = "<span aria-hidden=\"true\">&times;</span>";
+    var pre = document.createElement("button"), sui = document.createElement("button");
+    pre.type = "button"; pre.className = "lb-nav lb-prec"; pre.setAttribute("aria-label", "Photo précédente"); pre.innerHTML = "<span aria-hidden=\"true\">&#8249;</span>";
+    sui.type = "button"; sui.className = "lb-nav lb-suiv"; sui.setAttribute("aria-label", "Photo suivante"); sui.innerHTML = "<span aria-hidden=\"true\">&#8250;</span>";
+    dlg.appendChild(big); dlg.appendChild(pre); dlg.appendChild(sui); dlg.appendChild(x); v.appendChild(dlg);
+    var declencheur = null;
+    function visibles() { return Array.prototype.filter.call(v.querySelectorAll("button.zoom"), function (z) { return !z.closest("[hidden]"); }); }
+    function afficher(b) {
+      var img = b.querySelector("img");
+      declencheur = b;
+      big.src = img.currentSrc || img.src; big.alt = img.getAttribute("alt");
+      big.style.setProperty("--r", (img.naturalWidth && img.naturalHeight) ? img.naturalWidth / img.naturalHeight : (img.width / img.height));
+    }
+    function aller(d) {
+      var l = visibles(); if (l.length < 2) { return; }
+      var i = l.indexOf(declencheur); if (i < 0) { i = 0; }
+      afficher(l[(i + d + l.length) % l.length]);
+    }
+    pre.addEventListener("click", function () { aller(-1); });
+    sui.addEventListener("click", function () { aller(1); });
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") { e.preventDefault(); aller(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); aller(1); }
+      else if (e.key === "Tab") {
+        var t = [pre, sui, x], i = t.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); x.focus(); }
+        else if (!e.shiftKey && (i === t.length - 1 || i < 0)) { e.preventDefault(); pre.focus(); }
+      }
+    });
+    function fermer() { if (dlg.open) { dlg.close(); } }
+    x.addEventListener("click", fermer);
+    dlg.addEventListener("click", function (e) { if (e.target !== big && !x.contains(e.target) && !pre.contains(e.target) && !sui.contains(e.target)) { fermer(); } });
+    dlg.addEventListener("close", function () { if (declencheur && declencheur.isConnected) { declencheur.focus(); } declencheur = null; });
+    Array.prototype.forEach.call(v.querySelectorAll("figure img"), function (img) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "zoom"; b.setAttribute("aria-haspopup", "dialog");
+      b.setAttribute("aria-label", "Agrandir la photo : " + img.getAttribute("alt"));
+      img.parentNode.insertBefore(b, img); b.appendChild(img);
+      b.addEventListener("click", function () {
+        afficher(b);
+        pre.hidden = sui.hidden = visibles().length < 2;
+        dlg.showModal(); x.focus();
+      });
+    });
+  });
+})();
+</script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>
