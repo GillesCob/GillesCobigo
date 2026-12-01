@@ -456,8 +456,8 @@ html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"
     html.mode-apercu .v-sante .disque span, html.mode-page .v-sante .disque span { font-size: 0.75rem; }
     html.mode-apercu .v-sante .prochain-corps, html.mode-page .v-sante .prochain-corps { gap: 0.4rem; }
     html.mode-apercu .v-sante .prochain-corps h3, html.mode-page .v-sante .prochain-corps h3 { font-size: 1.15rem; }
-    /* Titre de la liste (« Les autres rendez-vous… », ?mode=page) : marge haute réduite de moitié (28/11) */
-    html.mode-page .v-artisan .ap > .bloc:last-child, html.mode-page .v-sante .ap > .bloc:last-child { padding-top: 0; }
+    /* Titre de la liste (« Les autres rendez-vous… », ?mode=page) : marge haute réduite de moitié (28/11). Artisan : jamais sur le bloc « Prochain rendez-vous » posé juste sous la planche, qui devient le dernier bloc quand le club n'a pas de liste (S-918, 01/12 : titre collé au filet de la planche) ; il garde l'espacement normal d'un bloc */
+    html.mode-page .v-artisan .ap > .bloc:last-child:not(.planche + .bloc), html.mode-page .v-sante .ap > .bloc:last-child { padding-top: 0; }
     html.mode-page .v-commerce .une-corps { margin-bottom: 1rem; }
     @media (min-width: 1000px) { html.mode-page[data-embed="commerce"] .v-commerce .une-corps { margin-bottom: 0.6rem; } }
     /* ?mode=page, design COMMERCE seul (décision de Gilles 29/11, « retour à l'ancien fonctionnement pour celui-ci », exception à la règle « aucun défilement interne » des trois autres designs) : largeur ordinateur, la section occupe la hauteur de son cadre (vue-plein : fenêtre moins bandeau, navbar et pied de page), le calendrier reste fixe et seule la liste des évènements défile ; en dessous de 1000 px, un seul défilement, celui de la page */

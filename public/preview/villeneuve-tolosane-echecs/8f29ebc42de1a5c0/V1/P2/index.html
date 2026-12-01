@@ -31,29 +31,15 @@
 html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
 
 /* En-tête : identité à gauche, actions rapides à droite (aucun menu de sections : une page = une page) */
-.site-header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
-.palette-pop { position: absolute; z-index: 150; top: calc(100% + 0.25rem); right: var(--gutter); width: min(20rem, calc(100vw - 2 * var(--gutter))); max-height: calc(100dvh - 6rem); overflow-y: auto; padding: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* Photos : emplacement remplacé par la photo du prospect (object-fit garde le cadrage) */
 .ph { margin: 0; overflow: hidden; background: var(--surface-2); }
-.footer-grid { display: grid; gap: 2rem; padding-bottom: 2rem; }
-@media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
-/* Pied de page : icônes Facebook et Instagram (30/11), cible tactile de 44 px, à droite sur ordinateur, sous le texte sur mobile */
-.reseaux-pied { display: flex; gap: 0.25rem; align-self: center; margin: 0 0 0 -0.6rem; padding: 0; list-style: none; flex-basis: 100%; }
-.reseaux-pied li { margin: 0; }
-.reseau-pied { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--on-ink); }
-.reseau-pied svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.reseau-pied:focus-visible { outline-offset: 0; border-radius: 50%; }
-@media (min-width: 48rem) { .reseaux-pied { flex-basis: auto; margin: -0.75rem -0.6rem 0 auto; } }
-.proposal { padding-block: 0.9rem; background: #000; color: #d4dcdc; font-size: 0.85rem; text-align: center; }
 
 @media (max-width: 30rem) { .btn-row .btn { width: 100%; } }
-@media print { .site-header, .skip-link, .proposal { display: none; } }
   </style>
   <link rel="stylesheet" href="../vivants/palettes.css">
   <style>
 
-    .pal-opt[data-pal="framboise"] .pal-sw { background: linear-gradient(135deg, #1e1442 0 50%, #ff8fb4 50% 100%); }
 
     /* ===== Réglages de mouvement (kit commun + registre « affiche ») : tout se pilote ici, jamais en dur plus bas ===== */
     :root {
@@ -67,16 +53,12 @@ html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; 
     html { scroll-padding-top: calc(5.5rem + var(--decalage-haut)); }
     /* Atterrissage des ancres : scroll-padding-top de html seul (un scroll-margin en plus se cumulerait) */
     body { padding-top: var(--decalage-haut); }
-    .site-header { top: var(--decalage-haut); }
-    .site-footer { padding-bottom: var(--decalage-bas); }
-    .brand-logo { border-style: solid; }
 
     /* ===== Registre « affiche énergique » ===== */
     h1, h2, h3, .brand-name { font-weight: 800; letter-spacing: -0.02em; }
     h1 { font-size: clamp(2.6rem, 1.4rem + 5.5vw, 5.2rem); line-height: 0.98; }
     h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); line-height: 1.05; }
     h3 { font-size: 1.3rem; }
-    .brand-logo { border-radius: 0.6rem; }
     .surtitre { display: inline-block; margin-bottom: 1rem; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em; }
     .section { position: relative; padding-block: clamp(3rem, 8vw, 6rem); isolation: isolate; }
     .section-head { max-width: 44rem; margin-bottom: 2rem; }
@@ -91,10 +73,6 @@ html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; 
     }
 
     /* En-tête : ombre portée qui apparaît au défilement (opacité seule) */
-    .site-header::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 0.75rem; background: linear-gradient(rgba(19, 12, 46, 0.2), transparent); opacity: 0; pointer-events: none; }
-    .site-header.is-scrolled::after { opacity: 1; }
-    .sentinelle { position: absolute; top: 0; left: 0; width: 1px; height: 1px; pointer-events: none; }
-    @media (prefers-reduced-motion: no-preference) { .site-header::after { transition: opacity 0.3s ease; } }
 
     /* ===== Affiche (héros) : photo plein cadre, voile, bord bas en diagonale ===== */
     .affiche { position: relative; isolation: isolate; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--mv-diag)), 0 100%); }
@@ -285,55 +263,11 @@ html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; 
   <script src="../vivants/appel-sections.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
-  <div class="sentinelle" id="sentinelle" aria-hidden="true"></div>
-  <header class="site-header" id="entete">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-logo" data-slot="logo" aria-hidden="true">ED</span>
-        <span class="brand-text"><span class="brand-name" data-slot="nom">Échiquier de Villeneuve-Tolosane</span><span class="brand-sub" data-slot="metier-ville">Échecs à Villeneuve-Tolosane</span></span>
-      </a>
-      <div class="header-actions">
-          <button class="icon-btn palette-toggle" type="button" aria-expanded="false" aria-controls="palette-pop">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/></svg>
-            <span class="lbl">Couleurs</span><span class="sr-only">: choisir une palette</span>
-          </button>
-        </div>
-        <div class="palette-pop" id="palette-pop" role="group" aria-labelledby="palette-title" hidden>
-          <p class="palette-title" id="palette-title">Choisir une palette</p>
-          <div class="palette-list" role="radiogroup" aria-labelledby="palette-title">
-            <button type="button" role="radio" aria-checked="true" data-pal="framboise" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Framboise</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="ocean" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Océan</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="sauge" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Sauge</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="prune" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Prune</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="ambre" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Ambre</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="graphite" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Graphite</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="neige" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Neige</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="nuit" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Nuit</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-          </div>
-          <p class="palette-title mode-title" id="mode-title">Mode</p>
-          <div class="mode-list" role="radiogroup" aria-labelledby="mode-title">
-            <button type="button" role="radio" aria-checked="false" data-mode="light" class="mode-opt"><span class="pal-name">Clair</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-mode="dark" class="mode-opt"><span class="pal-name">Sombre</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-          </div>
-        </div>
-    </div>
-  </header>
+  <script src="../vivants/inclure-section.js" data-section="navbar"></script>
 
   <main id="main-content">
   </main>
-  <footer class="site-footer">
-    <div class="container">
-      <p class="brand-name" data-slot="nom">Échiquier de Villeneuve-Tolosane</p>
-      <div class="legal">
-        <p>© <span data-annee>2026</span> <span data-slot="nom">Échiquier de Villeneuve-Tolosane</span></p>
-      </div>
-      <ul class="reseaux-pied" aria-label="Réseaux sociaux">
-        <li><a class="reseau-pied" data-reseau="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></svg></a></li>
-        <li><a class="reseau-pied" data-reseau="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a></li>
-      </ul>
-    </div>
-  </footer>
+  <script src="../vivants/inclure-section.js" data-section="footer"></script>
 
   <script src="../vivants/theme.js"></script>
 <script>
@@ -458,12 +392,6 @@ html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; 
   if (affiche) {
     if (reduce) { affiche.classList.add("is-in"); }
     else { window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { affiche.classList.add("is-in"); }); }); }
-  }
-
-  // En-tête : ombre portée dès que la page défile (un repère de 1 px en haut de page, aucun écouteur de défilement)
-  var entete = document.getElementById("entete"), repere = document.getElementById("sentinelle");
-  if (entete && repere && "IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) { entete.classList.toggle("is-scrolled", !entries[0].isIntersecting); }).observe(repere);
   }
 
   // Planning : la carte du jour porte un repère « Aujourd'hui » (texte, jamais la couleur seule)

@@ -1,7 +1,18 @@
-/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-11-30 à partir de clubs/villeneuve-tolosane-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
+/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-12-01 à partir de clubs/villeneuve-tolosane-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
    Contenu du club « Échiquier de Villeneuve-Tolosane » lu par les sections des designs maîtres (contenu-niche.js) : le contenu du club a priorité sur le contenu Échecs par défaut ; les éléments nominatifs du contenu par défaut (nom, portrait, actualité fictive, logo cavalier) sont retirés, sans repli. */
 window.CONTENU_NICHE = {
  "nom": "Échiquier de Villeneuve-Tolosane",
+ "identite": {
+  "nom": "Échiquier de Villeneuve-Tolosane",
+  "initiales": "ED",
+  "metierVille": "Échecs à Villeneuve-Tolosane",
+  "telephone": null,
+  "reseaux": {
+   "facebook": "https://www.facebook.com/",
+   "instagram": "https://www.instagram.com/"
+  },
+  "mentionsLegales": null
+ },
  "sansLegendes": true,
  "probleme": {
   "fen": "2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1",
@@ -780,31 +791,31 @@ window.CONTENU_NICHE = {
   "intro": "Les rendez-vous du club et les compétitions de la saison.",
   "prochain": {
    "rubrique": "Tournoi",
-   "date": "14 décembre 2026",
-   "datetime": "2026-12-14",
+   "date": "15 décembre 2026",
+   "datetime": "2026-12-15",
    "titre": "Tournoi rapide du club",
    "quand": "Début à 14h00, ouvert à tous",
    "detail": "",
-   "jourB": "14",
+   "jourB": "15",
    "jourSpan": "déc. 2026"
   },
   "listeTitre": "Les autres rendez-vous",
   "liste": [
    {
     "rubrique": "Compétition",
-    "date": "28 décembre 2026",
+    "date": "29 décembre 2026",
     "titre": "Ronde du championnat par équipes",
     "detail": "Début à 14h15"
    },
    {
     "rubrique": "Stage",
-    "date": "14 janvier 2027",
+    "date": "15 janvier 2027",
     "titre": "Stage de perfectionnement des jeunes",
     "detail": "De 10h00 à 16h00"
    },
    {
     "rubrique": "Animation",
-    "date": "8 février 2027",
+    "date": "9 février 2027",
     "titre": "Partie simultanée de fin de saison",
     "detail": "Début à 18h30"
    }
@@ -1750,7 +1761,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils .jour b",
-    "texte": "18",
+    "texte": "19",
     "n": 0
    },
    {
@@ -1760,13 +1771,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils time",
-    "texte": "18 novembre 2026",
+    "texte": "19 novembre 2026",
     "n": 0
    },
    {
     "s": ".v-artisan #art-conseils time",
     "attr": {
-     "datetime": "2026-11-18"
+     "datetime": "2026-11-19"
     },
     "n": 0
    },
@@ -1787,7 +1798,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils .jour b",
-    "texte": "5",
+    "texte": "6",
     "n": 1
    },
    {
@@ -1797,13 +1808,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils time",
-    "texte": "5 novembre 2026",
+    "texte": "6 novembre 2026",
     "n": 1
    },
    {
     "s": ".v-artisan #art-conseils time",
     "attr": {
-     "datetime": "2026-11-05"
+     "datetime": "2026-11-06"
     },
     "n": 1
    },
@@ -1824,7 +1835,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils .jour b",
-    "texte": "21",
+    "texte": "22",
     "n": 2
    },
    {
@@ -1834,13 +1845,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils time",
-    "texte": "21 octobre 2026",
+    "texte": "22 octobre 2026",
     "n": 2
    },
    {
     "s": ".v-artisan #art-conseils time",
     "attr": {
-     "datetime": "2026-10-21"
+     "datetime": "2026-10-22"
     },
     "n": 2
    },
@@ -1861,7 +1872,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils .jour b",
-    "texte": "1",
+    "texte": "2",
     "n": 3
    },
    {
@@ -1871,13 +1882,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan #art-conseils time",
-    "texte": "1er octobre 2026",
+    "texte": "2 octobre 2026",
     "n": 3
    },
    {
     "s": ".v-artisan #art-conseils time",
     "attr": {
-     "datetime": "2026-10-01"
+     "datetime": "2026-10-02"
     },
     "n": 3
    },
@@ -1902,12 +1913,12 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce .une time",
-    "texte": "18 novembre 2026"
+    "texte": "19 novembre 2026"
    },
    {
     "s": ".v-commerce .une time",
     "attr": {
-     "datetime": "2026-11-18"
+     "datetime": "2026-11-19"
     }
    },
    {
@@ -1932,13 +1943,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce .billet time",
-    "texte": "5 novembre 2026",
+    "texte": "6 novembre 2026",
     "n": 0
    },
    {
     "s": ".v-commerce .billet time",
     "attr": {
-     "datetime": "2026-11-05"
+     "datetime": "2026-11-06"
     },
     "n": 0
    },
@@ -1959,13 +1970,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce .billet time",
-    "texte": "21 octobre 2026",
+    "texte": "22 octobre 2026",
     "n": 1
    },
    {
     "s": ".v-commerce .billet time",
     "attr": {
-     "datetime": "2026-10-21"
+     "datetime": "2026-10-22"
     },
     "n": 1
    },
@@ -1986,13 +1997,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce .billet time",
-    "texte": "1er octobre 2026",
+    "texte": "2 octobre 2026",
     "n": 2
    },
    {
     "s": ".v-commerce .billet time",
     "attr": {
-     "datetime": "2026-10-01"
+     "datetime": "2026-10-02"
     },
     "n": 2
    },
@@ -2041,12 +2052,12 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .epingle-corps p.pastille time",
-    "texte": "18 novembre 2026"
+    "texte": "19 novembre 2026"
    },
    {
     "s": ".v-sante .epingle-corps p.pastille time",
     "attr": {
-     "datetime": "2026-11-18"
+     "datetime": "2026-11-19"
     }
    },
    {
@@ -2069,13 +2080,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .mini-billet time",
-    "texte": "5 novembre 2026",
+    "texte": "6 novembre 2026",
     "n": 0
    },
    {
     "s": ".v-sante .mini-billet time",
     "attr": {
-     "datetime": "2026-11-05"
+     "datetime": "2026-11-06"
     },
     "n": 0
    },
@@ -2091,13 +2102,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .mini-billet time",
-    "texte": "21 octobre 2026",
+    "texte": "22 octobre 2026",
     "n": 1
    },
    {
     "s": ".v-sante .mini-billet time",
     "attr": {
-     "datetime": "2026-10-21"
+     "datetime": "2026-10-22"
     },
     "n": 1
    },
@@ -2113,13 +2124,13 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .mini-billet time",
-    "texte": "1er octobre 2026",
+    "texte": "2 octobre 2026",
     "n": 2
    },
    {
     "s": ".v-sante .mini-billet time",
     "attr": {
-     "datetime": "2026-10-01"
+     "datetime": "2026-10-02"
     },
     "n": 2
    },
@@ -2157,12 +2168,12 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(1) time",
-    "texte": "18 novembre"
+    "texte": "19 novembre"
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(1) time",
     "attr": {
-     "datetime": "2026-11-18"
+     "datetime": "2026-11-19"
     }
    },
    {
@@ -2179,7 +2190,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(2) .gros-jour strong",
-    "texte": "5"
+    "texte": "6"
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(2) .gros-jour time",
@@ -2188,7 +2199,7 @@ window.CONTENU_NICHE = {
    {
     "s": ".v-cours ul.cartes > li:nth-child(2) .gros-jour time",
     "attr": {
-     "datetime": "2026-11-05"
+     "datetime": "2026-11-06"
     }
    },
    {
@@ -2205,12 +2216,12 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(3) time",
-    "texte": "21 octobre"
+    "texte": "22 octobre"
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(3) time",
     "attr": {
-     "datetime": "2026-10-21"
+     "datetime": "2026-10-22"
     }
    },
    {
@@ -2227,12 +2238,12 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(4) time",
-    "texte": "1 octobre"
+    "texte": "2 octobre"
    },
    {
     "s": ".v-cours ul.cartes > li:nth-child(4) time",
     "attr": {
-     "datetime": "2026-10-01"
+     "datetime": "2026-10-02"
     }
    },
    {
@@ -2679,9 +2690,22 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "14h00 à 16h00, cours enfants 1er niveau ; 18h30 à 20h00, cours enfants 2e niveau",
+    "s": ".v-commerce dl.jours > div:nth-child(1)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "cloner": 1
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "14h00 – 16h00 · Cours enfants 1er niveau",
     "n": 0
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "18h30 – 20h00 · Cours enfants 2e niveau",
+    "n": 1
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2689,9 +2713,8 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "20h30 à 00h30, jeu libre, tournoi interne, blitz, cours adultes, analyses",
-    "n": 1
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "texte": "20h30 – 00h30 · Jeu libre, tournoi interne, blitz, cours adultes, analyses"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2699,9 +2722,8 @@ window.CONTENU_NICHE = {
     "n": 2
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "10h30 à 12h00, jeu libre enfants et adultes",
-    "n": 2
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "10h30 – 12h00 · Jeu libre enfants et adultes"
    },
    {
     "s": ".v-commerce dl.jours > div",
@@ -2748,9 +2770,22 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "14h00 à 16h00, cours enfants 1er niveau ; 18h30 à 20h00, cours enfants 2e niveau",
+    "s": ".v-sante dl.lignes > div:nth-child(1)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "cloner": 1
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "14h00 – 16h00 · Cours enfants 1er niveau",
     "n": 0
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "18h30 – 20h00 · Cours enfants 2e niveau",
+    "n": 1
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2758,9 +2793,8 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "20h30 à 00h30, jeu libre, tournoi interne, blitz, cours adultes, analyses",
-    "n": 1
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "texte": "20h30 – 00h30 · Jeu libre, tournoi interne, blitz, cours adultes, analyses"
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2768,9 +2802,8 @@ window.CONTENU_NICHE = {
     "n": 2
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "10h30 à 12h00, jeu libre enfants et adultes",
-    "n": 2
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "10h30 – 12h00 · Jeu libre enfants et adultes"
    },
    {
     "s": ".v-sante dl.lignes > div",
@@ -3345,12 +3378,27 @@ window.CONTENU_NICHE = {
     "texte": "Le cours des enfants du 1er niveau, le mercredi de 14h à 16h."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les règles du jeu et la marche des pièces",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les mats élémentaires",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Lire et noter une partie",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte",
@@ -3375,12 +3423,27 @@ window.CONTENU_NICHE = {
     "texte": "Le cours des enfants du 2e niveau, le mercredi de 18h30 à 20h."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Fourchettes, clouages et attaques doubles",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les principes d'ouverture",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les finales de base",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte",

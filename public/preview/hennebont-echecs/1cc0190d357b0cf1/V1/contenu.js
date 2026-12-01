@@ -1,7 +1,21 @@
-/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-11-30 à partir de clubs/hennebont-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
+/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-12-01 à partir de clubs/hennebont-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
    Contenu du club « Échiquier Hennebontais » lu par les sections des designs maîtres (contenu-niche.js) : le contenu du club a priorité sur le contenu Échecs par défaut ; les éléments nominatifs du contenu par défaut (nom, portrait, actualité fictive, logo cavalier) sont retirés, sans repli. */
 window.CONTENU_NICHE = {
  "nom": "Échiquier Hennebontais",
+ "identite": {
+  "nom": "Échiquier Hennebontais",
+  "initiales": "EH",
+  "metierVille": "Échecs à Hennebont",
+  "telephone": {
+   "texte": "06 76 60 89 04",
+   "lien": "tel:+33676608904"
+  },
+  "reseaux": {
+   "facebook": "https://www.facebook.com/",
+   "instagram": "https://www.instagram.com/echiquierhennebontais/"
+  },
+  "mentionsLegales": null
+ },
  "sansLegendes": true,
  "probleme": {
   "fen": "2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1",
@@ -2413,9 +2427,22 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "17h30 à 18h30, jeunes : entraînements, jeux, cours et rencontres amicales ; 18h30 à 20h30, adultes : séances et rencontres entre licenciés",
+    "s": ".v-commerce dl.jours > div:nth-child(1)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "cloner": 1
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "17h30 – 18h30 · Jeunes : entraînements, jeux, cours et rencontres amicales",
     "n": 0
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "18h30 – 20h30 · Adultes : séances et rencontres entre licenciés",
+    "n": 1
    },
    {
     "s": ".v-commerce dl.jours > div",
@@ -2460,9 +2487,22 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "17h30 à 18h30, jeunes : entraînements, jeux, cours et rencontres amicales ; 18h30 à 20h30, adultes : séances et rencontres entre licenciés",
+    "s": ".v-sante dl.lignes > div:nth-child(1)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "cloner": 1
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "17h30 – 18h30 · Jeunes : entraînements, jeux, cours et rencontres amicales",
     "n": 0
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "18h30 – 20h30 · Adultes : séances et rencontres entre licenciés",
+    "n": 1
    },
    {
     "s": ".v-sante dl.lignes > div",
@@ -3043,12 +3083,27 @@ window.CONTENU_NICHE = {
     "texte": "Entraînements, jeux, cours et rencontres amicales ; diagrammes et problèmes à distance par courriel."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les règles du jeu et la marche des pièces",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les mats élémentaires et la tactique de base",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Le fair-play et le respect de l'adversaire",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(2) h4",
@@ -3059,12 +3114,27 @@ window.CONTENU_NICHE = {
     "texte": "En option, un cours avec un coach expérimenté pour les plus confirmés."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(2) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Fourchettes, clouages et attaques doubles",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(2) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Les principes d'ouverture",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Les finales de base",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(2) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte",
@@ -3090,12 +3160,27 @@ window.CONTENU_NICHE = {
     "texte": "Séances et rencontres entre licenciés."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "La stratégie et les plans de milieu de partie",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les finales essentielles",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "L'analyse de ses propres parties",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) h4",
@@ -3106,12 +3191,27 @@ window.CONTENU_NICHE = {
     "texte": "En option, un cours collectif avec un coach toutes les 2 semaines."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "La stratégie et les plans de milieu de partie",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Les finales essentielles",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "L'analyse de ses propres parties",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte",

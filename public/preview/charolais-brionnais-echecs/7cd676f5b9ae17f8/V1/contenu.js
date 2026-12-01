@@ -1,7 +1,21 @@
-/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-11-30 à partir de clubs/charolais-brionnais-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
+/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-12-01 à partir de clubs/charolais-brionnais-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
    Contenu du club « Charolais Brionnais Échec et Mat » lu par les sections des designs maîtres (contenu-niche.js) : le contenu du club a priorité sur le contenu Échecs par défaut ; les éléments nominatifs du contenu par défaut (nom, portrait, actualité fictive, logo cavalier) sont retirés, sans repli. */
 window.CONTENU_NICHE = {
  "nom": "Charolais Brionnais Échec et Mat",
+ "identite": {
+  "nom": "Charolais Brionnais Échec et Mat",
+  "initiales": "CB",
+  "metierVille": "Échecs à Paray-le-Monial",
+  "telephone": {
+   "texte": "06 50 88 36 30",
+   "lien": "tel:+33650883630"
+  },
+  "reseaux": {
+   "facebook": "https://www.facebook.com/",
+   "instagram": "https://www.instagram.com/"
+  },
+  "mentionsLegales": null
+ },
  "sansLegendes": true,
  "probleme": {
   "fen": "2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1",
@@ -780,31 +794,31 @@ window.CONTENU_NICHE = {
   "intro": "Les rendez-vous du club et les compétitions de la saison.",
   "prochain": {
    "rubrique": "Tournoi",
-   "date": "14 décembre 2026",
-   "datetime": "2026-12-14",
+   "date": "15 décembre 2026",
+   "datetime": "2026-12-15",
    "titre": "Tournoi rapide du club",
    "quand": "Début à 14h00, ouvert à tous",
    "detail": "",
-   "jourB": "14",
+   "jourB": "15",
    "jourSpan": "déc. 2026"
   },
   "listeTitre": "Les autres rendez-vous",
   "liste": [
    {
     "rubrique": "Compétition",
-    "date": "28 décembre 2026",
+    "date": "29 décembre 2026",
     "titre": "Ronde du championnat par équipes",
     "detail": "Début à 14h15"
    },
    {
     "rubrique": "Stage",
-    "date": "14 janvier 2027",
+    "date": "15 janvier 2027",
     "titre": "Stage de perfectionnement des jeunes",
     "detail": "De 10h00 à 16h00"
    },
    {
     "rubrique": "Animation",
-    "date": "8 février 2027",
+    "date": "9 février 2027",
     "titre": "Partie simultanée de fin de saison",
     "detail": "Début à 18h30"
    }
@@ -2570,9 +2584,8 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "19h30 à 20h30, cours confirmés jeunes et adultes (aussi à distance)",
-    "n": 0
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "19h30 – 20h30 · Cours confirmés jeunes et adultes (aussi à distance)"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2580,9 +2593,8 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "13h30 à 14h00, cours débutants jeunes",
-    "n": 1
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "texte": "13h30 – 14h00 · Cours débutants jeunes"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2590,8 +2602,26 @@ window.CONTENU_NICHE = {
     "n": 2
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "09h30 à 10h00, cours débutants jeunes ; 10h00 à 11h00, cours intermédiaires jeunes ; 11h00 à 11h30, cours confirmés jeunes",
+    "s": ".v-commerce dl.jours > div:nth-child(3)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "cloner": 2
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "09h30 – 10h00 · Cours débutants jeunes",
+    "n": 0
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "10h00 – 11h00 · Cours intermédiaires jeunes",
+    "n": 1
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "11h00 – 11h30 · Cours confirmés jeunes",
     "n": 2
    },
    {
@@ -2600,9 +2630,8 @@ window.CONTENU_NICHE = {
     "n": 3
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "Pas de cours",
-    "n": 3
+    "s": ".v-commerce dl.jours > div:nth-child(4) dd",
+    "texte": "Pas de cours"
    },
    {
     "s": ".v-commerce dl.jours > div",
@@ -2650,9 +2679,8 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "19h30 à 20h30, cours confirmés jeunes et adultes (aussi à distance)",
-    "n": 0
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "19h30 – 20h30 · Cours confirmés jeunes et adultes (aussi à distance)"
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2660,9 +2688,8 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "13h30 à 14h00, cours débutants jeunes",
-    "n": 1
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "texte": "13h30 – 14h00 · Cours débutants jeunes"
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2670,8 +2697,26 @@ window.CONTENU_NICHE = {
     "n": 2
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "09h30 à 10h00, cours débutants jeunes ; 10h00 à 11h00, cours intermédiaires jeunes ; 11h00 à 11h30, cours confirmés jeunes",
+    "s": ".v-sante dl.lignes > div:nth-child(3)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "cloner": 2
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "09h30 – 10h00 · Cours débutants jeunes",
+    "n": 0
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "10h00 – 11h00 · Cours intermédiaires jeunes",
+    "n": 1
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "11h00 – 11h30 · Cours confirmés jeunes",
     "n": 2
    },
    {
@@ -3333,23 +3378,29 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) p.desc",
-    "texte": "Le cours des jeunes débutants, suivi d'un temps de jeu supervisé par le formateur."
+    "texte": "Le cours des jeunes débutants, suivi d'un temps de jeu supervisé par le formateur. Mercredi, de 13h30 à 14h, Samedi, de 9h30 à 10h."
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
-    "texte": "Mercredi, de 13h30 à 14h",
+    "texte": "Les règles du jeu et la marche des pièces",
     "n": 0
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
-    "texte": "Samedi, de 9h30 à 10h",
+    "texte": "Les mats élémentaires",
     "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Lire et noter une partie",
+    "n": 2
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
     "garder": [
      0,
-     1
+     1,
+     2
     ]
    },
    {
@@ -3375,12 +3426,27 @@ window.CONTENU_NICHE = {
     "texte": "Le samedi de 10h à 11h, suivi d'un temps de jeu supervisé."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Fourchettes, clouages et attaques doubles",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les principes d'ouverture",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les finales de base",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) h4",
@@ -3391,12 +3457,27 @@ window.CONTENU_NICHE = {
     "texte": "Le samedi de 11h à 11h30, suivi d'un temps de jeu supervisé."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Fourchettes, clouages et attaques doubles",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Les principes d'ouverture",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Les finales de base",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(2) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte",
@@ -3422,12 +3503,27 @@ window.CONTENU_NICHE = {
     "texte": "Le cours des confirmés, jeunes et adultes, en salle ou à distance."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "La stratégie et les plans de milieu de partie",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les finales essentielles",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "L'analyse de ses propres parties",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte",

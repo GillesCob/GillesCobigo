@@ -112,8 +112,9 @@
     .v-sante .formules { display: grid; gap: 1rem; padding-block: 1rem; }
     .v-sante .formule { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.2rem 1.1rem; padding: 1.25rem 1.35rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
     .v-sante .anneau { grid-row: span 2; display: grid; place-items: center; align-content: center; width: 5.5rem; height: 5.5rem; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface-2); font-family: var(--font-title); }
-    .v-sante .anneau b { font-size: 1.5rem; font-weight: 600; line-height: 1; }
-    .v-sante .anneau span { font-size: 0.75rem; color: var(--muted); }
+    /* --ajust : réduction proportionnelle posée par le script de bas de page, seulement quand le texte sortirait du cercle (retour de Gilles du 01/12) ; 1 sinon, rendu inchangé */
+    .v-sante .anneau b { font-size: calc(1.5rem * var(--ajust, 1)); font-weight: 600; line-height: 1; }
+    .v-sante .anneau span { font-size: calc(0.75rem * var(--ajust, 1)); color: var(--muted); }
     .v-sante .formule h3 { font-size: 1.3rem; align-self: end; }
     .v-sante .formule p { color: var(--muted); align-self: start; }
     .v-sante .rassure { max-width: 40rem; margin: 0.5rem auto clamp(3rem, 7vw, 5rem); padding: 1.1rem 1.4rem; background: var(--surface-2); border-radius: var(--radius); text-align: center; }
@@ -246,6 +247,32 @@
     });
     post();
   }
+
+  // Santé : le texte du prix tient toujours dans l'anneau (retour de Gilles du 01/12, « Gratuit / la première séance » sortait du rond).
+  // Si un coin d'une ligne de texte sort du cercle intérieur, texte réduit par pas de 5 % ; un texte qui tient garde sa taille d'origine.
+  var deborde = function (a) {
+    var r = a.getBoundingClientRect();
+    if (!r.width) { return false; }
+    var bord = parseFloat(getComputedStyle(a).borderTopWidth) || 0;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2, rayon = r.width / 2 - bord - 1;
+    return Array.prototype.some.call(a.children, function (el) {
+      var plage = document.createRange();
+      plage.selectNodeContents(el);
+      return Array.prototype.some.call(plage.getClientRects(), function (q) {
+        return [[q.left, q.top], [q.right, q.top], [q.left, q.bottom], [q.right, q.bottom]].some(function (p) { return Math.hypot(p[0] - cx, p[1] - cy) > rayon; });
+      });
+    });
+  };
+  var ajusterAnneaux = function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".v-sante .anneau"), function (a) {
+      a.style.removeProperty("--ajust");
+      for (var k = 0.95; k >= 0.5 && deborde(a); k -= 0.05) { a.style.setProperty("--ajust", k.toFixed(2)); }
+    });
+  };
+  ajusterAnneaux();
+  window.addEventListener("load", ajusterAnneaux);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajusterAnneaux); }
+  window.addEventListener("message", function (e) { if (e.data && e.data.t === "vue-tokens") { requestAnimationFrame(ajusterAnneaux); } });
 })();
 </script>
 <script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
