@@ -941,7 +941,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .kicker",
-    "texte": "Club d'échecs à Moyeuvre-Grande"
+    "retirer": true
    },
    {
     "s": ".v-sante h1",
@@ -949,7 +949,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Moyeuvre-Grande"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1104,23 +1104,27 @@ window.CONTENU_NICHE = {
     "texte": "Saison 2026-2027."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 16h00 à 18h00",
+    "texte": "Mercredi\n16h00 – 18h00",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "Jeunes et adultes, tous niveaux",
+    "texte": "Tous niveaux",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Samedi, 16h00 à 18h00",
+    "texte": "Samedi\n16h00 – 18h00",
     "n": 1
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "Jeunes et adultes, tous niveaux",
+    "texte": "Tous niveaux",
     "n": 1
    },
    {
@@ -1373,7 +1377,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(1) p",
-    "texte": "Jeunes et adultes, tous niveaux"
+    "texte": "Tous niveaux"
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(2) .an",
@@ -1385,7 +1389,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(2) p",
-    "texte": "Jeunes et adultes, tous niveaux"
+    "texte": "Tous niveaux"
    },
    {
     "s": ".v-sante ol.parcours > li",
@@ -1548,7 +1552,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ol.seance li:nth-child(1) p",
-    "texte": "Jeunes et adultes, tous niveaux"
+    "texte": "Tous niveaux"
    },
    {
     "s": ".v-cours ol.seance li:nth-child(2) .duree",
@@ -1560,7 +1564,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ol.seance li:nth-child(2) p",
-    "texte": "Jeunes et adultes, tous niveaux"
+    "texte": "Tous niveaux"
    },
    {
     "s": ".v-cours ol.seance > li",
@@ -2586,7 +2590,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(3) td:nth-child(2)",
-    "texte": "16h00 à 18h00, jeunes et adultes, tous niveaux"
+    "texte": "16h00 à 18h00, tous niveaux"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(3) td:nth-child(3)",
@@ -2594,7 +2598,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(6) td:nth-child(2)",
-    "texte": "16h00 à 18h00, jeunes et adultes, tous niveaux"
+    "texte": "16h00 à 18h00, tous niveaux"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(6) td:nth-child(3)",
@@ -2636,7 +2640,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(1) dd",
-    "texte": "16h00 – 18h00 · Jeunes et adultes, tous niveaux"
+    "texte": "16h00 – 18h00 · Tous niveaux"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2645,7 +2649,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(2) dd",
-    "texte": "16h00 – 18h00 · Jeunes et adultes, tous niveaux"
+    "texte": "16h00 – 18h00 · Tous niveaux"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2702,7 +2706,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(1) dd",
-    "texte": "16h00 – 18h00 · Jeunes et adultes, tous niveaux"
+    "texte": "16h00 – 18h00 · Tous niveaux"
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2711,7 +2715,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(2) dd",
-    "texte": "16h00 – 18h00 · Jeunes et adultes, tous niveaux"
+    "texte": "16h00 – 18h00 · Tous niveaux"
    },
    {
     "s": ".v-sante dl.lignes > div.off dt",
@@ -2762,7 +2766,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(1) h3",
-    "texte": "Jeunes et adultes, tous niveaux"
+    "texte": "Tous niveaux"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(1) > p:not(.h)",
@@ -2778,7 +2782,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(2) h3",
-    "texte": "Jeunes et adultes, tous niveaux"
+    "texte": "Tous niveaux"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(2) > p:not(.h)",

@@ -964,7 +964,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Vandœuvre-lès-Nancy"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1119,33 +1119,37 @@ window.CONTENU_NICHE = {
     "texte": "Au château du Charmois, hors vacances scolaires."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 13h00 à 14h30",
+    "texte": "Mercredi\n13h00 – 14h30",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "Jeunes, groupe 1",
+    "texte": "Jeunes groupe 1",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 14h30 à 16h00",
+    "texte": "Mercredi\n14h30 – 16h00",
     "n": 1
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "Jeunes, groupe 2",
+    "texte": "Jeunes groupe 2",
     "n": 1
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 16h00 à 17h30",
+    "texte": "Mercredi\n16h00 – 17h30",
     "n": 2
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "Jeunes, groupe 3",
+    "texte": "Jeunes groupe 3",
     "n": 2
    },
    {
@@ -1400,7 +1404,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(1) p",
-    "texte": "Jeunes, groupe 1"
+    "texte": "Jeunes groupe 1"
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(2) .an",
@@ -1412,7 +1416,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(2) p",
-    "texte": "Jeunes, groupe 2"
+    "texte": "Jeunes groupe 2"
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(3) .an",
@@ -1424,7 +1428,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(3) p",
-    "texte": "Jeunes, groupe 3"
+    "texte": "Jeunes groupe 3"
    },
    {
     "s": ".v-sante ol.parcours > li",
@@ -1588,7 +1592,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ol.seance li:nth-child(1) p",
-    "texte": "Jeunes, groupe 1"
+    "texte": "Jeunes groupe 1"
    },
    {
     "s": ".v-cours ol.seance li:nth-child(2) .duree",
@@ -1600,7 +1604,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ol.seance li:nth-child(2) p",
-    "texte": "Jeunes, groupe 2"
+    "texte": "Jeunes groupe 2"
    },
    {
     "s": ".v-cours ol.seance li:nth-child(3) .duree",
@@ -1612,7 +1616,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ol.seance li:nth-child(3) p",
-    "texte": "Jeunes, groupe 3"
+    "texte": "Jeunes groupe 3"
    },
    {
     "s": ".v-cours ol.seance li:nth-child(4) .duree",
@@ -2529,11 +2533,11 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(3) td:nth-child(2)",
-    "texte": "13h00 à 14h30, jeunes, groupe 1"
+    "texte": "13h00 à 14h30, jeunes groupe 1"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(3) td:nth-child(3)",
-    "texte": "14h30 à 16h00, jeunes, groupe 2"
+    "texte": "14h30 à 16h00, jeunes groupe 2"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(5) td:nth-child(2)",
@@ -2545,11 +2549,11 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(6) td:nth-child(2)",
-    "texte": "09h30 à 10h45, jeunes, groupe 1"
+    "texte": "09h30 à 10h45, jeunes groupe 1"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(6) td:nth-child(3)",
-    "texte": "10h45 à 12h00, jeunes, groupe 2"
+    "texte": "10h45 à 12h00, jeunes groupe 2"
    },
    {
     "s": ".v-artisan .horaires tbody tr",
@@ -2607,17 +2611,17 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(1) dd",
-    "texte": "13h00 – 14h30 · Jeunes, groupe 1",
+    "texte": "13h00 – 14h30 · Jeunes groupe 1",
     "n": 0
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(1) dd",
-    "texte": "14h30 – 16h00 · Jeunes, groupe 2",
+    "texte": "14h30 – 16h00 · Jeunes groupe 2",
     "n": 1
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(1) dd",
-    "texte": "16h00 – 17h30 · Jeunes, groupe 3",
+    "texte": "16h00 – 17h30 · Jeunes groupe 3",
     "n": 2
    },
    {
@@ -2649,12 +2653,12 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(3) dd",
-    "texte": "09h30 – 10h45 · Jeunes, groupe 1",
+    "texte": "09h30 – 10h45 · Jeunes groupe 1",
     "n": 0
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(3) dd",
-    "texte": "10h45 – 12h00 · Jeunes, groupe 2",
+    "texte": "10h45 – 12h00 · Jeunes groupe 2",
     "n": 1
    },
    {
@@ -2721,17 +2725,17 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(1) dd",
-    "texte": "13h00 – 14h30 · Jeunes, groupe 1",
+    "texte": "13h00 – 14h30 · Jeunes groupe 1",
     "n": 0
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(1) dd",
-    "texte": "14h30 – 16h00 · Jeunes, groupe 2",
+    "texte": "14h30 – 16h00 · Jeunes groupe 2",
     "n": 1
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(1) dd",
-    "texte": "16h00 – 17h30 · Jeunes, groupe 3",
+    "texte": "16h00 – 17h30 · Jeunes groupe 3",
     "n": 2
    },
    {
@@ -2763,12 +2767,12 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(3) dd",
-    "texte": "09h30 – 10h45 · Jeunes, groupe 1",
+    "texte": "09h30 – 10h45 · Jeunes groupe 1",
     "n": 0
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(3) dd",
-    "texte": "10h45 – 12h00 · Jeunes, groupe 2",
+    "texte": "10h45 – 12h00 · Jeunes groupe 2",
     "n": 1
    },
    {
@@ -2830,11 +2834,11 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(1) h3",
-    "texte": "Jeunes, groupe 1"
+    "texte": "Jeunes groupe 1"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(1) > p:not(.h)",
-    "texte": "14h30 à 16h00, jeunes, groupe 2"
+    "texte": "14h30 à 16h00, jeunes groupe 2"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(2) span.jour",
@@ -2862,11 +2866,11 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(3) h3",
-    "texte": "Jeunes, groupe 1"
+    "texte": "Jeunes groupe 1"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(3) > p:not(.h)",
-    "texte": "10h45 à 12h00, jeunes, groupe 2"
+    "texte": "10h45 à 12h00, jeunes groupe 2"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile",

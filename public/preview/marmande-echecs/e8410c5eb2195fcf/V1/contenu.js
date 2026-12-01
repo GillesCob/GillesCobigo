@@ -949,7 +949,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Marmande"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1104,8 +1104,12 @@ window.CONTENU_NICHE = {
     "texte": "Le mercredi et le samedi, de 15h à 18h."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 15h00 à 18h00",
+    "texte": "Mercredi\n15h00 – 18h00",
     "n": 0
    },
    {
@@ -1115,7 +1119,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Samedi, 15h00 à 18h00",
+    "texte": "Samedi\n15h00 – 18h00",
     "n": 1
    },
    {

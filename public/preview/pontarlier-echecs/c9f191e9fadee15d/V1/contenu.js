@@ -946,7 +946,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante .profession",
-    "texte": "Pontarlier"
+    "retirer": true
    },
    {
     "s": ".v-sante .lead",
@@ -1101,23 +1101,27 @@ window.CONTENU_NICHE = {
     "texte": "Hors congés scolaires."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Jeudi, 20h00 à 22h30",
+    "texte": "Jeudi\n20h00 – 22h30",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "Adultes et jeunes confirmés : jeu, apprentissage, analyse et préparation aux compétitions",
+    "texte": "Adultes et jeunes confirmés",
     "n": 0
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Vendredi, 17h00 à 18h30",
+    "texte": "Vendredi\n17h00 – 18h30",
     "n": 1
    },
    {
     "s": ".v-artisan .atelier-grid dd",
-    "texte": "École d'échecs, jeunes à partir de 7 ans",
+    "texte": "École d'échecs, dès 7 ans",
     "n": 1
    },
    {
@@ -1376,7 +1380,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(1) p",
-    "texte": "Adultes et jeunes confirmés : jeu, apprentissage, analyse et préparation aux compétitions"
+    "texte": "Adultes et jeunes confirmés"
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(2) .an",
@@ -1388,7 +1392,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante ol.parcours li:nth-child(2) p",
-    "texte": "École d'échecs, jeunes à partir de 7 ans"
+    "texte": "École d'échecs, dès 7 ans"
    },
    {
     "s": ".v-sante ol.parcours > li",
@@ -1551,7 +1555,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ol.seance li:nth-child(1) p",
-    "texte": "Adultes et jeunes confirmés : jeu, apprentissage, analyse et préparation aux compétitions"
+    "texte": "Adultes et jeunes confirmés"
    },
    {
     "s": ".v-cours ol.seance li:nth-child(2) .duree",
@@ -1563,7 +1567,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours ol.seance li:nth-child(2) p",
-    "texte": "École d'échecs, jeunes à partir de 7 ans"
+    "texte": "École d'échecs, dès 7 ans"
    },
    {
     "s": ".v-cours ol.seance > li",
@@ -2477,7 +2481,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(4) td:nth-child(2)",
-    "texte": "20h00 à 22h30, adultes et jeunes confirmés : jeu, apprentissage, analyse et préparation aux compétitions"
+    "texte": "20h00 à 22h30, adultes et jeunes confirmés"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(4) td:nth-child(3)",
@@ -2485,7 +2489,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(5) td:nth-child(2)",
-    "texte": "17h00 à 18h30, école d'échecs, jeunes à partir de 7 ans"
+    "texte": "17h00 à 18h30, école d'échecs, dès 7 ans"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(5) td:nth-child(3)",
@@ -2538,7 +2542,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(1) dd",
-    "texte": "20h00 – 22h30 · Adultes et jeunes confirmés : jeu, apprentissage, analyse et préparation aux compétitions"
+    "texte": "20h00 – 22h30 · Adultes et jeunes confirmés"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2547,7 +2551,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-commerce dl.jours > div:nth-child(2) dd",
-    "texte": "17h00 – 18h30 · École d'échecs, jeunes à partir de 7 ans"
+    "texte": "17h00 – 18h30 · École d'échecs, dès 7 ans"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2604,7 +2608,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(1) dd",
-    "texte": "20h00 – 22h30 · Adultes et jeunes confirmés : jeu, apprentissage, analyse et préparation aux compétitions"
+    "texte": "20h00 – 22h30 · Adultes et jeunes confirmés"
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2613,7 +2617,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-sante dl.lignes > div:nth-child(2) dd",
-    "texte": "17h00 – 18h30 · École d'échecs, jeunes à partir de 7 ans"
+    "texte": "17h00 – 18h30 · École d'échecs, dès 7 ans"
    },
    {
     "s": ".v-sante dl.lignes > div.off dt",
@@ -2673,7 +2677,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(1) h3",
-    "texte": "Adultes et jeunes confirmés : jeu, apprentissage, analyse et préparation aux compétitions"
+    "texte": "Adultes et jeunes confirmés"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(1) > p:not(.h)",
@@ -2689,7 +2693,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(2) h3",
-    "texte": "École d'échecs, jeunes à partir de 7 ans"
+    "texte": "École d'échecs, dès 7 ans"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(2) > p:not(.h)",

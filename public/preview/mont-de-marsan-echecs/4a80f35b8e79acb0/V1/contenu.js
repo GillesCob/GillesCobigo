@@ -1104,8 +1104,12 @@ window.CONTENU_NICHE = {
     "texte": "Le mercredi dès 16h et le vendredi dès 16h30."
    },
    {
+    "s": ".v-artisan .atelier-grid dl",
+    "classe": "creneaux-club"
+   },
+   {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Mercredi, 16h00 à 18h00",
+    "texte": "Mercredi\n16h00 – 18h00",
     "n": 0
    },
    {
@@ -1115,7 +1119,7 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .atelier-grid dt",
-    "texte": "Vendredi, 16h30 à 18h30",
+    "texte": "Vendredi\n16h30 – 18h30",
     "n": 1
    },
    {
