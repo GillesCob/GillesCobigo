@@ -59,7 +59,7 @@
     ".nav-sections a[aria-disabled=\"true\"] { color: var(--muted); font-weight: 400; cursor: default; user-select: none; }" +
     ".header-inner.nav-bas { flex-wrap: wrap; row-gap: 0; } .header-inner.nav-bas .brand { order: 1; } .header-inner.nav-bas .header-actions { order: 2; } .header-inner.nav-bas .nav-sections { order: 3; flex: 1 0 100%; justify-content: flex-start; margin-inline: -0.35rem; padding-bottom: 0.35rem; }" +
     "@media (max-width: 40rem) { .nav-sections a { padding: 0.5rem 0.55rem; font-size: 0.9rem; } }";
-  css.textContent = "#main-content { min-height: 60vh; } #main-content.page-plein { flex: none; min-height: 0; } html.page-plein { background: var(--ink-deep, var(--bg)); } html.page-plein body { min-height: 0; } html.page-plein .site-footer { margin-top: 0; } .section-appelee { scroll-margin-top: 0; }" + (navMaitre ? "" : cssNavAncienne) +
+  css.textContent = "#main-content { min-height: 60vh; } #main-content.page-plein { flex: none; min-height: 0; } html.page-plein { background: var(--ink-deep, var(--bg)); } html.page-plein body { min-height: 0; } .section-appelee { scroll-margin-top: 0; }" + (navMaitre ? "" : cssNavAncienne) +
     " .brand-logo-picto { padding: 0.45rem; border-style: solid; border-color: var(--border); background: var(--surface-2); color: var(--accent); }";
   document.head.appendChild(css);
   // Pictogramme du logo de la navbar : sur un template de niche qui porte data-picto-logo sur <html>, le tracé SVG « pictoLogo » du fichier de contenu (data-contenu) remplace les initiales ; sans cet attribut, sans contenu ou sans pictoLogo, les initiales restent.
@@ -280,7 +280,6 @@
     if (d && d.t === "vue-parallaxe") { frames.forEach(function (f) { if (f.contentWindow === e.source && parFrames.indexOf(f) < 0) { parFrames.push(f); } }); parDemarrer(); return; }
     if (!d || d.t !== "vue-h") { return; }
     frames.forEach(function (f) { if (f.contentWindow === e.source && !f.hautFixe && !f.plein) { f.style.minHeight = "0"; f.style.height = d.h + "px"; } /* la réserve min-height des CSS de page (24rem, avant chargement) tombe dès que la section a rendu sa vraie hauteur : plus de bande vide (29/11) */ });
-    ajusterPied();
   });
   var parFrames = [], parRaf = 0, parOn = false;
   function parEnvoyer() {
@@ -310,7 +309,8 @@
       if (f.plein) {
         f.hautFixe = true;
         var mc = document.getElementById("main-content"); if (mc) { mc.classList.add("page-plein"); root.classList.add("page-plein"); }
-        f.style.height = Math.max(320, window.innerHeight - pad - (hdr ? hdr.offsetHeight : 0) - (ftr ? ftr.offsetHeight : 0) - (rsv ? rsv.offsetHeight : 0)) + "px";
+        // marge haute du footer (4rem, footer S-913) comptée aussi : la section pleine ne touche pas le pied de page (01/12)
+        f.style.height = Math.max(320, window.innerHeight - pad - (hdr ? hdr.offsetHeight : 0) - (ftr ? ftr.offsetHeight + (parseFloat(getComputedStyle(ftr).marginTop) || 0) : 0) - (rsv ? rsv.offsetHeight : 0)) + "px";
         return;
       }
       var fixe = !!f.fixeDemande && tpl === "commerce" && window.innerWidth >= 1000;
@@ -318,19 +318,9 @@
       if (fixe) { f.style.height = Math.max(480, window.innerHeight - (hdr ? hdr.offsetHeight : 0)) + "px"; }
     });
   }
-  // Page courte (largeur ordinateur, aucune section pleine) : le pied de page suit le contenu au lieu d'être repoussé en bas de la fenêtre, sans bande vide (29/11). Mesure avec les classes posées, retirées si le contenu dépasse la fenêtre.
-  function ajusterPied() {
-    var mc = document.getElementById("main-content"), ftr = document.querySelector(".site-footer");
-    if (!mc || !ftr || frames.some(function (f) { return f.plein; })) { return; }
-    var court = false;
-    if (window.innerWidth >= 1000) {
-      mc.classList.add("page-plein"); root.classList.add("page-plein");
-      court = ftr.getBoundingClientRect().bottom + window.scrollY <= window.innerHeight + 1;
-    }
-    mc.classList.toggle("page-plein", court); root.classList.toggle("page-plein", court);
-  }
-  window.addEventListener("resize", function () { ajusterFixe(); ajusterPied(); });
-  window.addEventListener("load", function () { setTimeout(function () { ajusterFixe(); ajusterPied(); }, 400); });
+  // Page courte : le pied de page reste en bas de la fenêtre (pied de page collant défini dans la section Footer S-913, décision de Gilles du 01/12, remplace la règle du 29/11 où il suivait le contenu)
+  window.addEventListener("resize", ajusterFixe);
+  window.addEventListener("load", function () { setTimeout(ajusterFixe, 400); });
 
   // Chargement échelonné des sections (mesuré le 23/11 : les 11 iframes partaient ensemble et se disputaient la bande passante, chacune avec son fichier de contenu et ses images, la section visible attendait les autres).
   // 1) une section qui entre dans la fenêtre se charge tout de suite ; 2) les autres se chargent à raison de 2 à la fois, de la plus proche de la fenêtre à la plus éloignée, dès la page chargée (le cache sert les fichiers communs) ; 3) un clic d'ancre charge la cible puis ce qui la précède.

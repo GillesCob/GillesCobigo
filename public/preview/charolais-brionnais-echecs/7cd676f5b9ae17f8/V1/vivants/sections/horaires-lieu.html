@@ -90,6 +90,9 @@
     .v-commerce .jours dt { font-family: var(--font-title); font-size: 1.2rem; }
     .v-commerce .jours .pts { flex: 1 1 auto; min-width: 1rem; border-bottom: 2px dotted var(--field-border); transform: translateY(-0.25rem); }
     .v-commerce .jours dd { color: var(--accent); font-weight: 600; text-align: right; }
+    /* Plusieurs créneaux dans un jour (mode club, classe « multi » posée par l'adaptateur) : le jour et ses pointillés sur la première ligne, puis un créneau par ligne, aligné à gauche et espacé (retour de Gilles du 01/12) */
+    .v-commerce .jours > div.multi { flex-wrap: wrap; row-gap: 0.45rem; }
+    .v-commerce .jours > div.multi dd { flex: 0 0 100%; text-align: left; padding-left: 1rem; }
     .v-commerce .jours .off dd { color: var(--muted); font-style: italic; font-weight: 400; }
     .v-commerce .exception { margin-top: 1.4rem; padding: 0.7rem 1rem; background: var(--surface-2); font-style: italic; border-radius: var(--radius); }
     .v-commerce .lieu { margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--border); display: grid; gap: 0.8rem; }
@@ -125,9 +128,12 @@
     .v-sante .doux { padding: 1.35rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
     .v-sante .doux h3 { margin-bottom: 0.9rem; }
     .v-sante .lignes { display: grid; gap: 0.5rem; }
-    .v-sante .lignes > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.2rem 0.8rem; padding: 0.6rem 1rem; background: var(--surface-2); border-radius: 999px; }
+    /* Bulle d'un jour : le jour, puis l'information toujours sur la ligne suivante (quelle que soit la longueur), arrondi modéré pour garder le texte loin du bord (retour de Gilles du 01/12) */
+    .v-sante .lignes > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; padding: 0.75rem 1.25rem; background: var(--surface-2); border-radius: 1.25rem; }
     .v-sante .lignes dt { font-weight: 600; }
     .v-sante .lignes dd { color: var(--muted); }
+    /* Plusieurs créneaux dans un jour (mode club, classe « multi » posée par l'adaptateur) : un créneau par ligne, espacés (retour de Gilles du 01/12) */
+    .v-sante .lignes > div.multi { gap: 0.35rem; }
     .v-sante .lignes .off { background: transparent; border: 1px dashed var(--field-border); }
     .v-sante address { font-style: normal; font-size: 1.15rem; }
     .v-sante .liste-acces { display: grid; gap: 0.6rem; margin-top: 1rem; color: var(--muted); }

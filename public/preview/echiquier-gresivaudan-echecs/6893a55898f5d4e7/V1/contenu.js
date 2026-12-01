@@ -1,7 +1,18 @@
-/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-11-30 à partir de clubs/echiquier-gresivaudan/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
+/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-12-01 à partir de clubs/echiquier-gresivaudan/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
    Contenu du club « Échiquier du Grésivaudan » lu par les sections des designs maîtres (contenu-niche.js) : le contenu du club a priorité sur le contenu Échecs par défaut ; les éléments nominatifs du contenu par défaut (nom, portrait, actualité fictive, logo cavalier) sont retirés, sans repli. */
 window.CONTENU_NICHE = {
  "nom": "Échiquier du Grésivaudan",
+ "identite": {
+  "nom": "Échiquier du Grésivaudan",
+  "initiales": "ED",
+  "metierVille": "Échecs à Chapareillan",
+  "telephone": null,
+  "reseaux": {
+   "facebook": "https://www.facebook.com/",
+   "instagram": "https://www.instagram.com/"
+  },
+  "mentionsLegales": null
+ },
  "sansLegendes": true,
  "probleme": {
   "fen": "2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1",
@@ -780,31 +791,31 @@ window.CONTENU_NICHE = {
   "intro": "Les rendez-vous du club et les compétitions de la saison.",
   "prochain": {
    "rubrique": "Tournoi",
-   "date": "14 décembre 2026",
-   "datetime": "2026-12-14",
+   "date": "15 décembre 2026",
+   "datetime": "2026-12-15",
    "titre": "Tournoi rapide du club",
    "quand": "Début à 14h00, ouvert à tous",
    "detail": "",
-   "jourB": "14",
+   "jourB": "15",
    "jourSpan": "déc. 2026"
   },
   "listeTitre": "Les autres rendez-vous",
   "liste": [
    {
     "rubrique": "Compétition",
-    "date": "28 décembre 2026",
+    "date": "29 décembre 2026",
     "titre": "Ronde du championnat par équipes",
     "detail": "Début à 14h15"
    },
    {
     "rubrique": "Stage",
-    "date": "14 janvier 2027",
+    "date": "15 janvier 2027",
     "titre": "Stage de perfectionnement des jeunes",
     "detail": "De 10h00 à 16h00"
    },
    {
     "rubrique": "Animation",
-    "date": "8 février 2027",
+    "date": "9 février 2027",
     "titre": "Partie simultanée de fin de saison",
     "detail": "Début à 18h30"
    }
@@ -2522,9 +2533,37 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "14h00 à 17h00, parties libres ; 18h15 à 19h00, école d'échecs ; 19h00 à 19h45, cours compétiteurs niveau 1 (tous les 15 jours) ; 20h00 à 20h45, cours compétiteurs niveau 2 (tous les 15 jours) ; 18h15 à 21h00, parties libres",
+    "s": ".v-commerce dl.jours > div:nth-child(1)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "cloner": 4
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "14h00 – 17h00 · Parties libres",
     "n": 0
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "18h15 – 19h00 · École d'échecs",
+    "n": 1
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "18h15 – 21h00 · Parties libres",
+    "n": 2
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "19h00 – 19h45 · Cours compétiteurs niveau 1 (tous les 15 jours)",
+    "n": 3
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "20h00 – 20h45 · Cours compétiteurs niveau 2 (tous les 15 jours)",
+    "n": 4
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2532,9 +2571,32 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "18h30 à 19h15, école d'échecs (tous les 15 jours) ; 18h30 à 19h15, cours compétiteurs niveau 1 (tous les 15 jours) ; 19h30 à 20h15, cours compétiteurs niveau 2 (tous les 15 jours) ; 18h30 à 21h30, parties libres",
+    "s": ".v-commerce dl.jours > div:nth-child(2)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "cloner": 3
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "texte": "18h30 – 19h15 · École d'échecs (tous les 15 jours)",
+    "n": 0
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "texte": "18h30 – 19h15 · Cours compétiteurs niveau 1 (tous les 15 jours)",
     "n": 1
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "texte": "18h30 – 21h30 · Parties libres",
+    "n": 2
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "texte": "19h30 – 20h15 · Cours compétiteurs niveau 2 (tous les 15 jours)",
+    "n": 3
    },
    {
     "s": ".v-commerce dl.jours > div",
@@ -2580,9 +2642,37 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "14h00 à 17h00, parties libres ; 18h15 à 19h00, école d'échecs ; 19h00 à 19h45, cours compétiteurs niveau 1 (tous les 15 jours) ; 20h00 à 20h45, cours compétiteurs niveau 2 (tous les 15 jours) ; 18h15 à 21h00, parties libres",
+    "s": ".v-sante dl.lignes > div:nth-child(1)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "cloner": 4
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "14h00 – 17h00 · Parties libres",
     "n": 0
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "18h15 – 19h00 · École d'échecs",
+    "n": 1
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "18h15 – 21h00 · Parties libres",
+    "n": 2
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "19h00 – 19h45 · Cours compétiteurs niveau 1 (tous les 15 jours)",
+    "n": 3
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "20h00 – 20h45 · Cours compétiteurs niveau 2 (tous les 15 jours)",
+    "n": 4
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2590,9 +2680,32 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "18h30 à 19h15, école d'échecs (tous les 15 jours) ; 18h30 à 19h15, cours compétiteurs niveau 1 (tous les 15 jours) ; 19h30 à 20h15, cours compétiteurs niveau 2 (tous les 15 jours) ; 18h30 à 21h30, parties libres",
+    "s": ".v-sante dl.lignes > div:nth-child(2)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "cloner": 3
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "texte": "18h30 – 19h15 · École d'échecs (tous les 15 jours)",
+    "n": 0
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "texte": "18h30 – 19h15 · Cours compétiteurs niveau 1 (tous les 15 jours)",
     "n": 1
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "texte": "18h30 – 21h30 · Parties libres",
+    "n": 2
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "texte": "19h30 – 20h15 · Cours compétiteurs niveau 2 (tous les 15 jours)",
+    "n": 3
    },
    {
     "s": ".v-sante dl.lignes > div",
@@ -3122,12 +3235,27 @@ window.CONTENU_NICHE = {
     "texte": "Le vendredi de 18h30 à 19h15 à Chapareillan, tous les 15 jours ; le mercredi de 18h15 à 19h à Allevard."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les règles du jeu et la marche des pièces",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les mats élémentaires et la tactique de base",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Le fair-play et le respect de l'adversaire",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte",
@@ -3152,12 +3280,27 @@ window.CONTENU_NICHE = {
     "texte": "Le vendredi de 18h30 à 19h15 à Chapareillan, le mercredi de 19h à 19h45 à Allevard."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Préparer ses ouvertures",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Calculer les variantes et analyser ses parties",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Jouer à la pendule et gérer son temps",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte",
@@ -3182,12 +3325,27 @@ window.CONTENU_NICHE = {
     "texte": "Le vendredi de 19h30 à 20h15 à Chapareillan, le mercredi de 20h à 20h45 à Allevard."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Préparer ses ouvertures",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Calculer les variantes et analyser ses parties",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Jouer à la pendule et gérer son temps",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte",

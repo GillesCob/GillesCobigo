@@ -31,38 +31,20 @@
 html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: calc(5.5rem + var(--decalage-haut)); -webkit-text-size-adjust: 100%; }
 
 /* En-tête : identité à gauche, actions rapides à droite (aucun menu de sections : une page = une page) */
-.site-header { position: sticky; top: var(--decalage-haut); z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
-.palette-pop { position: absolute; z-index: 150; top: calc(100% + 0.25rem); right: var(--gutter); width: min(20rem, calc(100vw - 2 * var(--gutter))); max-height: calc(100dvh - 6rem - var(--decalage-haut) - var(--decalage-bas)); overflow-y: auto; padding: 1rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* Photos : emplacement remplacé par la photo du prospect (object-fit garde le cadrage) */
 .ph { margin: 0; overflow: hidden; background: linear-gradient(160deg, var(--ink), var(--accent)); }
-.footer-grid { display: grid; gap: 2rem; padding-bottom: 2rem; }
-@media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
-/* Pied de page : icônes Facebook et Instagram (30/11, reprises de Cours et loisirs), cible tactile de 44 px, à droite sur ordinateur, sous le texte sur mobile ; coins selon le token --radius-btn du design */
-.reseaux-pied { display: flex; gap: 0.25rem; align-self: center; margin: 0 0 0 -0.6rem; padding: 0; list-style: none; flex-basis: 100%; }
-.reseaux-pied li { margin: 0; }
-.reseau-pied { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-btn); color: var(--on-ink); }
-.reseau-pied svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.reseau-pied:focus-visible { outline-offset: 0; border-radius: var(--radius-btn); }
-@media (min-width: 48rem) { .reseaux-pied { flex-basis: auto; margin: -0.75rem -0.6rem 0 auto; } }
-.proposal { padding-block: 0.25rem; background: #000; color: #d4dcdc; font-size: 0.85rem; text-align: center; }
-@media (min-width: 62.5rem) { .proposal { padding-block: 0.3rem; } .proposal a { min-height: 1.5rem; } }
 }
 @media (max-width: 30rem) { .btn-row .btn { width: 100%; } }
-@media print { .site-header, .skip-link, .proposal { display: none; } }
 
   </style>
   <link rel="stylesheet" href="../vivants/palettes.css">
   <style>
 
-    .pal-opt[data-pal="lie-de-vin"] .pal-sw { background: linear-gradient(135deg, #2a1418 0 50%, #f0a3a9 50% 100%); }
 
-    .pal-opt[data-pal="lie-de-vin"] .pal-sw { background: linear-gradient(135deg, #2a1418 0 50%, #f0a3a9 50% 100%); }
 
     /* ===== Réserve des bandeaux du funnel : 0 par défaut (aucun bandeau dans le mockup), surchargeable, le funnel fixe son propre décalage ===== */
     :root { --decalage-haut: 0px; --decalage-bas: 0px; }
-    .reserve-haut { height: var(--decalage-haut); background: var(--ink-deep); }
-    .site-footer { padding-bottom: var(--decalage-bas); }
 
     /* ===== Kit d'animation « vivant » : tout est piloté par les variables --mv-* (valeurs modifiables par prospect) ===== */
     :root {
@@ -272,60 +254,11 @@ html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: calc(5.5
   <script src="../vivants/appel-sections.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
-  <div class="reserve-haut" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-logo" data-slot="logo" aria-hidden="true">CD</span>
-        <span class="brand-text"><span class="brand-name" data-slot="nom">Club d'échecs d'Orsay</span><span class="brand-sub" data-slot="metier-ville">Échecs à Orsay</span></span>
-      </a>
-      <div class="header-actions">
-          <button class="icon-btn palette-toggle" type="button" aria-expanded="false" aria-controls="palette-pop">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2z"/></svg>
-            <span class="lbl">Couleurs</span><span class="sr-only">: choisir une palette</span>
-          </button>
-        </div>
-        <div class="palette-pop" id="palette-pop" role="group" aria-labelledby="palette-title" hidden>
-          <p class="palette-title" id="palette-title">Choisir une palette</p>
-          <div class="palette-list" role="radiogroup" aria-labelledby="palette-title">
-            <button type="button" role="radio" aria-checked="true" data-pal="lie-de-vin" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Lie-de-vin</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="ocean" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Océan</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="sauge" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Sauge</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="prune" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Prune</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="ambre" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Ambre</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="graphite" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Graphite</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="neige" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Neige</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="nuit" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Nuit</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-          </div>
-          <p class="palette-title mode-title" id="mode-title">Mode</p>
-          <div class="mode-list" role="radiogroup" aria-labelledby="mode-title">
-            <button type="button" role="radio" aria-checked="false" data-mode="light" class="mode-opt"><span class="pal-name">Clair</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-mode="dark" class="mode-opt"><span class="pal-name">Sombre</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-          </div>
-        </div>
-    </div>
-  </header>
+  <script src="../vivants/inclure-section.js" data-section="navbar"></script>
 
   <main id="main-content">
   </main>
-  <footer class="site-footer">
-    <div class="container">
-      <p class="brand-name" data-slot="nom">Club d'échecs d'Orsay</p>
-      <div class="legal">
-        <p>© <span data-annee>2026</span> <span data-slot="nom">Club d'échecs d'Orsay</span></p>
-      </div>
-      <ul class="reseaux-pied" aria-label="Réseaux sociaux">
-        <li><a class="reseau-pied" data-reseau="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></svg></a></li>
-        <li><a class="reseau-pied" data-reseau="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a></li>
-      </ul>
-    </div>
-    <div class="proposal">
-      <div class="container">
-        <p data-slot="credit">Proposition de refonte réalisée par <a href="https://gillescobigo.com" target="_blank" rel="noopener noreferrer">Gilles Cobigo</a></p>
-      </div>
-    </div>
-  </footer>
+  <script src="../vivants/inclure-section.js" data-section="footer"></script>
 
   <script src="../vivants/theme.js"></script>
   <script>

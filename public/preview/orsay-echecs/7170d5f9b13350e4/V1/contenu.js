@@ -1,7 +1,18 @@
-/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-11-30 à partir de clubs/orsay-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
+/* GÉNÉRÉ par outil/clubs/construire-contenu.ts le 2026-12-01 à partir de clubs/orsay-echecs/club.json et de designs-niches/echecs/contenu.js : ne pas éditer à la main.
    Contenu du club « Club d'échecs d'Orsay » lu par les sections des designs maîtres (contenu-niche.js) : le contenu du club a priorité sur le contenu Échecs par défaut ; les éléments nominatifs du contenu par défaut (nom, portrait, actualité fictive, logo cavalier) sont retirés, sans repli. */
 window.CONTENU_NICHE = {
  "nom": "Club d'échecs d'Orsay",
+ "identite": {
+  "nom": "Club d'échecs d'Orsay",
+  "initiales": "CD",
+  "metierVille": "Échecs à Orsay",
+  "telephone": null,
+  "reseaux": {
+   "facebook": "https://www.facebook.com/",
+   "instagram": "https://www.instagram.com/"
+  },
+  "mentionsLegales": null
+ },
  "sansLegendes": true,
  "probleme": {
   "fen": "2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1",
@@ -798,13 +809,13 @@ window.CONTENU_NICHE = {
    },
    {
     "rubrique": "Compétition",
-    "date": "2027-02-15",
+    "date": "du 15 au 19 février 2027",
     "titre": "Championnat d'Île-de-France jeunes",
     "detail": "Complexe Louis Lumière, Paris, pour les joueurs qualifiés"
    },
    {
     "rubrique": "Stage",
-    "date": "2027-03-19",
+    "date": "du 19 au 21 mars 2027",
     "titre": "Un Grand Maître International au club",
     "detail": "cours adultes du vendredi 19 mars, puis stage pour joueurs avancés les 20 et 21 mars ; modalités à venir"
    },
@@ -2529,11 +2540,11 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(3) td:nth-child(2)",
-    "texte": "13h30 à 14h30, jeunes intermédiaires"
+    "texte": "09h30 à 10h30, jeunes débutants"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(3) td:nth-child(3)",
-    "texte": "14h30 à 15h30, jeunes débutants"
+    "texte": "10h30 à 11h30, jeunes intermédiaires"
    },
    {
     "s": ".v-artisan .horaires tbody tr:nth-child(4) td:nth-child(2)",
@@ -2614,9 +2625,8 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "20h00 à 21h00, cours en ligne débutants",
-    "n": 0
+    "s": ".v-commerce dl.jours > div:nth-child(1) dd",
+    "texte": "20h00 – 21h00 · Cours en ligne débutants"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2624,9 +2634,8 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "19h00 à 20h00, cours en ligne intermédiaires et confirmés",
-    "n": 1
+    "s": ".v-commerce dl.jours > div:nth-child(2) dd",
+    "texte": "19h00 – 20h00 · Cours en ligne intermédiaires et confirmés"
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2634,9 +2643,47 @@ window.CONTENU_NICHE = {
     "n": 2
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "13h30 à 14h30, jeunes intermédiaires ; 14h30 à 15h30, jeunes débutants ; 15h30 à 16h30, jeunes confirmés ; 09h30 à 10h30, jeunes débutants ; 10h30 à 11h30, jeunes intermédiaires ; 11h30 à 12h30, jeunes intermédiaires + ; 18h00 à 19h00, adultes débutants",
+    "s": ".v-commerce dl.jours > div:nth-child(3)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "cloner": 6
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "09h30 – 10h30 · Jeunes débutants",
+    "n": 0
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "10h30 – 11h30 · Jeunes intermédiaires",
+    "n": 1
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "11h30 – 12h30 · Jeunes intermédiaires +",
     "n": 2
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "13h30 – 14h30 · Jeunes intermédiaires",
+    "n": 3
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "14h30 – 15h30 · Jeunes débutants",
+    "n": 4
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "15h30 – 16h30 · Jeunes confirmés",
+    "n": 5
+   },
+   {
+    "s": ".v-commerce dl.jours > div:nth-child(3) dd",
+    "texte": "18h00 – 19h00 · Adultes débutants",
+    "n": 6
    },
    {
     "s": ".v-commerce dl.jours dt",
@@ -2644,9 +2691,8 @@ window.CONTENU_NICHE = {
     "n": 3
    },
    {
-    "s": ".v-commerce dl.jours dd",
-    "texte": "Pas de cours",
-    "n": 3
+    "s": ".v-commerce dl.jours > div:nth-child(4) dd",
+    "texte": "Pas de cours"
    },
    {
     "s": ".v-commerce dl.jours > div",
@@ -2694,9 +2740,8 @@ window.CONTENU_NICHE = {
     "n": 0
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "20h00 à 21h00, cours en ligne débutants",
-    "n": 0
+    "s": ".v-sante dl.lignes > div:nth-child(1) dd",
+    "texte": "20h00 – 21h00 · Cours en ligne débutants"
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2704,9 +2749,8 @@ window.CONTENU_NICHE = {
     "n": 1
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "19h00 à 20h00, cours en ligne intermédiaires et confirmés",
-    "n": 1
+    "s": ".v-sante dl.lignes > div:nth-child(2) dd",
+    "texte": "19h00 – 20h00 · Cours en ligne intermédiaires et confirmés"
    },
    {
     "s": ".v-sante dl.lignes > div dt",
@@ -2714,9 +2758,47 @@ window.CONTENU_NICHE = {
     "n": 2
    },
    {
-    "s": ".v-sante dl.lignes > div dd",
-    "texte": "13h30 à 14h30, jeunes intermédiaires ; 14h30 à 15h30, jeunes débutants ; 15h30 à 16h30, jeunes confirmés ; 09h30 à 10h30, jeunes débutants ; 10h30 à 11h30, jeunes intermédiaires ; 11h30 à 12h30, jeunes intermédiaires + ; 18h00 à 19h00, adultes débutants",
+    "s": ".v-sante dl.lignes > div:nth-child(3)",
+    "classe": "multi"
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "cloner": 6
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "09h30 – 10h30 · Jeunes débutants",
+    "n": 0
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "10h30 – 11h30 · Jeunes intermédiaires",
+    "n": 1
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "11h30 – 12h30 · Jeunes intermédiaires +",
     "n": 2
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "13h30 – 14h30 · Jeunes intermédiaires",
+    "n": 3
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "14h30 – 15h30 · Jeunes débutants",
+    "n": 4
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "15h30 – 16h30 · Jeunes confirmés",
+    "n": 5
+   },
+   {
+    "s": ".v-sante dl.lignes > div:nth-child(3) dd",
+    "texte": "18h00 – 19h00 · Adultes débutants",
+    "n": 6
    },
    {
     "s": ".v-sante dl.lignes > div.off dt",
@@ -2805,15 +2887,15 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(3) p.h",
-    "texte": "13h30 à 14h30"
+    "texte": "09h30 à 10h30"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(3) h3",
-    "texte": "Jeunes intermédiaires"
+    "texte": "Jeunes débutants"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile:nth-child(3) > p:not(.h)",
-    "texte": "14h30 à 15h30, jeunes débutants"
+    "texte": "10h30 à 11h30, jeunes intermédiaires"
    },
    {
     "s": ".v-cours .haut + .tuiles > article.tuile",
@@ -3364,23 +3446,29 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) p.desc",
-    "texte": "Du mercredi au vendredi selon le niveau, deux cours d'essai pour les enfants, licence B incluse."
+    "texte": "Du mercredi au vendredi selon le niveau, deux cours d'essai pour les enfants, licence B incluse. Mercredi : Planches du Guichet et Bures-sur-Yvette, Jeudi et vendredi : MJC Jacques Tati."
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
-    "texte": "Mercredi : Planches du Guichet et Bures-sur-Yvette",
+    "texte": "Les règles du jeu et la marche des pièces",
     "n": 0
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
-    "texte": "Jeudi et vendredi : MJC Jacques Tati",
+    "texte": "Les mats élémentaires et la tactique de base",
     "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Le fair-play et le respect de l'adversaire",
+    "n": 2
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(1) article.carte:nth-of-type(1) ul.acquis li",
     "garder": [
      0,
-     1
+     1,
+     2
     ]
    },
    {
@@ -3403,23 +3491,29 @@ window.CONTENU_NICHE = {
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) p.desc",
-    "texte": "Pour les jeunes qui jouent en tournoi."
+    "texte": "Pour les jeunes qui jouent en tournoi. Samedi : intermédiaires de 13h30 à 15h30, confirmés de 15h30 à 17h30, Dimanche : débutants de 10h30 à 12h."
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
-    "texte": "Samedi : intermédiaires de 13h30 à 15h30, confirmés de 15h30 à 17h30",
+    "texte": "Préparer ses ouvertures",
     "n": 0
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
-    "texte": "Dimanche : débutants de 10h30 à 12h",
+    "texte": "Calculer les variantes et analyser ses parties",
     "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Jouer à la pendule et gérer son temps",
+    "n": 2
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(2) article.carte:nth-of-type(1) ul.acquis li",
     "garder": [
      0,
-     1
+     1,
+     2
     ]
    },
    {
@@ -3445,12 +3539,27 @@ window.CONTENU_NICHE = {
     "texte": "Débutants le mercredi de 18h à 19h, confirmés et expérimentés le vendredi de 20h30 à 21h30."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "La stratégie et les plans de milieu de partie",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "Les finales essentielles",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "texte": "L'analyse de ses propres parties",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(1) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(2) h4",
@@ -3461,12 +3570,27 @@ window.CONTENU_NICHE = {
     "texte": "Débutants le lundi de 20h à 21h, intermédiaires et confirmés le mardi de 19h à 20h et le jeudi de 21h à 22h."
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(2) button.ouvrir",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Des exercices tactiques sur un échiquier partagé",
+    "n": 0
    },
    {
-    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(2) ul.acquis",
-    "retirer": true
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Des parties commentées en direct",
+    "n": 1
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(2) ul.acquis li",
+    "texte": "Un thème d'ouverture ou de finale par séance",
+    "n": 2
+   },
+   {
+    "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte:nth-of-type(2) ul.acquis li",
+    "garder": [
+     0,
+     1,
+     2
+    ]
    },
    {
     "s": ".v-cours .niveaux > section.niveau:nth-child(3) article.carte",
