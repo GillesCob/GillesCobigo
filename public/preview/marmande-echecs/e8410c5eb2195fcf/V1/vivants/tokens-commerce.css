@@ -1,0 +1,15 @@
+/* Jetons propres au design maître « commerce », partagés par le design maître et le mockup échecs correspondant. */
+:root {
+  --bg: #f6f1ea; --surface: #fffdf9; --surface-2: #ede4d6; --text: #231a17; --muted: #5c4f48; --border: #d9cbbb; --field-border: #85705f;
+  --accent: #8c2f39; --on-accent: #fff8f5;
+  --ink: #2a1418; --ink-deep: #1b0c0f; --on-ink: #f5e9e4; --on-ink-muted: #cdb9b3; --accent-on-ink: #f0a3a9; --on-accent-ink: #1b0c0f;
+  --shadow: 0 0.75rem 2rem rgba(42, 20, 24, 0.12);
+  --font-title: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 0.25rem; --radius-btn: 0.25rem; --radius-field: 0.25rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #16100f; --surface: #211817; --surface-2: #2d2120; --text: #f1e7e3; --muted: #bba9a4; --border: #44332f; --field-border: #8d7069; --accent: #f0a3a9; --on-accent: #1b0c0f; --shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45); }
+}
+:root[data-theme="dark"] { --bg: #16100f; --surface: #211817; --surface-2: #2d2120; --text: #f1e7e3; --muted: #bba9a4; --border: #44332f; --field-border: #8d7069; --accent: #f0a3a9; --on-accent: #1b0c0f; --shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45); }

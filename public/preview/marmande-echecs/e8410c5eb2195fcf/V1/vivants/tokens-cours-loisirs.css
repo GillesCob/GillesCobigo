@@ -1,0 +1,15 @@
+/* Jetons propres au design maître « cours-loisirs », partagés par le design maître et le mockup échecs correspondant. */
+:root {
+  --bg: #f7f5fb; --surface: #ffffff; --surface-2: #ebe6f6; --text: #1b1530; --muted: #514a66; --border: #d3cbe6; --field-border: #6d6488;
+  --accent: #b3124f; --on-accent: #fff7fa;
+  --ink: #1e1442; --ink-deep: #130c2e; --on-ink: #efeafd; --on-ink-muted: #c4bbe3; --accent-on-ink: #ff8fb4; --on-accent-ink: #130c2e;
+  --shadow: 0 0.75rem 2rem rgba(30, 20, 66, 0.14);
+  --font-title: "Avenir Next", Avenir, "Century Gothic", Futura, "Trebuchet MS", sans-serif;
+  --font-body: "Avenir Next", Avenir, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 1rem; --radius-btn: 0.75rem; --radius-field: 0.75rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #110d1d; --surface: #1a1529; --surface-2: #251e38; --text: #eeeaf7; --muted: #b2aac8; --border: #3b3354; --field-border: #8279a3; --accent: #ff8fb4; --on-accent: #1a0b12; --shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5); }
+}
+:root[data-theme="dark"] { --bg: #110d1d; --surface: #1a1529; --surface-2: #251e38; --text: #eeeaf7; --muted: #b2aac8; --border: #3b3354; --field-border: #8279a3; --accent: #ff8fb4; --on-accent: #1a0b12; --shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5); }

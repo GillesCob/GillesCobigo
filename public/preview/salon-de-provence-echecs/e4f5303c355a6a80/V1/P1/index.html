@@ -1,0 +1,412 @@
+<!doctype html>
+<html data-url-entree="https://www.gillescobigo.com/preview/salon-de-provence-echecs/e4f5303c355a6a80" data-url-tarif="https://www.gillescobigo.com/preview/salon-de-provence-echecs/e4f5303c355a6a80/tarif" lang="fr" data-prospect-id="salon-de-provence-echecs" data-palettes="framboise ocean sauge prune ambre graphite neige nuit" data-template="cours" data-navbar="cours" data-cle="club-salon-de-provence-echecs-p1-cours-loisirs" data-sections-base="../vivants/sections/" data-jeu="P1" data-sections-page="accueil actualites agenda-evenements:apercu partenaires" data-nav-pages="[{&quot;libelle&quot;:&quot;Accueil&quot;,&quot;href&quot;:&quot;index.html&quot;,&quot;courant&quot;:true},{&quot;libelle&quot;:&quot;L'association&quot;,&quot;href&quot;:&quot;association.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Horaires et adhésion&quot;,&quot;href&quot;:&quot;horaires.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Manifestations&quot;,&quot;href&quot;:&quot;agenda.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Contact&quot;,&quot;href&quot;:&quot;contact.html&quot;,&quot;courant&quot;:false}]" data-liens-pages="{&quot;accueil&quot;:&quot;index.html&quot;,&quot;agenda&quot;:&quot;agenda.html&quot;,&quot;contact&quot;:&quot;contact.html&quot;,&quot;article&quot;:&quot;article.html&quot;,&quot;actualites&quot;:&quot;index.html#actualites&quot;}" data-contenu="../contenu.js" data-sans-etats>
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Accueil | Échiquier Nostradamus, échecs à Salon-de-Provence</title>
+  <meta name="description" content="Échiquier Nostradamus, club d'échecs de Salon-de-Provence depuis 1975 : cours pour les enfants, club ouvert aux adultes et grands tournois.">
+  <meta name="theme-color" content="#1e1442">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>
+    (function () {
+      var r = document.documentElement, c = r.getAttribute("data-cle") || "site", p = null;
+      var ids = (r.getAttribute("data-palettes") || "").split(" ");
+      try { history.scrollRestoration = "manual"; } catch (e) {}
+      r.classList.add("js");
+      try { var t = localStorage.getItem(c + "-theme"); if (t === "dark" || t === "light") { r.setAttribute("data-theme", t); } } catch (e) {}
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        if (q !== null) { p = ids.indexOf(q) > -1 ? q : ids[0]; try { localStorage.setItem(c + "-palette", p); } catch (e) {} }
+        else { p = localStorage.getItem(c + "-palette"); }
+      } catch (e) {}
+      r.setAttribute("data-palette", ids.indexOf(p) > -1 ? p : ids[0]);
+    })();
+  </script>
+  <link rel="stylesheet" href="../vivants/tokens-cours-loisirs.css">
+  <link rel="stylesheet" href="../vivants/base-maitres.css">
+  <style>
+html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+
+/* En-tête : identité à gauche, actions rapides à droite (aucun menu de sections : une page = une page) */
+
+/* Photos : emplacement remplacé par la photo du prospect (object-fit garde le cadrage) */
+.ph { margin: 0; overflow: hidden; background: var(--surface-2); }
+
+@media (max-width: 30rem) { .btn-row .btn { width: 100%; } }
+  </style>
+  <link rel="stylesheet" href="../vivants/palettes.css">
+  <style>
+
+
+    /* ===== Réglages de mouvement (kit commun + registre « affiche ») : tout se pilote ici, jamais en dur plus bas ===== */
+    :root {
+      --mv-duree: 800ms; --mv-decalage: 22px; --mv-ease: cubic-bezier(0.22, 0.61, 0.36, 1); --mv-pas: 100ms;
+      --mv-zoom: 1.06; --mv-parallaxe: 0.28; --mv-remontee: 2px; --mv-ombre: 0.4rem; --mv-ombre-survol: 0.7rem; --mv-incline: 1.5deg;
+      --mv-pop-duree: 450ms; --mv-pop-ease: cubic-bezier(0.34, 1.56, 0.64, 1); --mv-masque-duree: 800ms;
+      --mv-degrade: 5s; --mv-diag: clamp(1.75rem, 4.5vw, 4rem);
+      /* Décalage des bandeaux fixes injectés plus tard par le funnel (42 px chacun) : 0 tant qu'ils n'existent pas */
+      --decalage-haut: 0px; --decalage-bas: 0px;
+    }
+    html { scroll-padding-top: calc(5.5rem + var(--decalage-haut)); }
+    /* Atterrissage des ancres : scroll-padding-top de html seul (un scroll-margin en plus se cumulerait) */
+    body { padding-top: var(--decalage-haut); }
+
+    /* ===== Registre « affiche énergique » ===== */
+    h1, h2, h3, .brand-name { font-weight: 800; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.6rem, 1.4rem + 5.5vw, 5.2rem); line-height: 0.98; }
+    h2 { font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem); line-height: 1.05; }
+    h3 { font-size: 1.3rem; }
+    .surtitre { display: inline-block; margin-bottom: 1rem; padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.9rem; letter-spacing: 0.02em; }
+    .section { position: relative; padding-block: clamp(3rem, 8vw, 6rem); isolation: isolate; }
+    .section-head { max-width: 44rem; margin-bottom: 2rem; }
+    .section-head p { color: var(--muted); font-size: 1.1rem; }
+    .section-alt { background: var(--surface-2); }
+
+    /* Ombre décalée en transform pur : la carte est une pile de trois couches (ombre, fond, contenu) */
+    .sticker { position: relative; isolation: isolate; border-radius: var(--radius); }
+    .sticker::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--sticker-bg, var(--surface)); border: 2px solid var(--text); }
+    .sticker::after { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--accent); translate: var(--mv-ombre) var(--mv-ombre); }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    }
+
+    /* En-tête : ombre portée qui apparaît au défilement (opacité seule) */
+
+    /* ===== Affiche (héros) : photo plein cadre, voile, bord bas en diagonale ===== */
+    .affiche { position: relative; isolation: isolate; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--mv-diag)), 0 100%); }
+    .affiche .hero-bg { position: absolute; left: 0; top: -30%; z-index: -2; width: 100%; height: 130%; max-width: none; object-fit: cover; transform: translate3d(0, var(--hero-shift, 0px), 0); will-change: transform; }
+    .affiche::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 88%, transparent), color-mix(in srgb, var(--ink) 80%, transparent)); }
+    @media (min-width: 48rem) { .affiche::before { background: linear-gradient(90deg, color-mix(in srgb, var(--ink) 94%, transparent) 0%, color-mix(in srgb, var(--ink) 82%, transparent) 55%, color-mix(in srgb, var(--ink) 55%, transparent) 100%); } }
+    .affiche-inner { position: relative; padding-block: clamp(3rem, 9vw, 7rem) calc(clamp(3rem, 9vw, 7rem) + var(--mv-diag)); }
+    @media (min-width: 48rem) { .affiche-inner { min-height: min(40rem, max(24rem, calc(100svh - 84px - 4.25rem))); display: flex; flex-direction: column; justify-content: center; } }
+    .affiche h1 { max-width: 14ch; }
+    .affiche .lead { max-width: 34rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); }
+    .affiche .surtitre { background: var(--accent-on-ink); color: var(--on-accent-ink); }
+    .faits { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem; max-width: 44rem; }
+    .faits li { padding: 0.5rem 1rem; border: 2px solid var(--on-ink-muted); border-radius: 999px; font-weight: 700; }
+    /* Titre : un masque par mot, le texte reste un seul titre pour les lecteurs d'écran */
+    .mot { display: inline-block; max-width: 100%; overflow: hidden; vertical-align: top; padding-block: 0.06em 0.12em; margin-block: -0.06em -0.12em; }
+    .mot > span { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+    /* Macaron « premier cours » (facultatif) */
+    .macaron { display: none; }
+    @media (min-width: 64rem) {
+      .macaron { position: absolute; right: var(--gutter); bottom: calc(var(--mv-diag) + 2.5rem); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 9.5rem; height: 9.5rem; padding: 1rem; border-radius: 50%; background: var(--accent-on-ink); color: var(--on-accent-ink); border: 3px solid var(--on-ink); text-align: center; font-family: var(--font-title); font-weight: 800; line-height: 1.05; rotate: -9deg; }
+      .macaron strong { display: block; font-size: 1.9rem; }
+      .macaron span { font-size: 0.95rem; }
+    }
+    /* Bouton magnétique : translation bornée à 6 px posée par le script (pointeur précis seulement) */
+
+    /* ===== Cours : filtres, cartes 16:10 ===== */
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .filtres[hidden] { display: none; }
+    .filtres button { min-height: 2.75rem; padding: 0.4rem 1.1rem; border: 2px solid var(--text); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
+    .filtres button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    .filtres button[aria-pressed="true"]::before { content: "\2713\00a0"; }
+    .cours-liste { list-style: none; margin: 0; padding: 0 var(--mv-ombre) var(--mv-ombre) 0; display: grid; gap: 1.5rem; }
+    @media (min-width: 40rem) { .cours-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 64rem) { .cours-liste { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .cours-liste > li { display: flex; flex-direction: column; }
+    .cours-liste > li[hidden] { display: none; }
+    .ph { margin: 0; overflow: hidden; background: linear-gradient(135deg, var(--ink), var(--accent)); }
+    .ph img { width: 100%; height: 100%; object-fit: cover; }
+    .cours-liste .ph { aspect-ratio: 16 / 10; margin: 2px 2px 0; border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0; }
+    .cours-corps { padding: 1.25rem; display: flex; flex-direction: column; flex: 1; }
+    .cours-corps p { color: var(--muted); }
+    .badges { list-style: none; margin: auto 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .badges li { padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--surface-2); font-size: 0.85rem; font-weight: 700; }
+
+    /* ===== Planning ===== */
+    .planning { display: grid; gap: 1rem; padding: 0 var(--mv-ombre) var(--mv-ombre) 0; }
+    @media (min-width: 40rem) { .planning { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 72rem) { .planning { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem; } }
+    .jour { padding: 1rem; min-width: 0; }
+    .jour h3 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 3px solid var(--accent); font-size: 1.15rem; }
+    .jour .auj { padding: 0 0.5rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-family: var(--font-body); font-size: 0.72rem; font-weight: 800; letter-spacing: 0; }
+    .jour ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+    .jour li { padding: 0.6rem 0.7rem; border-radius: 0.6rem; background: var(--surface-2); font-size: 0.95rem; line-height: 1.35; }
+    .jour time { display: block; font-weight: 800; }
+    .jour .vide { background: transparent; color: var(--muted); padding-inline: 0; }
+    .planning-note { margin-top: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+
+    /* ===== Formules ===== */
+    .formules { display: grid; gap: 1.5rem; padding: 0 var(--mv-ombre) var(--mv-ombre) 0; }
+    @media (min-width: 56rem) { .formules { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; } }
+    .formule { display: flex; flex-direction: column; padding: 1.75rem 1.5rem; }
+    .formule.is-mise-en-avant { --sticker-bg: var(--ink); color: var(--on-ink); --accent: var(--accent-on-ink); --on-accent: var(--on-accent-ink); --text: var(--on-ink); --muted: var(--on-ink-muted); --bg: var(--ink); }
+    .formule .prix { margin: 0.5rem 0 1rem; font-family: var(--font-title); font-weight: 800; font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); line-height: 1; }
+    .formule .prix small { display: block; margin-top: 0.4rem; font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+    .formule ul { margin: 0 0 1.25rem; padding-left: 1.2rem; }
+    .formule .btn { margin-top: auto; }
+    .formule .pastille { align-self: flex-start; margin-bottom: 0.75rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; font-weight: 800; }
+
+    /* ===== Équipe : monogrammes, aucune photo de personne ===== */
+    .equipe { list-style: none; margin: 0; padding: 0 var(--mv-ombre) var(--mv-ombre) 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+    .equipe li { padding: 1.25rem; text-align: center; min-width: 0; }
+    .monogramme { position: relative; display: flex; align-items: center; justify-content: center; width: 8rem; height: 8rem; margin: 0 auto 1rem; border-radius: 50%; border: 3px solid var(--text); background: var(--accent); color: var(--on-accent); font-family: var(--font-title); font-weight: 800; font-size: 2.6rem; letter-spacing: 0; }
+    .monogramme svg { position: absolute; right: -0.25rem; bottom: -0.25rem; width: 2.5rem; height: 2.5rem; padding: 0.5rem; border-radius: 50%; border: 3px solid var(--text); background: var(--surface); color: var(--text); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .equipe h3 { overflow-wrap: anywhere; }
+    .equipe p { margin: 0; color: var(--muted); }
+    @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    }
+
+    /* ===== Galerie mosaïque : séparateur diagonal d'entrée, masque, zoom ===== */
+    .diag { padding-top: calc(clamp(3rem, 8vw, 6rem) + var(--mv-diag)); }
+    .diag::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: var(--mv-diag); background: var(--diag-de, var(--bg)); clip-path: polygon(0 0, 100% 0, 0 100%); }
+    .mosaique { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 9rem; grid-template-areas: "b b" "a d" "a d" "c e" "f g"; }
+    .mosaique > * { min-width: 0; }
+    .m-a { grid-area: a; } .m-b { grid-area: b; } .m-c { grid-area: c; } .m-d { grid-area: d; } .m-e { grid-area: e; } .m-f { grid-area: f; } .m-g { grid-area: g; }
+    @media (min-width: 48rem) { .mosaique { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 11rem; grid-template-areas: "a b b d" "a c e d" "f f g g"; } }
+    .mosaique .ph { border-radius: var(--radius); clip-path: inset(0 0 0 0 round var(--radius)); }
+    .tuile-texte { display: flex; flex-direction: column; justify-content: center; gap: 0.4rem; padding: 1rem; border-radius: var(--radius); background: var(--ink); color: var(--on-ink); font-family: var(--font-title); font-weight: 800; font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.55rem); line-height: 1.1; overflow: hidden; }
+    .tuile-texte span { color: var(--accent-on-ink); }
+    .tuile-motif { border-radius: var(--radius); background-color: var(--accent); background-image: repeating-linear-gradient(-45deg, transparent 0 0.9rem, color-mix(in srgb, var(--on-accent) 22%, transparent) 0.9rem 1.8rem); display: flex; align-items: center; justify-content: center; color: var(--on-accent); }
+    .tuile-motif svg { width: 4.5rem; height: 4.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .mosaique .tuile-texte, .mosaique .tuile-motif { clip-path: inset(0 0 0 0 round var(--radius)); }
+
+    /* ===== Inscription : fond en dégradé qui se déplace une seule fois, 5 s ===== */
+    .inscription-band { position: relative; isolation: isolate; overflow: clip; }
+    .inscription-band::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 0; width: 200%; background: linear-gradient(100deg, var(--ink) 0%, color-mix(in srgb, var(--ink) 70%, var(--accent-on-ink)) 35%, var(--ink-deep) 62%, color-mix(in srgb, var(--ink) 70%, var(--accent-on-ink)) 85%, var(--ink) 100%); }
+    .inscription { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; counter-reset: pas; }
+    @media (min-width: 52rem) { .inscription { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .inscription li { counter-increment: pas; padding: 1.5rem; border: 2px solid var(--on-ink-muted); border-radius: var(--radius); background: color-mix(in srgb, var(--ink-deep) 55%, transparent); }
+    .inscription li::before { content: counter(pas); display: block; margin-bottom: 0.5rem; font-family: var(--font-title); font-weight: 800; font-size: 3rem; line-height: 1; color: var(--accent); }
+    .inscription p { margin: 0; color: var(--muted); }
+
+    /* ===== Avis ===== */
+    .avis-ligne { display: grid; gap: 1.5rem; padding: 0 var(--mv-ombre) var(--mv-ombre) 0; }
+    @media (min-width: 52rem) { .avis-ligne { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .avis-ligne figure { margin: 0; padding: 1.5rem; min-width: 0; }
+    .avis-ligne blockquote { margin: 0 0 1rem; font-size: 1.05rem; }
+    .avis-ligne blockquote p { margin: 0; }
+    .avis-ligne figcaption { font-weight: 800; }
+    .avis-ligne figcaption span { display: block; font-weight: 500; color: var(--muted); }
+    .avis-resume { margin: -0.75rem 0 1.75rem; }
+
+    /* ===== Contact et lieu ===== */
+    .contact-grid { display: grid; gap: 2rem; }
+    @media (min-width: 56rem) { .contact-grid { grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; } }
+    .contact-grid > * { min-width: 0; }
+    .form-card { padding: 1.5rem; margin: 0 var(--mv-ombre) var(--mv-ombre) 0; }
+    /* Formulaire statique : aucune animation ni mouvement, ni à l'apparition ni au survol */
+    .form-card, .form-card::before, .form-card::after { animation: none; transition: none; rotate: none; translate: none; }
+    .form-card::after { translate: var(--mv-ombre) var(--mv-ombre); }
+    .lieu .map-ph { border-radius: var(--radius); border: 2px solid var(--text); margin-bottom: 1.25rem; }
+    .lieu h3 { margin-top: 1.5rem; }
+    .repere { display: inline-block; padding: 0.1rem 0.6rem; border: 1px solid var(--on-ink-muted); border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+
+    /* ===== Mouvements : états de départ seulement avec JS et sans préférence de mouvement réduit ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible), .js .reveal-mask:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .reveal.pop.is-visible, .is-refiltre { animation: mv-pop var(--mv-pop-duree) var(--mv-pop-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .reveal-mask.is-visible { animation: mv-masque var(--mv-masque-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+      @keyframes mv-masque { from { opacity: 0; clip-path: inset(0 100% 0 0 round var(--radius)); } }
+      /* Zoom lent d'image : à l'arrivée puis au survol */
+      .ph img { transition: scale 0.9s var(--mv-ease); }
+      .is-visible.ph img, .is-visible .ph img { animation: mv-zoom 1.4s var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      @keyframes mv-zoom { from { scale: calc(var(--mv-zoom) + 0.1); } }
+      @media (hover: hover) { .mosaique .ph:hover img { scale: var(--mv-zoom); } }
+      /* Titre mot par mot, apparition de l'affiche */
+      .js .mot > span { translate: 0 110%; }
+      .js .affiche.is-in .mot > span { translate: 0 0; transition: translate 0.7s var(--mv-ease); transition-delay: calc(0.1s + var(--i, 0) * 0.08s); }
+      .js .affiche .hero-bg { scale: calc(var(--mv-zoom) + 0.06); }
+      .js .affiche.is-in .hero-bg { scale: 1; transition: scale 1.8s var(--mv-ease); }
+      .js .affiche .hero-haut { opacity: 0; }
+      .js .affiche.is-in .hero-haut { opacity: 1; transition: opacity 0.5s ease; transition-delay: calc(0.35s + var(--i, 0) * 0.1s); }
+      .js .affiche .macaron { scale: 0.6; opacity: 0; }
+      .js .affiche.is-in .macaron { scale: 1; opacity: 1; transition: scale 0.6s var(--mv-pop-ease) 0.9s, opacity 0.3s ease 0.9s; }
+      /* Pastille « mise en avant » : un seul balancement quand la carte apparaît */
+      .is-visible .pastille { animation: mv-balance 0.8s var(--mv-pop-ease) 0.5s backwards; }
+      @keyframes mv-balance { 35% { rotate: -7deg; } 70% { rotate: 4deg; } }
+      /* Dégradé du bloc d'inscription : un seul passage, 5 s, puis il reste en place */
+      .inscription-band.is-visible::before { animation: mv-degrade var(--mv-degrade) ease-in-out forwards; }
+      @keyframes mv-degrade { to { transform: translateX(-50%); } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+
+  </style>
+  <style>
+    /* Lightbox de la galerie : clic sur une photo pour l'afficher en grand (dialog natif : Échap, focus piégé et rendu) */
+    figure:has(> .lb-trigger) { position: relative; }
+    .lb-trigger { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; cursor: zoom-in; border-radius: inherit; }
+    .lb-trigger:focus-visible { outline: 3px solid var(--accent, #fff); outline-offset: -5px; }
+    .lb { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(12, 12, 12, 0.93); color: #fff; overflow: hidden; }
+    .lb:not([open]) { display: none; }
+    .lb::backdrop { background: rgba(12, 12, 12, 0.93); }
+    .lb-fig { position: absolute; inset: 4.5rem 4.5rem 5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem; margin: 0; pointer-events: none; }
+    .lb-img { display: block; max-width: 100%; max-height: calc(100% - 3rem); width: auto; height: auto; object-fit: contain; pointer-events: auto; }
+    .lb-cap { margin: 0; max-width: 60ch; text-align: center; font-size: 0.95rem; line-height: 1.4; pointer-events: auto; }
+    .lb-btn { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; padding: 0; border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 999px; background: rgba(0, 0, 0, 0.55); color: #fff; font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .lb-btn:hover { background: #fff; color: #111; }
+    .lb-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .lb-close { top: 1rem; right: 1rem; }
+    .lb-prev { left: 1rem; top: 50%; translate: 0 -50%; }
+    .lb-next { right: 1rem; top: 50%; translate: 0 -50%; }
+    .lb-count { position: absolute; top: 1.5rem; left: 1.25rem; margin: 0; font-size: 0.9rem; opacity: 0.85; }
+    @media (max-width: 40rem) { .lb-fig { inset: 4rem 0.75rem 5.5rem; } .lb-prev, .lb-next { top: auto; bottom: 1rem; translate: none; } .lb-prev { left: calc(50% - 3.5rem); } .lb-next { right: calc(50% - 3.5rem); } }
+    @media (prefers-reduced-motion: no-preference) { .lb[open] { animation: lb-fondu 0.25s ease; } @keyframes lb-fondu { from { opacity: 0; } } }
+  </style>
+  <style>
+    .section-appelee { display: block; }
+    .section-appelee + .section-appelee { margin-top: 4rem; }
+    .section-appelee iframe { display: block; width: 100%; min-height: 24rem; border: 0; background: transparent; }
+  </style>
+  <link rel="preload" href="../contenu.js" as="script">
+  <link rel="preload" href="../vivants/contenu-niche.js" as="script">
+  <script src="../vivants/appel-sections.js" defer></script>
+</head>
+<body>
+  <script src="../vivants/inclure-section.js" data-section="navbar"></script>
+
+  <main id="main-content">
+  </main>
+  <script src="../vivants/inclure-section.js" data-section="footer"></script>
+
+  <script src="../vivants/theme.js"></script>
+<script>
+/* Socle commun aux 4 designs maîtres : thème, palette, menus dépliants, apparition douce,
+   horaires (jour courant et statut ouvert ou fermé, heure de Paris), filtres, parallaxe, formulaire (section partagée).
+   Aucun cookie, aucun script tiers. Le stockage local est enveloppé dans try/catch. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var CLE = root.getAttribute("data-cle") || "site";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  // Apparition au défilement : le CSS porte l'animation, le script pose seulement is-visible (une fois par élément)
+  var items = document.querySelectorAll(".reveal, .reveal-mask, .reveal-band");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+
+  // Année courante
+  Array.prototype.forEach.call(document.querySelectorAll("[data-annee]"), function (el) { el.textContent = String(new Date().getFullYear()); });
+
+  // Horaires : source unique = attributs data-jour (1 = lundi) et data-plages ("09:00-12:30 14:00-19:00", vide = fermé)
+  var JOURS = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  function maintenantParis() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var j = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(o.weekday) + 1;
+      return { jour: j, min: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
+    } catch (e) { return null; }
+  }
+  function enMin(h) { var t = h.split(":"); return parseInt(t[0], 10) * 60 + parseInt(t[1], 10); }
+  function fmt(h) { var t = h.split(":"); return parseInt(t[0], 10) + " h " + t[1]; }
+  function plagesDe(row) {
+    var raw = (row.getAttribute("data-plages") || "").trim();
+    if (!raw) { return []; }
+    return raw.split(/\s+/).map(function (p) { var x = p.split("-"); return { de: x[0], a: x[1] }; });
+  }
+  var now = maintenantParis();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-horaires]"), function (table) {
+    var rows = Array.prototype.slice.call(table.querySelectorAll("[data-jour]"));
+    if (!now || !rows.length) { return; }
+    var parJour = {};
+    rows.forEach(function (r) { parJour[parseInt(r.getAttribute("data-jour"), 10)] = r; });
+    var today = parJour[now.jour];
+    if (today) {
+      today.classList.add("is-today");
+      var th = today.querySelector("th");
+      if (th && !th.querySelector(".auj")) { var s = document.createElement("span"); s.className = "auj"; s.textContent = "Aujourd'hui"; th.appendChild(s); }
+    }
+    var statuts = document.querySelectorAll('[data-statut="' + table.id + '"]');
+    if (!statuts.length) { return; }
+    var texte = "";
+    var plages = today ? plagesDe(today) : [];
+    for (var i = 0; i < plages.length; i++) {
+      if (now.min >= enMin(plages[i].de) && now.min < enMin(plages[i].a)) { texte = "Ouvert, jusqu'à " + fmt(plages[i].a); break; }
+      if (now.min < enMin(plages[i].de)) { texte = "Fermé, ouvre aujourd'hui à " + fmt(plages[i].de); break; }
+    }
+    if (!texte) {
+      for (var k = 1; k <= 7 && !texte; k++) {
+        var jj = ((now.jour - 1 + k) % 7) + 1;
+        var pr = parJour[jj] ? plagesDe(parJour[jj]) : [];
+        if (pr.length) { texte = "Fermé, ouvre " + (k === 1 ? "demain" : JOURS[jj]) + " à " + fmt(pr[0].de); }
+      }
+    }
+    if (texte) {
+      Array.prototype.forEach.call(statuts, function (st) { st.textContent = texte; st.hidden = false; st.setAttribute("data-ouvert", texte.indexOf("Ouvert") === 0 ? "oui" : "non"); });
+    }
+  });
+
+  // Filtres de liste (boutons aria-pressed, data-filtre ; cartes data-public="enfants ados")
+  Array.prototype.forEach.call(document.querySelectorAll("[data-filtres]"), function (bar) {
+    var cible = document.getElementById(bar.getAttribute("data-filtres"));
+    var btns = Array.prototype.slice.call(bar.querySelectorAll("button[data-filtre]"));
+    var live = document.getElementById(bar.getAttribute("data-filtres") + "-compte");
+    if (!cible) { return; }
+    bar.hidden = false;
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filtre"), n = 0;
+        btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        Array.prototype.forEach.call(cible.children, function (c) {
+          var ok = f === "tous" || (" " + (c.getAttribute("data-public") || "") + " ").indexOf(" " + f + " ") > -1;
+          c.hidden = !ok; if (ok) { n++; if (!reduce) { c.classList.remove("is-refiltre"); void c.offsetWidth; c.classList.add("is-refiltre"); } }
+        });
+        if (live) { live.textContent = n + (n > 1 ? " cours affichés" : " cours affiché"); }
+      });
+    });
+  });
+
+  // Parallaxe du héros : transform seulement, facteur lu dans --mv-parallaxe, actif uniquement tant que le héros est visible, coupé si mouvement réduit
+  var heroEl = document.querySelector("[data-parallaxe]");
+  var heroImg = heroEl && heroEl.querySelector(".hero-bg");
+  var facteur = parseFloat(getComputedStyle(root).getPropertyValue("--mv-parallaxe")) || 0;
+  if (heroImg && facteur && !reduce && "IntersectionObserver" in window) {
+    var heroVisible = false, heroTick = false;
+    var heroUpdate = function () {
+      heroTick = false;
+      var y = Math.min(Math.max(window.scrollY, 0), heroEl.offsetHeight);
+      heroImg.style.setProperty("--hero-shift", (y * facteur).toFixed(1) + "px");
+    };
+    var heroOnScroll = function () { if (!heroTick) { heroTick = true; window.requestAnimationFrame(heroUpdate); } };
+    new IntersectionObserver(function (entries) {
+      var vis = entries[0].isIntersecting;
+      if (vis === heroVisible) { return; }
+      heroVisible = vis;
+      if (vis) { window.addEventListener("scroll", heroOnScroll, { passive: true }); heroOnScroll(); }
+      else { window.removeEventListener("scroll", heroOnScroll); }
+    }).observe(heroEl);
+  }
+
+
+  // Affiche : déclenche l'entrée (titre mot par mot, zoom lent, pastilles) après le premier rendu
+  var affiche = document.querySelector(".affiche");
+  if (affiche) {
+    if (reduce) { affiche.classList.add("is-in"); }
+    else { window.requestAnimationFrame(function () { window.requestAnimationFrame(function () { affiche.classList.add("is-in"); }); }); }
+  }
+
+  // Planning : la carte du jour porte un repère « Aujourd'hui » (texte, jamais la couleur seule)
+  if (now) {
+    var carteJour = document.querySelector('.jour[data-jour="' + now.jour + '"]');
+    var titreJour = carteJour && carteJour.querySelector("h3");
+    if (titreJour && !titreJour.querySelector(".auj")) {
+      var pastilleJour = document.createElement("span"); pastilleJour.className = "auj"; pastilleJour.textContent = "Aujourd'hui";
+      titreJour.appendChild(pastilleJour);
+    }
+  }
+
+  // Formulaire de contact : porté par la section partagée sections/contact.html (simulé, aucune action réelle)
+})();
+  </script>
+<script src="../navigation-p1p2.js" defer></script>
+</body>
+</html>
