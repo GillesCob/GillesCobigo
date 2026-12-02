@@ -59,7 +59,7 @@
     ".nav-sections a[aria-disabled=\"true\"] { color: var(--muted); font-weight: 400; cursor: default; user-select: none; }" +
     ".header-inner.nav-bas { flex-wrap: wrap; row-gap: 0; } .header-inner.nav-bas .brand { order: 1; } .header-inner.nav-bas .header-actions { order: 2; } .header-inner.nav-bas .nav-sections { order: 3; flex: 1 0 100%; justify-content: flex-start; margin-inline: -0.35rem; padding-bottom: 0.35rem; }" +
     "@media (max-width: 40rem) { .nav-sections a { padding: 0.5rem 0.55rem; font-size: 0.9rem; } }";
-  css.textContent = "#main-content { min-height: 60vh; } #main-content.page-plein { flex: none; min-height: 0; } html.page-plein { background: var(--ink-deep, var(--bg)); } html.page-plein body { min-height: 0; } .section-appelee { scroll-margin-top: 0; }" + (navMaitre ? "" : cssNavAncienne) +
+  css.textContent = "#main-content { min-height: 60vh; } #main-content.page-plein { flex: none; min-height: 0; } html.page-plein { background: var(--ink-deep, var(--bg)); } html.page-plein body { min-height: 0; } .section-appelee { scroll-margin-top: 0; } .section-appelee iframe.plein-ecran { position: fixed !important; top: 0; left: 0; z-index: 2147483647; width: 100% !important; height: 100% !important; height: 100dvh !important; min-height: 0 !important; }" + (navMaitre ? "" : cssNavAncienne) +
     " .brand-logo-picto { padding: 0.45rem; border-style: solid; border-color: var(--border); background: var(--surface-2); color: var(--accent); }";
   document.head.appendChild(css);
   // Pictogramme du logo de la navbar : sur un template de niche qui porte data-picto-logo sur <html>, le tracé SVG « pictoLogo » du fichier de contenu (data-contenu) remplace les initiales ; sans cet attribut, sans contenu ou sans pictoLogo, les initiales restent.
@@ -253,8 +253,31 @@
   }
   function envoyerTous() { frames.forEach(envoyer); }
 
+  // Image agrandie d'une section : son iframe passe en plein écran (classe, sans toucher à sa hauteur en ligne) et la page est figée à sa place.
+  // body en position fixed : seul blocage qui tient aussi au doigt sur iOS (overflow: hidden n'y suffit pas). La section garde sa hauteur pour que rien ne bouge dessous.
+  var pleinEcran = null;
+  function ouvrirPleinEcran(f) {
+    if (pleinEcran) { return; }
+    var y = window.scrollY, b = document.body.style;
+    pleinEcran = { f: f, y: y, body: document.body.getAttribute("style"), racine: root.style.overflow };
+    f.parentNode.style.minHeight = f.parentNode.offsetHeight + "px";
+    f.classList.add("plein-ecran");
+    b.position = "fixed"; b.top = -y + "px"; b.left = "0"; b.right = "0"; b.width = "100%";
+    root.style.overflow = "hidden";
+  }
+  function fermerPleinEcran(f) {
+    if (!pleinEcran || pleinEcran.f !== f) { return; }
+    var p = pleinEcran; pleinEcran = null;
+    if (p.body === null) { document.body.removeAttribute("style"); } else { document.body.setAttribute("style", p.body); }
+    root.style.overflow = p.racine;
+    f.classList.remove("plein-ecran");
+    f.parentNode.style.minHeight = "";
+    window.scrollTo({ top: p.y, behavior: "instant" });
+  }
+
   window.addEventListener("message", function (e) {
     var d = e.data;
+    if (d && d.t === "vue-plein-ecran") { frames.forEach(function (f) { if (f.contentWindow === e.source) { (d.ouvert ? ouvrirPleinEcran : fermerPleinEcran)(f); } }); return; }
     // Une section demande de faire défiler la fenêtre pour amener sa barre de filtres sous la navbar (jamais vers le haut)
     if (d && d.t === "vue-defiler" && typeof d.y === "number") {
       frames.forEach(function (f) {

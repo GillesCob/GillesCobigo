@@ -130,7 +130,7 @@
     /* ===== Image agrandie (lightbox) : dialogue natif, couleurs par les jetons de la variante ===== */
     .cp .zoom { display: block; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
     .cp .zoom:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
-    .cp .lb { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 1rem; border: 0; background: color-mix(in srgb, var(--ink-deep) 90%, transparent); color: var(--on-ink); align-items: center; justify-content: center; overflow: hidden; }
+    .cp .lb { position: fixed; inset: 0; width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 1rem; border: 0; background: color-mix(in srgb, var(--ink-deep) 90%, transparent); color: var(--on-ink); align-items: center; justify-content: center; overflow: hidden; touch-action: pinch-zoom; overscroll-behavior: contain; }
     .cp .lb[open] { display: flex; }
     .cp .lb::backdrop { background: transparent; }
     .cp .lb img { display: block; flex: none; width: min(calc(100vw - 2rem), calc((100vh - 2rem) * var(--r, 1.5))); width: min(calc(100vw - 2rem), calc((100dvh - 2rem) * var(--r, 1.5))); height: auto; aspect-ratio: var(--r, 1.5); object-fit: contain; border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -370,9 +370,11 @@
       }
     });
     function fermer() { if (dlg.open) { dlg.close(); } }
+    // Section intégrée en iframe : le dialogue ne couvre que l'iframe, la page qui l'appelle (appel-sections.js) doit la mettre en plein écran et bloquer son défilement
+    function pleinEcran(ouvert) { if (window.parent !== window) { parent.postMessage({ t: "vue-plein-ecran", ouvert: ouvert }, "*"); } }
     x.addEventListener("click", fermer);
     dlg.addEventListener("click", function (e) { if (e.target !== big && !x.contains(e.target) && !pre.contains(e.target) && !sui.contains(e.target)) { fermer(); } });
-    dlg.addEventListener("close", function () { if (declencheur && declencheur.isConnected) { declencheur.focus(); } declencheur = null; });
+    dlg.addEventListener("close", function () { pleinEcran(false); if (declencheur && declencheur.isConnected) { declencheur.focus({ preventScroll: true }); } declencheur = null; });
     Array.prototype.forEach.call(v.querySelectorAll("figure img"), function (img) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "zoom"; b.setAttribute("aria-haspopup", "dialog");
@@ -381,6 +383,7 @@
       b.addEventListener("click", function () {
         afficher(b);
         pre.hidden = sui.hidden = visibles().length < 2;
+        pleinEcran(true);
         dlg.showModal(); x.focus();
       });
     });
