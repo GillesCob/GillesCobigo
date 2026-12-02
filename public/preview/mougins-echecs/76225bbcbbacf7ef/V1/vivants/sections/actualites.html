@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-381 Actualités</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>(function(){var m=/[?&]embed=(\w+)/.exec(location.search);if(m){document.documentElement.setAttribute("data-embed",m[1]);}})();</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("s381-theme"); if (t === "dark" || t === "light") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: hidden; }
+    html { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; background: #eeeeea; color: #1b1b1b; }
+    :root[data-theme="dark"] body { background: #0e0e10; color: #ececec; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #0e0e10; color: #ececec; } }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; padding: 0.75rem clamp(1rem, 2vw, 2rem); }
+    .bar h1 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .num { font: 700 0.85rem/1 ui-monospace, Menlo, monospace; padding: 0.35rem 0.55rem; border: 2px solid currentColor; }
+    .theme-btn { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+    .theme-btn:hover { background: rgba(128, 128, 128, 0.25); }
+    .compare { display: grid; gap: 1.25rem; padding: 0 clamp(1rem, 2vw, 2rem) 2rem; grid-template-columns: 1fr; }
+
+    /* ===== Jetons des 4 design maîtres (valeurs reprises de designs-maitres/vivants/*.html) ===== */
+    .variante { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+  </style>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+
+    /* ===== Base commune aux 4 variantes ===== */
+    .v-label { margin: 0; }
+    .ap h2, .ap h3, .ap h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .ap p, .ap dl, .ap ul, .ap ol, .ap figure { margin: 0; }
+    .ap ul, .ap ol { list-style: none; padding: 0; }
+    .ap a { color: var(--accent); }
+    .ap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ap :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .bloc > * + * { margin-top: 1.25rem; }
+
+    /* ===== Filtres (boutons de catégorie) et éléments partagés ===== */
+    .chip { font: inherit; cursor: pointer; color: inherit; background: transparent; min-height: 2.75rem; }
+    .filtres { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .lire { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 2px; transition: text-underline-offset 0.2s, color 0.2s; }
+    .lire:hover { color: var(--text); text-underline-offset: 0.5em; }
+    /* Carte d'actualité entièrement cliquable : un seul lien (le titre), étiré sur toute la carte par ::after ; « Lire la suite » est un repère visuel. Une carte sans .lien-carte reste inerte. */
+    .ac li:has(> article .lien-carte), .ac article.une:has(.lien-carte), .ac aside.epingle:has(.lien-carte) { position: relative; }
+    .ap .lien-carte { color: inherit; text-decoration: none; }
+    .ap .lien-carte::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+    .ap .lien-carte:focus-visible { outline: none; }
+    .ac li:has(> article .lien-carte:focus-visible) > article, .ac article.une:has(.lien-carte:focus-visible), .ac aside.epingle:has(.lien-carte:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .ac li:has(.lien-carte:hover) .lire, .ac li:has(.lien-carte:focus-visible) .lire, .ac article.une:has(.lien-carte:hover) .lire, .ac article.une:has(.lien-carte:focus-visible) .lire, .ac aside.epingle:has(.lien-carte:hover) .lire, .ac aside.epingle:has(.lien-carte:focus-visible) .lire { color: var(--text); text-underline-offset: 0.5em; }
+    .v-artisan .mini { overflow: hidden; }
+    .ac time { color: var(--muted); }
+    .ac [hidden] { display: none !important; }
+
+    /* ===== ARTISAN : journal de chantier (en-tête clair sous filet épais avec sommaire, article à la une encadré, lignes datées, fiche de publication) ===== */
+    .v-artisan .ap h2, .v-artisan .ap h3, .v-artisan .ap h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .entete { border-bottom: 6px solid var(--text); }
+    .v-artisan .entete-inner { display: grid; gap: 1.25rem; align-items: end; padding-block: clamp(2rem, 6vw, 3.25rem); }
+    .v-artisan .entete h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.9rem 0; }
+    .v-artisan .tag { display: inline-block; padding: 0.3rem 0.7rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .lead { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); max-width: 36rem; color: var(--muted); }
+    .v-artisan .filtres { margin-top: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .v-artisan .zone { scroll-margin-top: 1rem; }
+    .v-artisan .zone + .zone { padding-top: 0; }
+    .v-artisan.filtre-actif .zone { padding-top: 2.25rem; }
+    .v-artisan .chip { display: inline-flex; align-items: center; text-decoration: none; padding: 0.4rem 1rem; border: 2px solid var(--text); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.9rem; transition: background-color 0.2s, color 0.2s; }
+    .v-artisan .chip:hover { background: var(--surface-2); }
+    .v-artisan .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .v-artisan .mask { position: relative; overflow: hidden; }
+    .v-artisan .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+    .v-artisan .cat { padding: 0.15rem 0.6rem; background: var(--text); color: var(--bg); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .journal { display: grid; gap: 1rem; }
+    .v-artisan .ligne { display: grid; grid-template-columns: minmax(4.25rem, max-content) minmax(0, 1fr); grid-template-areas: "jour corps" ". mini"; gap: 0.75rem 1.1rem; align-items: start; padding: 1.1rem 1.25rem; background: var(--surface); border: 2px solid var(--text); border-left: 8px solid var(--accent); }
+    /* Colonne du jour à la largeur de son contenu (minimum conservé) : une date en mois seul (« Sept. » en gros) ne déborde plus sur l'étiquette et le titre (retour de Gilles du 30/11, Nailloux P1) */
+    .v-artisan .jour { grid-area: jour; font-family: var(--font-title); font-weight: 800; text-transform: uppercase; line-height: 1.15; }
+    .v-artisan .jour b { display: block; font-size: 2.6rem; color: var(--accent); }
+    .v-artisan .jour span { display: block; margin-top: 0.3rem; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--muted); }
+    .v-artisan .ligne-corps { grid-area: corps; display: grid; gap: 0.4rem; min-width: 0; }
+    .v-artisan .ligne-corps h3 { font-size: 1.35rem; }
+    .v-artisan .ligne-corps p { color: var(--muted); }
+    .v-artisan .mini { grid-area: mini; aspect-ratio: 3 / 2; border: 2px solid var(--text); background: var(--ink-deep); }
+
+    /* ===== COMMERCE : gazette éditoriale (titre italique, filtres soulignés, article à la une en arche, colonnes sans cadre, lettre) ===== */
+    .v-commerce .ap h2, .v-commerce .ap h3, .v-commerce .ap h4 { font-weight: 600; }
+    .v-commerce .tete { padding-block: clamp(1.25rem, 3vw, 2rem) 0.5rem; }
+    .v-commerce .tete + .bloc { padding-top: 1.5rem; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::before { content: ""; flex: none; width: 2.5rem; height: 1px; background: var(--accent); }
+    .v-commerce .tete h2 { margin: 0.5rem 0; font-size: clamp(2.4rem, 1.8rem + 3vw, 3.6rem); font-style: italic; }
+    .v-commerce .accroche { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+    .v-commerce .filtres { gap: 0.25rem 1.75rem; margin-top: 1.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+    .v-commerce .chip { padding: 0 0 0.1rem; border: 0; border-bottom: 2px solid transparent; font-family: var(--font-title); font-style: italic; font-size: 1.15rem; color: var(--muted); transition: color 0.2s, border-color 0.2s; }
+    .v-commerce .chip:hover { color: var(--text); }
+    .v-commerce .chip[aria-pressed="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+    .v-commerce .une { display: grid; gap: 2rem; align-items: center; }
+    .v-commerce .une > * { min-width: 0; margin-top: 0; }
+    .v-commerce .une-corps { display: grid; gap: 0.8rem; }
+    .v-commerce .une-corps h3 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); font-style: italic; }
+    .v-commerce .une-corps p { color: var(--muted); font-size: 1.1rem; }
+    .v-commerce time { font-variant: small-caps; letter-spacing: 0.06em; font-size: 1rem; }
+    .v-commerce .cadre { aspect-ratio: 4 / 3; overflow: hidden; outline: 1px solid var(--accent); outline-offset: 0.6rem; box-shadow: var(--shadow); background: linear-gradient(160deg, var(--ink), var(--accent)); max-width: 30rem; width: 100%; justify-self: center; }
+    .v-commerce .colonnes { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(14rem, 78%); gap: 1.5rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 1rem; }
+    .v-commerce .colonnes > li { position: relative; scroll-snap-align: start; min-width: 0; }
+    .v-commerce .billet { display: grid; gap: 0.6rem; align-content: start; padding-top: 1rem; border-top: 3px solid var(--accent); height: 100%; }
+    .v-commerce .billet .ph { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); }
+    .v-commerce .billet h3 { font-size: 1.4rem; }
+    .v-commerce .billet p { color: var(--muted); }
+    .v-commerce .rubrique { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+
+    /* ===== COURS ET LOISIRS : une du club (en-tête clair avec photo inclinée à ombre décalée, filtres en pastilles, cartes à ombre décalée, bloc sombre incliné) ===== */
+    .v-cours .ap h2, .v-cours .ap h3, .v-cours .ap h4 { font-weight: 800; }
+    .v-cours .une-tete { background: var(--surface-2); border-bottom: 2px solid var(--text); }
+    .v-cours .une-inner { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2rem, 6vw, 3.5rem); }
+    .v-cours .une-inner > * { min-width: 0; }
+    .v-cours .une-tete h2 { margin: 1rem 0; font-size: clamp(2.6rem, 1.6rem + 4.5vw, 5rem); text-transform: uppercase; letter-spacing: 0.01em; }
+    .v-cours .une-tete .accroche { max-width: 34rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--muted); }
+    .v-cours .une-photo { margin: 0 var(--mv-ombre) var(--mv-ombre) 0; aspect-ratio: 4 / 3; overflow: hidden; rotate: 2deg; background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .une-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .v-cours .une-tete .chip { border-color: var(--text); color: var(--text); }
+    .v-cours .une-tete .chip:hover { background: var(--surface); }
+    .v-cours .surtitre { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--accent-on-ink); color: var(--on-accent-ink); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-cours .affiche h2 { margin: 1rem 0; max-width: 12ch; font-size: clamp(2.6rem, 1.6rem + 4.5vw, 5rem); text-transform: uppercase; letter-spacing: 0.01em; }
+    .v-cours .affiche .accroche { max-width: 34rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--on-ink); }
+    .v-cours .filtres { margin-top: 1.75rem; gap: 0.6rem; }
+    .v-cours .chip { padding: 0.4rem 1rem; border: 2px solid var(--on-ink-muted); border-radius: 999px; font-weight: 800; color: #fff; transition: background-color 0.2s, color 0.2s, transform 0.2s; }
+    .v-cours .chip:hover { transform: translateY(-2px); background: color-mix(in srgb, #fff 16%, transparent); }
+    .v-cours .chip[aria-pressed="true"] { background: var(--accent-on-ink); border-color: var(--accent-on-ink); color: var(--on-accent-ink); }
+    .v-cours .cartes { display: grid; gap: 1.5rem; padding-right: var(--mv-ombre); padding-bottom: var(--mv-ombre); }
+    .v-cours .cartes > li { min-width: 0; }
+    .v-cours .sticker { background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .carte { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+    .v-cours .carte figure { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-bottom: 2px solid var(--text); background: var(--surface-2); }
+    .v-cours .carte-corps { display: grid; gap: 0.5rem; align-content: start; padding: 1.1rem 1.25rem 1.25rem; flex: 1; }
+    .v-cours .carte h3 { font-size: 1.35rem; }
+    .v-cours .carte p { color: var(--muted); }
+    .v-cours .date-pastille { position: absolute; left: 0.75rem; top: 0.75rem; padding: 0.3rem 0.7rem; border-radius: 0.5rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; rotate: -3deg; }
+    .v-cours .date-pastille time { color: var(--on-accent); }
+    .v-cours .gros-jour { display: flex; align-items: baseline; gap: 0.5rem; }
+    .v-cours .gros-jour strong { font-family: var(--font-title); font-size: 3rem; line-height: 1; color: var(--accent); }
+    .v-cours .gros-jour span { font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .v-cours .rub { display: inline-block; justify-self: start; padding: 0.15rem 0.7rem; border: 2px solid var(--text); border-radius: 999px; background: var(--surface-2); font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    /* ===== SANTE ET BIEN-ETRE : fil apaisé (accueil centré, filtres en pastilles, billets arrondis sur une frise, mot du cabinet) ===== */
+    .v-sante .ap h2, .v-sante .ap h3, .v-sante .ap h4 { font-weight: 600; }
+    .v-sante .accueil { position: relative; isolation: isolate; text-align: center; padding-block: clamp(2.5rem, 7vw, 4rem); }
+    .v-sante .accueil::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 60% at 50% 30%, var(--surface-2), transparent 100%); }
+    .v-sante .rond-wrap { position: relative; width: 6.5rem; aspect-ratio: 1; margin: 0 auto 1.5rem; }
+    .v-sante .rond-photo { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 4px solid var(--surface); box-shadow: var(--shadow); background: var(--surface-2); }
+    .v-sante .anneau { position: absolute; inset: -0.6rem; width: calc(100% + 1.2rem); height: calc(100% + 1.2rem); overflow: visible; }
+    .v-sante .anneau circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+    .v-sante .accueil h2 { font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.4rem); }
+    .v-sante .accroche { max-width: 34rem; margin: 0.9rem auto 0 !important; font-size: 1.15rem; color: var(--muted); }
+    .v-sante .epingle { display: grid; gap: 0; max-width: 50rem; margin-inline: auto; overflow: hidden; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .epingle-photo { aspect-ratio: 3 / 2; background: var(--surface-2); }
+    .v-sante .epingle-corps { display: grid; gap: 0.6rem; align-content: center; padding: 1.5rem; }
+    .v-sante .epingle-corps h3 { font-size: 1.5rem; }
+    .v-sante .epingle-corps p { color: var(--muted); }
+    .v-sante .theme { display: grid; gap: 1.25rem; }
+    .v-sante .theme + .theme { margin-top: 2.5rem; }
+    .v-sante .theme > h3 { text-align: center; font-size: 1.6rem; }
+    .v-sante .theme-liste { display: grid; gap: 1.25rem; }
+    .v-sante .mini-billet { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; align-items: start; height: 100%; padding: 1.25rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .vignette { width: 5rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--surface-2); }
+    .v-sante .mini-billet > div { display: grid; gap: 0.4rem; min-width: 0; }
+    .v-sante .mini-billet h4 { font-size: 1.2rem; }
+    .v-sante .mini-billet p { color: var(--muted); }
+    .v-sante .pastille { justify-self: start; padding: 0.2rem 0.8rem; border-radius: 999px; background: var(--surface-2); color: var(--text) !important; font-size: 0.85rem; font-weight: 600; }
+    .v-sante .pastille b { color: var(--accent); font-weight: 600; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible), .js .masque:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree min(var(--mv-duree), 450ms) var(--mv-ease) backwards; animation-delay: min(calc(var(--i, 0) * var(--mv-pas)), 240ms); }
+      .v-cours .reveal.pop.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: min(calc(var(--i, 0) * var(--mv-pas)), 240ms); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+      @keyframes mv-trace-x { from { transform: scaleX(0); } }
+      @keyframes mv-trace-y { from { transform: scaleY(0); } }
+      @keyframes mv-zoom { from { scale: var(--mv-zoom); } }
+      @keyframes mv-rideau { from { clip-path: inset(0 100% 0 0); } }
+      @keyframes mv-masque { from { opacity: 0; clip-path: inset(0 100% 0 0 round var(--radius)); } }
+      @keyframes mv-anneau { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+      /* Artisan : masque qui glisse sur les photos */
+      .v-artisan .mask::after { content: ""; position: absolute; inset: -1px; z-index: 3; background: var(--accent-on-ink); pointer-events: none; transition: transform 900ms var(--mv-ease); }
+      .v-artisan .mask.is-visible::after { transform: translateX(101%); }
+      .v-artisan .mask img { scale: 1.14; transition: scale 1800ms var(--mv-ease); }
+      .v-artisan .mask.is-visible img { scale: 1; }
+      /* Commerce : arche qui se révèle de bas en haut */
+      .v-commerce .cadre.is-visible { animation: mv-rideau 1400ms var(--mv-ease) backwards; }
+      .v-commerce .cadre.is-visible img { animation: mv-zoom 1600ms var(--mv-ease) backwards; }
+      /* Cours : héros qui dézoome, cartes qui rebondissent */
+      .v-cours .une-photo img { scale: 1; animation: mv-zoom 1800ms var(--mv-ease) backwards; --mv-zoom: 1.12; }
+      /* Carte cliquable : léger zoom de l'image au survol et au focus clavier (absent si mouvement réduit) */
+      .ac li:has(> article .lien-carte) img, .ac article.une:has(.lien-carte) img { transition: transform 300ms var(--mv-ease); }
+      .ac li:has(.lien-carte:hover) img, .ac li:has(.lien-carte:focus-visible) img, .ac article.une:has(.lien-carte:hover) img, .ac article.une:has(.lien-carte:focus-visible) img { transform: scale(1.05); }
+      /* Santé : anneau qui se dessine, billets qui apparaissent en fondu */
+      .v-sante .anneau circle { animation: mv-anneau 1400ms var(--mv-ease) 300ms backwards; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v-commerce .colonnes { scroll-behavior: auto; }
+    }
+
+    /* ===== Points de rupture (vraie largeur de cadre) ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .entete-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 3rem; }
+      .v-cours .une-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 3rem; }
+      .v-artisan .ligne { grid-template-columns: minmax(5rem, max-content) minmax(0, 1fr) 11rem; grid-template-areas: "jour corps mini"; align-items: center; }
+      .v-commerce .colonnes { grid-auto-columns: minmax(15rem, 40%); }
+      .v-cours .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v-cours .cartes > li.grande { grid-column: span 2; }
+      .v-sante .epingle { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+      .v-sante .epingle-photo { aspect-ratio: auto; min-height: 12rem; }
+    }
+    @media (min-width: 1000px) {
+      .bloc { padding-block: 3.5rem; }
+      .v-commerce .une { grid-template-columns: 1.1fr 0.9fr; gap: 3rem; }
+      .v-commerce .colonnes { grid-auto-columns: calc((100% - 3 * 1.5rem) / 4); }
+      .v-cours .cartes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .v-sante .theme-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 420px) {
+      .v-artisan .jour b { font-size: 2.2rem; }
+      .v-artisan .ligne { grid-template-columns: minmax(3.5rem, max-content) minmax(0, 1fr); padding: 1rem; }
+    }
+    @media (min-width: 900px) { .compare { grid-template-columns: 1fr; } }
+
+
+/* ===== Vue ordinateur / mobile : chaque variante dans son propre cadre (vrais points de rupture) ===== */
+.bar-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.vue-tpl { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
+.vue-tpl button { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.vue-tpl button:hover { background: rgba(128, 128, 128, 0.25); }
+.vue-tpl button[aria-pressed="true"] { background: #1b1b1b; color: #eeeeea; box-shadow: none; }
+:root[data-theme="dark"] .vue-tpl button[aria-pressed="true"] { background: #ececec; color: #0e0e10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vue-tpl button[aria-pressed="true"] { background: #ececec; color: #0e0e10; } }
+.stage.off { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
+.vue-mode { display: flex; }
+.vue-mode button { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.vue-mode button + button { margin-left: -2px; }
+.vue-mode button:hover { background: rgba(128, 128, 128, 0.25); }
+.vue-mode button[aria-pressed="true"] { background: #1b1b1b; color: #eeeeea; box-shadow: none; }
+.vue { display: flex; flex-direction: column; gap: 1.25rem; padding: 0 clamp(1rem, 2vw, 2rem) 2rem; }
+.vue[data-mode="mobile"] { flex-direction: row; align-items: flex-start; column-gap: 20px; }
+.stage { position: relative; overflow: hidden; flex: none; }
+.stage iframe { display: block; border: 0; background: transparent; transform-origin: 0 0; max-width: none; }
+.viewer .compare { display: none; }
+html[data-embed] .bar { display: none; }
+html[data-embed] body { min-height: 0; }
+html[data-embed] .compare { display: block; padding: 0; gap: 0; }
+html[data-embed] .variante { border: 0; }
+:root[data-theme="dark"] .vue-mode button[aria-pressed="true"] { background: #ececec; color: #0e0e10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vue-mode button[aria-pressed="true"] { background: #ececec; color: #0e0e10; } }
+html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"] .variante:not(.v-commerce), html[data-embed="cours"] .variante:not(.v-cours), html[data-embed="sante"] .variante:not(.v-sante) { display: none; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <h1><span class="num" id="s381">S-381</span> Section Actualités</h1>
+    <button class="theme-btn" type="button" id="theme" aria-pressed="false"><span>Thème clair / sombre</span></button>
+  </header>
+
+  <main>
+    <h2 class="sr-only">Variantes de la section Actualités, une par template</h2>
+    <div class="compare">
+
+      <!-- Template 1 : Artisan (journal de chantier) -->
+      <article class="variante v-artisan" aria-labelledby="n-artisan">
+        <p class="v-label sr-only" id="n-artisan">Artisan</p>
+        <section class="ap ac" aria-labelledby="t-artisan">
+          <header class="entete">
+            <div class="wrap entete-inner">
+              <div>
+              <span class="tag">Journal de chantier</span>
+              <h2 id="t-artisan">Actualités</h2>
+              <p class="lead">Les chantiers du moment, les conseils de l'équipe et les nouvelles de l'entreprise.</p>
+              </div>
+              <div class="filtres reveal" role="group" aria-label="Filtrer par catégorie"><button class="chip" type="button" data-filtre="chantiers" aria-pressed="false">Chantiers</button><button class="chip" type="button" data-filtre="conseils" aria-pressed="false">Conseils</button><button class="chip" type="button" data-filtre="entreprise" aria-pressed="false">Entreprise</button></div>
+            </div>
+          </header>
+          <section class="wrap bloc zone" data-cat="chantiers" id="art-chantiers" aria-labelledby="art-chantiers-t">
+            <h3 class="reveal" id="art-chantiers-t">Chantiers</h3>
+            <ol class="journal">
+              <li class="reveal" style="--i:0"><article class="ligne"><div class="jour"><b>19</b><span>nove.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Chantiers</span><time datetime="2026-11-19">19 novembre 2026</time></div><h4><a class="lien-carte" href="#">Une pompe à chaleur posée en deux jours à Dax</a></h4><p>Dépose de l'ancienne chaudière, pose de l'unité extérieure et mise en service : la maison était chauffée le soir du deuxième jour.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/pompe-a-chaleur.jpg" width="720" height="480" alt="Pompe à chaleur installée contre un mur de maison" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:3"><article class="ligne"><div class="jour"><b>21</b><span>octo.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Chantiers</span><time datetime="2026-10-21">21 octobre 2026</time></div><h4><a class="lien-carte" href="#">Plancher chauffant dans une maison des années 70</a></h4><p>Réseau posé sur isolant, dalle coulée, puis régulation par pièce : le chantier en quatre étapes.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/plancher-chauffant.jpg" width="1600" height="1067" alt="Réseau de plancher chauffant posé au sol" loading="lazy" decoding="async"></figure></article></li>
+            </ol>
+          </section>
+          <section class="wrap bloc zone" data-cat="conseils" id="art-conseils" aria-labelledby="art-conseils-t">
+            <h3 class="reveal" id="art-conseils-t">Conseils</h3>
+            <ol class="journal">
+              <li class="reveal" style="--i:1"><article class="ligne"><div class="jour"><b>12</b><span>nove.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Conseils</span><time datetime="2026-11-12">12 novembre 2026</time></div><h4><a class="lien-carte" href="#">Purger ses radiateurs avant l'hiver, la méthode en cinq minutes</a></h4><p>Un tournevis, un chiffon, une cuvette : les gestes pour que chaque radiateur chauffe de haut en bas.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/radiateur-fonte.jpg" width="720" height="480" alt="Radiateur en fonte devant un mur clair" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:4"><article class="ligne"><div class="jour"><b>08</b><span>octo.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Conseils</span><time datetime="2026-10-08">8 octobre 2026</time></div><h4><a class="lien-carte" href="#">Isoler ses combles : ce que change la laine</a></h4><p>Quelle épaisseur choisir, quelles aides regarder et pourquoi la ventilation reste indispensable.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/isolation-laine.jpg" width="720" height="480" alt="Rouleau de laine isolante déroulé entre des solives" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:6"><article class="ligne"><div class="jour"><b>29</b><span>sept.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Conseils</span><time datetime="2026-09-29">29 septembre 2026</time></div><h4><a class="lien-carte" href="#">Chaudière ou pompe à chaleur : les questions à se poser</a></h4><p>Âge du logement, isolation, budget : les points à regarder avant de décider.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/pompe-a-chaleur.jpg" width="720" height="480" alt="Pompe à chaleur installée contre un mur de maison" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:7"><article class="ligne"><div class="jour"><b>17</b><span>sept.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Conseils</span><time datetime="2026-09-17">17 septembre 2026</time></div><h4><a class="lien-carte" href="#">Fuite sous l'évier : les bons gestes avant l'arrivée du plombier</a></h4><p>Fermer l'eau, éponger, repérer l'origine : trois gestes simples qui limitent les dégâts en attendant l'intervention.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/chantier-geste-evier.jpg" width="1200" height="900" alt="Plombier au travail sous un évier" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:8"><article class="ligne"><div class="jour"><b>03</b><span>sept.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Conseils</span><time datetime="2026-09-03">3 septembre 2026</time></div><h4><a class="lien-carte" href="#">Faire entretenir sa chaudière chaque année</a></h4><p>Un contrôle régulier évite les pannes en plein hiver et garde un bon rendement, sans mauvaise surprise sur la facture.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/reseau-tuyaux.jpg" width="540" height="720" alt="Tuyaux isolés dans une cloison en chantier" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:9"><article class="ligne"><div class="jour"><b>21</b><span>août</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Conseils</span><time datetime="2026-08-21">21 août 2026</time></div><h4><a class="lien-carte" href="#">Plancher chauffant ou radiateurs : lequel choisir en rénovation</a></h4><p>Épaisseur de la dalle, temps de chauffe, confort : un tour d'horizon pour choisir selon la pièce et le chantier.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/plancher-chauffant.jpg" width="1600" height="1067" alt="Réseau de plancher chauffant posé au sol" loading="lazy" decoding="async"></figure></article></li>
+            </ol>
+          </section>
+          <section class="wrap bloc zone" data-cat="entreprise" id="art-entreprise" aria-labelledby="art-entreprise-t">
+            <h3 class="reveal" id="art-entreprise-t">Entreprise</h3>
+            <ol class="journal">
+              <li class="reveal" style="--i:2"><article class="ligne"><div class="jour"><b>04</b><span>nove.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Entreprise</span><time datetime="2026-11-04">4 novembre 2026</time></div><h4><a class="lien-carte" href="#">Un apprenti rejoint l'équipe pour la saison</a></h4><p>Formé en alternance, il accompagne un chef d'équipe sur les dépannages et les chantiers de rénovation.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/chantier-geste-evier.jpg" width="1200" height="900" alt="Plombier au travail sous un évier" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:5"><article class="ligne"><div class="jour"><b>25</b><span>sept.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Entreprise</span><time datetime="2026-09-25">25 septembre 2026</time></div><h4><a class="lien-carte" href="#">Une camionnette atelier de plus pour les dépannages</a></h4><p>Équipée d'un stock de pièces courantes, elle permet de réparer sans repasser par l'atelier.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/radiateur-fonte.jpg" width="720" height="480" alt="Radiateur en fonte devant un mur clair" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:10"><article class="ligne"><div class="jour"><b>13</b><span>oct.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Entreprise</span><time datetime="2026-10-13">13 octobre 2026</time></div><h4><a class="lien-carte" href="#">Une nouvelle adresse pour l'atelier</a></h4><p>L'atelier s'agrandit pour accueillir un stock plus large et des espaces de préparation de chantier plus pratiques.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/reseau-tuyaux.jpg" width="540" height="720" alt="Tuyaux isolés dans une cloison en chantier" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:11"><article class="ligne"><div class="jour"><b>02</b><span>oct.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Entreprise</span><time datetime="2026-10-02">2 octobre 2026</time></div><h4><a class="lien-carte" href="#">Une formation aux pompes à chaleur pour toute l'équipe</a></h4><p>Les techniciens ont suivi une formation dédiée pour poser et régler ces équipements avec toujours plus de précision.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/pompe-a-chaleur.jpg" width="720" height="480" alt="Pompe à chaleur installée contre un mur de maison" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:12"><article class="ligne"><div class="jour"><b>11</b><span>sept.</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Entreprise</span><time datetime="2026-09-11">11 septembre 2026</time></div><h4><a class="lien-carte" href="#">Une astreinte dépannage ouverte tout l'hiver</a></h4><p>Une ligne d'urgence joignable le soir et le week-end, pour les pannes de chauffage et les fuites.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/chantier-geste-evier.jpg" width="1200" height="900" alt="Plombier au travail sous un évier" loading="lazy" decoding="async"></figure></article></li>
+              <li class="reveal" style="--i:13"><article class="ligne"><div class="jour"><b>28</b><span>août</span></div><div class="ligne-corps"><div class="meta"><span class="cat">Entreprise</span><time datetime="2026-08-28">28 août 2026</time></div><h4><a class="lien-carte" href="#">Retour sur la saison estivale : des chantiers menés à terme</a></h4><p>Salles de bains, chauffe-eau, réseaux : l'équipe a mené ses chantiers de l'été dans les délais annoncés.</p><span class="lire" aria-hidden="true">Lire la suite</span></div><figure class="mini"><img src="../assets/artisan/isolation-laine.jpg" width="720" height="480" alt="Rouleau de laine isolante déroulé entre des solives" loading="lazy" decoding="async"></figure></article></li>
+            </ol>
+          </section>
+        </section>
+      </article>
+
+      <!-- Template 2 : Commerce (gazette éditoriale) -->
+      <article class="variante v-commerce" aria-labelledby="n-commerce">
+        <p class="v-label sr-only" id="n-commerce">Commerce</p>
+        <section class="ap ac" aria-labelledby="t-commerce">
+          <div class="wrap tete">
+            <p class="surtitre reveal">La gazette de la cave</p>
+            <h2 id="t-commerce" class="reveal" style="--i:1">Actualités</h2>
+            <p class="accroche reveal" style="--i:2">Les arrivages, les dégustations et les rencontres de la maison.</p>
+          </div>
+          <div class="wrap bloc">
+            <article class="une">
+              <div class="une-corps reveal">
+                <p class="rubrique">Arrivages</p>
+                <time datetime="2026-11-20">20 novembre 2026</time>
+                <h3><a class="lien-carte" href="#">Les vins nouveaux sont arrivés</a></h3>
+                <p>Une vingtaine de bouteilles du millésime, tout juste mises en rayon, dont trois cuvées confidentielles à découvrir au comptoir.</p>
+                <span class="lire" aria-hidden="true">Lire la suite</span>
+              </div>
+              <figure class="cadre masque"><img src="../assets/commerce/rayon-mur-bouteilles.webp" width="618" height="1100" alt="Mur de bouteilles de vin dans la cave" loading="lazy" decoding="async"></figure>
+            </article>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Auparavant à la cave</h3>
+            <ul class="colonnes">
+              <li class="reveal" style="--i:0"><article class="billet"><figure class="ph"><img src="../assets/commerce/rayon-bouteilles-couchees.webp" width="750" height="1000" alt="Bouteilles couchées sur une étagère en bois" loading="lazy" decoding="async"></figure><p class="rubrique">Dégustations</p><time datetime="2026-11-14">14 novembre 2026</time><h4><a class="lien-carte" href="#">Soirée accords mets et vins, jeudi 4 décembre</a></h4><p>Quatre assiettes, quatre vins choisis avec le cuisinier du quartier. Places limitées.</p><span class="lire" aria-hidden="true">Lire la suite</span></article></li>
+              <li class="reveal" style="--i:1"><article class="billet"><figure class="ph"><img src="../assets/commerce/maison-cave-voutee.webp" width="730" height="1100" alt="Cave voûtée en pierre" loading="lazy" decoding="async"></figure><p class="rubrique">La maison</p><time datetime="2026-11-06">6 novembre 2026</time><h4><a class="lien-carte" href="#">Une vigneronne du Jurançon en visite à la cave</a></h4><p>Elle présentera ses deux cuvées de la saison et répondra à toutes les questions, verre en main.</p><span class="lire" aria-hidden="true">Lire la suite</span></article></li>
+              <li class="reveal" style="--i:2"><article class="billet"><figure class="ph"><img src="../assets/commerce/rayon-epicerie.webp" width="1000" height="1500" alt="Étagère de bocaux et de conserves" loading="lazy" decoding="async"></figure><p class="rubrique">Arrivages</p><time datetime="2026-10-29">29 octobre 2026</time><h4><a class="lien-carte" href="#">Le coin épicerie s'agrandit</a></h4><p>Huiles, miels, conserves de producteurs : de nouveaux pots côté fenêtre, à offrir ou à garder.</p><span class="lire" aria-hidden="true">Lire la suite</span></article></li>
+              <li class="reveal" style="--i:3"><article class="billet"><figure class="ph"><img src="../assets/commerce/rayon-bouchons.webp" width="733" height="1100" alt="Bouchons de liège alignés dans un présentoir" loading="lazy" decoding="async"></figure><p class="rubrique">Dégustations</p><time datetime="2026-10-15">15 octobre 2026</time><h4><a class="lien-carte" href="#">Le rendez-vous du samedi est de retour</a></h4><p>Une bouteille ouverte pour la reprise des dégustations, à goûter sans obligation d'achat.</p><span class="lire" aria-hidden="true">Lire la suite</span></article></li>
+              <li class="reveal" style="--i:4"><article class="billet"><figure class="ph"><img src="../assets/commerce/rayon-epicerie.webp" width="1000" height="1500" alt="Étagère de bocaux et de conserves" loading="lazy" decoding="async"></figure><p class="rubrique">Arrivages</p><time datetime="2026-10-08">8 octobre 2026</time><h4><a class="lien-carte" href="#">Un café en grains d'un torréfacteur landais</a></h4><p>Trois origines, torréfiées en séries limitées, à moudre à la demande.</p><span class="lire" aria-hidden="true">Lire la suite</span></article></li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <!-- Template 3 : Cours et loisirs (une du club) -->
+      <article class="variante v-cours" aria-labelledby="n-cours">
+        <p class="v-label sr-only" id="n-cours">Cours et loisirs</p>
+        <section class="ap ac" aria-labelledby="t-cours">
+          <header class="une-tete">
+            <div class="wrap une-inner">
+              <div>
+                <span class="surtitre">Le club</span>
+                <h2 id="t-cours">Actualités</h2>
+                <p class="accroche">Résultats, stages et nouveautés du club de boxe de l'Adour.</p>
+                <div class="filtres reveal" role="group" aria-label="Filtrer par rubrique"><button class="chip" type="button" data-filtre="all" aria-pressed="true">Toutes</button><button class="chip" type="button" data-filtre="competitions" aria-pressed="false">Compétitions</button><button class="chip" type="button" data-filtre="stages" aria-pressed="false">Stages</button><button class="chip" type="button" data-filtre="club" aria-pressed="false">Club</button></div>
+              </div>
+              <figure class="une-photo"><img src="../assets/cours-loisirs/boxe-frappe-sac-noir-blanc.webp" width="1200" height="800" alt="Boxeur frappant dans un sac de frappe" loading="lazy" decoding="async"></figure>
+            </div>
+          </header>
+          <div class="wrap bloc">
+            <ul class="cartes">
+              <li class="reveal pop grande" style="--i:0" data-cat="competitions"><article class="carte sticker"><figure><img src="../assets/cours-loisirs/boxe-gants-vintage-cuir.webp" width="1920" height="1280" alt="Gants de boxe en cuir posés côte à côte" loading="lazy" decoding="async"><span class="date-pastille"><time datetime="2026-11-17">17 novembre</time></span></figure><div class="carte-corps"><span class="rub">Compétitions</span><h3><a class="lien-carte" href="#">Trois boxeurs du club en finale départementale</a></h3><p>Deux jeunes et un adulte monteront sur le ring samedi : le club organise le déplacement en minibus.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+              <li class="reveal pop" style="--i:1" data-cat="stages"><article class="carte sticker"><div class="carte-corps"><p class="gros-jour"><strong>10</strong><span><time datetime="2026-11-10">novembre 2026</time></span></p><span class="rub">Stages</span><h3><a class="lien-carte" href="#">Un stage des vacances de Noël annoncé</a></h3><p>Dates et programme dans l'agenda du club.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+              <li class="reveal pop" style="--i:2" data-cat="club"><article class="carte sticker"><figure><img src="../assets/cours-loisirs/boxe-frappe-sac-noir-blanc.webp" width="1443" height="1920" alt="Boxeur frappant un sac de frappe" loading="lazy" decoding="async"><span class="date-pastille"><time datetime="2026-11-03">3 novembre</time></span></figure><div class="carte-corps"><span class="rub">Club</span><h3><a class="lien-carte" href="#">Un nouveau cours pour les enfants</a></h3><p>Un cours de plus pour les 8 à 12 ans, encadré par deux éducateurs diplômés.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+              <li class="reveal pop" style="--i:3" data-cat="competitions"><article class="carte sticker"><figure><img src="../assets/cours-loisirs/boxe-coup-de-pied-sparring.webp" width="1536" height="1920" alt="Deux boxeurs pendant un sparring" loading="lazy" decoding="async"><span class="date-pastille"><time datetime="2026-10-24">24 octobre</time></span></figure><div class="carte-corps"><span class="rub">Compétitions</span><h3><a class="lien-carte" href="#">Gala de la Saint-Martin, le retour en images</a></h3><p>Six combats, une salle comble et des licenciés qui ont tout donné.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+              <li class="reveal pop" style="--i:4" data-cat="club"><article class="carte sticker"><figure><img src="../assets/cours-loisirs/boxe-ring-cordes-bandage.webp" width="1920" height="1280" alt="Bras ganté appuyé sur le coin d'un ring de boxe, cordes au premier plan" loading="lazy" decoding="async"><span class="date-pastille"><time datetime="2026-10-12">12 octobre</time></span></figure><div class="carte-corps"><span class="rub">Club</span><h3><a class="lien-carte" href="#">Assemblée générale : on revient sur les points abordés</a></h3><p>Bilan de la saison, élection du bureau, projets à venir : découvrez les sujets débattus dans la suite de l'article.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+              <li class="reveal pop" style="--i:5" data-cat="competitions"><article class="carte sticker"><figure><img src="../assets/cours-loisirs/boxe-gant-noir-ring-hero.webp" width="1920" height="1280" alt="Gant de boxe noir posé sur un ring" loading="lazy" decoding="async"><span class="date-pastille"><time datetime="2026-10-05">5 octobre</time></span></figure><div class="carte-corps"><span class="rub">Compétitions</span><h3><a class="lien-carte" href="#">Interclubs : retour sur une saison de régularité</a></h3><p>Le club termine deuxième : on raconte la journée et les combats marquants dans l'article complet.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <!-- Template 4 : Santé et bien-être (carnet par thèmes) -->
+      <article class="variante v-sante" aria-labelledby="n-sante">
+        <p class="v-label sr-only" id="n-sante">Santé et bien-être</p>
+        <section class="ap ac" aria-labelledby="t-sante">
+          <div class="wrap accueil">
+            <div class="rond-wrap">
+              <svg class="anneau" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"></circle></svg>
+              <figure class="rond-photo"><img src="../assets/sante-bien-etre/cabinet-salle-de-soin-800.webp" width="800" height="533" alt="Salle de soin du cabinet" loading="lazy" decoding="async"></figure>
+            </div>
+            <h2 id="t-sante" class="reveal">Actualités</h2>
+            <p class="accroche reveal" style="--i:1">Des conseils pour prendre soin de soi et les nouvelles du cabinet.</p>
+          </div>
+          <div class="wrap bloc">
+            <aside class="epingle reveal" aria-label="Information du cabinet">
+              <figure class="epingle-photo"><img src="../assets/sante-bien-etre/cabinet-salle-de-soin-800.webp" width="800" height="533" alt="Salle de soin du cabinet" loading="lazy" decoding="async"></figure>
+              <div class="epingle-corps"><p class="pastille"><b>Information du cabinet</b> · <time datetime="2026-10-30">30 octobre 2026</time></p><h3><a class="lien-carte" href="#">Nouveau : un cabinet équipé pour les nourrissons</a></h3><p>Julie Fabre a complété sa formation en ostéopathie pédiatrique et accueille désormais les nourrissons.</p><span class="lire" aria-hidden="true">Lire la suite</span></div>
+            </aside>
+          </div>
+          <div class="wrap bloc">
+            <section class="theme" aria-labelledby="th-conseils">
+              <h3 id="th-conseils" class="reveal">Conseils au quotidien</h3>
+              <ul class="theme-liste">
+                <li class="reveal" style="--i:0"><article class="mini-billet"><figure class="vignette"><img src="../assets/sante-bien-etre/geste-mains-dos.webp" width="800" height="1200" alt="Mains posées sur le dos d'un patient" loading="lazy" decoding="async"></figure><div><p class="pastille"><time datetime="2026-11-18">18 novembre 2026</time></p><h4><a class="lien-carte" href="#">Bien dormir quand le dos tire</a></h4><p>Position, oreiller, matelas : les ajustements qui soulagent, sans rien acheter de coûteux.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+                <li class="reveal" style="--i:1"><article class="mini-billet"><figure class="vignette"><img src="../assets/sante-bien-etre/geste-mains-poignet.webp" width="800" height="1200" alt="Mains tenant un poignet pendant un soin" loading="lazy" decoding="async"></figure><div><p class="pastille"><time datetime="2026-10-02">2 octobre 2026</time></p><h4><a class="lien-carte" href="#">Course à pied : reprendre sans se blesser</a></h4><p>Une reprise progressive, des étirements courts et l'écoute des signaux d'alerte du corps.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+                <li class="reveal" style="--i:2"><article class="mini-billet"><figure class="vignette"><img src="../assets/sante-bien-etre/geste-mains-dos.webp" width="800" height="1200" alt="Mains posées sur le dos d'un patient" loading="lazy" decoding="async"></figure><div><p class="pastille"><time datetime="2026-09-20">20 septembre 2026</time></p><h4><a class="lien-carte" href="#">Porter un cartable sans se faire mal au dos</a></h4><p>Réglage des bretelles, poids raisonnable et répartition du contenu.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+              </ul>
+            </section>
+            <section class="theme" aria-labelledby="th-prevention">
+              <h3 id="th-prevention" class="reveal">Prévention</h3>
+              <ul class="theme-liste">
+                <li class="reveal" style="--i:0"><article class="mini-billet"><figure class="vignette"><img src="../assets/sante-bien-etre/geste-epaule-paysage.webp" width="1400" height="934" alt="Mains posées sur l'épaule d'un patient" loading="lazy" decoding="async"></figure><div><p class="pastille"><time datetime="2026-11-09">9 novembre 2026</time></p><h4><a class="lien-carte" href="#">Cervicales : trois gestes simples face à l'écran</a></h4><p>Une minute toutes les heures suffit à relâcher la nuque et les épaules.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+                <li class="reveal" style="--i:1"><article class="mini-billet"><figure class="vignette"><img src="../assets/sante-bien-etre/geste-mains-lombaires.webp" width="800" height="1200" alt="Mains posées sur le bas du dos" loading="lazy" decoding="async"></figure><div><p class="pastille"><time datetime="2026-10-16">16 octobre 2026</time></p><h4><a class="lien-carte" href="#">Grossesse et lombaires : ce qui aide</a></h4><p>Les gestes doux, les positions à privilégier et quand consulter.</p><span class="lire" aria-hidden="true">Lire la suite</span></div></article></li>
+              </ul>
+            </section>
+          </div>
+        </section>
+      </article>
+
+    </div>
+  </main>
+
+<script src="../contenu-niche.js"></script>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var items = document.querySelectorAll(".reveal, .reveal-frise, .masque, .mask");
+      function compter(el) {
+        var fin = parseInt(el.getAttribute("data-count"), 10);
+        if (reduce || isNaN(fin)) { return; }
+        var t0 = null;
+        function pas(t) {
+          if (t0 === null) { t0 = t; }
+          var p = Math.min(1, (t - t0) / 1200);
+          el.textContent = String(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) { requestAnimationFrame(pas); }
+        }
+        el.textContent = "0";
+        requestAnimationFrame(pas);
+      }
+      function montrer(el) {
+        el.classList.add("is-visible");
+        Array.prototype.forEach.call(el.querySelectorAll("[data-count]"), compter);
+      }
+      if (reduce || !("IntersectionObserver" in window)) {
+        Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { montrer(en.target); io.unobserve(en.target); } });
+        }, { rootMargin: "0px", threshold: 0.01 });
+        Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('a[href="#"]'), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+      var btn = document.getElementById("theme"), r = document.documentElement;
+      function courant() { var t = r.getAttribute("data-theme"); return t || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+      function maj() { btn.setAttribute("aria-pressed", courant() === "dark" ? "true" : "false"); }
+      btn.addEventListener("click", function () {
+        var n = courant() === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", n);
+        try { localStorage.setItem("s381-theme", n); } catch (e) {}
+        maj();
+      });
+      maj();
+    })();
+  </script>
+<script>
+(function () {
+  var calmeF = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var MARGE = 12;
+  // Après un filtre, la barre de filtres est amenée en haut de la vue (jamais vers le haut, pas plus que nécessaire)
+  window.amenerFiltres = function (g) {
+    var comportement = calmeF.matches ? "auto" : "smooth";
+    var haut = g.getBoundingClientRect().top;
+    var sansDefil = false; try { sansDefil = !!window.frameElement && window.frameElement.getAttribute("scrolling") === "no"; } catch (e) {}
+    if (document.documentElement.hasAttribute("data-embed") && sansDefil) {
+      // iframe à hauteur de contenu (design maître) : le parent fait défiler sa fenêtre
+      try { parent.postMessage({ t: "vue-defiler", y: Math.round(haut + window.scrollY), marge: MARGE, calme: calmeF.matches }, "*"); } catch (e) {}
+      return;
+    }
+    if (haut <= MARGE) { return; }
+    window.scrollTo({ top: window.scrollY + haut - MARGE, behavior: comportement });
+  };
+})();
+</script>
+<script>
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".filtres"), function (g) {
+    if (!g.querySelector("[data-filtre]")) { return; }
+    var v = g.closest(".variante");
+    var btns = g.querySelectorAll(".chip");
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filtre");
+        var artisan = v.classList.contains("v-artisan");
+        // Artisan : pas de bouton Tout, un second clic sur le filtre actif réaffiche toutes les catégories
+        if (artisan && b.getAttribute("aria-pressed") === "true") { f = "all"; }
+        Array.prototype.forEach.call(btns, function (x) { x.setAttribute("aria-pressed", (x === b && f !== "all") || (!artisan && x === b) ? "true" : "false"); });
+        v.classList.toggle("filtre-actif", artisan && f !== "all");
+        Array.prototype.forEach.call(v.querySelectorAll("[data-cat]"), function (el) {
+          el.hidden = !(f === "all" || el.getAttribute("data-cat") === f);
+        });
+        amenerFiltres(g);
+      });
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var KEY = "s381-vue", root = document.documentElement;
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+    return;
+  }
+  var src = document.querySelector(".compare, .grille");
+  if (!src) { return; }
+  var vars = Array.prototype.map.call(src.querySelectorAll(".variante"), function (a) {
+    var m = /(?:^|\s)v-(\w+)/.exec(a.className), l = a.querySelector(".v-label, .nom");
+    return { k: m[1], label: l ? l.textContent : m[1] };
+  });
+  var mode = "desktop";
+  try { var saved = localStorage.getItem(KEY); if (saved === "desktop" || saved === "mobile") { mode = saved; } } catch (e) {}
+  root.classList.add("viewer");
+  var vue = document.createElement("div");
+  vue.className = "vue";
+  var stages = vars.map(function (v) {
+    var s = document.createElement("div"); s.className = "stage";
+    var f = document.createElement("iframe"); f.title = v.label; f.src = "?embed=" + v.k; f.setAttribute("scrolling", "no");
+    s.appendChild(f); vue.appendChild(s);
+    f.addEventListener("load", sendTheme);
+    return { el: s, f: f, h: 700 };
+  });
+  src.parentNode.insertBefore(vue, src);
+  function sendTheme() {
+    stages.forEach(function (s) { try { s.f.contentWindow.postMessage({ t: "vue-theme", v: root.getAttribute("data-theme") }, "*"); } catch (e) {} });
+  }
+  function layout() {
+    var cs = getComputedStyle(vue);
+    var avail = vue.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var gap = parseFloat(cs.columnGap) || 20;
+    var W, s;
+    if (mode === "desktop") { W = Math.max(1280, avail); s = Math.min(1, avail / W); }
+    else { W = 390; s = Math.min(1, avail / W); }
+    stages.forEach(function (g) {
+      g.f.style.width = W + "px"; g.f.style.height = g.h + "px";
+      g.f.style.transform = "scale(" + s + ")";
+      g.el.style.width = Math.floor(W * s) + "px"; g.el.style.height = Math.ceil(g.h * s) + "px";
+    });
+  }
+  var tpl = 0, tplBtns = [];
+  function setTpl(i, focus) {
+    tpl = i;
+    stages.forEach(function (g, k) { g.el.classList.toggle("off", k !== i); });
+    tplBtns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    if (focus) { tplBtns[i].focus(); }
+  }
+  function setMode(m) {
+    mode = m; vue.setAttribute("data-mode", m);
+    Array.prototype.forEach.call(group.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+    try { localStorage.setItem(KEY, m); } catch (e) {}
+    layout();
+  }
+  var theme = document.getElementById("theme");
+  var actions = document.createElement("div"); actions.className = "bar-actions";
+  var group = document.createElement("div"); group.className = "vue-mode"; group.setAttribute("role", "group"); group.setAttribute("aria-label", "Affichage");
+  [["desktop", "Ordinateur"], ["mobile", "Mobile"]].forEach(function (p) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-mode", p[0]); b.textContent = p[1];
+    b.addEventListener("click", function () { setMode(p[0]); });
+    group.appendChild(b);
+  });
+  var gt = document.createElement("div"); gt.className = "vue-tpl"; gt.setAttribute("role", "group"); gt.setAttribute("aria-label", "Template");
+  vars.forEach(function (v, i) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = v.label;
+    b.addEventListener("click", function () { setTpl(i, false); });
+    b.addEventListener("keydown", function (e) {
+      var n = vars.length, k = e.key;
+      if (k === "ArrowRight" || k === "ArrowDown") { setTpl((i + 1) % n, true); }
+      else if (k === "ArrowLeft" || k === "ArrowUp") { setTpl((i + n - 1) % n, true); }
+      else if (k === "Home") { setTpl(0, true); }
+      else if (k === "End") { setTpl(n - 1, true); }
+      else { return; }
+      e.preventDefault();
+    });
+    tplBtns.push(b); gt.appendChild(b);
+  });
+  actions.appendChild(gt);
+  actions.appendChild(group);
+  setTpl(0, false);
+  if (theme) { theme.parentNode.insertBefore(actions, theme); actions.appendChild(theme); theme.addEventListener("click", sendTheme); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (d && d.t === "vue-defiler" && typeof d.y === "number") {
+      // Une variante demande de faire défiler cette page pour amener sa barre de filtres en haut de la vue (jamais vers le haut)
+      stages.forEach(function (g) {
+        if (g.f.contentWindow !== e.source) { return; }
+        var defiler = function () {
+          var barre = document.querySelector(".bar"), nb = 0;
+          if (barre && /^(sticky|fixed)$/.test(getComputedStyle(barre).position)) { nb = barre.getBoundingClientRect().bottom; }
+          var r = g.f.getBoundingClientRect(), sc = g.f.offsetWidth ? r.width / g.f.offsetWidth : 1;
+          var haut = r.top + d.y * sc;
+          if (haut <= nb + d.marge + 1) { return; }
+          window.scrollTo({ top: window.scrollY + haut - nb - d.marge, behavior: d.calme ? "auto" : "smooth" });
+        };
+        defiler();
+        // La hauteur de la variante suit le contenu avec un léger retard : second passage une fois la page réajustée
+        setTimeout(defiler, 350);
+      });
+      return;
+    }
+    if (!d || d.t !== "vue-h") { return; }
+    stages.forEach(function (g) { if (g.f.contentWindow === e.source) { g.h = d.h; } });
+    layout();
+  });
+  window.addEventListener("resize", layout);
+  setMode(mode);
+})();
+</script>
+</body>
+</html>

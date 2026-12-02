@@ -1,0 +1,361 @@
+<!doctype html>
+<html data-url-entree="https://www.gillescobigo.com/preview/giberville-echecs/eba1404dec026d14" data-url-tarif="https://www.gillescobigo.com/preview/giberville-echecs/eba1404dec026d14/tarif" lang="fr" data-prospect-id="giberville-echecs" data-palettes="sarcelle ocean sauge prune ambre graphite neige nuit" data-template="sante" data-navbar="sante" data-cle="club-giberville-echecs-p2-sante-bien-etre" data-sections-base="../vivants/sections/" data-jeu="P2" data-sections-page="accueil a-propos actualites agenda-evenements:apercu galerie partenaires" data-nav-pages="[{&quot;libelle&quot;:&quot;Accueil&quot;,&quot;href&quot;:&quot;index.html&quot;,&quot;courant&quot;:true},{&quot;libelle&quot;:&quot;Cours et tarifs&quot;,&quot;href&quot;:&quot;le-club.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Agenda&quot;,&quot;href&quot;:&quot;agenda.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Problème du jour&quot;,&quot;href&quot;:&quot;probleme.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Accès et contact&quot;,&quot;href&quot;:&quot;acces-contact.html&quot;,&quot;courant&quot;:false}]" data-liens-pages="{&quot;accueil&quot;:&quot;index.html&quot;,&quot;agenda&quot;:&quot;agenda.html&quot;,&quot;contact&quot;:&quot;acces-contact.html&quot;,&quot;article&quot;:&quot;article.html&quot;,&quot;actualites&quot;:&quot;index.html#actualites&quot;}" data-contenu="../contenu.js" data-picto-logo data-sans-etats>
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <title>Accueil | Giberville Chess Club, échecs à Giberville</title>
+  <meta name="description" content="Giberville Chess Club : jouer aux échecs à Giberville.">
+  <meta name="theme-color" content="#1d3b36">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Giberville Chess Club, échecs à Giberville" data-slot="og-titre">
+  <meta property="og:description" content="[Description courte pour le partage]" data-slot="og-description">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>
+    (function () {
+      var r = document.documentElement, c = r.getAttribute("data-cle") || "site", p = null;
+      var ids = (r.getAttribute("data-palettes") || "").split(" ");
+      try { history.scrollRestoration = "manual"; } catch (e) {}
+      r.classList.add("js");
+      try { var t = localStorage.getItem(c + "-theme"); if (t === "dark" || t === "light") { r.setAttribute("data-theme", t); } } catch (e) {}
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        if (q !== null) { p = ids.indexOf(q) > -1 ? q : ids[0]; try { localStorage.setItem(c + "-palette", p); } catch (e) {} }
+        else { p = localStorage.getItem(c + "-palette"); }
+      } catch (e) {}
+      r.setAttribute("data-palette", ids.indexOf(p) > -1 ? p : ids[0]);
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsClub","name":"Giberville Chess Club","telephone":"+33646866247","email":"contact@gcc-asso.fr","address":{"@type":"PostalAddress","streetAddress":"Esplanade Raymond Collet","postalCode":"14730","addressLocality":"Giberville","addressCountry":"FR"}}</script>
+  <link rel="stylesheet" href="../vivants/tokens-sante-bien-etre.css">
+  <link rel="stylesheet" href="../vivants/base-maitres.css">
+  <style>
+html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+
+/* En-tête : identité à gauche, actions rapides à droite (aucun menu de sections : une page = une page) */
+
+/* Photos : emplacement remplacé par la photo du prospect (object-fit garde le cadrage) */
+.ph { margin: 0; overflow: hidden; background: var(--surface-2); }
+
+@media (max-width: 30rem) { .btn-row .btn { width: 100%; } }
+
+  </style>
+  <link rel="stylesheet" href="../vivants/palettes.css">
+  <style>
+
+
+    /* ===== S-319 : variables d'animation (kit commun --mv-*), réglées ici pour le registre santé : lent, doux, jamais saccadé ===== */
+    :root {
+      --decalage-haut: 0px; --decalage-bas: 0px;
+      --mv-duree: 900ms; --mv-decalage: 20px; --mv-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+      --mv-pas: 110ms;
+      --mv-zoom: 1.06; --mv-zoom-duree: 1800ms;
+      --mv-parallaxe: 0.12;
+      --mv-remontee: 2px;
+      --mv-masque: inset(100% 0 0 0); --mv-masque-duree: 1400ms;
+      --mv-flou: 6px;
+      --mv-anneau-duree: 1400ms;
+      --mv-respiration-duree: 1600ms; --mv-respiration-cycles: 3; --mv-respiration-echelle: 1.02;
+      --mv-trait-duree: 1200ms;
+      --mv-faq-duree: 450ms;
+      --mv-voile: 0.55;
+    }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mv-voile: 0.4; } }
+    :root[data-theme="dark"], :root[data-palette="nuit"] { --mv-voile: 0.4; }
+    html { scroll-padding-top: calc(var(--decalage-haut) + 5.5rem); }
+    /* Atterrissage des ancres : scroll-padding-top de html seul (un scroll-margin en plus se cumulerait) */
+    body { padding-top: var(--decalage-haut); }
+
+    /* ===== Registre « cabinet apaisé » : titres humanistes légers, grands arrondis, beaucoup d'air ===== */
+    h1, h2, h3 { font-weight: 500; letter-spacing: 0; }
+    h1 { font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); }
+    h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.4rem); }
+    h3 { font-size: 1.25rem; }
+    .kicker { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; letter-spacing: 0.04em; color: var(--accent); font-weight: 600; }
+    body { overflow-wrap: break-word; }
+    .kicker, .brand-name, .brand-sub, .faq summary { overflow-wrap: anywhere; }
+    .section { padding-block: clamp(3.5rem, 9vw, 7rem); }
+    .section-head { max-width: 40rem; margin: 0 auto 2.5rem; text-align: center; }
+    .section-head p { color: var(--muted); }
+    .section-alt { background: var(--surface-2); }
+    .narrow { max-width: 50rem; margin-inline: auto; }
+
+    /* Accueil : fond photo très voilé, portrait (monogramme ou photo fournie) cerclé d'un anneau, halo qui respire */
+    .accueil { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2.5rem, 7vw, 5.5rem); text-align: center; background: radial-gradient(ellipse at 50% 0%, var(--surface-2), transparent 70%); }
+    .hero-bg { position: absolute; inset: -9rem 0 -1rem; z-index: -1; pointer-events: none; opacity: var(--mv-voile); -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); will-change: transform; }
+    .hero-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 80% 70% at 50% 55%, var(--bg) 45%, transparent 100%); opacity: 0.8; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+    .portrait-wrap { position: relative; width: clamp(9rem, 30vw, 13rem); aspect-ratio: 1; margin: 0 auto 2rem; }
+    .portrait-wrap::before { content: ""; position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%); z-index: -1; }
+    .portrait { width: 100%; height: 100%; margin: 0; border-radius: 50%; border: 6px solid var(--surface); box-shadow: var(--shadow); background: var(--surface-2); }
+    .portrait svg, .portrait img { width: 100%; height: 100%; object-fit: cover; }
+    .anneau { position: absolute; inset: -0.7rem; width: calc(100% + 1.4rem); height: calc(100% + 1.4rem); max-width: none; transform: rotate(-90deg); pointer-events: none; overflow: visible; }
+    .anneau circle { fill: none; stroke-linecap: round; }
+    .anneau .piste { stroke: var(--border); stroke-width: 0.8; }
+    .anneau .trace { stroke: var(--accent); stroke-width: 1.4; }
+    .mono-fond { stop-color: var(--surface-2); } .mono-fond-2 { stop-color: var(--surface); }
+    .mono-cercle { fill: none; stroke: var(--border); stroke-width: 1; }
+    .mono-lettres { fill: var(--accent); font-family: var(--font-title); font-weight: 500; letter-spacing: 0.04em; }
+    .accueil .profession { margin: -0.25rem 0 1rem; font-size: 1.2rem; color: var(--muted); }
+    .accueil .lead { max-width: 36rem; margin-inline: auto; font-size: clamp(1.05rem, 1rem + 0.4vw, 1.2rem); }
+    .accueil .btn-row { justify-content: center; }
+    .reperes-rapides { list-style: none; margin: 2rem auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .reperes-rapides li { padding: 0.45rem 1rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-size: 0.95rem; }
+
+    /* Motifs de consultation : pastilles en cascade */
+    .motifs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+    .motifs li { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.7rem 1.25rem; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); }
+    .motifs li::before { content: ""; flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--accent); }
+    .motifs-note { margin: 1.5rem auto 0; max-width: 40rem; text-align: center; font-size: 0.9rem; color: var(--muted); }
+
+    /* Déroulé d'une séance : temps reliés par un trait qui se dessine (vertical sur mobile, horizontal au-dessus de 52 rem) */
+    .seance { --vignette: 6rem; --trait-depart: scaleY(0); list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem; counter-reset: temps; }
+    .seance li { position: relative; display: grid; grid-template-columns: var(--vignette) minmax(0, 1fr); column-gap: 1.25rem; align-items: start; counter-increment: temps; }
+    .seance li::before { content: counter(temps); position: absolute; z-index: 2; left: calc(var(--vignette) - 1.7rem); top: calc(var(--vignette) - 1.9rem); display: flex; align-items: center; justify-content: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-family: var(--font-title); font-size: 1.05rem; font-weight: 600; box-shadow: 0 0 0 3px var(--surface-2); }
+    .seance li:not(:last-child)::after { content: ""; position: absolute; z-index: 0; left: calc(var(--vignette) / 2 - 1px); top: var(--vignette); width: 2px; height: calc(100% - var(--vignette) + 2.25rem); background: linear-gradient(var(--accent), var(--border)); transform-origin: top; }
+    .vignette { display: block; position: relative; z-index: 1; width: var(--vignette); aspect-ratio: 1; margin: 0; border-radius: 50%; overflow: hidden; border: 4px solid var(--surface); box-shadow: var(--shadow); background: var(--surface-2); }
+    .vignette img { width: 100%; height: 100%; object-fit: cover; }
+    .seance h3 { margin-top: 0.4rem; }
+    .seance p { margin: 0; color: var(--muted); }
+    @media (min-width: 52rem) {
+      .seance { --vignette: 7.5rem; --trait-depart: scaleX(0); grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 2rem; }
+      .seance li { display: block; text-align: center; }
+      .vignette { margin: 0 auto 1.25rem; }
+      .seance li::before { left: calc(50% + var(--vignette) / 2 - 1.7rem); }
+      .seance li:not(:last-child)::after { left: calc(50% + var(--vignette) / 2); top: calc(var(--vignette) / 2 - 1px); width: calc(100% + 2rem - var(--vignette)); height: 2px; background: linear-gradient(to right, var(--accent), var(--border)); transform-origin: left; }
+    }
+
+    /* Le praticien : arche haute (monogramme ou photo fournie) et parcours en frise verticale */
+    .praticien-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+    @media (min-width: 52rem) { .praticien-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; } }
+    .praticien-grid .ph { aspect-ratio: 4 / 5; border-radius: 10rem 10rem var(--radius) var(--radius); max-width: 22rem; width: 100%; margin-inline: auto; }
+    .arche { position: relative; }
+    .arche > svg, .arche > img { width: 100%; height: 100%; object-fit: cover; }
+    .arche-vignette { position: absolute; right: 1.1rem; bottom: 1.1rem; width: 36%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 3px solid var(--surface); box-shadow: var(--shadow); }
+    .arche-vignette img { width: 100%; height: 100%; object-fit: cover; }
+    .arche-fond { stop-color: var(--surface); } .arche-fond-2 { stop-color: var(--border); }
+    .arche-ligne { fill: none; stroke: var(--accent); stroke-opacity: 0.45; stroke-width: 1.5; }
+    .arche-lettres { fill: var(--accent); font-family: var(--font-title); font-weight: 500; letter-spacing: 0.05em; }
+    .parcours { position: relative; list-style: none; margin: 1.5rem 0 0; padding: 0 0 0 1.5rem; }
+    .parcours::before { content: ""; position: absolute; left: 0; top: 0.5rem; bottom: 0.5rem; width: 2px; background: var(--border); transform-origin: top; }
+    .parcours li { position: relative; padding: 0 0 1.25rem 1rem; }
+    .parcours li::before { content: ""; position: absolute; left: calc(-1.5rem - 5px); top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .parcours .annee { display: block; font-weight: 700; color: var(--accent); }
+
+    /* Tarifs */
+    .tarifs { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .tarifs th, .tarifs td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border); }
+    .tarifs tr:last-child th, .tarifs tr:last-child td { border-bottom: 0; }
+    .tarifs thead th { background: var(--surface-2); font-size: 0.9rem; letter-spacing: 0.04em; }
+    .tarifs td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+    .tarifs-note { margin-top: 1.25rem; text-align: center; color: var(--muted); font-size: 0.95rem; }
+    @media (max-width: 30rem) { .tarifs th, .tarifs td { padding: 0.8rem 0.75rem; } .tarifs .col-duree { display: none; } }
+
+    /* Questions fréquentes : un seul dépliant ouvert sur la page, ouverture animée de la hauteur */
+    .faq details { margin-bottom: 0.75rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); interpolate-size: allow-keywords; transition: box-shadow 0.35s var(--mv-ease); }
+    .faq details:has(> summary:hover) { box-shadow: 0 1.25rem 2.75rem rgba(0, 0, 0, 0.12); }
+    .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; padding: 0.9rem 1.5rem; cursor: pointer; font-weight: 600; list-style: none; border-radius: var(--radius); }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--surface-2); color: var(--accent); font-size: 1.3rem; line-height: 1; transition: transform 0.4s var(--mv-ease); }
+    .faq details[open] summary::after { transform: rotate(135deg); }
+    .faq .rep { padding: 0 1.5rem 1.25rem; color: var(--muted); }
+    .faq .rep p:last-child { margin: 0; }
+    @supports (selector(::details-content)) {
+      .faq details::details-content { block-size: 0; overflow: clip; transition: block-size var(--mv-faq-duree) var(--mv-ease), content-visibility var(--mv-faq-duree) allow-discrete; }
+      .faq details[open]::details-content { block-size: auto; }
+    }
+
+    /* Le cabinet : deux blocs à photo, horaires et adresse */
+    .cabinet-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    @media (min-width: 52rem) { .cabinet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; } }
+    .doux { overflow: hidden; padding: 1.75rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .doux-photo { aspect-ratio: 4 / 3; margin: -1.75rem -1.75rem 1.5rem; }
+    .acces-liste { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+    .acces-liste li { padding-left: 1.5rem; position: relative; }
+    .acces-liste li::before { content: ""; position: absolute; left: 0.25rem; top: 0.6em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
+
+    /* Avis (optionnel) */
+    .temoignages { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    @media (min-width: 52rem) { .temoignages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .temoignages figure { margin: 0; padding: 2rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .temoignages blockquote { margin: 0 0 1rem; font-family: var(--font-title); font-size: 1.15rem; line-height: 1.5; }
+    .temoignages blockquote p { margin: 0; }
+    .temoignages figcaption { color: var(--muted); }
+    .avis-entete { text-align: center; margin: -1.5rem auto 2rem; max-width: 40rem; }
+
+    /* Rendez-vous */
+    .rdv-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    @media (min-width: 52rem) { .rdv-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3rem; align-items: start; } }
+    .rdv-carte { padding: clamp(1.75rem, 4vw, 2.75rem); border-radius: var(--radius); }
+    .form-card { padding: 1.75rem; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+
+    /* Pied : réserve pour un bandeau fixe du funnel, repère du mockup */
+    .mock-id { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .mock-id b { padding: 0.1rem 0.6rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.85rem; }
+
+    /* ===== Mouvement : tout est dans no-preference, l'état final est l'état par défaut (aucun contenu masqué sans JS ni en mouvement réduit) ===== */
+    @keyframes mv-entree { from { opacity: 0; transform: translateY(var(--mv-decalage)); } }
+    @keyframes mv-fond { from { opacity: 0; } }
+    @keyframes mv-zoom { from { transform: scale(var(--mv-zoom)); } }
+    @keyframes mv-precis { from { filter: blur(var(--mv-flou)); opacity: 0; } }
+    @keyframes mv-masque { from { clip-path: var(--mv-masque); } }
+    @keyframes mv-anneau { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+    @keyframes mv-respire { 0%, 100% { transform: scale(1); } 50% { transform: scale(var(--mv-respiration-echelle)); } }
+    @keyframes mv-halo { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(1.05); } }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Arrivée de l'accueil : sans JS, par animation de départ */
+      .hero-in { animation: mv-entree calc(var(--mv-duree) + 200ms) var(--mv-ease) backwards; animation-delay: calc(250ms + var(--i, 0) * var(--mv-pas)); }
+      .hero-bg { animation: mv-fond 1600ms ease backwards; }
+      .hero-bg img { animation: mv-zoom var(--mv-zoom-duree) var(--mv-ease) backwards; }
+      .portrait-wrap { animation: mv-respire var(--mv-respiration-duree) ease-in-out calc(1500ms) var(--mv-respiration-cycles); }
+      .portrait-wrap::before { animation: mv-halo var(--mv-respiration-duree) ease-in-out calc(1500ms) var(--mv-respiration-cycles); }
+      .portrait { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; }
+      .anneau .trace { stroke-dasharray: 1; animation: mv-anneau var(--mv-anneau-duree) var(--mv-ease) 300ms backwards; }
+
+      /* Apparition au défilement : état de départ seulement avec JS, retour à l'état par défaut en fin d'animation */
+      .js .reveal { opacity: 0; }
+      .js .reveal.is-visible { opacity: 1; animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .js .motifs li.reveal.is-visible { animation-duration: calc(var(--mv-duree) - 200ms); }
+
+      /* Zoom lent et image qui se précise, à l'arrivée du bloc */
+      .js .reveal.is-visible .zoom-img { animation: mv-zoom var(--mv-zoom-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .js .reveal.is-visible .precis { animation: mv-precis 1400ms var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas) + 150ms); }
+      .js .reveal.is-visible .zoom-img.precis { animation: mv-zoom var(--mv-zoom-duree) var(--mv-ease) backwards, mv-precis 1400ms var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)), calc(var(--i, 0) * var(--mv-pas) + 150ms); }
+      .js .reveal.is-visible.masque { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards, mv-masque var(--mv-masque-duree) var(--mv-ease) backwards; }
+
+      /* Traits qui se dessinent */
+      .js .seance li:not(:last-child)::after { transform: var(--trait-depart); }
+      .js .seance li.is-visible:not(:last-child)::after { transform: none; transition: transform var(--mv-trait-duree) var(--mv-ease) calc(var(--i, 0) * var(--mv-pas) + 500ms); }
+      .js .parcours::before { transform: scaleY(0); }
+      .js .reveal.is-visible .parcours::before { transform: none; transition: transform calc(var(--mv-trait-duree) + 600ms) var(--mv-ease) 300ms; }
+      .js .parcours li::before { transform: scale(0); }
+      .js .reveal.is-visible .parcours li::before { transform: none; transition: transform 0.6s var(--mv-ease) calc(400ms + var(--i, 0) * 350ms); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .doux-photo img, .faq summary::after, .faq details, .doux, .motifs li, .tarifs th, .tarifs td { transition: none; }
+      .faq details[open] summary::after { transform: none; }
+      .faq details[open] summary::after { content: "\2212"; }
+      .faq details::details-content { transition: none; }
+    }
+  </style>
+  <style>
+    .section-appelee { display: block; }
+    .section-appelee + .section-appelee { margin-top: 4rem; }
+    .section-appelee iframe { display: block; width: 100%; min-height: 24rem; border: 0; background: transparent; }
+  </style>
+  <link rel="preload" href="../contenu.js" as="script">
+  <link rel="preload" href="../vivants/contenu-niche.js" as="script">
+  <script src="../vivants/appel-sections.js" defer></script>
+</head>
+<body>
+  <script src="../vivants/inclure-section.js" data-section="navbar"></script>
+
+  <main id="main-content">
+  </main>
+  <script src="../vivants/inclure-section.js" data-section="footer"></script>
+  <script src="../vivants/theme.js"></script>
+  <script>
+/* Socle commun aux 4 designs maîtres : thème, palette, menus dépliants, apparition douce,
+   horaires (jour courant et statut ouvert ou fermé, heure de Paris), filtres, parallaxe, formulaire (section partagée).
+   Aucun cookie, aucun script tiers. Le stockage local est enveloppé dans try/catch. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var CLE = root.getAttribute("data-cle") || "site";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  // Apparition au défilement : IntersectionObserver, une seule fois par bloc (désactivée si mouvement réduit)
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Année courante
+  Array.prototype.forEach.call(document.querySelectorAll("[data-annee]"), function (el) { el.textContent = String(new Date().getFullYear()); });
+
+  // Horaires : source unique = attributs data-jour (1 = lundi) et data-plages ("09:00-12:30 14:00-19:00", vide = fermé)
+  var JOURS = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  function maintenantParis() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var j = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(o.weekday) + 1;
+      return { jour: j, min: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
+    } catch (e) { return null; }
+  }
+  function enMin(h) { var t = h.split(":"); return parseInt(t[0], 10) * 60 + parseInt(t[1], 10); }
+  function fmt(h) { var t = h.split(":"); return parseInt(t[0], 10) + " h " + t[1]; }
+  function plagesDe(row) {
+    var raw = (row.getAttribute("data-plages") || "").trim();
+    if (!raw) { return []; }
+    return raw.split(/\s+/).map(function (p) { var x = p.split("-"); return { de: x[0], a: x[1] }; });
+  }
+  var now = maintenantParis();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-horaires]"), function (table) {
+    var rows = Array.prototype.slice.call(table.querySelectorAll("[data-jour]"));
+    if (!now || !rows.length) { return; }
+    var parJour = {};
+    rows.forEach(function (r) { parJour[parseInt(r.getAttribute("data-jour"), 10)] = r; });
+    var today = parJour[now.jour];
+    if (today) {
+      today.classList.add("is-today");
+      var th = today.querySelector("th");
+      if (th && !th.querySelector(".auj")) { var s = document.createElement("span"); s.className = "auj"; s.textContent = "Aujourd'hui"; th.appendChild(s); }
+    }
+    var statuts = document.querySelectorAll('[data-statut="' + table.id + '"]');
+    if (!statuts.length) { return; }
+    var texte = "";
+    var plages = today ? plagesDe(today) : [];
+    for (var i = 0; i < plages.length; i++) {
+      if (now.min >= enMin(plages[i].de) && now.min < enMin(plages[i].a)) { texte = "Ouvert, jusqu'à " + fmt(plages[i].a); break; }
+      if (now.min < enMin(plages[i].de)) { texte = "Fermé, ouvre aujourd'hui à " + fmt(plages[i].de); break; }
+    }
+    if (!texte) {
+      for (var k = 1; k <= 7 && !texte; k++) {
+        var jj = ((now.jour - 1 + k) % 7) + 1;
+        var pr = parJour[jj] ? plagesDe(parJour[jj]) : [];
+        if (pr.length) { texte = "Fermé, ouvre " + (k === 1 ? "demain" : JOURS[jj]) + " à " + fmt(pr[0].de); }
+      }
+    }
+    if (texte) {
+      Array.prototype.forEach.call(statuts, function (st) { st.textContent = texte; st.hidden = false; st.setAttribute("data-ouvert", texte.indexOf("Ouvert") === 0 ? "oui" : "non"); });
+    }
+  });
+
+  // Parallaxe légère du fond d'accueil (--mv-parallaxe) : transform seul, rAF, écouteur actif seulement quand l'accueil est visible
+  var heroEl = document.querySelector("[data-parallaxe]");
+  var heroBg = heroEl && heroEl.querySelector(".hero-bg");
+  var kPar = parseFloat(getComputedStyle(root).getPropertyValue("--mv-parallaxe")) || 0;
+  if (heroBg && kPar > 0 && !reduce && "IntersectionObserver" in window) {
+    var heroVisible = false, heroTick = false;
+    var heroUpdate = function () {
+      heroTick = false;
+      var y = Math.min(Math.max(window.scrollY, 0), heroEl.offsetHeight);
+      heroBg.style.transform = "translate3d(0," + Math.min(y * kPar, heroBg.offsetHeight * 0.12).toFixed(1) + "px,0)";
+    };
+    var heroOnScroll = function () { if (!heroTick) { heroTick = true; window.requestAnimationFrame(heroUpdate); } };
+    new IntersectionObserver(function (entries) {
+      var vis = entries[0].isIntersecting;
+      if (vis === heroVisible) { return; }
+      heroVisible = vis;
+      if (vis) { window.addEventListener("scroll", heroOnScroll, { passive: true }); heroOnScroll(); }
+      else { window.removeEventListener("scroll", heroOnScroll); }
+    }).observe(heroEl);
+  }
+
+  // Formulaire de contact : porté par la section partagée sections/contact.html (simulé, aucune action réelle)
+})();
+  </script>
+<script src="../navigation-p1p2.js" defer></script>
+</body>
+</html>

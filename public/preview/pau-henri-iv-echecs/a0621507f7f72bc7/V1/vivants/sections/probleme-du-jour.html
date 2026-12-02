@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-399 Problème du jour</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3, .cp h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+    .cp p, .cp dl, .cp ul, .cp ol, .cp figure { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .cp button { font: inherit; color: inherit; cursor: pointer; min-height: 2.75rem; }
+    .cp a:not(.lien-source) { color: inherit; }
+    .cp li, .cp dt, .cp dd, .cp b, .cp .btn, .cp .kick, .cp .surtitre, .cp .sticker, .cp .notes span { overflow-wrap: anywhere; min-width: 0; }
+
+    /* Échiquier (rendu depuis la position FEN du problème) */
+    .board { --sq-l: var(--surface-2); --sq-d: var(--field-border); container-type: inline-size; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; aspect-ratio: 1; overflow: hidden; user-select: none; }
+    .board .sq { position: relative; display: grid; place-items: center; background: var(--sq-l); }
+    .board .sq.d { background: var(--sq-d); }
+    .board .sq.hl::before { content: ""; position: absolute; inset: 0; background: var(--hl, var(--accent)); opacity: 0.55; }
+    .board .pc { position: relative; font-size: 11cqw; line-height: 1; font-family: "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif; font-variant-emoji: text; }
+    .board .pc.w { color: #fff; text-shadow: 0 0 1px #000, 0 0 1px #000, 0 0 2px #000, 0 0 3px #000; }
+    .board .pc.b { color: #14110f; text-shadow: 0 0 1px rgba(255,255,255,.55), 0 0 2px rgba(255,255,255,.35); }
+    .board .co { position: absolute; font-size: 2.4cqw; font-weight: 700; line-height: 1; opacity: 0.8; pointer-events: none; font-family: var(--font-body); color: var(--on-sq, var(--text)); }
+    .board .co.r { top: 3%; left: 4%; }
+    .board .co.f { bottom: 3%; right: 4%; }
+    .sol { counter-reset: coup; }
+    .sol[hidden], [hidden] { display: none !important; }
+    .lien-source { font-weight: 700; text-underline-offset: 0.2em; }
+    .etat { min-height: 1.6em; }
+
+
+    /* ===== Section plein cadre : tient dans la hauteur de la fenêtre, sans défilement vertical.
+       La page hôte réserve la navbar et le pied de page (hauteur de l'iframe = fenêtre moins navbar moins pied de page) ;
+       la section occupe 100vh de son iframe, l'échiquier est le plus grand carré possible, le reste s'organise autour. ===== */
+    .variante { container: variante / size; height: var(--zone-h, 100vh); min-height: var(--zone-h, 100vh); --p: clamp(1rem, 3vh, 2.5rem); --g: clamp(0.5rem, 2vh, 1.25rem); }
+    .variante > .wrap { height: 100%; padding-inline: 1rem; }
+    .grille { height: 100%; padding-block: var(--p); display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); column-gap: 0.75rem; row-gap: 0.5rem; }
+    .cell { container-type: size; display: grid; place-items: center; min-width: 0; min-height: 0; }
+    .carre { width: min(100cqw, 100cqh); height: min(100cqw, 100cqh); }
+    .carre .board { width: 100%; }
+    /* Lien Lichess : action principale de la section (le problème se résout là-bas), gros, contrasté, avant les commandes */
+    .lien-bas { font-size: 1.15rem; max-width: 100%; }
+    .lien-source { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; max-width: 100%; min-height: 3.25rem; padding: 0.7rem 1.6rem; font-family: var(--font-title); font-weight: 800; line-height: 1.15; text-decoration: none; text-align: center; background: var(--accent); color: var(--on-accent); border: 3px solid var(--accent); border-radius: var(--radius-btn); box-shadow: var(--shadow); transition: background-color 0.2s, color 0.2s; }
+    .lien-source::after { content: "\2197"; flex: none; font-size: 1.3em; line-height: 1; }
+    .lien-source:hover { background: transparent; color: var(--accent); }
+    .v-artisan .lien-source { border-color: var(--text); background: var(--accent); font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.06em; }
+    .v-artisan .lien-source:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .v-commerce .lien-source, .v-sante .lien-source { background: var(--ink); color: var(--on-ink); border-color: var(--accent); font-weight: 700; }
+    .v-commerce .lien-source:hover, .v-sante .lien-source:hover { background: var(--accent); color: var(--on-accent); }
+    .sol { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+    .etat { margin-block: 0; }
+
+    /* ===== ARTISAN : planche de plan, fiche technique à côté de l'échiquier, solution en nomenclature ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); border: 3px solid var(--text); box-shadow: var(--shadow); }
+    :root[data-theme="dark"] .v-artisan .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-artisan .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); } }
+    .v-artisan .cartouche { border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .cartouche .titre { padding: 0.35rem 0.9rem; background: var(--text); color: var(--bg); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .v-artisan .cartouche dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); }
+    .v-artisan .cartouche dl > div { padding: 0.3rem 0.8rem; border-left: 2px dashed var(--border); }
+    .v-artisan .cartouche dl > div:first-child { border-left: 0; }
+    .v-artisan .cartouche dt { color: var(--muted); font-size: 0.85rem; }
+    .v-artisan .cartouche dd { margin: 0; font-weight: 800; line-height: 1.2; font-size: 0.95rem; }
+    .v-artisan .kick { align-self: flex-start; padding: 0.3rem 0.7rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .desc { max-width: 32rem; color: var(--muted); font-size: 1.05rem; }
+    .v-artisan .btn { padding: 0.5rem 1.4rem; background: var(--text); color: var(--bg); border: 3px solid var(--text); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; transition: background-color 0.2s, color 0.2s; }
+    .v-artisan .btn:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .v-artisan .sol { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .sol li { counter-increment: coup; display: grid; grid-template-columns: 2.6rem 1fr auto; align-items: center; gap: 0.6rem; padding: 0.2rem 0.8rem; border-bottom: 2px dashed var(--border); }
+    .v-artisan .sol li::before { content: counter(coup, decimal-leading-zero); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: 1.4rem; color: var(--accent); }
+    .v-artisan .sol b { font-size: 1.1rem; }
+    .v-artisan .sol span { color: var(--muted); }
+
+    /* ===== COMMERCE : cadre de tableau (passe-partout), énigme sous scellé, solution en carte de dégustation ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .cell { padding: 0.75rem; }
+    .v-commerce .tableau { padding: clamp(0.6rem, 2.2vh, 1.4rem); background: var(--surface); border: 1px solid var(--border); outline: 3px double var(--text); outline-offset: 0.45rem; box-shadow: var(--shadow); }
+    .v-commerce .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); --hl: #8c2f39; border: 1px solid var(--text); }
+    :root[data-theme="dark"] .v-commerce .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); --hl: #f0a3a9; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-commerce .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); --hl: #f0a3a9; } }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::after { content: ""; flex: 0 1 6rem; height: 1px; background: var(--accent); }
+    .v-commerce .accroche { color: var(--muted); max-width: 30rem; }
+    .v-commerce .notes { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; padding-block: 0.6rem; border-block: 1px solid var(--border); font-variant: small-caps; letter-spacing: 0.08em; }
+    .v-commerce .notes b { color: var(--accent); }
+    .v-commerce .btn { padding: 0.5rem 1.5rem; background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); border-radius: var(--radius-btn); font-weight: 600; letter-spacing: 0.04em; transition: background-color 0.3s, color 0.3s; }
+    .v-commerce .btn:hover { background: transparent; color: var(--accent); }
+    .v-commerce .sol { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); column-gap: 1.5rem; padding: 0.5rem 1.1rem; background: var(--surface); border-top: 3px double var(--text); }
+    .v-commerce .sol li { counter-increment: coup; display: flex; align-items: baseline; gap: 0.8rem; padding-block: 0.3rem; border-bottom: 1px solid var(--border); }
+    .v-commerce .sol li::before { content: counter(coup) "."; font-style: italic; color: var(--accent); min-width: 1.4rem; }
+    .v-commerce .sol span { color: var(--muted); margin-left: auto; font-style: italic; }
+
+    /* ===== COURS : défi à étapes, échiquier à ombre décalée, pastilles-stickers de couleurs ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .cell { padding: 0.9rem var(--mv-ombre) var(--mv-ombre) 0.6rem; }
+    .v-cours .board-box { position: relative; }
+    .v-cours .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); --hl: #ffc83d; border: 4px solid var(--ink); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    :root[data-theme="dark"] .v-cours .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-cours .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); } }
+    .v-cours .sticker { position: absolute; top: -0.9rem; left: -0.6rem; z-index: 1; rotate: -6deg; padding: 0.3rem 0.9rem; background: var(--accent); color: var(--on-accent); border-radius: var(--radius-btn); font-family: var(--font-title); font-weight: 800; font-size: 1rem; white-space: nowrap; box-shadow: 0.2rem 0.2rem 0 var(--ink); }
+    .v-cours .desc { color: var(--muted); max-width: 30rem; }
+    .v-cours .chips { display: flex; flex-wrap: wrap; gap: 0.4rem 0.6rem; }
+    .v-cours .chips li { padding: 0.2rem 0.8rem; border-radius: var(--radius-btn); border: 2px solid var(--ink); font-weight: 700; background: var(--surface); }
+    .v-cours .chips li:nth-child(1) { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .v-cours .chips li:nth-child(2) { background: var(--ink); color: var(--on-ink); }
+    .v-cours .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .v-cours .btn { padding: 0.45rem 1.2rem; background: var(--surface-2); border: 2px solid var(--field-border); border-radius: var(--radius-btn); font-weight: 800; transition: background-color 0.2s, color 0.2s, scale 0.2s; }
+    .v-cours .btn:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); scale: 1.04; }
+    .v-cours .btn.plein { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+    .v-cours .btn:disabled { opacity: 0.5; cursor: default; }
+    .v-cours .etat { padding: 0.45rem 0.9rem; background: var(--surface); border: 2px dashed var(--field-border); border-radius: var(--radius); font-weight: 700; }
+    .v-cours .sol { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .v-cours .sol li { counter-increment: coup; padding: 0.2rem 0.7rem; background: var(--accent-on-ink); color: var(--on-accent-ink); border-radius: var(--radius-btn); font-weight: 800; }
+    .v-cours .sol li::before { content: counter(coup) ". "; opacity: 0.7; }
+
+    /* ===== SANTÉ : pause d'un coup d'œil, échiquier arrondi, pastilles rondes, coups un par un ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .texte { text-align: center; }
+    .v-sante .desc { max-width: 30rem; margin-inline: auto; color: var(--muted); }
+    .v-sante .rond { padding: clamp(0.5rem, 1.8vh, 0.9rem); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); --hl: #f2c46d; border-radius: calc(var(--radius) * 0.6); }
+    :root[data-theme="dark"] .v-sante .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); --hl: #8fd9c8; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-sante .board { --sq-l: var(--surface-2); --sq-d: color-mix(in srgb, var(--accent) 40%, var(--surface-2)); --on-sq: var(--text); --hl: #8fd9c8; } }
+    .v-sante .pastilles { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .v-sante .pastilles li { display: grid; place-items: center; align-content: center; min-width: 5.4rem; max-width: 100%; min-height: 5.4rem; padding: 0.5rem 1.1rem; border-radius: 2.7rem; background: var(--surface-2); color: var(--text); text-align: center; overflow-wrap: anywhere; }
+    .v-sante .pastilles b { font-family: var(--font-title); font-size: 1rem; font-weight: 600; line-height: 1.2; }
+    .v-sante .pastilles span { font-size: 0.8rem; color: var(--muted); line-height: 1.2; }
+    .v-sante .btn { padding: 0.5rem 1.6rem; background: var(--accent); color: var(--on-accent); border: 0; border-radius: var(--radius-btn); font-weight: 600; transition: opacity 0.35s; }
+    .v-sante .btn:disabled { opacity: 0.45; cursor: default; }
+    .v-sante .btn.doux { background: var(--surface-2); color: var(--text); }
+    .v-sante .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .v-sante .etat { max-width: 30rem; margin-inline: auto; color: var(--muted); }
+    .v-sante .sol { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+    .v-sante .sol li { counter-increment: coup; padding: 0.2rem 0.9rem; background: var(--surface-2); border-radius: 999px; }
+
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      .sol li { animation: mv-entree 500ms var(--mv-ease) backwards; }
+      .v-cours .sol li { animation: mv-pop 400ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+      .board .pc { transition: opacity 0.3s; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cp .btn { transition: none; }
+    }
+
+    /* ===== Mobile (et tablette en portrait) : titre et lien Lichess sur une ligne, échiquier = plus grand carré de l'espace restant, commandes dessous, solution sur une seule ligne (défilement interne horizontal de la liste seule) ===== */
+    @media (max-width: 699.98px), (max-width: 999.98px) and (max-aspect-ratio: 1/1) {
+      .sec, .desc, .kick, .surtitre { display: none !important; }
+      .variante { --p: 0.4rem; }
+      .grille { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 0.6rem; row-gap: 0.3rem; }
+      .grille h2 { grid-row: 1; grid-column: 1; align-self: center; font-size: 1.15rem; line-height: 1.1; }
+      .grille .lien-bas { grid-row: 1; grid-column: 2; justify-self: end; margin: 0; font-size: 0.9rem; }
+      .lien-source { display: flex; min-height: 2.75rem; padding: 0.3rem 0.8rem; gap: 0.4rem; }
+      .grille > .texte { display: contents; }
+      .grille .cell { grid-row: 2; grid-column: 1 / -1; }
+      .grille .commande { grid-row: 3; grid-column: 1 / -1; justify-self: center; }
+      .grille .etat { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+      .v-cours .btn, .v-sante .btn { padding: 0.4rem 0.8rem; min-height: 2.5rem; font-size: 0.95rem; }
+      .v-cours .actions { gap: 0.4rem; }
+      .grille .sol { grid-row: 4; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; justify-content: safe center; gap: 0.4rem; overflow-x: auto; overflow-y: hidden; padding: 0 0.4rem; }
+      .grille .sol li { flex: none; }
+      .v-artisan .sol, .v-commerce .sol { gap: 0.9rem; }
+      .v-artisan .sol li { display: flex; align-items: baseline; gap: 0.35rem; padding: 0.1rem 0.2rem; border-bottom: 0; }
+      .v-artisan .sol li::before { font-size: 1.05rem; }
+      .v-artisan .sol span, .v-commerce .sol span { display: none; }
+      .v-commerce .sol li { padding-block: 0.1rem; gap: 0.3rem; border-bottom: 0; }
+      .v-cours .sol li, .v-sante .sol li { padding: 0.1rem 0.5rem; font-size: 0.9rem; }
+      .v-sante .rond { padding: 0.4rem; }
+      .v-commerce .tableau { padding: 0.35rem; outline-offset: 0.25rem; }
+      .v-commerce .cell { padding: 0.55rem; }
+      .v-cours .cell { padding: 0.7rem var(--mv-ombre) var(--mv-ombre) 0.4rem; }
+      .v-cours .sticker { top: -0.7rem; font-size: 0.85rem; padding: 0.2rem 0.7rem; }
+      /* Zone très basse relativement à la taille du texte (texte agrandi à 150 % et plus) : le titre passe en texte masqué, le lien Lichess occupe toute la ligne, le sticker décoratif disparaît, les cibles gardent 44 px réels */
+      @container variante (max-height: 18rem) {
+        .grille h2 { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+        .grille .lien-bas { grid-column: 1 / -1; justify-self: stretch; }
+        .lien-source { min-height: 44px; padding-block: 0.1rem; }
+        .v-cours .btn, .v-sante .btn, .cp .btn { min-height: 44px; padding-block: 0.1rem; }
+        .v-cours .sticker { display: none; }
+        .v-cours .cell { padding: 0.3rem; }
+        .v-commerce .cell { padding: 0.45rem; }
+        .grille .sol { padding-block: 0; }
+      }
+    }
+
+    /* ===== Ordinateur : échiquier à gauche (à droite pour Commerce), colonne de texte à côté, toute la hauteur utilisée ===== */
+    @media (min-width: 1000px), (min-width: 700px) and (min-aspect-ratio: 1/1) {
+      .variante { --p: clamp(1rem, 3vh, 2.5rem); }
+      .variante > .wrap { padding-inline: 2rem; }
+      .grille { --gap: clamp(1.5rem, 4vw, 4rem); --s: max(10rem, min(calc(var(--zone-h, 100vh) - 2 * var(--p)), calc(min(100vw, 76rem) - 4rem - var(--gap) - 17rem))); grid-template-columns: var(--s) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); column-gap: var(--gap); }
+      .grille .cell { order: 1; }
+      .grille > .texte { order: 2; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--g); min-width: 0; min-height: 0; }
+      .grille > .texte > * { flex: none; }
+      .grille > .texte > .sol { flex: 0 1 auto; min-height: min(3.5rem, 100%); }
+      .grille h2 { font-size: min(clamp(2.2rem, 1.6rem + 2.6vw, 3.6rem), 11vh); line-height: 1.05; }
+      .grille .lien-bas { font-size: 1rem; }
+      .grille > .texte > .sol, .grille > .texte > .cartouche { align-self: stretch; }
+      .v-commerce .grille { grid-template-columns: minmax(0, 1fr) var(--s); }
+      .v-commerce .grille .cell { order: 2; }
+      .v-commerce .grille > .texte { order: 1; }
+      .v-sante .grille > .texte { align-items: center; }
+      .v-sante .grille > .texte > .sol, .v-sante .grille > .texte > .etat { align-self: center; }
+      .v-cours .grille > .texte > .etat { align-self: stretch; }
+    }
+    @media (min-width: 700px) and (max-height: 780px) {
+      .desc { display: none !important; }
+      .v-sante .pastilles li { min-width: 4.6rem; min-height: 4.6rem; }
+    }
+    @media (min-width: 700px) and (max-height: 500px), (min-width: 700px) and (max-width: 1099.98px) and (max-height: 780px) {
+      .sec { display: none !important; }
+    }
+
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="wrap">
+    <div class="grille">
+      <div class="cell"><div class="carre cadre reveal">
+        <div class="board" role="img" aria-label="Échiquier du problème, trait aux blancs" data-fen="2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1" data-sol="e4g3 e5f3 g2f3 h5h4 f3g4" data-san="Cg3|Cxf3+|gxf3|Dh4|fxg4" data-mode="liste"></div>
+      </div></div>
+      <div class="texte">
+        <span class="kick">Un problème par jour</span>
+        <h2 id="a-t">Problème du jour</h2>
+        <p class="desc">Une position à étudier, une solution à trouver : à chacun son rythme avant de regarder la réponse.</p>
+        <p class="lien-bas"><a class="lien-source" href="https://lichess.org/training/IxupU" target="_blank" rel="noopener">Résoudre sur Lichess<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a></p>
+        <div class="cartouche sec"><p class="titre">Fiche du problème</p><dl><div><dt>Trait</dt><dd>Aux blancs</dd></div><div><dt>Difficulté</dt><dd>2 030</dd></div><div><dt>Thèmes</dt><dd>Ouverture, Long, Avantage</dd></div><div><dt>Jouée</dt><dd>20 448 fois</dd></div></dl></div>
+        <button class="btn commande" type="button" data-act="liste" aria-expanded="false" aria-controls="a-sol">Voir la solution</button>
+        <ol class="sol" id="a-sol" hidden></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="grille">
+      <div class="texte reveal">
+        <span class="surtitre">Pour les amateurs d'échecs</span>
+        <h2 id="c-t">Problème du jour</h2>
+        <p class="accroche desc">Une énigme à déguster chaque jour, sans se presser. La réponse reste sous scellé jusqu'au moment choisi.</p>
+        <p class="lien-bas"><a class="lien-source" href="https://lichess.org/training/IxupU" target="_blank" rel="noopener">Résoudre sur Lichess<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a></p>
+        <p class="notes sec"><span>Trait : <b>aux blancs</b></span><span>Difficulté : <b>2 030</b></span><span>Thèmes : <b>Ouverture, Long, Avantage</b></span></p>
+        <button class="btn commande" type="button" data-act="liste" aria-expanded="false" aria-controls="c-sol">Voir la solution</button>
+        <ol class="sol" id="c-sol" hidden></ol>
+      </div>
+      <div class="cell"><div class="carre tableau reveal" style="--i:1">
+        <div class="board" role="img" aria-label="Échiquier du problème, trait aux blancs" data-fen="2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1" data-sol="e4g3 e5f3 g2f3 h5h4 f3g4" data-san="Cg3|Cxf3+|gxf3|Dh4|fxg4" data-mode="liste"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap">
+    <div class="grille">
+      <div class="texte reveal">
+        <h2 id="k-t">Problème du jour</h2>
+        <p class="desc">Un défi par jour : trouve le bon coup, demande un indice si tu bloques, puis rejoue la solution pas à pas.</p>
+        <p class="lien-bas"><a class="lien-source" href="https://lichess.org/training/IxupU" target="_blank" rel="noopener">Résoudre sur Lichess<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a></p>
+        <ul class="chips sec"><li>Trait aux blancs</li><li>Difficulté 2 030</li><li>Ouverture</li><li>Long</li><li>Avantage</li></ul>
+        <div class="actions commande">
+          <button class="btn" type="button" data-act="indice">Un indice</button>
+          <button class="btn plein" type="button" data-act="pas">Jouer la solution</button>
+          <button class="btn" type="button" data-act="reset" hidden>Recommencer</button>
+        </div>
+        <p class="etat" role="status" aria-live="polite" hidden></p>
+        <ol class="sol" hidden></ol>
+      </div>
+      <div class="cell"><div class="carre board-box reveal" style="--i:1">
+        <span class="sticker" aria-hidden="true">Défi du jour</span>
+        <div class="board" role="img" aria-label="Échiquier du problème, trait aux blancs" data-fen="2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1" data-sol="e4g3 e5f3 g2f3 h5h4 f3g4" data-san="Cg3|Cxf3+|gxf3|Dh4|fxg4" data-mode="pas"></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap">
+    <div class="grille">
+      <div class="cell"><div class="carre rond reveal" style="--i:2"><div class="board" role="img" aria-label="Échiquier du problème, trait aux blancs" data-fen="2kr1bnr/ppp1pppp/8/4n2q/4N1b1/5N2/PPPPBPPP/R1BQ1RK1 w - - 1 1" data-sol="e4g3 e5f3 g2f3 h5h4 f3g4" data-san="Cg3|Cxf3+|gxf3|Dh4|fxg4" data-mode="pas"></div></div></div>
+      <div class="texte reveal">
+        <h2 id="s-t">Problème du jour</h2>
+        <p class="desc">Une pause d'un instant : observez la position, prenez le temps de réfléchir, puis découvrez la suite coup par coup.</p>
+        <p class="lien-bas"><a class="lien-source" href="https://lichess.org/training/IxupU" target="_blank" rel="noopener">Résoudre sur Lichess<span class="sr-only"> (s'ouvre dans un nouvel onglet)</span></a></p>
+        <ul class="pastilles sec"><li><b>Blancs</b><span>au trait</span></li><li><b>2 030</b><span>difficulté</span></li><li><b>Ouverture</b><span>thème</span></li></ul>
+        <div class="actions commande">
+          <button class="btn" type="button" data-act="pas">Voir le coup suivant</button>
+          <button class="btn doux" type="button" data-act="reset" hidden>Revenir au début</button>
+        </div>
+        <p class="etat" role="status" aria-live="polite" hidden></p>
+        <ol class="sol" hidden></ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Échiquier : rendu depuis la position FEN, coups joués par case de départ et d'arrivée (notation UCI, ex. e2e4, e7e8q)
+  var GLYPHE = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+  var FICHIERS = "abcdefgh";
+  var LETTRE_FR = { k: "R", q: "D", r: "T", b: "F", n: "C" };
+  function lire(fen) {
+    var pos = {}; var rangs = fen.split(" ")[0].split("/");
+    rangs.forEach(function (rg, i) {
+      var f = 0;
+      rg.split("").forEach(function (c) {
+        if (/\d/.test(c)) { f += +c; } else { pos[FICHIERS[f] + (8 - i)] = c; f++; }
+      });
+    });
+    return pos;
+  }
+  function blanc(p) { return p === p.toUpperCase(); }
+  // Joue un coup sur la position (roque, prise en passant et promotion compris) ; renvoie la case de la pièce prise éventuelle
+  function jouer(pos, uci) {
+    var de = uci.slice(0, 2), vers = uci.slice(2, 4), p = pos[de], t = p.toLowerCase(), prise = pos[vers] ? vers : null;
+    var df = FICHIERS.indexOf(vers[0]) - FICHIERS.indexOf(de[0]);
+    if (t === "p" && df !== 0 && !pos[vers]) { prise = vers[0] + de[1]; delete pos[prise]; }
+    if (t === "k" && Math.abs(df) === 2) {
+      var tDe = (df > 0 ? "h" : "a") + de[1], tVers = (df > 0 ? "f" : "d") + de[1];
+      pos[tVers] = pos[tDe]; delete pos[tDe];
+    }
+    pos[vers] = uci.length > 4 ? (blanc(p) ? uci[4].toUpperCase() : uci[4].toLowerCase()) : p;
+    delete pos[de];
+    return prise;
+  }
+  // La pièce p posée en de atteint-elle la case vers (déplacement géométrique, chemin libre) ?
+  function atteint(pos, de, vers, p) {
+    var df = FICHIERS.indexOf(vers[0]) - FICHIERS.indexOf(de[0]), dr = +vers[1] - +de[1], t = p.toLowerCase(), ax = Math.abs(df), ay = Math.abs(dr);
+    if (!ax && !ay) { return false; }
+    if (t === "p") { return dr === (blanc(p) ? 1 : -1) && ax === 1; }
+    if (t === "n") { return ax * ay === 2; }
+    if (t === "k") { return Math.max(ax, ay) === 1; }
+    var diag = ax === ay, droit = !ax || !ay;
+    if ((t === "b" && !diag) || (t === "r" && !droit) || (t === "q" && !diag && !droit)) { return false; }
+    var sx = Math.sign(df), sy = Math.sign(dr), f = FICHIERS.indexOf(de[0]) + sx, r = +de[1] + sy;
+    while (FICHIERS[f] + r !== vers) { if (pos[FICHIERS[f] + r]) { return false; } f += sx; r += sy; }
+    return true;
+  }
+  function attaquee(pos, cible, parBlancs) {
+    return Object.keys(pos).some(function (c) { return blanc(pos[c]) === parBlancs && atteint(pos, c, cible, pos[c]); });
+  }
+  // Notation algébrique française (R, D, T, F, C) de chaque coup de la solution, calculée en rejouant la solution depuis la position
+  function notation(fen, coups, mat) {
+    var pos = lire(fen);
+    return coups.map(function (uci, i) {
+      var de = uci.slice(0, 2), vers = uci.slice(2, 4), p = pos[de];
+      if (!p) { throw new Error("coup illisible"); }
+      var t = p.toLowerCase(), df = FICHIERS.indexOf(vers[0]) - FICHIERS.indexOf(de[0]), s;
+      var prend = !!pos[vers] || (t === "p" && df !== 0);
+      if (t === "k" && Math.abs(df) === 2) { s = df > 0 ? "O-O" : "O-O-O"; }
+      else if (t === "p") { s = (prend ? de[0] + "x" : "") + vers + (uci.length > 4 ? "=" + LETTRE_FR[uci[4]] : ""); }
+      else {
+        var autres = Object.keys(pos).filter(function (c) { return c !== de && pos[c] === p && atteint(pos, c, vers, p); }), dis = "";
+        if (autres.length) {
+          if (!autres.some(function (c) { return c[0] === de[0]; })) { dis = de[0]; }
+          else if (!autres.some(function (c) { return c[1] === de[1]; })) { dis = de[1]; }
+          else { dis = de; }
+        }
+        s = LETTRE_FR[t] + dis + (prend ? "x" : "") + vers;
+      }
+      jouer(pos, uci);
+      var roi = Object.keys(pos).filter(function (c) { return pos[c] === (blanc(p) ? "k" : "K"); })[0];
+      if (roi && attaquee(pos, roi, blanc(p))) { s += mat && i === coups.length - 1 ? "#" : "+"; }
+      return s;
+    });
+  }
+  function dessiner(el, pos, surligne, retourne) {
+    var h = "";
+    for (var i = 0; i < 8; i++) {
+      for (var j = 0; j < 8; j++) {
+        var r = retourne ? i + 1 : 8 - i, f = retourne ? 7 - j : j;
+        var c = FICHIERS[f] + r, p = pos[c];
+        var cls = "sq" + ((f + r) % 2 === 1 ? "" : " d") + (surligne && surligne.indexOf(c) > -1 ? " hl" : "");
+        h += '<div class="' + cls + '">' + (j === 0 ? '<span class="co r" aria-hidden="true">' + r + "</span>" : "") + (i === 7 ? '<span class="co f" aria-hidden="true">' + FICHIERS[f] + "</span>" : "") + (p ? '<span class="pc ' + (p === p.toLowerCase() ? "b" : "w") + '" aria-hidden="true">' + GLYPHE[p.toLowerCase()] + "︎</span>" : "") + "</div>";
+      }
+    }
+    el.innerHTML = h;
+  }
+  var echiquiers = [];
+  Array.prototype.forEach.call(document.querySelectorAll(".board"), function (el) {
+    var fen, coups, san, trait, pos0, pos, n;
+    var section = el.closest(".variante");
+    var sol = section.querySelector(".sol"), etat = section.querySelector(".etat");
+    var bPas = section.querySelector("[data-act=pas]"), bReset = section.querySelector("[data-act=reset]"), bIndice = section.querySelector("[data-act=indice]"), bListe = section.querySelector("[data-act=liste]");
+    function ligne(i) { var li = document.createElement("li"), blancs = (i % 2 === 0) === (trait === "w"); li.innerHTML = "<b>" + san[i] + "</b><span>" + (blancs ? "Les blancs" : "Les noirs") + "</span>"; return li; }
+    function puce(i) { var li = document.createElement("li"); li.textContent = san[i]; return li; }
+    // (Re)pose un problème sur l'échiquier et remet les commandes à l'état initial
+    function poser() {
+      fen = el.getAttribute("data-fen"); coups = el.getAttribute("data-sol").split(" "); san = el.getAttribute("data-san").split("|");
+      trait = fen.split(" ")[1] === "b" ? "b" : "w"; pos0 = lire(fen); pos = Object.assign({}, pos0); n = 0;
+      el.setAttribute("aria-label", "Échiquier du problème, trait aux " + (trait === "w" ? "blancs" : "noirs"));
+      dessiner(el, pos, null, trait === "b");
+      if (sol) { sol.innerHTML = ""; sol.hidden = true; }
+      if (etat) { etat.hidden = true; }
+      if (bListe) { if (bListe.hasAttribute("data-libelle-ferme")) { bListe.textContent = bListe.getAttribute("data-libelle-ferme"); } bListe.setAttribute("aria-expanded", "false"); }
+      if (bReset) { bReset.hidden = true; }
+      if (bPas) { bPas.disabled = false; } if (bIndice) { bIndice.disabled = false; }
+    }
+    poser();
+    echiquiers.push(poser);
+    if (bListe) {
+      bListe.addEventListener("click", function () {
+        var ouvrir = sol.hidden;
+        if (!bListe.hasAttribute("data-libelle-ferme")) { bListe.setAttribute("data-libelle-ferme", bListe.textContent); }
+        sol.hidden = !ouvrir; bListe.setAttribute("aria-expanded", ouvrir ? "true" : "false");
+        bListe.textContent = ouvrir ? "Masquer la solution" : bListe.getAttribute("data-libelle-ferme");
+        if (ouvrir) { sol.innerHTML = ""; san.forEach(function (_, i) { sol.appendChild(ligne(i)); }); dessiner(el, pos, [coups[0].slice(0, 2), coups[0].slice(2, 4)], trait === "b"); } else { dessiner(el, pos, null, trait === "b"); }
+      });
+    }
+    if (bIndice) {
+      bIndice.addEventListener("click", function () {
+        dessiner(el, pos, [coups[n].slice(0, 2)], trait === "b");
+        etat.hidden = false; etat.textContent = "Indice : la pièce à jouer est sur la case " + coups[n].slice(0, 2) + ".";
+      });
+    }
+    if (bPas) {
+      bPas.addEventListener("click", function () {
+        if (n >= coups.length) { return; }
+        var de = coups[n].slice(0, 2), vers = coups[n].slice(2, 4);
+        jouer(pos, coups[n]);
+        dessiner(el, pos, [de, vers], trait === "b");
+        sol.hidden = false; sol.appendChild(puce(n)); n++;
+        if (bReset) { bReset.hidden = false; }
+        etat.hidden = false;
+        etat.textContent = n < coups.length ? "Coup " + n + " sur " + coups.length + " : " + san[n - 1] + "." : "Solution terminée (" + coups.length + " coups).";
+        if (n >= coups.length) { bPas.disabled = true; }
+        if (bIndice) { bIndice.disabled = n >= coups.length; }
+      });
+    }
+    if (bReset) { bReset.addEventListener("click", poser); }
+  });
+
+  // Problème du jour Lichess (API publique, appel navigateur autorisé par CORS) : chargé à chaque visite ; erreur réseau, délai de 4 s dépassé ou réponse invalide : le problème déjà affiché (secours) reste
+  var THEMES = { advancedPawn: "Pion avancé", advantage: "Avantage", attackingF2F7: "Attaque sur f2 ou f7", attraction: "Attraction", backRankMate: "Mat du couloir", bishopEndgame: "Finale de Fous", capturingDefender: "Capturez le défenseur", castling: "Roque", clearance: "Dégagement", crushing: "Écrasant", defensiveMove: "Coup défensif", deflection: "Déviation", discoveredAttack: "Attaque à la découverte", discoveredCheck: "Échec à la découverte", doubleCheck: "Échec double", endgame: "Finale", enPassant: "Prise en passant", equality: "Égalité", exposedKing: "Roi exposé", fork: "Fourchette", hangingPiece: "Pièce en prise", interference: "Interception", intermezzo: "Coup intermédiaire", kingsideAttack: "Attaque sur l'aile roi", knightEndgame: "Finale de Cavaliers", long: "Long", mate: "Mat", mateIn1: "Mat en 1", mateIn2: "Mat en 2", mateIn3: "Mat en 3", mateIn4: "Mat en 4", mateIn5: "Mat en 5 ou plus", middlegame: "Milieu de jeu", oneMove: "Un coup", opening: "Ouverture", pawnEndgame: "Finale de pions", pin: "Clouage", promotion: "Promotion", queenEndgame: "Finale de Dames", queenRookEndgame: "Dames et Tours", queensideAttack: "Attaque sur l'aile dame", quietMove: "Coup silencieux", rookEndgame: "Finale de Tours", sacrifice: "Sacrifice", short: "Court", skewer: "Enfilade", smotheredMate: "Mat à l'étouffée", trappedPiece: "Pièce enfermée", underPromotion: "Sous-promotion", veryLong: "Très long", xRayAttack: "Attaque « rayons X »", zugzwang: "Zugzwang" };
+  function milliers(x) { return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, " "); }
+  function texte(el, v) { if (el) { el.textContent = v; } }
+  function afficherDuJour(d) {
+    var pz = d && d.puzzle, fen = pz && pz.fen, coups = pz && pz.solution;
+    if (!pz || !/^\w{3,10}$/.test(pz.id || "") || typeof fen !== "string" || !/^([1-8pnbrqkPNBRQK]+\/){7}[1-8pnbrqkPNBRQK]+ [wb] /.test(fen) || !Array.isArray(coups) || !coups.length || !coups.every(function (c) { return /^[a-h][1-8][a-h][1-8][qrbn]?$/.test(c); })) { return; }
+    var themes = (pz.themes || []).filter(function (t) { return THEMES[t]; }).map(function (t) { return THEMES[t]; });
+    var san;
+    try { san = notation(fen, coups, (pz.themes || []).some(function (t) { return /^mate/.test(t); })); } catch (e) { return; }
+    var noirs = fen.split(" ")[1] === "b", cote = noirs ? "noirs" : "blancs", note = typeof pz.rating === "number" ? milliers(pz.rating) : null;
+    Array.prototype.forEach.call(document.querySelectorAll(".board"), function (b) { b.setAttribute("data-fen", fen); b.setAttribute("data-sol", coups.join(" ")); b.setAttribute("data-san", san.join("|")); });
+    echiquiers.forEach(function (poser) { poser(); });
+    Array.prototype.forEach.call(document.querySelectorAll("a.lien-source"), function (a) { a.href = "https://lichess.org/training/" + pz.id; });
+    // Fiche du problème de chaque gabarit : trait, difficulté, thèmes, nombre de parties
+    Array.prototype.forEach.call(document.querySelectorAll(".cartouche dl > div"), function (l) {
+      var k = (l.querySelector("dt") || {}).textContent, v = l.querySelector("dd");
+      if (k === "Trait") { texte(v, noirs ? "Aux noirs" : "Aux blancs"); }
+      else if (k === "Difficulté" && note) { texte(v, note); }
+      else if (k === "Thèmes" && themes.length) { texte(v, themes.slice(0, 3).join(", ")); }
+      else if (k === "Jouée" && typeof pz.plays === "number") { texte(v, milliers(pz.plays) + " fois"); }
+    });
+    var notes = document.querySelectorAll(".v-commerce .notes b");
+    texte(notes[0], "aux " + cote); if (note) { texte(notes[1], note); } if (themes.length) { texte(notes[2], themes.slice(0, 3).join(", ")); }
+    var chips = document.querySelectorAll(".v-cours .chips li");
+    texte(chips[0], "Trait aux " + cote); if (note) { texte(chips[1], "Difficulté " + note); }
+    if (themes.length) { for (var i = 2; i < chips.length; i++) { if (themes[i - 2]) { texte(chips[i], themes[i - 2]); } else { chips[i].remove(); } } }
+    var past = document.querySelectorAll(".v-sante .pastilles li b");
+    texte(past[0], noirs ? "Noirs" : "Blancs"); if (note) { texte(past[1], note); } if (themes.length) { texte(past[2], themes[0]); }
+  }
+  if (window.fetch) {
+    var ctl = window.AbortController ? new AbortController() : null, expire = false;
+    var minuterie = setTimeout(function () { expire = true; if (ctl) { ctl.abort(); } }, 4000);
+    fetch("https://lichess.org/api/puzzle/daily", { headers: { Accept: "application/json" }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) { throw new Error("HTTP " + r.status); } return r.json(); })
+      .then(function (d) { clearTimeout(minuterie); if (!expire) { afficherDuJour(d); } })
+      .catch(function () { clearTimeout(minuterie); });
+  }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    // Section plein cadre : sa hauteur est imposée par la page hôte (fenêtre moins navbar moins pied de page), elle ne renvoie pas de hauteur de contenu
+    var post = function () { try { parent.postMessage({ t: "vue-plein", v: embed }, "*"); } catch (e) {} };
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>

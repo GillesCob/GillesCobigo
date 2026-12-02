@@ -1,0 +1,489 @@
+<!doctype html>
+<html data-url-entree="https://www.gillescobigo.com/preview/obernai-echecs/8e4ea2d380f5beb7" data-url-tarif="https://www.gillescobigo.com/preview/obernai-echecs/8e4ea2d380f5beb7/tarif" lang="fr" data-prospect-id="obernai-echecs" data-palettes="rouille ocean sauge prune ambre graphite neige nuit" data-template="artisan" data-navbar="artisan" data-cle="club-obernai-echecs-p2-artisan" data-sections-base="../vivants/sections/" data-jeu="P2" data-sections-page="article" data-nav-pages="[{&quot;libelle&quot;:&quot;Accueil&quot;,&quot;href&quot;:&quot;index.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Le Club&quot;,&quot;href&quot;:&quot;le-club.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Cours et tarifs&quot;,&quot;href&quot;:&quot;cours.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Agenda&quot;,&quot;href&quot;:&quot;agenda.html&quot;,&quot;courant&quot;:false},{&quot;libelle&quot;:&quot;Accès et contact&quot;,&quot;href&quot;:&quot;contact.html&quot;,&quot;courant&quot;:false}]" data-liens-pages="{&quot;accueil&quot;:&quot;index.html&quot;,&quot;agenda&quot;:&quot;agenda.html&quot;,&quot;contact&quot;:&quot;contact.html&quot;,&quot;article&quot;:&quot;article.html&quot;,&quot;actualites&quot;:&quot;index.html#actualites&quot;}" data-contenu="../contenu.js" data-sans-etats>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Actualité | Obernai Échecs, échecs à Obernai</title>
+  <meta name="description" content="Une actualité du Obernai Échecs, club d'échecs à Obernai.">
+  <meta name="theme-color" content="#1b1e22">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Obernai Échecs, échecs à Obernai" data-slot="og-titre">
+  <meta property="og:description" content="[Description courte pour le partage]" data-slot="og-description">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <meta name="robots" content="noindex">
+  <script>
+    (function () {
+      var r = document.documentElement, c = r.getAttribute("data-cle") || "site", p = null;
+      var ids = (r.getAttribute("data-palettes") || "").split(" ");
+      try { history.scrollRestoration = "manual"; } catch (e) {}
+      r.classList.add("js");
+      try { var t = localStorage.getItem(c + "-theme"); if (t === "dark" || t === "light") { r.setAttribute("data-theme", t); } } catch (e) {}
+      try {
+        var q = new URLSearchParams(location.search).get("palette");
+        if (q !== null) { p = ids.indexOf(q) > -1 ? q : ids[0]; try { localStorage.setItem(c + "-palette", p); } catch (e) {} }
+        else { p = localStorage.getItem(c + "-palette"); }
+      } catch (e) {}
+      r.setAttribute("data-palette", ids.indexOf(p) > -1 ? p : ids[0]);
+    })();
+  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsClub","name":"Obernai Échecs","email":"contact@echecs-obernai.fr","address":{"@type":"PostalAddress","streetAddress":"Maison de la Musique et des Associations, salle 7, rue Athic","postalCode":"67210","addressLocality":"Obernai","addressCountry":"FR"}}</script>
+  <link rel="stylesheet" href="../vivants/tokens-artisan.css">
+  <link rel="stylesheet" href="../vivants/base-maitres.css">
+  <style>
+html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+
+/* En-tête : identité à gauche, actions rapides à droite (aucun menu de sections : une page = une page) */
+
+/* Photos : emplacement remplacé par la photo du prospect (object-fit garde le cadrage) */
+.ph { margin: 0; overflow: hidden; background: var(--surface-2); }
+
+/* Apparition douce : active seulement avec JS et sans préférence de mouvement réduit */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .js .reveal.is-visible { opacity: 1; transform: none; }
+}
+@media (max-width: 30rem) { .btn-row .btn { width: 100%; } }
+
+  </style>
+  <link rel="stylesheet" href="../vivants/palettes.css">
+  <style>
+
+
+/* ===== Registre « fiche chantier » vivant (S-318) : titres condensés en capitales, angles droits, traits épais, trame de plan ===== */
+    h1, h2, h3, .brand-name { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; }
+    h1, h2, h3 { font-weight: 800; }
+    h1 { font-size: clamp(2.4rem, 1.4rem + 4.5vw, 4.6rem); line-height: 1; }
+    h2 { font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); line-height: 1.05; }
+    h3 { font-size: 1.3rem; }
+    .btn { text-transform: uppercase; letter-spacing: 0.04em; }
+    .tag { display: inline-block; margin-bottom: 1rem; padding: 0.3rem 0.7rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .section { padding-block: clamp(3rem, 7vw, 5rem); }
+    .section-head { max-width: 46rem; margin-bottom: 2rem; }
+    .section-head p { color: var(--muted); }
+    .section-alt { background: var(--surface-2); }
+
+    /* ===== Kit d'animation (variables --mv-*, une seule source de réglage) ===== */
+    :root {
+      --mv-duree: 800ms; --mv-decalage: 20px; --mv-ease: cubic-bezier(0.22, 0.61, 0.36, 1); --mv-pas: 110ms;
+      --mv-zoom: 1.06; --mv-zoom-arrivee: 1.14; --mv-parallaxe: 0.12; --mv-remontee: 3px; --mv-ombre: 6px;
+      --mv-trace-duree: 1400ms; --mv-masque-duree: 900ms; --mv-cmp-ratio: 3 / 2; --mv-tuile-vignette: 7rem;
+      --decalage-haut: 0px; --decalage-bas: 0px;
+    }
+    /* Bandeaux fixes du funnel (42 px) : en-tête collant et ancres décalés, jamais d'élément fixe ici */
+    html { scroll-padding-top: calc(5.5rem + var(--decalage-haut)); }
+    /* Atterrissage des ancres : scroll-padding-top de html seul (un scroll-margin en plus se cumulerait) */
+    body { padding-top: var(--decalage-haut); }
+
+    /* Apparition et cascade : états de départ seulement avec JS et sans préférence de mouvement réduit */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal { opacity: 0; transform: translateY(var(--mv-decalage)); transition: opacity var(--mv-duree) var(--mv-ease), transform var(--mv-duree) var(--mv-ease); transition-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .js .reveal.is-visible { opacity: 1; transform: none; }
+    }
+
+    /* Photos : cadre fixe, parallaxe légère (translation de l'enveloppe), zoom lent (échelle de l'image), balayage (volet qui glisse) */
+    .ph { position: relative; }
+    .ph .mv-par { position: absolute; left: 0; right: 0; top: -12%; height: 124%; will-change: auto; }
+    .ph .mv-par img { width: 100%; height: 100%; object-fit: cover; }
+    .ph[data-par="off"] .mv-par { top: 0; height: 100%; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .mask::after { content: ""; position: absolute; inset: -1px; z-index: 3; background: var(--accent-on-ink); transform: translateX(0); pointer-events: none; transition: transform var(--mv-masque-duree) var(--mv-ease); }
+      .js .mask.is-visible::after { transform: translateX(101%); }
+      .js .mask img { transform: scale(var(--mv-zoom-arrivee)); transition: transform calc(var(--mv-masque-duree) * 2) var(--mv-ease); }
+      .js .mask.is-visible img { transform: scale(1); }
+    }
+
+    /* Héros : bandeau sombre, trame de plan qui se trace (deux calques : lignes horizontales étirées de gauche à droite, verticales de haut en bas) */
+    .chantier { position: relative; overflow: clip; background-color: var(--ink); }
+    .chantier::before, .chantier::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-size: 2rem 2rem; }
+    .chantier::before { background-image: linear-gradient(color-mix(in srgb, var(--on-ink) 8%, transparent) 1px, transparent 1px); transform-origin: left center; }
+    .chantier::after { background-image: linear-gradient(90deg, color-mix(in srgb, var(--on-ink) 8%, transparent) 1px, transparent 1px); transform-origin: center top; }
+    @media (prefers-reduced-motion: no-preference) {
+      .chantier::before { animation: mv-trace-x var(--mv-trace-duree) var(--mv-ease) backwards; }
+      .chantier::after { animation: mv-trace-y var(--mv-trace-duree) var(--mv-ease) 250ms backwards; }
+    }
+    @keyframes mv-trace-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes mv-trace-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .chantier-grid { position: relative; z-index: 1; display: grid; gap: 2rem; padding-block: clamp(2.5rem, 7vw, 5rem); }
+    .chantier-grid > * { min-width: 0; }
+    @media (min-width: 56rem) { .chantier-grid { grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; } }
+    .chantier .lead { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); max-width: 36rem; color: var(--on-ink); }
+    .chantier .btn-primary { font-size: 1.1rem; min-height: 3.5rem; }
+    .chantier-droite { display: grid; gap: 1.25rem; }
+    .fiche { border: 3px solid var(--accent-on-ink); background: var(--ink-deep); }
+    .fiche h2 { margin: 0; padding: 0.9rem 1.25rem; background: var(--accent-on-ink); color: var(--on-accent-ink); font-size: 1.15rem; }
+    .fiche dl { margin: 0; padding: 0.5rem 1.25rem 1rem; }
+    .fiche dt { margin-top: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-ink-muted); }
+    .fiche dd { margin: 0.15rem 0 0; font-size: 1.1rem; font-weight: 700; }
+    .fiche .statut:not([hidden]) { display: flex; margin-bottom: 0.2rem; color: var(--accent-on-ink); }
+    .chantier-photo { aspect-ratio: var(--mv-ratio-hero, 4 / 3); border: 3px solid var(--accent-on-ink); background: var(--ink-deep); }
+    .chantier-photo figcaption { position: absolute; left: 0; bottom: 0; z-index: 2; padding: 0.3rem 0.7rem; background: var(--ink); color: var(--on-ink); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    /* Interventions : tuiles numérotées, vignette 1:1 facultative, numéros qui tombent en cascade */
+    .tuiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: tuile; }
+    @media (min-width: 40rem) { .tuiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 64rem) { .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .tuiles li { counter-increment: tuile; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "num img" "txt txt"; gap: 0.75rem 1rem; align-items: start; padding: 1.25rem; background: var(--surface); border: 2px solid var(--text); }
+    .tuiles li::before { grid-area: num; content: counter(tuile, decimal-leading-zero); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--accent); }
+    .tuile-img { grid-area: img; width: var(--mv-tuile-vignette); aspect-ratio: 1; border: 2px solid var(--text); }
+    .tuile-txt { grid-area: txt; min-width: 0; }
+    .tuiles h3 { margin-bottom: 0.4rem; }
+    .tuiles p { margin: 0; color: var(--muted); }
+    .tuiles li:not(:has(.tuile-img)) { grid-template-areas: "num num" "txt txt"; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .tuiles li::before { opacity: 0; transform: translateY(-1.4rem); transition: opacity 420ms var(--mv-ease), transform 520ms cubic-bezier(0.5, 0, 0.2, 1); transition-delay: calc(var(--i, 0) * var(--mv-pas) + 220ms); }
+      .js .tuiles li.is-visible::before { opacity: 1; transform: none; }
+    }
+
+    /* Bandeau de chiffres : photo en parallaxe sous un voile sombre, compteurs */
+    .chiffres { position: relative; overflow: clip; isolation: isolate; padding-block: clamp(3rem, 7vw, 4.5rem); }
+    .chiffres .ph { position: absolute; inset: 0; z-index: -2; }
+    .chiffres::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--ink-deep) 84%, transparent); }
+    .chiffres-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+    @media (min-width: 40rem) { .chiffres-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .chiffres-liste li { padding-left: 1rem; border-left: 6px solid var(--accent); }
+    .chiffres-liste strong { display: block; font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: clamp(2.6rem, 2rem + 3vw, 4rem); line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .chiffres-liste span { color: var(--on-ink); font-weight: 600; }
+
+    /* Réalisations : comparateur avant et après (curseur clavier, souris et toucher) */
+    .cmp-grid { display: grid; gap: 1.5rem; }
+    .cmp-grid > * { min-width: 0; }
+    @media (min-width: 56rem) { .cmp-grid { grid-template-columns: 1.7fr 1fr; gap: 2.5rem; align-items: center; } }
+    .cmp { position: relative; aspect-ratio: var(--mv-cmp-ratio); overflow: hidden; border: 3px solid var(--text); background: var(--surface-2); touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; --pos: 50; }
+    .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+    .cmp-avant { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos) * 1%) 0 0); }
+    .cmp-avant img { object-position: 50% 62%; }
+    .cmp-label { position: absolute; top: 0; z-index: 2; padding: 0.3rem 0.7rem; background: var(--ink); color: var(--on-ink); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; pointer-events: none; }
+    .cmp-label.l-avant { left: 0; }
+    .cmp-label.l-apres { right: 0; background: var(--accent-on-ink); color: var(--on-accent-ink); }
+    .cmp-bar { position: absolute; top: 0; bottom: 0; left: calc(var(--pos) * 1%); z-index: 2; width: 4px; margin-left: -2px; background: #ffffff; box-shadow: 0 0 0 1px #000000; pointer-events: none; }
+    .cmp-grip { position: absolute; top: 50%; left: 50%; display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; background: #ffffff; color: #111316; border: 3px solid #111316; }
+    .cmp-grip svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .cmp-range { display: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
+    .js .cmp-range { display: block; }
+    .cmp-range:focus-visible ~ .cmp-bar .cmp-grip { outline: 3px solid #ffffff; outline-offset: 0; box-shadow: 0 0 0 6px #000000; }
+    .cmp-infos { margin: 0; }
+    .cmp-infos .tag { margin-bottom: 0.75rem; }
+    .cmp-infos dl { margin: 0; }
+    .cmp-infos dt { margin-top: 0.9rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .cmp-infos dd { margin: 0.1rem 0 0; font-weight: 700; font-size: 1.1rem; }
+    .cmp-infos p { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+
+    /* Déroulé : étapes reliées par un fil qui se remplit à mesure qu'elles apparaissent */
+    .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; counter-reset: etape; }
+    .etapes li { counter-increment: etape; position: relative; padding-left: 4rem; min-width: 0; }
+    .etapes li::before { content: counter(etape); position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; background: var(--accent); color: var(--on-accent); font-family: var(--font-title); font-weight: 800; font-size: 1.5rem; }
+    .etapes li::after, .etapes .fil { content: ""; position: absolute; left: 1.4rem; top: 3rem; bottom: -1.5rem; width: 4px; background: var(--border); }
+    .etapes .fil { background: var(--accent); transform-origin: top center; }
+    .etapes li:last-child::after, .etapes li:last-child .fil { display: none; }
+    .etapes p { margin: 0; color: var(--muted); }
+    @media (min-width: 56rem) {
+      .etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+      .etapes li { padding-left: 0; padding-top: 4rem; }
+      .etapes li::after, .etapes .fil { left: 3rem; right: -2rem; top: 1.3rem; bottom: auto; width: auto; height: 4px; }
+      .etapes .fil { transform-origin: left center; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .etapes li::before { transform: scale(0.4); transition: transform 460ms cubic-bezier(0.3, 1.4, 0.5, 1); transition-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .js .etapes li.is-visible::before { transform: none; }
+      .js .etapes .fil { transform: scaleY(0); transition: transform 900ms var(--mv-ease); transition-delay: calc(var(--i, 0) * var(--mv-pas) + 350ms); }
+      .js .etapes li.is-visible .fil { transform: none; }
+    }
+    @media (prefers-reduced-motion: no-preference) and (min-width: 56rem) {
+      .js .etapes .fil { transform: scaleX(0); }
+      .js .etapes li.is-visible .fil { transform: none; }
+    }
+
+    /* Zone d'intervention : schéma, cercle en pointillé qui se pose, repères */
+    .zone-grid { display: grid; gap: 2rem; }
+    .zone-grid > * { min-width: 0; }
+    @media (min-width: 56rem) { .zone-grid { grid-template-columns: 1fr 1fr; align-items: center; } }
+    .communes { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .communes li { padding: 0.4rem 0.8rem; border: 2px solid var(--text); font-weight: 700; }
+    .zone-carte { position: relative; }
+    .zone-carte .map-ph { min-height: 18rem; aspect-ratio: 1.15; }
+    .zone-cercle { position: absolute; left: 50%; top: 50%; width: 74%; aspect-ratio: 1; translate: -50% -50%; border: 3px dashed var(--accent); border-radius: 50%; pointer-events: none; }
+    .zone-cercle::before, .zone-cercle::after { content: ""; position: absolute; inset: -3px; border: 2px solid var(--accent); border-radius: 50%; opacity: 0; }
+    .zone-repere { position: absolute; left: var(--x); top: var(--y); width: 0.9rem; height: 0.9rem; margin: -0.45rem 0 0 -0.45rem; background: var(--text); border: 2px solid var(--surface); pointer-events: none; }
+    .map-ph .pin svg { width: 2.5rem; height: 2.5rem; }
+    @media (prefers-reduced-motion: no-preference) {
+      .js .zone-carte .zone-cercle { opacity: 0; transform: scale(0.5); transition: opacity 500ms var(--mv-ease) 200ms, transform 900ms cubic-bezier(0.3, 1.2, 0.5, 1) 200ms; }
+      .js .zone-carte.is-visible .zone-cercle { opacity: 1; transform: none; }
+      .js .zone-carte.is-visible .zone-cercle::before { animation: mv-onde 2400ms ease-out 1100ms 3 backwards; }
+      .js .zone-carte.is-visible .zone-cercle::after { animation: mv-onde 2400ms ease-out 1900ms 3 backwards; }
+      .js .zone-repere { opacity: 0; transform: scale(0); transition: opacity 300ms ease, transform 400ms cubic-bezier(0.3, 1.6, 0.5, 1); transition-delay: calc(900ms + var(--i, 0) * 120ms); }
+      .js .zone-carte.is-visible .zone-repere { opacity: 1; transform: none; }
+    }
+    @keyframes mv-onde { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(1.35); } }
+
+    /* Garanties */
+    .garanties { display: grid; gap: 1rem; margin: 0; }
+    @media (min-width: 48rem) { .garanties { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .garanties div { padding: 1.25rem; border-top: 6px solid var(--accent); background: var(--surface); }
+    .garanties dt { font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; font-size: 1.1rem; }
+    .garanties dd { margin: 0.4rem 0 0; color: var(--muted); }
+
+    /* Avis : cartes avec marque de citation, note et source au-dessus */
+    .avis-bandeau { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; margin-bottom: 1.5rem; padding: 1rem 1.25rem; background: var(--ink); color: var(--on-ink); }
+    .avis-bandeau strong { font-family: var(--font-title); font-stretch: condensed; font-size: 2rem; line-height: 1; color: var(--accent-on-ink); }
+    .avis-bandeau p { margin: 0; color: var(--on-ink-muted); }
+    .avis-bandeau a { color: var(--on-ink); }
+    .avis-cartes { display: grid; gap: 1rem; }
+    @media (min-width: 48rem) { .avis-cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .avis-cartes figure { position: relative; margin: 0; padding: 1.25rem 1.25rem 1.25rem 1.5rem; background: var(--surface); border-left: 6px solid var(--text); }
+    .avis-cartes blockquote { margin: 0 0 0.75rem; }
+    .avis-cartes blockquote p { margin: 0; }
+    .avis-cartes figcaption { font-weight: 700; }
+    .avis-cartes figcaption span { font-weight: 400; color: var(--muted); }
+    @media (prefers-reduced-motion: no-preference) {
+    }
+
+    /* Devis */
+    .devis-grid { display: grid; gap: 2rem; }
+    .devis-grid > * { min-width: 0; }
+    @media (min-width: 56rem) { .devis-grid { grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; } }
+    .form-card { padding: 1.5rem; background: var(--surface); border: 2px solid var(--text); }
+    .form-row { display: grid; gap: 0 1rem; }
+    @media (min-width: 40rem) { .form-row { grid-template-columns: 1fr 1fr; } }
+    .urgence { padding: 1.5rem; }
+    .urgence h3 { color: var(--accent); }
+    .urgence .btn { width: 100%; font-size: 1.15rem; }
+    .bureau { margin-top: 1.5rem; padding: 1.25rem; background: var(--surface); border: 2px solid var(--text); }
+    .bureau h3 { font-size: 1.1rem; }
+
+    /* Filet de sécurité : mouvement réduit = état final, aucune transition ni animation */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+    @media print { .chantier::before, .chantier::after { display: none; } }
+  </style>
+  <style>
+    .section-appelee { display: block; }
+    .section-appelee + .section-appelee { margin-top: 4rem; }
+    .section-appelee iframe { display: block; width: 100%; min-height: 24rem; border: 0; background: transparent; }
+  </style>
+  <link rel="preload" href="../contenu.js" as="script">
+  <link rel="preload" href="../vivants/contenu-niche.js" as="script">
+  <script src="../vivants/appel-sections.js" defer></script>
+</head>
+<body>
+  <script src="../vivants/inclure-section.js" data-section="navbar"></script>
+
+  <main id="main-content">
+  </main>
+  <script src="../vivants/inclure-section.js" data-section="footer"></script>
+  <script src="../vivants/theme.js"></script>
+  <script>
+/* Socle commun aux 4 designs maîtres : thème, palette, menus dépliants, apparition douce,
+   horaires (jour courant et statut ouvert ou fermé, heure de Paris), filtres, parallaxe, formulaire (section partagée).
+   Aucun cookie, aucun script tiers. Le stockage local est enveloppé dans try/catch. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var CLE = root.getAttribute("data-cle") || "site";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+
+  // Apparition douce au défilement (désactivée si mouvement réduit)
+  var items = document.querySelectorAll(".reveal, .mask");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Année courante
+  Array.prototype.forEach.call(document.querySelectorAll("[data-annee]"), function (el) { el.textContent = String(new Date().getFullYear()); });
+
+  // Horaires : source unique = attributs data-jour (1 = lundi) et data-plages ("09:00-12:30 14:00-19:00", vide = fermé)
+  var JOURS = ["", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
+  function maintenantParis() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", { timeZone: "Europe/Paris", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+      var o = {}; parts.forEach(function (p) { o[p.type] = p.value; });
+      var j = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(o.weekday) + 1;
+      return { jour: j, min: parseInt(o.hour, 10) * 60 + parseInt(o.minute, 10) };
+    } catch (e) { return null; }
+  }
+  function enMin(h) { var t = h.split(":"); return parseInt(t[0], 10) * 60 + parseInt(t[1], 10); }
+  function fmt(h) { var t = h.split(":"); return parseInt(t[0], 10) + " h " + t[1]; }
+  function plagesDe(row) {
+    var raw = (row.getAttribute("data-plages") || "").trim();
+    if (!raw) { return []; }
+    return raw.split(/\s+/).map(function (p) { var x = p.split("-"); return { de: x[0], a: x[1] }; });
+  }
+  var now = maintenantParis();
+  Array.prototype.forEach.call(document.querySelectorAll("[data-horaires]"), function (table) {
+    var rows = Array.prototype.slice.call(table.querySelectorAll("[data-jour]"));
+    if (!now || !rows.length) { return; }
+    var parJour = {};
+    rows.forEach(function (r) { parJour[parseInt(r.getAttribute("data-jour"), 10)] = r; });
+    var today = parJour[now.jour];
+    if (today) {
+      today.classList.add("is-today");
+      var th = today.querySelector("th");
+      if (th && !th.querySelector(".auj")) { var s = document.createElement("span"); s.className = "auj"; s.textContent = "Aujourd'hui"; th.appendChild(s); }
+    }
+    var statuts = document.querySelectorAll('[data-statut="' + table.id + '"]');
+    if (!statuts.length) { return; }
+    var texte = "";
+    var plages = today ? plagesDe(today) : [];
+    for (var i = 0; i < plages.length; i++) {
+      if (now.min >= enMin(plages[i].de) && now.min < enMin(plages[i].a)) { texte = "Ouvert, jusqu'à " + fmt(plages[i].a); break; }
+      if (now.min < enMin(plages[i].de)) { texte = "Fermé, ouvre aujourd'hui à " + fmt(plages[i].de); break; }
+    }
+    if (!texte) {
+      for (var k = 1; k <= 7 && !texte; k++) {
+        var jj = ((now.jour - 1 + k) % 7) + 1;
+        var pr = parJour[jj] ? plagesDe(parJour[jj]) : [];
+        if (pr.length) { texte = "Fermé, ouvre " + (k === 1 ? "demain" : JOURS[jj]) + " à " + fmt(pr[0].de); }
+      }
+    }
+    if (texte) {
+      Array.prototype.forEach.call(statuts, function (st) { st.textContent = texte; st.hidden = false; st.setAttribute("data-ouvert", texte.indexOf("Ouvert") === 0 ? "oui" : "non"); });
+    }
+  });
+
+  // Filtres de liste (boutons aria-pressed, data-filtre ; cartes data-public="enfants ados")
+  Array.prototype.forEach.call(document.querySelectorAll("[data-filtres]"), function (bar) {
+    var cible = document.getElementById(bar.getAttribute("data-filtres"));
+    var btns = Array.prototype.slice.call(bar.querySelectorAll("button[data-filtre]"));
+    var live = document.getElementById(bar.getAttribute("data-filtres") + "-compte");
+    if (!cible) { return; }
+    bar.hidden = false;
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var f = b.getAttribute("data-filtre"), n = 0;
+        btns.forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        Array.prototype.forEach.call(cible.children, function (c) {
+          var ok = f === "tous" || (" " + (c.getAttribute("data-public") || "") + " ").indexOf(" " + f + " ") > -1;
+          c.hidden = !ok; if (ok) { n++; }
+        });
+        if (live) { live.textContent = n + (n > 1 ? " cours affichés" : " cours affiché"); }
+      });
+    });
+  });
+
+  // Parallaxe du héros à image pleine page (règle R-G) : transform uniquement, coupée si mouvement réduit
+  var heroEl = document.querySelector("[data-parallaxe]");
+  var heroImg = heroEl && heroEl.querySelector(".hero-bg");
+  if (heroImg && !reduce && "IntersectionObserver" in window) {
+    var heroVisible = false, heroTick = false;
+    var heroUpdate = function () {
+      heroTick = false;
+      var y = Math.min(Math.max(window.scrollY, 0), heroEl.offsetHeight);
+      heroImg.style.setProperty("--hero-shift", (y * 0.28).toFixed(1) + "px");
+    };
+    var heroOnScroll = function () { if (!heroTick) { heroTick = true; window.requestAnimationFrame(heroUpdate); } };
+    new IntersectionObserver(function (entries) {
+      var vis = entries[0].isIntersecting;
+      if (vis === heroVisible) { return; }
+      heroVisible = vis;
+      if (vis) { window.addEventListener("scroll", heroOnScroll, { passive: true }); heroOnScroll(); }
+      else { window.removeEventListener("scroll", heroOnScroll); }
+    }).observe(heroEl);
+  }
+
+
+  // ===== Kit d'animation S-318 : compteurs, parallaxe légère, comparateur avant et après =====
+  // Compteurs : la valeur finale est déjà dans le HTML ; on ne l'anime que si le mouvement est permis (largeur figée, pas de décalage)
+  var compteurs = document.querySelectorAll("[data-compte]");
+  if (!reduce && "IntersectionObserver" in window && compteurs.length) {
+    var ioC = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) { return; }
+        var el = en.target; ioC.unobserve(el);
+        var fin = parseInt(el.getAttribute("data-compte"), 10), t0 = null, DUREE = 1400;
+        el.style.display = "inline-block"; el.style.minWidth = el.offsetWidth + "px";
+        function pas(t) {
+          if (t0 === null) { t0 = t; }
+          var p = Math.min((t - t0) / DUREE, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(fin * e).toLocaleString("fr-FR");
+          if (p < 1) { window.requestAnimationFrame(pas); } else { el.textContent = el.getAttribute("data-final"); el.style.display = ""; el.style.minWidth = ""; }
+        }
+        el.setAttribute("data-final", el.textContent);
+        window.requestAnimationFrame(pas);
+      });
+    }, { threshold: 0.6 });
+    Array.prototype.forEach.call(compteurs, function (el) { ioC.observe(el); });
+  }
+
+  // Parallaxe légère : un seul écouteur de défilement, actif seulement tant qu'un cadre est visible ; translation de l'enveloppe uniquement
+  var pars = Array.prototype.slice.call(document.querySelectorAll("[data-par]:not([data-par='off'])"));
+  if (!reduce && "IntersectionObserver" in window && pars.length) {
+    var visibles = [], tick = false;
+    var facteur = parseFloat(getComputedStyle(root).getPropertyValue("--mv-parallaxe")) || 0;
+    var majPar = function () {
+      tick = false;
+      var vh = window.innerHeight;
+      visibles.forEach(function (el) {
+        var r = el.getBoundingClientRect(), cadre = el.querySelector(".mv-par");
+        if (!cadre) { return; }
+        var max = r.height * 0.12, d = (r.top + r.height / 2 - vh / 2) * facteur * -1;
+        d = Math.max(-max, Math.min(max, d));
+        cadre.style.transform = "translate3d(0," + d.toFixed(1) + "px,0)";
+      });
+    };
+    var surDefilement = function () { if (!tick) { tick = true; window.requestAnimationFrame(majPar); } };
+    var ioP = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var i = visibles.indexOf(en.target);
+        if (en.isIntersecting && i < 0) { visibles.push(en.target); }
+        if (!en.isIntersecting && i > -1) { visibles.splice(i, 1); }
+      });
+      if (visibles.length) { window.addEventListener("scroll", surDefilement, { passive: true }); surDefilement(); }
+      else { window.removeEventListener("scroll", surDefilement); }
+    });
+    pars.forEach(function (el) { ioP.observe(el); });
+  }
+
+  // Comparateur avant et après : curseur natif (flèches, début, fin) + glisser souris ou doigt sur toute l'image
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cmp]"), function (cmp) {
+    var range = cmp.querySelector(".cmp-range"), drag = false, anime = null;
+    if (!range) { return; }
+    function set(v) {
+      v = Math.max(0, Math.min(100, v));
+      cmp.style.setProperty("--pos", v.toFixed(1));
+      range.value = String(Math.round(v));
+      range.setAttribute("aria-valuetext", Math.round(v) + " % de l'image avant");
+    }
+    function stop() { if (anime !== null) { window.cancelAnimationFrame(anime); anime = null; } }
+    function depuis(e) { var r = cmp.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); }
+    cmp.addEventListener("pointerdown", function (e) {
+      stop(); drag = true;
+      try { cmp.setPointerCapture(e.pointerId); } catch (x) { /* capture indisponible */ }
+      range.focus({ preventScroll: true }); depuis(e);
+    });
+    cmp.addEventListener("pointermove", function (e) { if (drag) { depuis(e); } });
+    function fin() { drag = false; }
+    cmp.addEventListener("pointerup", fin); cmp.addEventListener("pointercancel", fin);
+    range.addEventListener("input", function () { stop(); set(parseFloat(range.value)); });
+    set(50);
+    // Invitation : un balayage unique à l'arrivée dans l'écran, jamais si le mouvement est réduit
+    if (!reduce && "IntersectionObserver" in window) {
+      var ioX = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) { return; }
+        ioX.disconnect();
+        var t0 = null;
+        (function boucle(t) {
+          if (t0 === null) { t0 = t; }
+          var p = Math.min((t - t0) / 2200, 1);
+          set(50 + Math.sin(p * Math.PI * 2) * 22 * (1 - p * 0.3));
+          if (p < 1) { anime = window.requestAnimationFrame(boucle); } else { anime = null; set(50); }
+        })(performance.now());
+      }, { threshold: 0.6 });
+      ioX.observe(cmp);
+    }
+  });
+
+  // Formulaire de contact : porté par la section partagée sections/contact.html (simulé, aucune action réelle)
+})();
+  </script>
+<script src="../navigation-p1p2.js" defer></script>
+</body>
+</html>
