@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-402 Tarifs</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: var(--zone-h, 100vh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+    /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
+    html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    html[data-embed][data-v="cours"] body { background: #f7f5fb; }
+    html[data-embed][data-v="sante"] body { background: #f3f7f6; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
+      :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #110d1d; }
+      :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
+    }
+    :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
+    :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #110d1d; }
+    :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
+    :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #f7f5fb; }
+    :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
+
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3, .cp h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p, .cp dl, .cp ul, .cp ol, .cp figure { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .bloc > * + * { margin-top: 1.25rem; }
+    .cp h3 { font-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.9rem); }
+    .cp button { font: inherit; color: inherit; cursor: pointer; min-height: 2.75rem; }
+
+
+    /* ===== ARTISAN : bordereau de prix, tableau à filets épais, prix en tuile d'accent ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .bord { padding-block: clamp(2rem, 5vw, 3.25rem); display: grid; gap: 1.5rem; }
+    .v-artisan .kick { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .bord h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.8rem 0 0; }
+    .v-artisan .table { border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .table .ligne { display: grid; grid-template-columns: minmax(0, 1fr) 10.5rem; align-items: stretch; border-top: 3px solid var(--text); }
+    .v-artisan .table .ligne:first-child { border-top: 0; }
+    .v-artisan .table .lib { padding: 0.9rem 1.1rem; }
+    .v-artisan .table .lib h3 { font-size: 1.4rem; }
+    .v-artisan .table .lib p { margin-top: 0.2rem; color: var(--muted); }
+    .v-artisan .table .px { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.2rem; padding: 0.6rem 0.5rem; background: var(--accent); color: var(--on-accent); border-left: 3px solid var(--text); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; }
+    .v-artisan .table .px b { font-size: 2.4rem; line-height: 1; white-space: nowrap; }
+    .v-artisan .table .px span { font-size: 0.95rem; text-transform: uppercase; white-space: nowrap; }
+    .v-artisan .table .ligne:nth-child(even) .px { background: var(--ink); color: var(--on-ink); }
+    .v-artisan .bord .note { padding: 0.8rem 1.1rem; border: 2px dashed var(--text); max-width: 44rem; }
+
+    /* ===== COMMERCE : carte des prix centrée, filet double, points de conduite ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .carte { max-width: 40rem; margin: clamp(2rem, 6vw, 3.5rem) auto; padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem); background: var(--surface); border: 1px solid var(--border); outline: 3px double var(--accent); outline-offset: -0.7rem; text-align: center; }
+    .v-commerce .surtitre { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .carte h2 { margin: 0.5rem 0 1.5rem; font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem); font-style: italic; }
+    .v-commerce .menu { display: grid; gap: 1.1rem; text-align: left; }
+    .v-commerce .menu li > div { display: flex; align-items: baseline; gap: 0.6rem; }
+    .v-commerce .menu h3 { font-size: 1.3rem; }
+    .v-commerce .menu .pts { flex: 1 1 auto; min-width: 1rem; border-bottom: 2px dotted var(--field-border); transform: translateY(-0.25rem); }
+    .v-commerce .menu .prix { font-family: var(--font-title); font-size: 1.4rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+    .v-commerce .menu p { margin-top: 0.15rem; color: var(--muted); font-size: 0.95rem; }
+    .v-commerce .carte .note { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--border); font-style: italic; color: var(--muted); }
+
+    /* ===== COURS : en-tête franc sans fond, tuiles de prix géantes, la formule famille en avant ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .haut { padding-block: clamp(2rem, 5vw, 3.25rem) 0.5rem; }
+    .v-cours .haut h2 { display: inline-block; font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); line-height: 1; padding: 0.3rem 0.9rem; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); transform: rotate(-1.5deg); }
+    .v-cours .haut p { margin-top: 1.1rem; max-width: 34rem; color: var(--muted); font-size: 1.1rem; }
+    .v-cours .tuiles { display: grid; gap: 1rem; padding-block: 1.5rem 0.5rem; align-items: stretch; }
+    .v-cours .tuile { display: grid; align-content: start; gap: 0.4rem; padding: 1.25rem; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--border); }
+    .v-cours .tuile .px { font-family: var(--font-title); font-weight: 800; font-size: clamp(2.6rem, 2rem + 2.5vw, 3.6rem); line-height: 1; }
+    .v-cours .tuile .px small { font-size: 1rem; font-weight: 700; color: var(--muted); margin-left: 0.3rem; }
+    .v-cours .tuile h3 { font-size: 1.3rem; }
+    .v-cours .tuile p { color: var(--muted); }
+    .v-cours .tuile.vedette { background: var(--ink); color: var(--on-ink); border-color: var(--ink); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .tuile.vedette p, .v-cours .tuile.vedette .px small { color: var(--on-ink-muted); }
+    .v-cours .tuile .etiq { justify-self: start; padding: 0.15rem 0.7rem; background: var(--accent-on-ink); color: var(--on-accent-ink); border-radius: 999px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .v-cours .note { padding-block: 0.5rem 1rem; color: var(--muted); }
+
+    /* ===== SANTÉ : titre centré, quatre cartes douces en grille, prix dans un anneau ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .accueil { text-align: center; padding-block: clamp(2rem, 6vw, 3.5rem) 1rem; }
+    .v-sante .accueil h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); }
+    .v-sante .accueil p { max-width: 32rem; margin: 0.8rem auto 0; color: var(--muted); }
+    .v-sante .formules { display: grid; gap: 1rem; padding-block: 1rem; }
+    .v-sante .formule { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.2rem 1.1rem; padding: 1.25rem 1.35rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .anneau { grid-row: span 2; display: grid; place-items: center; align-content: center; width: 5.5rem; height: 5.5rem; border-radius: 50%; border: 3px solid var(--accent); background: var(--surface-2); font-family: var(--font-title); }
+    /* --ajust : réduction proportionnelle posée par le script de bas de page, seulement quand le texte sortirait du cercle (retour de Gilles du 01/12) ; 1 sinon, rendu inchangé */
+    .v-sante .anneau b { font-size: calc(1.5rem * var(--ajust, 1)); font-weight: 600; line-height: 1; }
+    .v-sante .anneau span { font-size: calc(0.75rem * var(--ajust, 1)); color: var(--muted); }
+    .v-sante .formule h3 { font-size: 1.3rem; align-self: end; }
+    .v-sante .formule p { color: var(--muted); align-self: start; }
+    .v-sante .rassure { max-width: 40rem; margin: 0.5rem auto clamp(3rem, 7vw, 5rem); padding: 1.1rem 1.4rem; background: var(--surface-2); border-radius: var(--radius); text-align: center; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-cours .tuiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .v-sante .formules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    /* Artisan sur mobile : chaque ligne devient un bloc encadré distinct, le prix posé en bas de son libellé (retour de Gilles du 30/11, ordinateur inchangé) */
+    @media (max-width: 699px) {
+      .v-artisan .table { display: grid; gap: 1rem; border: 0; background: none; }
+      .v-artisan .table .ligne, .v-artisan .table .ligne:first-child { border: 3px solid var(--text); background: var(--surface); }
+      .v-artisan .table .lib { padding: 1.1rem 1.1rem 1rem; }
+      .v-artisan .table .lib p { margin-top: 0.4rem; }
+    }
+    @media (max-width: 480px) {
+      .v-artisan .table .ligne { grid-template-columns: minmax(0, 1fr); }
+      .v-artisan .table .px { border-left: 0; border-top: 3px solid var(--text); flex-direction: row; align-items: baseline; justify-content: flex-start; flex-wrap: wrap; gap: 0.2rem 0.6rem; padding: 0.75rem 1.1rem; }
+      .v-sante .formule { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+      .v-sante .anneau { grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="wrap bord">
+    <header>
+      <span class="kick">Bordereau de prix</span>
+      <h2 id="a-t">Tarifs</h2>
+    </header>
+    <div class="table">
+      <div class="ligne reveal" style="--i:0"><div class="lib"><h3>Déplacement et diagnostic</h3><p>Recherche de panne sur place, déduit du devis si les travaux nous sont confiés.</p></div><div class="px"><b>45 €</b><span>le forfait</span></div></div>
+      <div class="ligne reveal" style="--i:1"><div class="lib"><h3>Dépannage</h3><p>Main-d'œuvre au taux horaire, pièces en sus.</p></div><div class="px"><b>58 €</b><span>l'heure</span></div></div>
+      <div class="ligne reveal" style="--i:2"><div class="lib"><h3>Entretien de chaudière</h3><p>Contrôle, nettoyage et attestation d'entretien.</p></div><div class="px"><b>120 €</b><span>le forfait</span></div></div>
+      <div class="ligne reveal" style="--i:3"><div class="lib"><h3>Urgence soir et week-end</h3><p>Intervention sous deux heures, majoration comprise.</p></div><div class="px"><b>95 €</b><span>le forfait</span></div></div>
+    </div>
+    <p class="note reveal">Devis gratuit et détaillé avant chaque chantier. Règlement à réception.</p>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="carte">
+      <span class="surtitre">À la carte</span>
+      <h2 id="c-t">Tarifs</h2>
+      <ul class="menu">
+        <li class="reveal" style="--i:0"><div><h3>Coffret découverte</h3><span class="pts" aria-hidden="true"></span><span class="prix">39 €</span></div><p>Trois bouteilles choisies par la maison, avec leurs notes de dégustation.</p></li>
+        <li class="reveal" style="--i:1"><div><h3>Dégustation à la cave</h3><span class="pts" aria-hidden="true"></span><span class="prix">25 €</span></div><p>Quatre vins commentés par le caviste, sur réservation.</p></li>
+        <li class="reveal" style="--i:2"><div><h3>Abonnement mensuel</h3><span class="pts" aria-hidden="true"></span><span class="prix">29 €</span></div><p>Une bouteille sélectionnée chaque mois, retirée en cave ou livrée.</p></li>
+        <li class="reveal" style="--i:3"><div><h3>Livraison à domicile</h3><span class="pts" aria-hidden="true"></span><span class="prix">6 €</span></div><p>Offerte dès 80 € d'achat.</p></li>
+      </ul>
+      <p class="note">Prix TTC. Retrait gratuit en cave. Règlement par carte, chèque ou espèces.</p>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap">
+    <div class="haut"><h2 id="k-t">Tarifs</h2><p>Une cotisation par an, selon votre situation. Le premier cours d'essai est offert.</p></div>
+    <div class="tuiles">
+      <article class="tuile reveal" style="--i:0"><h3>Jeune</h3><p class="px">60 €<small>par an</small></p><p>Moins de 18 ans, licence fédérale comprise.</p></article>
+      <article class="tuile reveal" style="--i:1"><h3>Étudiant et sans emploi</h3><p class="px">80 €<small>par an</small></p><p>Sur présentation d'un justificatif.</p></article>
+      <article class="tuile reveal" style="--i:2"><h3>Adulte</h3><p class="px">110 €<small>par an</small></p><p>Licence fédérale comprise.</p></article>
+      <article class="tuile vedette reveal" style="--i:3"><span class="etiq">Pour toute la famille</span><h3>Famille</h3><p class="px">180 €<small>par an</small></p><p>À partir de trois membres du même foyer.</p></article>
+    </div>
+    <p class="note">Règlement en une ou trois fois, par chèque ou virement.</p>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap">
+    <header class="accueil">
+      <h2 id="s-t">Tarifs</h2>
+      <p>Des soins à tarif clair, adaptés à chacun.</p>
+    </header>
+    <div class="formules">
+      <article class="formule reveal" style="--i:0"><div class="anneau" aria-hidden="true"><b>45 €</b><span>la séance</span></div><h3>Séance découverte</h3><p>Un premier rendez-vous de 45 minutes, bilan compris.</p></article>
+      <article class="formule reveal" style="--i:1"><div class="anneau" aria-hidden="true"><b>60 €</b><span>la séance</span></div><h3>Séance de soin</h3><p>Durée de 45 minutes.</p></article>
+      <article class="formule reveal" style="--i:2"><div class="anneau" aria-hidden="true"><b>50 €</b><span>la séance</span></div><h3>Enfant et adolescent</h3><p>Moins de 18 ans, séance de 30 minutes.</p></article>
+      <article class="formule reveal" style="--i:3"><div class="anneau" aria-hidden="true"><b>270 €</b><span>la carte</span></div><h3>Carte de cinq séances</h3><p>Valable un an, soit 54 € la séance.</p></article>
+    </div>
+    <p class="rassure reveal">Le premier rendez-vous est une séance découverte, sans engagement. Règlement par carte, chèque ou espèces.</p>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+
+  // Santé : le texte du prix tient toujours dans l'anneau (retour de Gilles du 01/12, « Gratuit / la première séance » sortait du rond).
+  // Si un coin d'une ligne de texte sort du cercle intérieur, texte réduit par pas de 5 % ; un texte qui tient garde sa taille d'origine.
+  var deborde = function (a) {
+    var r = a.getBoundingClientRect();
+    if (!r.width) { return false; }
+    var bord = parseFloat(getComputedStyle(a).borderTopWidth) || 0;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2, rayon = r.width / 2 - bord - 1;
+    return Array.prototype.some.call(a.children, function (el) {
+      var plage = document.createRange();
+      plage.selectNodeContents(el);
+      return Array.prototype.some.call(plage.getClientRects(), function (q) {
+        return [[q.left, q.top], [q.right, q.top], [q.left, q.bottom], [q.right, q.bottom]].some(function (p) { return Math.hypot(p[0] - cx, p[1] - cy) > rayon; });
+      });
+    });
+  };
+  var ajusterAnneaux = function () {
+    Array.prototype.forEach.call(document.querySelectorAll(".v-sante .anneau"), function (a) {
+      a.style.removeProperty("--ajust");
+      for (var k = 0.95; k >= 0.5 && deborde(a); k -= 0.05) { a.style.setProperty("--ajust", k.toFixed(2)); }
+    });
+  };
+  ajusterAnneaux();
+  window.addEventListener("load", ajusterAnneaux);
+  if (document.fonts && document.fonts.ready) { document.fonts.ready.then(ajusterAnneaux); }
+  window.addEventListener("message", function (e) { if (e.data && e.data.t === "vue-tokens") { requestAnimationFrame(ajusterAnneaux); } });
+})();
+</script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>
