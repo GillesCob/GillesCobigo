@@ -8,6 +8,8 @@ import VideoLanding from "@/pages/VideoLanding";
 import PreviewHome from "@/pages/PreviewHome";
 import PreviewRound from "@/pages/PreviewRound";
 import PreviewTarif from "@/pages/PreviewTarif";
+import PropositionUnique from "@/pages/PropositionUnique";
+import PropositionTarif from "@/pages/PropositionTarif";
 import CaseStudyRound from "@/pages/CaseStudyRound";
 import CGVBoutiques from "@/pages/CGVBoutiques";
 import SalonRecruiter from "@/pages/salon/SalonRecruiter";
@@ -63,6 +65,8 @@ export default function App() {
           {/* Page de prix partagee par tous les prospects (S-252) : route statique, prioritaire sur :round. */}
           <Route path="/preview/:project/:secret/tarif" element={<PreviewTarif />} />
           <Route path="/preview/:project/:secret/:round" element={<PreviewRound />} />
+          <Route path="/proposition" element={<PropositionUnique />} />
+          <Route path="/proposition/tarif" element={<PropositionTarif />} />
           <Route path="/cas-client/:round" element={<CaseStudyRound />} />
           <Route path="/cgv-boutiques" element={<CGVBoutiques />} />
           {/* Carte salon du 24/09 (mockup Projets/Portfolio/mockups/carte-salon.html) : page

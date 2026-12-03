@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-407 Article</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: var(--zone-h, 100vh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+    /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
+    html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    html[data-embed][data-v="cours"] body { background: #f7f5fb; }
+    html[data-embed][data-v="sante"] body { background: #f3f7f6; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
+      :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #110d1d; }
+      :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
+    }
+    :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
+    :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #110d1d; }
+    :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
+    :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #f7f5fb; }
+    :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
+
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3, .cp h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p, .cp dl, .cp dd, .cp ul, .cp ol, .cp figure, .cp blockquote { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .cp a { color: var(--accent); }
+    .cp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .cp .retour { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; color: var(--text); }
+    .cp .retour:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+    .cp .corps p + p, .cp .corps p + h3, .cp .corps ul + p, .cp .corps blockquote + p { margin-top: 1rem; }
+    .cp .corps h3 { margin-top: 1.75rem; margin-bottom: 0.6rem; font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.65rem); }
+    .cp .suite { display: grid; gap: 1rem; }
+    .cp .note-exemple { margin-top: 0.5rem; padding: 0.7rem 1rem; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); font-size: 0.95rem; line-height: 1.5; }
+    .cp .voisin { display: grid; align-content: start; gap: 0.3rem; min-height: 2.75rem; padding: 1rem 1.15rem; color: var(--text); text-decoration: none; }
+    .cp .voisin .sens { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    .cp .voisin .ttl { font-family: var(--font-title); font-size: 1.2rem; line-height: 1.25; }
+    .cp .voisin.suiv { text-align: right; }
+    .cp .voisin:hover .ttl { text-decoration: underline; text-underline-offset: 0.2em; }
+
+    /* ===== ARTISAN : page de journal de chantier, fiche technique à filets épais ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .art { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.75rem; }
+    .v-artisan .retour { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; border-bottom: 3px solid var(--text); justify-self: start; min-height: 2.75rem; }
+    .v-artisan .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
+    .v-artisan .cat { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan time { font-weight: 700; color: var(--muted); }
+    .v-artisan header h2 { margin-top: 0.9rem; font-size: clamp(2.2rem, 1.5rem + 3vw, 3.6rem); max-width: 22ch; }
+    .v-artisan .grille { display: grid; gap: 1.75rem; }
+    .v-artisan figure { border: 3px solid var(--text); aspect-ratio: 3 / 2; background: var(--surface-2); }
+    .v-artisan .texte { display: grid; gap: 1.75rem; align-content: start; }
+    .v-artisan .corps { max-width: 44rem; }
+    .v-artisan .fiche { border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .fiche h3 { padding: 0.6rem 1rem; background: var(--accent); color: var(--on-accent); font-size: 1.1rem; }
+    .v-artisan .fiche dl { display: grid; }
+    .v-artisan .fiche div { padding: 0.7rem 1rem; border-top: 3px solid var(--text); }
+    .v-artisan .fiche h3 + dl div:first-child { border-top: 0; }
+    .v-artisan .fiche dt { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .v-artisan .fiche dd { font-weight: 600; }
+    .v-artisan .suite { gap: 0; border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .voisin { padding: 1rem 1.25rem; }
+    .v-artisan .voisin + .voisin { border-top: 3px solid var(--text); }
+    .v-artisan .voisin:hover { background: var(--surface-2); }
+    .v-artisan .voisin .ttl { font-stretch: condensed; text-transform: uppercase; font-weight: 800; font-size: 1.3rem; }
+
+    /* ===== COMMERCE : billet de gazette, colonne centrée, lettrine et filet double ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .art { max-width: 44rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.5rem; }
+    .v-commerce header { text-align: center; padding-bottom: 1.5rem; border-bottom: 3px double var(--accent); }
+    .v-commerce .rubrique { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce time { display: block; margin-top: 0.4rem; font-style: italic; color: var(--muted); }
+    .v-commerce header h2 { margin-top: 0.8rem; font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.2rem); font-style: italic; }
+    .v-commerce figure { width: min(100%, 26rem); aspect-ratio: 1 / 1; margin-inline: auto; background: var(--surface-2); outline: 3px double var(--accent); outline-offset: 0.45rem; }
+    .v-commerce .corps > p:first-child::first-letter { float: left; margin: 0.15em 0.12em 0 0; font-family: var(--font-title); font-size: 4.2em; line-height: 0.8; color: var(--accent); }
+    .v-commerce blockquote { margin: 1.5rem 0; padding: 0.4rem 0 0.4rem 1.25rem; border-left: 3px solid var(--accent); font-family: var(--font-title); font-style: italic; font-size: 1.3rem; line-height: 1.4; }
+    .v-commerce .accords { margin-top: 0.4rem; display: grid; gap: 0.7rem; }
+    .v-commerce .accords li { display: flex; align-items: baseline; gap: 0.6rem; }
+    .v-commerce .accords .pts { flex: 1 1 auto; min-width: 1rem; border-bottom: 2px dotted var(--field-border); transform: translateY(-0.25rem); }
+    .v-commerce .accords b { font-family: var(--font-title); font-weight: 600; }
+    .v-commerce .accords span:last-child { color: var(--muted); text-align: right; }
+    .v-commerce .pratique { padding: 1.1rem 1.4rem; background: var(--surface); border: 1px solid var(--border); text-align: center; font-style: italic; color: var(--muted); }
+    .v-commerce .pratique strong { font-style: normal; color: var(--text); }
+    .v-commerce .suite { border-top: 1px solid var(--border); padding-top: 1rem; }
+    .v-commerce .voisin { text-align: left; padding-inline: 0; }
+    .v-commerce .voisin .ttl { font-style: italic; }
+
+    /* ===== COURS : titre en tuile inclinée, photo autocollante, encadré « à retenir » ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .art { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.75rem; }
+    .v-cours .retour { justify-self: start; padding: 0.4rem 1rem; background: var(--surface); border: 2px solid var(--border); border-radius: 999px; font-weight: 800; }
+    .v-cours .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 1.1rem; }
+    .v-cours .rub { padding: 0.15rem 0.8rem; background: var(--ink); color: var(--on-ink); border-radius: 999px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .v-cours time { font-weight: 800; color: var(--muted); }
+    .v-cours header h2 { display: inline-block; max-width: 22ch; padding: 0.4rem 1rem; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); font-size: clamp(2rem, 1.4rem + 2.8vw, 3.4rem); line-height: 1.05; transform: rotate(-1deg); }
+    .v-cours figure { aspect-ratio: 3 / 2; max-width: 52rem; border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--border); overflow: hidden; background: var(--surface-2); }
+    .v-cours .corps { max-width: 44rem; }
+    .v-cours .retenir { max-width: 44rem; display: grid; gap: 0.5rem; padding: 1.25rem; background: var(--ink); color: var(--on-ink); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .retenir h3 { font-size: 1.3rem; color: var(--accent-on-ink); }
+    .v-cours .retenir li { display: flex; gap: 0.6rem; }
+    .v-cours .retenir li::before { content: "\2192"; color: var(--accent-on-ink); font-weight: 800; }
+    .v-cours .voisin { background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--border); }
+    .v-cours .voisin .ttl { font-weight: 800; }
+
+    /* ===== SANTÉ : en-tête centré, photo arrondie, encadré « bon à savoir » doux ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .art { max-width: 46rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.75rem; }
+    .v-sante .retour { justify-self: start; }
+    .v-sante header { text-align: center; }
+    .v-sante .pastille { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.8rem; padding: 0.3rem 1rem; background: var(--surface-2); border-radius: 999px; font-size: 0.9rem; color: var(--muted); }
+    .v-sante .pastille b { color: var(--accent); font-weight: 600; }
+    .v-sante header h2 { margin-top: 1rem; font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.3rem); }
+    .v-sante figure { aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--surface-2); }
+    .v-sante figure img { object-position: center 35%; }
+    .v-sante .savoir { display: grid; gap: 0.5rem; padding: 1.25rem 1.4rem; background: var(--surface-2); border-radius: var(--radius); }
+    .v-sante .savoir h3 { font-size: 1.2rem; color: var(--accent); }
+    .v-sante .voisin { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.4rem; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .cp .suite { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .v-artisan .voisin + .voisin { border-top: 0; border-left: 3px solid var(--text); }
+      .v-commerce .suite { gap: 2rem; }
+      .v-commerce .voisin.suiv { text-align: right; }
+    }
+    @media (min-width: 960px) {
+      .v-artisan .grille { grid-template-columns: minmax(0, 44rem) 19rem; gap: 2.5rem; align-items: start; }
+    }
+    @media (max-width: 699px) {
+      .cp .voisin.suiv { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <article class="wrap art">
+    <a class="retour" href="#"><span aria-hidden="true">&larr;</span> Toutes les actualités</a>
+    <p class="note-exemple" role="note"><strong>Article d'exemple.</strong> Ceci est un faux article : le même s'ouvre pour toutes les actualités, pour vous montrer la mécanique. Chaque vraie actualité aura son propre texte.</p>
+    <header>
+      <div class="meta"><span class="cat">Chantiers</span><time datetime="2026-11-19">19 novembre 2026</time></div>
+      <h2 id="a-t">Une pompe à chaleur posée en deux jours à Dax</h2>
+    </header>
+    <div class="grille">
+      <div class="texte">
+        <figure class="reveal"><img src="../assets/artisan/pompe-a-chaleur.jpg" width="720" height="480" alt="Pompe à chaleur installée contre un mur de maison" decoding="async"></figure>
+        <div class="corps">
+          <p>Mardi matin, l'équipe est arrivée chez un couple de Dax avec une ancienne chaudière au fioul à remplacer et un objectif simple. La maison devait être chauffée avant la nuit du lendemain.</p>
+          <h3>Premier jour, la dépose et l'unité extérieure</h3>
+          <p>La chaudière a été déconnectée puis sortie par le garage. Le socle béton de l'unité extérieure a ensuite été coulé côté jardin, à l'abri des vents dominants, et l'unité fixée dessus sur des plots antivibratiles.</p>
+          <h3>Deuxième jour, raccordement et mise en service</h3>
+          <p>Les liaisons frigorifiques ont été tirées et raccordées au ballon. Le circuit a été purgé puis testé sous pression avant le réglage de la régulation pièce par pièce.</p>
+          <p>Les propriétaires ont reçu leur attestation de mise en service et un carnet d'entretien. Un contrôle est prévu au bout d'un an.</p>
+        </div>
+      </div>
+      <aside class="fiche reveal" aria-labelledby="a-fiche">
+        <h3 id="a-fiche">Fiche du chantier</h3>
+        <dl>
+          <div><dt>Lieu</dt><dd>Dax</dd></div>
+          <div><dt>Durée</dt><dd>2 jours</dd></div>
+          <div><dt>Prestation</dt><dd>Dépose de la chaudière et pose d'une pompe à chaleur</dd></div>
+          <div><dt>Équipe</dt><dd>2 techniciens</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <nav class="suite reveal" aria-label="Autres actualités"><a class="voisin prec" href="#"><span class="sens"><span aria-hidden="true">&larr; </span>Article précédent</span><span class="ttl">Purger ses radiateurs avant l'hiver, la méthode en cinq minutes</span></a><a class="voisin suiv" href="#"><span class="sens">Article suivant<span aria-hidden="true"> &rarr;</span></span><span class="ttl">Un couloir remis à neuf à Saint-Pierre-du-Mont</span></a></nav>
+  </article>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <article class="wrap art">
+    <a class="retour" href="#"><span aria-hidden="true">&larr;</span> Toutes les actualités</a>
+    <p class="note-exemple" role="note"><strong>Article d'exemple.</strong> Ceci est un faux article : le même s'ouvre pour toutes les actualités, pour vous montrer la mécanique. Chaque vraie actualité aura son propre texte.</p>
+    <header>
+      <p class="rubrique">Dégustations</p>
+      <time datetime="2026-11-14">14 novembre 2026</time>
+      <h2 id="c-t">Soirée accords mets et vins, jeudi 4 décembre</h2>
+    </header>
+    <figure class="reveal"><img src="../assets/commerce/rayon-bouteilles-couchees.webp" width="750" height="1000" alt="Bouteilles couchées sur une étagère en bois" decoding="async"></figure>
+    <div class="corps">
+      <p>Le jeudi 4 décembre à 19 h, la cave se transforme en table pour une soirée. Quatre assiettes préparées par le cuisinier du quartier, quatre vins choisis pour leur répondre.</p>
+      <blockquote>Un bon accord ne cherche pas à impressionner. Il donne simplement envie de reprendre l'autre.</blockquote>
+      <p>Chaque service est présenté par le caviste et le cuisinier, qui racontent ce qui a guidé le choix. Les questions sont les bienvenues entre deux assiettes.</p>
+      <h3>Au programme</h3>
+      <ul class="accords">
+        <li><b>Une terrine de campagne</b><span class="pts" aria-hidden="true"></span><span>un blanc sec de la région</span></li>
+        <li><b>Un poisson rôti</b><span class="pts" aria-hidden="true"></span><span>un blanc de caractère</span></li>
+        <li><b>Un plat mijoté</b><span class="pts" aria-hidden="true"></span><span>un rouge souple</span></li>
+        <li><b>Un fromage affiné</b><span class="pts" aria-hidden="true"></span><span>un vin doux</span></li>
+      </ul>
+    </div>
+    <p class="pratique reveal"><strong>Jeudi 4 décembre, 19 h, à la cave.</strong> Places limitées à vingt couverts, réservation au comptoir ou par téléphone.</p>
+    <nav class="suite reveal" aria-label="Autres actualités"><a class="voisin prec" href="#"><span class="sens"><span aria-hidden="true">&larr; </span>Article précédent</span><span class="ttl">Une vigneronne du Jurançon en visite à la cave</span></a><a class="voisin suiv" href="#"><span class="sens">Article suivant<span aria-hidden="true"> &rarr;</span></span><span class="ttl">Les vins nouveaux sont arrivés</span></a></nav>
+  </article>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <article class="wrap art">
+    <a class="retour" href="#"><span aria-hidden="true">&larr;</span> Toutes les actualités</a>
+    <p class="note-exemple" role="note"><strong>Article d'exemple.</strong> Ceci est un faux article : le même s'ouvre pour toutes les actualités, pour vous montrer la mécanique. Chaque vraie actualité aura son propre texte.</p>
+    <header>
+      <div class="meta"><span class="rub">Compétitions</span><time datetime="2026-11-17">17 novembre 2026</time></div>
+      <h2 id="k-t">Trois boxeurs du club en finale départementale</h2>
+    </header>
+    <figure class="reveal"><img src="../assets/cours-loisirs/boxe-gants-vintage-cuir.webp" width="1920" height="1280" alt="Gants de boxe en cuir posés côte à côte" decoding="async"></figure>
+    <div class="corps">
+      <p>Samedi, trois licenciés du club montent sur le ring de la finale départementale. Deux jeunes et un adulte, qualifiés au terme d'une saison de combats régulière.</p>
+      <h3>Une préparation de plusieurs semaines</h3>
+      <p>Trois séances par semaine, du travail au sac et des rounds de sparring encadrés par les éducateurs. Les derniers entraînements ont surtout servi à soigner la récupération.</p>
+      <h3>Le déplacement</h3>
+      <p>Le club organise le trajet en minibus. Les familles qui veulent venir encourager les boxeurs peuvent s'inscrire auprès des éducateurs.</p>
+    </div>
+    <aside class="retenir reveal" aria-labelledby="k-ret">
+      <h3 id="k-ret">À retenir</h3>
+      <ul><li>Finale samedi, à la salle des sports</li><li>Départ du minibus à 13 h devant le club</li><li>Inscription des supporters auprès des éducateurs</li></ul>
+    </aside>
+    <nav class="suite reveal" aria-label="Autres actualités"><a class="voisin prec" href="#"><span class="sens"><span aria-hidden="true">&larr; </span>Article précédent</span><span class="ttl">Un stage des vacances de Noël annoncé</span></a></nav>
+  </article>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <article class="wrap art">
+    <a class="retour" href="#"><span aria-hidden="true">&larr;</span> Toutes les actualités</a>
+    <p class="note-exemple" role="note"><strong>Article d'exemple.</strong> Ceci est un faux article : le même s'ouvre pour toutes les actualités, pour vous montrer la mécanique. Chaque vraie actualité aura son propre texte.</p>
+    <header>
+      <p class="pastille"><b>Conseils au quotidien</b><time datetime="2026-11-18">18 novembre 2026</time></p>
+      <h2 id="s-t">Bien dormir quand le dos tire</h2>
+    </header>
+    <figure class="reveal"><img src="../assets/sante-bien-etre/geste-mains-dos.webp" width="800" height="1200" alt="Mains posées sur le dos d'un patient" decoding="async"></figure>
+    <div class="corps">
+      <p>Se réveiller avec le dos raide n'est pas une fatalité. Quelques ajustements simples suffisent souvent à améliorer les nuits.</p>
+      <h3>La position</h3>
+      <p>Sur le côté, un coussin entre les genoux garde le bassin dans l'axe. Sur le dos, un coussin sous les genoux relâche le bas du dos. Sur le ventre, la nuque reste tournée trop longtemps, la position est donc à éviter.</p>
+      <h3>L'oreiller et le matelas</h3>
+      <p>L'oreiller doit garder la nuque dans le prolongement de la colonne, ni trop haut ni trop plat. Inutile de changer de matelas à la première gêne. Vérifiez d'abord qu'il ne s'affaisse pas.</p>
+    </div>
+    <aside class="savoir reveal" aria-labelledby="s-sav">
+      <h3 id="s-sav">Bon à savoir</h3>
+      <p>Si la douleur réveille la nuit ou dure plus de quelques jours, un bilan permet d'en comprendre l'origine.</p>
+    </aside>
+    <nav class="suite reveal" aria-label="Autres actualités"><a class="voisin prec" href="#"><span class="sens"><span aria-hidden="true">&larr; </span>Article précédent</span><span class="ttl">Cervicales : trois gestes simples face à l'écran</span></a></nav>
+  </article>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script src="repere-mockup.js" data-numero="S-407" defer></script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>

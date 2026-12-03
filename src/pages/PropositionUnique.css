@@ -1,0 +1,74 @@
+/* Page /proposition : portage de la maquette S-1034 (Projets/Sites/mockups/page-entree-une-proposition.html), etat clair uniquement.
+   Les regles resolues de la maquette (base + charte du portfolio + page d'entree une proposition) sont fusionnees ici, tout est scope sous .pu. */
+.pu {
+  --bg: #FAFAF8; --surface: #ffffff; --surface-2: #F3F4F6; --text: #16181A; --muted: #6E7378; --border: #E6E4DF;
+  --accent: #2B4A4A; --on-accent: #ffffff; --ink: #16181A;
+  --font-title: system-ui, -apple-system, "Segoe UI", sans-serif; --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%; margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  min-height: 100dvh; display: flow-root; overflow-x: clip; overflow-wrap: break-word;
+}
+.pu, .pu *, .pu *::before, .pu *::after { box-sizing: border-box; }
+.pu .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+.pu .skip-link { position: absolute; left: 16px; top: -64px; z-index: 10; padding: 12px 18px; background: var(--ink); color: #fff; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.pu .skip-link:focus-visible { top: 12px; outline: 3px solid var(--accent); outline-offset: 3px; }
+.pu header.top { background: var(--ink); color: #eef0fa; }
+.pu header.top .wrap { display: flex; align-items: center; gap: 12px; padding-top: 18px; padding-bottom: 18px; }
+.pu header.top .brand-name { display: block; font-family: var(--font-body); font-weight: 700; font-size: 20px; line-height: normal; color: #eef0fa; letter-spacing: -0.01em; }
+.pu main.wrap { padding: 40px 16px 24px; }
+.pu h1 { font-family: var(--font-title); font-weight: 800; font-size: clamp(30px, 4.5vw, 44px); line-height: 1.2; margin: 0 0 16px; color: var(--ink); }
+.pu .principe { margin: 0 0 32px; font-size: 18px; line-height: 1.6; }
+.pu .duo { display: grid; grid-template-columns: 1fr; gap: 24px; margin: 0 0 40px; padding: 0; list-style: none; max-width: 760px; margin-left: auto; margin-right: auto; }
+.pu .duo > li { min-width: 0; }
+.pu .prop { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; position: relative; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease; }
+.pu a.apercu { display: block; cursor: pointer; text-decoration: none; color: inherit; transition: transform .2s ease; }
+.pu .apercu { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #fff; height: 200px; }
+.pu .apercu iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.pu a.apercu:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pu .duo > li:hover a.apercu { border-color: var(--accent); }
+.pu .duo > li:hover .prop, .pu .duo > li:focus-within .prop { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(20,18,16,.12); }
+.pu .duo > li:hover .prop a.apercu, .pu .duo > li:focus-within .prop a.apercu { transform: scale(1.02); }
+.pu .duo > li:active .prop { transform: translateY(-1px); }
+.pu .btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px;
+  background: var(--accent); color: var(--on-accent); border: 0; border-radius: 10px; font-weight: 700; font-size: 13px; line-height: normal;
+  text-decoration: none; align-self: flex-start; transition: transform .2s ease, box-shadow .2s ease;
+}
+.pu .btn:hover, .pu .btn:focus-visible { background: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(20,18,16,.12); }
+.pu .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pu .btn:active { transform: translateY(1px) scale(.97); box-shadow: none; }
+.pu .tarif-ligne { display: flex; justify-content: center; margin: 0 0 40px; flex-wrap: wrap; gap: 16px; }
+.pu .actions .btn { min-width: 220px; cursor: pointer; font-family: inherit; }
+.pu .actions .btn[disabled] { opacity: 1; cursor: default; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); transform: none; box-shadow: none; }
+.pu .btn-tarif { transition: transform .15s ease; }
+.pu .btn-tarif:hover, .pu .btn-tarif:focus-visible { transform: translateY(-2px); }
+.pu .btn-tarif:active { transform: translateY(1px) scale(.97); }
+.pu .statut-zone { text-align: center; margin: -24px 0 32px; min-height: 1.4em; }
+.pu .statut { margin: 0; font-size: 14px; color: #B3261E; }
+.pu .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* Champ piege anti-spam : hors ecran, jamais visible ni atteignable (aria-hidden, tabindex -1) */
+.pu .piege { position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+/* Animations : transform et opacity uniquement, aucune au defilement, aucune boucle, rien dans les iframes */
+.pu .duo { animation: pu-arrivee .4s ease-out both; }
+@keyframes pu-arrivee { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .pu .duo { animation: none; }
+  .pu .prop, .pu a.apercu, .pu .btn, .pu .btn-tarif { transition: none; }
+  .pu .duo > li:hover .prop, .pu .duo > li:focus-within .prop, .pu .duo > li:active .prop, .pu .duo > li:hover .prop a.apercu, .pu .duo > li:focus-within .prop a.apercu,
+  .pu .btn:hover, .pu .btn:focus-visible, .pu .btn:active, .pu .btn-tarif:hover, .pu .btn-tarif:focus-visible, .pu .btn-tarif:active { transform: none; }
+}
+/* Pied officiel (PreviewCredit.tsx du Portfolio, classes Tailwind converties) */
+.pu .credit { margin-top: 32px; margin-bottom: 24px; padding: 12px 8px; display: flex; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; gap: 20px; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 14px; line-height: 20px; color: hsl(220 8.9% 36%); }
+.pu .credit a { display: flex; align-items: center; color: inherit; text-decoration: none; transition: color .15s; }
+.pu .credit a:hover { color: hsl(224 71.4% 4.1%); }
+.pu .credit a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.pu .credit .credit-gc { gap: 10px; }
+.pu .credit .credit-gc img { height: 32px; width: auto; opacity: .9; }
+.pu .credit .credit-gc span { text-decoration: underline; }
+.pu .credit .credit-li { gap: 6px; }
+.pu .credit .credit-li svg { width: 18px; height: 18px; }
+@media (min-width: 768px) {
+  .pu .wrap { padding: 0 32px; }
+  .pu main.wrap { padding: 56px 32px 32px; }
+  .pu .prop { padding: 20px; }
+}

@@ -16,6 +16,9 @@ const FINAL_PAGE_PATTERN = /^\/preview\/[^/]+\/[^/]+\/?$/
 // reste du site.
 const ARTICLES_PAGE_PATTERN = /^\/articles(\/|$)/
 
+// Pages /proposition et /proposition/tarif : meme accent #2B4A4A que les boutons de la page d'entree (S-1034).
+const PROPOSITION_PAGE_PATTERN = /^\/proposition(\/tarif)?\/?$/
+
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false)
   const { pathname } = useLocation()
@@ -26,6 +29,7 @@ export default function ScrollToTop() {
   // pages), lit le store directement plutot que de conditionner son montage depuis le layout.
   const isTouring = useCaseStudyTourStore((s) => s.status === 'active')
   const isFinalPage = FINAL_PAGE_PATTERN.test(pathname)
+  const isPropositionPage = PROPOSITION_PAGE_PATTERN.test(pathname)
   const isArticlesPage = ARTICLES_PAGE_PATTERN.test(pathname)
 
   useEffect(() => {
@@ -54,7 +58,9 @@ export default function ScrollToTop() {
             // right-4, remonté le 20/08 pour ne pas chevaucher le footer de /preview/* et
             // /cas-client/*) faisait chevaucher les deux bulles sous 640px ; les pages articles
             // n'ont pas de footer. Safe-area iOS ajoutée ici et sur le sommaire pour garder l'écart.
-            isArticlesPage
+            isPropositionPage
+              ? 'bottom-24 right-4 sm:bottom-6 sm:right-6 bg-[#2B4A4A] hover:bg-[color:color-mix(in_srgb,#2B4A4A_85%,#000)]'
+              : isArticlesPage
               ? 'bottom-[calc(24px_+_env(safe-area-inset-bottom,0px))] right-6 bg-[#2B4A4A] hover:bg-[color:color-mix(in_srgb,#2B4A4A_85%,#000)]'
               : 'bottom-24 right-4 sm:bottom-6 sm:right-6 bg-[#D85A30] hover:bg-[#c24f27]'
           )}

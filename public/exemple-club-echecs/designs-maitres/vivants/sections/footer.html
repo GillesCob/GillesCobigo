@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>S-913 Footer</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <!-- S-913 Footer (01/12) : section de structure, fichier unique, 4 variantes (Design 1, Design 2, Design 3, Design 4), une par design maître.
+       Incluse dans la page même, à sa place, par vivants/inclure-section.js (data-section="footer") : designs maîtres, templates Échecs (S-465) et P1/P2 des clubs (outil/clubs/construire-pages.ts).
+       Chaque variante : un <template data-variante> (balisage) et un <style data-variante> inerte ici (media="not all"), activé dans la page qui l'inclut.
+       Balisage et style repris à l'identique des designs maîtres S-317 à S-320 au 01/12 (aucune réinterprétation). Textes propres au site : clé « identite » du contenu de la page (voir inclure-section.js).
+       Ouverte seule (?embed=artisan|commerce|cours|sante, Design 1 par défaut) : aperçu dans le design maître correspondant (apercu-structure.js). -->
+  <script src="apercu-structure.js"></script>
+  <style media="not all" data-commun>
+    /* Pied de page collant et marge haute, communs aux 4 variantes (01/12, Gilles) : la dernière section ne touche jamais le pied de page (4rem, l'écart standard entre deux sections) ;
+       page courte : le contenu principal prend la place restante, le pied de page reste en bas de la fenêtre (bandeaux des propositions compris : réserves --decalage-haut et --decalage-bas). */
+    body { min-height: 100dvh; display: flex; flex-direction: column; }
+    #main-content { flex: 1 0 auto; }
+    .site-footer { flex: none; margin-top: 4rem; }
+  </style>
+  <style media="not all" data-variante="artisan">
+    /* Design 1 */
+    .footer-grid { display: grid; gap: 2rem; padding-bottom: 2rem; }
+    @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
+    .proposal { padding-block: 0.25rem; background: #000; color: #d4dcdc; font-size: 0.85rem; text-align: center; }
+    @media (min-width: 62.5rem) { .proposal { padding-block: 0.3rem; } .proposal a { min-height: 1.5rem; } }
+    @media print { .proposal { display: none; } }
+    .proposal { padding-bottom: calc(0.25rem + var(--decalage-bas)); }
+    .site-footer { padding-bottom: 0; }
+    .legal .mv-num { font-weight: 700; }
+    /* Pied de page : icônes Facebook et Instagram (30/11, reprises de Design 3), cible tactile de 44 px, à droite sur ordinateur, sous le texte sur mobile ; coins selon le token --radius-btn du design */
+    .reseaux-pied { display: flex; gap: 0.25rem; align-self: center; margin: 0 0 0 -0.6rem; padding: 0; list-style: none; flex-basis: 100%; }
+    .reseaux-pied li { margin: 0; }
+    .reseau-pied { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-btn); color: var(--on-ink); }
+    .reseau-pied svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .reseau-pied:focus-visible { outline-offset: 0; border-radius: var(--radius-btn); }
+    @media (min-width: 48rem) { .reseaux-pied { flex-basis: auto; margin: -0.75rem -0.6rem 0 auto; } }
+  </style>
+  <style media="not all" data-variante="commerce">
+    /* Design 2 */
+    .footer-grid { display: grid; gap: 2rem; padding-bottom: 2rem; }
+    @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
+    .proposal { padding-block: 0.25rem; background: #000; color: #d4dcdc; font-size: 0.85rem; text-align: center; }
+    @media (min-width: 62.5rem) { .proposal { padding-block: 0.3rem; } .proposal a { min-height: 1.5rem; } }
+    @media print { .proposal { display: none; } }
+    .site-footer { padding-bottom: var(--decalage-bas); }
+    /* Pied de page : icônes Facebook et Instagram (30/11, reprises de Design 3), cible tactile de 44 px, à droite sur ordinateur, sous le texte sur mobile ; coins selon le token --radius-btn du design */
+    .reseaux-pied { display: flex; gap: 0.25rem; align-self: center; margin: 0 0 0 -0.6rem; padding: 0; list-style: none; flex-basis: 100%; }
+    .reseaux-pied li { margin: 0; }
+    .reseau-pied { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-btn); color: var(--on-ink); }
+    .reseau-pied svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .reseau-pied:focus-visible { outline-offset: 0; border-radius: var(--radius-btn); }
+    @media (min-width: 48rem) { .reseaux-pied { flex-basis: auto; margin: -0.75rem -0.6rem 0 auto; } }
+  </style>
+  <style media="not all" data-variante="cours">
+    /* Design 3 */
+    .footer-grid { display: grid; gap: 2rem; padding-bottom: 2rem; }
+    @media (min-width: 48rem) { .footer-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 3rem; } }
+    .proposal { padding-block: 0.9rem; background: #000; color: #d4dcdc; font-size: 0.85rem; text-align: center; }
+    @media print { .proposal { display: none; } }
+    .site-footer { padding-bottom: var(--decalage-bas); }
+    /* Pied de page : icônes Facebook et Instagram (30/11), cible tactile de 44 px, à droite sur ordinateur, sous le texte sur mobile */
+    .reseaux-pied { display: flex; gap: 0.25rem; align-self: center; margin: 0 0 0 -0.6rem; padding: 0; list-style: none; flex-basis: 100%; }
+    .reseaux-pied li { margin: 0; }
+    .reseau-pied { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; color: var(--on-ink); }
+    .reseau-pied svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .reseau-pied:focus-visible { outline-offset: 0; border-radius: 50%; }
+    @media (min-width: 48rem) { .reseaux-pied { flex-basis: auto; margin: -0.75rem -0.6rem 0 auto; } }
+  </style>
+  <style media="not all" data-variante="sante">
+    /* Design 4 */
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-bottom: 2rem; }
+    @media (min-width: 48rem) { .footer-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; } }
+    .proposal { padding-block: 0.25rem; background: #000; color: #d4dcdc; font-size: 0.85rem; text-align: center; }
+    @media (min-width: 62.5rem) { .proposal { padding-block: 0.3rem; } .proposal a { min-height: 1.5rem; } }
+    @media print { .proposal { display: none; } }
+    .site-footer { padding-bottom: var(--decalage-bas); }
+    /* Pied de page : icônes Facebook et Instagram (30/11, reprises de Design 3), cible tactile de 44 px, à droite sur ordinateur, sous le texte sur mobile ; coins selon le token --radius-btn du design */
+    .reseaux-pied { display: flex; gap: 0.25rem; align-self: center; margin: 0 0 0 -0.6rem; padding: 0; list-style: none; flex-basis: 100%; }
+    .reseaux-pied li { margin: 0; }
+    .reseau-pied { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: var(--radius-btn); color: var(--on-ink); }
+    .reseau-pied svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .reseau-pied:focus-visible { outline-offset: 0; border-radius: var(--radius-btn); }
+    @media (min-width: 48rem) { .reseaux-pied { flex-basis: auto; margin: -0.75rem -0.6rem 0 auto; } }
+  </style>
+</head>
+<body>
+<template data-variante="artisan">
+  <footer class="site-footer">
+    <div class="container">
+      <p class="brand-name" data-slot="nom">[Nom de l'établissement]</p>
+      <div class="legal">
+        <p data-slot="mentions-legales">[Forme juridique, SIRET, mentions obligatoires]</p>
+        <p>© <span data-annee>2026</span> <span data-slot="nom">[Nom de l'établissement]</span></p>
+      </div>
+      <ul class="reseaux-pied" data-reseaux aria-label="Réseaux sociaux">
+        <li><a class="reseau-pied" data-reseau="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></svg></a></li>
+        <li><a class="reseau-pied" data-reseau="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="proposal">
+      <div class="container">
+        <p data-slot="credit">Proposition de refonte réalisée par <a href="https://gillescobigo.com" target="_blank" rel="noopener noreferrer">Gilles Cobigo</a></p>
+      </div>
+    </div>
+  </footer>
+</template>
+<template data-variante="commerce">
+  <footer class="site-footer">
+    <div class="container">
+      <p class="brand-name" data-slot="nom">[Nom de l'établissement]</p>
+      <div class="legal">
+        <p data-slot="mentions-legales">[Forme juridique, SIRET, mentions obligatoires]</p>
+        <p>© <span data-annee>2026</span> <span data-slot="nom">[Nom de l'établissement]</span></p>
+      </div>
+      <ul class="reseaux-pied" data-reseaux aria-label="Réseaux sociaux">
+        <li><a class="reseau-pied" data-reseau="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></svg></a></li>
+        <li><a class="reseau-pied" data-reseau="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="proposal">
+      <div class="container">
+        <p data-slot="credit">Proposition de refonte réalisée par <a href="https://gillescobigo.com" target="_blank" rel="noopener noreferrer">Gilles Cobigo</a></p>
+      </div>
+    </div>
+  </footer>
+</template>
+<template data-variante="cours">
+  <footer class="site-footer">
+    <div class="container">
+      <p class="brand-name" data-slot="nom">[Nom de l'établissement]</p>
+      <div class="legal">
+        <p data-slot="mentions-legales">[Forme juridique, SIRET, mentions obligatoires]</p>
+        <p>© <span data-annee>2026</span> <span data-slot="nom">[Nom de l'établissement]</span></p>
+      </div>
+      <ul class="reseaux-pied" data-reseaux aria-label="Réseaux sociaux">
+        <li><a class="reseau-pied" data-reseau="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></svg></a></li>
+        <li><a class="reseau-pied" data-reseau="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="proposal">
+      <div class="container">
+        <p data-slot="credit">Proposition de refonte réalisée par <a href="https://gillescobigo.com" target="_blank" rel="noopener noreferrer">Gilles Cobigo</a></p>
+      </div>
+    </div>
+  </footer>
+</template>
+<template data-variante="sante">
+  <footer class="site-footer">
+    <div class="container">
+      <p class="brand-name" data-slot="nom">[Nom de l'établissement]</p>
+      <div class="legal">
+        <p data-slot="mentions-legales">[Forme juridique, SIRET, mentions obligatoires]</p>
+        <p>© <span data-annee>2026</span> <span data-slot="nom">[Nom de l'établissement]</span></p>
+      </div>
+      <ul class="reseaux-pied" data-reseaux aria-label="Réseaux sociaux">
+        <li><a class="reseau-pied" data-reseau="facebook" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.5V4.4a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.3H9v3h2.5V21"/></svg></a></li>
+        <li><a class="reseau-pied" data-reseau="instagram" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="proposal">
+      <div class="container">
+        <p data-slot="credit">Proposition de refonte réalisée par <a href="https://gillescobigo.com" target="_blank" rel="noopener noreferrer">Gilles Cobigo</a></p>
+      </div>
+    </div>
+  </footer>
+</template>
+<main id="main-content"></main>
+<script src="../inclure-section.js" data-section="footer"></script>
+<script src="repere-mockup.js" data-numero="S-913" defer></script>
+</body>
+</html>
