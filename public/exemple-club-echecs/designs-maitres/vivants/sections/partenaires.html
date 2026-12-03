@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-666 Partenaires</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <!-- Section générique (28/11), 4 variantes (Design 1, Design 2, Design 3, Design 4) choisies par ?embed=, Design 1 par défaut. Partenaires fictifs à logos inventés et couleurs fixes (vivants/partenaires-banque.js + clé "partenaires" du contenu de la niche), aucun logo réel. -->
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: var(--zone-h, 100vh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    /* Le fond du body est recopié par script depuis le jeton --bg de la variante affichée (palette et thème compris), aucune couleur écrite ici */
+    body { background: Canvas; }
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p, .cp ul, .cp ol { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+
+    /* Logos : SVG à couleurs fixes propres à chaque partenaire (partenaires-banque.js et contenu de la niche), identiques dans les 4 designs, jamais recolorés par les jetons du site */
+    .pt-logo svg { display: block; width: 100%; height: 100%; }
+
+    /* ===== ARTISAN : planches de partenaires à cadre épais, logo en cartouche, nom sur bande à liseré d'accent ===== */
+    .v-artisan h2 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .pt-a { padding-block: clamp(2rem, 5vw, 3.25rem); display: grid; gap: 1.5rem; }
+    .v-artisan .kick { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .pt-a-tete h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.8rem 0 0; }
+    .v-artisan .pt-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .v-artisan .pt-grille > li { display: flex; min-width: 0; }
+    .v-artisan .pt { display: grid; grid-template-rows: auto 1fr; width: 100%; min-width: 0; background: var(--surface); color: var(--text); border: 3px solid var(--text); text-decoration: none; transition: translate 0.2s, background-color 0.2s; }
+    .v-artisan .pt:hover { translate: 0 -2px; background: var(--surface-2); }
+    .v-artisan .pt-logo { display: block; aspect-ratio: 2 / 1; padding: 0.6rem 0.75rem; border-bottom: 3px solid var(--text); }
+    .v-artisan .pt-nom { display: flex; align-items: center; min-height: 3.25rem; padding: 0.5rem 0.75rem; border-left: 0.6rem solid var(--accent); font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: 0.95rem; line-height: 1.2; text-transform: uppercase; letter-spacing: 0.02em; overflow-wrap: anywhere; }
+
+    /* ===== COMMERCE : titre italique sous surtitre à filet, logos en vitrine à liseré fin et ombre douce, nom en italique sous un filet ===== */
+    .v-commerce h2 { font-weight: 600; }
+    .v-commerce .pt-c { padding-block: clamp(2rem, 6vw, 3.5rem); display: grid; gap: 1.75rem; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::before { content: ""; flex: none; width: 2.5rem; height: 1px; background: var(--accent); }
+    .v-commerce .pt-c-tete h2 { margin: 0.5rem 0 0; font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem); font-style: italic; }
+    .v-commerce .pt-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
+    .v-commerce .pt-grille > li { display: flex; min-width: 0; }
+    .v-commerce .pt { display: grid; grid-template-rows: auto 1fr; gap: 0.75rem; width: 100%; min-width: 0; color: var(--text); text-decoration: none; }
+    .v-commerce .pt-logo { display: block; aspect-ratio: 2 / 1; padding: 0.6rem 0.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: border-color 0.2s; }
+    .v-commerce .pt:hover .pt-logo { border-color: var(--accent); }
+    .v-commerce .pt-nom { display: block; padding-top: 0.6rem; border-top: 1px solid var(--border); font-family: var(--font-title); font-style: italic; font-weight: 600; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; transition: color 0.2s; }
+    .v-commerce .pt:hover .pt-nom { color: var(--accent); }
+
+    /* ===== COURS : étiquette en pastille, tuiles autocollantes à bord franc et ombre décalée d'accent, nom sur bande teintée ===== */
+    .v-cours h2 { font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+    .v-cours .pt-k { padding-block: clamp(2rem, 5vw, 3rem); display: grid; gap: 1.75rem; }
+    .v-cours .pt-k-tete { display: grid; gap: 0.9rem; justify-items: start; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--ink); color: var(--on-ink); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .etiq { padding: 0.15rem 0.8rem; background: var(--accent-on-ink); color: var(--on-accent-ink); border-radius: 999px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .v-cours .pt-k-tete h2 { font-size: clamp(2.2rem, 1.6rem + 3vw, 3.7rem); line-height: 1; color: var(--on-ink); }
+    .v-cours .pt-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-right: var(--mv-ombre); padding-bottom: var(--mv-ombre); }
+    .v-cours .pt-grille > li { display: flex; min-width: 0; }
+    .v-cours .pt { display: grid; grid-template-rows: auto 1fr; width: 100%; min-width: 0; overflow: hidden; background: var(--surface); color: var(--text); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); text-decoration: none; transition: transform 0.2s; }
+    .v-cours .pt:hover { transform: translateY(-2px); }
+    .v-cours .pt-logo { display: block; aspect-ratio: 2 / 1; padding: 0.6rem 0.75rem; border-bottom: 2px solid var(--text); }
+    .v-cours .pt-nom { display: flex; align-items: center; min-height: 3.25rem; padding: 0.5rem 0.8rem; background: var(--surface-2); font-weight: 800; font-size: 0.95rem; line-height: 1.2; overflow-wrap: anywhere; }
+
+    /* ===== SANTÉ : en-tête centré à pastille, cartes arrondies à ombre douce, nom centré ===== */
+    .v-sante h2 { font-weight: 600; }
+    .v-sante .pt-s { padding-block: clamp(2rem, 6vw, 3.5rem) clamp(3rem, 7vw, 5rem); display: grid; gap: 1.75rem; }
+    .v-sante .pt-s-tete { display: grid; justify-items: center; gap: 0.8rem; text-align: center; }
+    .v-sante .pastille { padding: 0.2rem 0.9rem; border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: 0.85rem; font-weight: 600; }
+    .v-sante .pt-s-tete h2 { font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.4rem); }
+    .v-sante .pt-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    .v-sante .pt-grille > li { display: flex; min-width: 0; }
+    .v-sante .pt { display: grid; grid-template-rows: auto 1fr; gap: 0.5rem; width: 100%; min-width: 0; padding: 0.9rem 0.9rem 1.1rem; background: var(--surface); color: var(--text); border-radius: var(--radius); box-shadow: var(--shadow); text-decoration: none; text-align: center; transition: translate 0.25s; }
+    .v-sante .pt:hover { translate: 0 -3px; }
+    .v-sante .pt-logo { display: block; aspect-ratio: 2 / 1; }
+    .v-sante .pt-nom { display: block; font-weight: 600; font-size: 0.95rem; line-height: 1.3; overflow-wrap: anywhere; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v-artisan .pt, .v-cours .pt, .v-sante .pt, .v-commerce .pt-logo, .v-commerce .pt-nom { transition: none; }
+      .v-artisan .pt:hover, .v-sante .pt:hover { translate: none; }
+      .v-cours .pt:hover { transform: none; }
+    }
+
+    /* ===== Points de rupture ===== */
+    /* Grille à 2 colonnes (sous 56rem) : 4 pistes, chaque tuile en couvre 2 ; un nombre impair de tuiles (5 en mode niche seule) centre la dernière au lieu de laisser un trou à droite */
+    @media (max-width: 55.999rem) {
+      .cp .pt-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .cp .pt-grille > li { grid-column: span 2; }
+      .cp .pt-grille > li:last-child:nth-child(odd) { grid-column: 2 / span 2; }
+    }
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .pt-nom { font-size: 1.05rem; }
+    }
+    @media (min-width: 56rem) {
+      .v-artisan .pt-grille, .v-commerce .pt-grille, .v-cours .pt-grille, .v-sante .pt-grille { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="wrap pt-a">
+    <header class="pt-a-tete">
+      <span class="kick">Ils nous soutiennent</span>
+      <h2 id="a-t">Nos partenaires</h2>
+    </header>
+    <ul class="pt-grille"></ul>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap pt-c">
+    <header class="pt-c-tete">
+      <span class="surtitre">Ils nous soutiennent</span>
+      <h2 id="c-t">Nos partenaires</h2>
+    </header>
+    <ul class="pt-grille"></ul>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap pt-k">
+    <header class="pt-k-tete">
+      <span class="etiq">Ils nous soutiennent</span>
+      <h2 id="k-t">Nos partenaires</h2>
+    </header>
+    <ul class="pt-grille"></ul>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap pt-s">
+    <header class="pt-s-tete">
+      <span class="pastille">Ils nous soutiennent</span>
+      <h2 id="s-t">Nos partenaires</h2>
+    </header>
+    <ul class="pt-grille"></ul>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script src="../partenaires-banque.js"></script>
+<script>
+(function () {
+  // 10 tuiles : les 5 partenaires de la niche (clé "partenaires" du contenu, s'il y en a) + 5 génériques du jeu P1 ou P2 (table parJeu de la banque) ; sans jeu de niche, les 10 génériques
+  // Mode niche seule (?seulement=niche, déclinaison d'une niche dans le Dashboard, ex. S-670) : uniquement les partenaires de la niche, sans génériques ; la règle 5 + 5 ne vaut que pour les P1/P2 des prospects
+  (function rendre() {
+    var B = window.PARTENAIRES_BANQUE || { generiques: [], parJeu: {} };
+    var niche = (window.CONTENU_NICHE && window.CONTENU_NICHE.partenaires) || [];
+    var mj = /[?&]jeu=(P[12])\b/.exec(location.search), jeu = mj ? mj[1] : "P1";
+    var seuleNiche = /[?&]seulement=niche\b/.test(location.search);
+    var liste;
+    if (niche.length && seuleNiche) {
+      liste = niche.slice();
+    } else if (niche.length) {
+      var ids = (B.parJeu || {})[jeu] || [];
+      liste = niche.concat(ids.map(function (id) { return B.generiques.filter(function (g) { return g.id === id; })[0]; }).filter(Boolean));
+    } else {
+      liste = B.generiques.slice();
+    }
+    liste = liste.slice(0, 10);
+    Array.prototype.forEach.call(document.querySelectorAll(".pt-grille"), function (ul) {
+      liste.forEach(function (p, i) {
+        var li = document.createElement("li");
+        li.className = "reveal"; li.style.setProperty("--i", String(i % 5)); li.setAttribute("data-partenaire", p.id);
+        li.innerHTML = '<a class="pt" href="#"><span class="pt-logo" aria-hidden="true"><svg viewBox="0 0 160 80" focusable="false">' + p.svg + '</svg></span><span class="pt-nom"></span></a>';
+        li.querySelector(".pt-nom").textContent = p.nom;
+        ul.appendChild(li);
+      });
+    });
+  })();
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Mockup : les liens des partenaires sont factices
+  Array.prototype.forEach.call(document.querySelectorAll(".pt"), function (a) { a.addEventListener("click", function (e) { if (a.getAttribute("href") === "#") { e.preventDefault(); } }); });
+
+  // Fond du body : recopie du jeton --bg de la variante affichée (palette et thème), jamais une couleur écrite en dur
+  function fondBody() {
+    var v = Array.prototype.filter.call(document.querySelectorAll(".variante"), function (e) { return getComputedStyle(e).display !== "none"; })[0];
+    if (v) { document.body.style.background = getComputedStyle(v).backgroundColor; }
+  }
+  fondBody();
+  var obs = new MutationObserver(fondBody);
+  obs.observe(root, { attributes: true, attributeFilter: ["data-theme", "data-v", "style", "data-palette"] });
+  Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (v) { obs.observe(v, { attributes: true, attributeFilter: ["style"] }); });
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) { mq.addEventListener("change", fondBody); } }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script src="repere-mockup.js" data-numero="S-666" defer></script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>

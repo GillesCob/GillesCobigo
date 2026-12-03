@@ -1,0 +1,135 @@
+/* base-maitres.css : socle commun aux 4 designs maîtres et aux 4 mockups Échecs (partie identique des 4 designs).
+   Lié par chaque page à la place de l'ancien socle ; les règles propres à un design restent dans la page, juste après. */
+
+    /* ===== Socle commun aux 4 designs maîtres (identique dans chaque fichier) =====
+   Contrat de variables : --bg, --surface, --surface-2, --text, --muted, --border, --field-border,
+   --accent, --on-accent, --ink, --ink-deep, --on-ink, --on-ink-muted, --accent-on-ink, --on-accent-ink, --shadow.
+   Typographie et formes : --font-title, --font-body, --radius, --radius-btn.
+   Les zones --ink (bandeaux sombres, pied de page) restent sombres dans les deux thèmes. */
+
+/* Reset et garde-fous globaux (V1 : box-sizing, overflow-x sur html et body, 100dvh) */
+*, *::before, *::after { box-sizing: border-box; }
+/* body en overflow-x: clip (et non hidden) : hidden ferait du body un conteneur de défilement et casserait l'en-tête collant */
+body { margin: 0; overflow-x: clip; min-height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+img, svg { max-width: 100%; height: auto; display: block; }
+main { flex: 1 0 auto; }
+a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
+a:hover { text-decoration-thickness: 0.18em; }
+p, li, dd { overflow-wrap: break-word; }
+p { margin: 0 0 1rem; }
+h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; margin: 0 0 0.75rem; text-wrap: balance; overflow-wrap: break-word; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    /* Atterrissage des ancres : scroll-padding-top de html seul (un scroll-margin en plus se cumulerait) */
+
+.container { width: 100%; max-width: 72rem; margin-inline: auto; padding-inline: var(--gutter); }
+.skip-link { position: absolute; left: 0.5rem; top: -5rem; z-index: 300; padding: 0.75rem 1rem; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 0.5rem; }
+.skip-link:focus { top: 0.5rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+
+/* Boutons : cible tactile minimale 48 px de haut */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.4rem; border: 2px solid transparent; border-radius: var(--radius-btn); font: inherit; font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease; }
+.btn:hover { transform: translateY(-2px); }
+.btn svg { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.btn-outline { background: transparent; color: var(--text); border-color: var(--text); }
+.btn-outline:hover { background: var(--text); color: var(--bg); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+@media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
+.tel { white-space: nowrap; }
+
+/* Zones sombres : mêmes couleurs dans les deux thèmes */
+.band-dark, .site-footer { --accent: var(--accent-on-ink); --on-accent: var(--on-accent-ink); --text: var(--on-ink); --muted: var(--on-ink-muted); --bg: var(--ink); background: var(--ink); color: var(--on-ink); }
+.band-dark .btn-outline, .site-footer .btn-outline { color: var(--on-ink); border-color: var(--on-ink); }
+.band-dark .btn-outline:hover { background: var(--on-ink); color: var(--ink); }
+.header-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 4.25rem; }
+.brand { display: flex; align-items: center; gap: 0.75rem; min-width: 0; color: var(--text); text-decoration: none; padding-block: 0.4rem; }
+.brand-logo { flex: none; display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 1px dashed var(--muted); color: var(--muted); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+.brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+.brand-name { font-family: var(--font-title); font-weight: 700; font-size: 1.15rem; overflow-wrap: break-word; }
+.brand-sub { font-size: 0.8rem; color: var(--muted); }
+.header-actions { display: flex; align-items: center; gap: 0.4rem; flex: none; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.75rem; border: 1px solid var(--border); border-radius: var(--radius-btn); background: var(--bg); color: var(--text); font: inherit; font-size: 0.95rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+.icon-btn:hover { border-color: var(--accent); }
+.icon-btn svg { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn.is-cta { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+@media (max-width: 47.99rem) {
+  .icon-btn .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .icon-btn { padding: 0; width: 2.75rem; }
+  .brand-sub { display: none; }
+  .brand-name { font-size: 1rem; }
+  .brand { gap: 0.5rem; }
+  .brand-logo { width: 2.5rem; height: 2.5rem; }
+  :root { --gutter: 0.75rem; }
+}
+
+/* Sélecteur de palette (règle R-A) */
+.palette-toggle { display: none; }
+.js .palette-toggle { display: inline-flex; }
+.palette-pop[hidden] { display: none; }
+.palette-title { margin: 0 0 0.75rem; font-family: var(--font-title); font-weight: 700; font-size: 1.1rem; }
+.palette-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.pal-opt, .mode-opt { position: relative; display: flex; align-items: center; gap: 0 0.5rem; min-height: 2.75rem; min-width: 0; padding: 0.35rem 2.2rem 0.35rem 0.5rem; border: 2px solid var(--border); border-radius: 0.75rem; background: var(--bg); color: var(--text); font: inherit; font-size: 0.95rem; font-weight: 600; text-align: left; cursor: pointer; }
+.pal-opt:hover, .mode-opt:hover { border-color: var(--accent); }
+.pal-opt[aria-checked="true"], .mode-opt[aria-checked="true"] { border-color: var(--accent); background: var(--surface-2); }
+.pal-sw { flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 2px solid var(--text); }
+.pal-name { min-width: 0; overflow-wrap: anywhere; }
+.pal-check { display: none; position: absolute; right: 0.4rem; top: 50%; width: 1.2rem; height: 1.2rem; margin-top: -0.6rem; fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pal-opt[aria-checked="true"] .pal-check, .mode-opt[aria-checked="true"] .pal-check { display: block; }
+.mode-title { margin-top: 1rem; }
+.mode-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.ph img { width: 100%; height: 100%; object-fit: cover; }
+.ph figcaption { padding-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+
+/* Horaires (communs) : la ligne du jour est marquée par le gras ET un libellé, jamais la couleur seule */
+.horaires { width: 100%; border-collapse: collapse; }
+.horaires th, .horaires td { padding: 0.55rem 0; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.horaires th { font-weight: 600; padding-right: 1rem; white-space: nowrap; }
+.horaires tr.is-today th, .horaires tr.is-today td { font-weight: 800; }
+.horaires .auj { display: inline-block; margin-left: 0.4rem; padding: 0 0.5rem; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.75rem; font-weight: 700; vertical-align: 0.1em; }
+.statut { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.statut::before { content: ""; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: currentColor; }
+.statut[hidden] { display: none; }
+
+/* Infos pratiques : une info par ligne, jamais regroupées (règle du 21/08) */
+.infos-pratiques { margin: 0 0 0.4rem; }
+a[href^="tel:"]:not(.btn):not(.icon-btn), a[href^="mailto:"]:not(.btn) { display: inline-flex; align-items: center; min-height: 2.75rem; overflow-wrap: anywhere; }
+
+/* Carte : emplacement statique, aucun appel externe (règle du 20/08) */
+.map-ph { position: relative; display: flex; align-items: center; justify-content: center; min-height: 14rem; overflow: hidden; background-color: var(--surface-2); background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 2.5rem 2.5rem; color: var(--text); }
+.map-ph .pin { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; padding: 1rem; }
+.map-ph .pin svg { width: 2.25rem; height: 2.25rem; fill: var(--accent); stroke: none; }
+.map-ph .pin span { padding: 0.25rem 0.75rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; font-size: 0.9rem; font-weight: 700; }
+
+/* Preuve sociale : source et date toujours affichées */
+.avis-source { font-size: 0.9rem; color: var(--muted); }
+[data-slot="lien-avis"] { display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* Formulaire (simulé, aucune action réelle) : champs à 16 px minimum, erreurs annoncées */
+.field { margin-bottom: 1.1rem; }
+.field label { display: block; margin-bottom: 0.35rem; font-weight: 700; }
+.field .opt { font-weight: 400; color: var(--muted); }
+.field input, .field textarea, .field select { width: 100%; padding: 0.75rem 0.9rem; border: 2px solid var(--field-border); border-radius: var(--radius-field, 0.75rem); background: var(--bg); color: var(--text); font: inherit; font-size: 1rem; line-height: 1.4; min-height: 3rem; }
+.field textarea { min-height: 8rem; resize: vertical; }
+.field select { appearance: none; -webkit-appearance: none; padding-right: 2.6rem; background-image: linear-gradient(45deg, transparent 50%, var(--field-border) 50%), linear-gradient(135deg, var(--field-border) 50%, transparent 50%); background-repeat: no-repeat; background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.85rem) 50%; background-size: 0.45rem 0.45rem, 0.45rem 0.45rem; }
+.field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+.form-note { font-size: 0.9rem; color: var(--muted); }
+.form-error { margin: 0 0 1rem; padding: 0.75rem 1rem; border-radius: 0.75rem; border: 2px solid var(--accent); background: var(--surface-2); font-weight: 700; }
+.form-error:empty { display: none; }
+
+/* Pied de page (règle R-B : pas de liens vers les sections) */
+.site-footer { margin-top: auto; padding-top: 0; background: var(--ink-deep); font-size: 0.97rem; }
+.site-footer a { color: var(--on-ink); }
+.site-footer a:hover { color: var(--accent-on-ink); }
+.site-footer h2 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.site-footer > .container { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.5rem; row-gap: 0.1rem; padding-block: 0.75rem; }
+.legal { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.25rem; row-gap: 0; padding-block: 0; border-top: 0; color: var(--on-ink-muted); font-size: 0.9rem; }
+.legal p { margin-bottom: 0; line-height: 1.4; }
+.legal p:last-child { margin-bottom: 0; }
+.proposal p { margin: 0; }
+.proposal a { color: #f1e8d6; display: inline-flex; align-items: center; min-height: 2.75rem; }
+
+/* Thème imposé (exemple en clair) : la bascule clair/sombre n'est pas proposée */
+html[data-theme-fixe] .mode-title, html[data-theme-fixe] .mode-list { display: none !important; }
