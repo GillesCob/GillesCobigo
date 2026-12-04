@@ -71,6 +71,8 @@ export interface IPreviewProject {
   shareImage?: string;
   /** Identite visuelle de la page de prix partagee. Absente : palette par defaut. */
   tarifTheme?: IPreviewTarifTheme;
+  /** Page d'entree /preview/<slug>/<secret> : « trois » = proposition generale + P1 + P2 (PreviewEntreeTrois). Absent = page a deux propositions (PreviewEntree). */
+  entree?: "trois";
   rounds: IPreviewRound[];
 }
 
