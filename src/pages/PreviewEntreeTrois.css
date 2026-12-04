@@ -1,0 +1,13 @@
+/* Page d'entree a trois propositions : complement de PropositionUnique.css (charte et regles communes sous .pu), portage de la maquette S-1055
+   (Projets/Sites/mockups/page-entree-trois-propositions.html). Tout est scope sous .pu.pt. */
+.pu.pt .duo { max-width: 760px; }
+.pu.pt .duo.deux { max-width: none; }
+.pu.pt .prop h2 { font-family: var(--font-title); font-weight: 800; letter-spacing: -0.01em; font-size: 22px; line-height: 1.2; margin: 0; color: var(--ink); }
+/* Lien du bouton etire sur toute la carte ; l'apercu P1/P2 passe au-dessus (meme href, meme nouvel onglet), l'iframe reste en pointer-events:none. */
+.pu.pt .prop .btn::after { content: ""; position: absolute; inset: 0; border-radius: 10px; }
+.pu.pt .prop .btn:focus-visible { outline: none; }
+.pu.pt .prop:has(.btn:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
+.pu.pt .prop a.apercu[data-prop] { position: relative; z-index: 2; cursor: pointer; }
+@media (min-width: 768px) {
+  .pu.pt .duo.deux { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
