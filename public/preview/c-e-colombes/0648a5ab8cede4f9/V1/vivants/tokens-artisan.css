@@ -1,0 +1,15 @@
+/* Jetons propres au design maître « artisan », partagés par le design maître et le mockup échecs correspondant. */
+:root {
+  --bg: #f2f2ef; --surface: #ffffff; --surface-2: #e4e4df; --text: #16181a; --muted: #4a4f55; --border: #c9cac4; --field-border: #6b6f74;
+  --accent: #9a3b00; --on-accent: #ffffff;
+  --ink: #1b1e22; --ink-deep: #111316; --on-ink: #eef0f2; --on-ink-muted: #b8bec5; --accent-on-ink: #ffb547; --on-accent-ink: #111316;
+  --shadow: 0 0.5rem 1.25rem rgba(17, 19, 22, 0.14);
+  --font-title: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 0; --radius-btn: 0; --radius-field: 0;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121416; --surface: #1b1e22; --surface-2: #262a2f; --text: #eceef0; --muted: #aab1b8; --border: #383d43; --field-border: #7a828b; --accent: #ffb547; --on-accent: #111316; --shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.5); }
+}
+:root[data-theme="dark"] { --bg: #121416; --surface: #1b1e22; --surface-2: #262a2f; --text: #eceef0; --muted: #aab1b8; --border: #383d43; --field-border: #7a828b; --accent: #ffb547; --on-accent: #111316; --shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.5); }
