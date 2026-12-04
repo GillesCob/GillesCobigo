@@ -8,7 +8,7 @@
   <title>S-404 Contact</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
   <link rel="apple-touch-icon" href="/images/favicon.png">
-  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}var c=/[?&]contact=(\d+)/.exec(location.search);if(c){r.setAttribute("data-contact",c[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
   <link rel="stylesheet" href="tokens-sections.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -98,6 +98,10 @@
     .v-commerce .ct-c-coord > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: 0.35rem 0; border-bottom: 2px dotted var(--field-border); }
     .v-commerce .ct-c-coord dt { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
     .v-commerce .ct-c-coord dd { text-align: right; min-width: 0; }
+    /* Contact v2 (04/12, S-1058), activé seulement par ?contact=2 (html[data-contact="2"], posé par data-contact="2" de la page du club, appel-sections.js) : les clubs dont la v1 est déjà envoyée ne sont jamais modifiés. Libellé et valeur toujours sur une même ligne (libellé à sa largeur, valeur dans le reste, alignée à droite) ; l'adresse trop longue est réduite par le script « ajusterMails » sans jamais passer à la ligne */
+    html[data-contact="2"] .v-commerce .ct-c-coord > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 0 0.75rem; }
+    html[data-contact="2"] .v-commerce .ct-c-coord dd { justify-self: end; max-width: 100%; }
+    @media (max-width: 30rem) { html[data-contact="2"] .v-commerce .ct-c-coord dt { font-size: 0.78rem; letter-spacing: 0.05em; } }
     .v-commerce .ct-c-form { padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--accent); box-shadow: var(--shadow); }
 
     /* ===== COURS : panneau d'accueil sombre aux gros boutons d'appel, puis fiche d'inscription à ombre décalée ===== */
