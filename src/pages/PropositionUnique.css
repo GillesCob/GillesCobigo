@@ -33,10 +33,6 @@
 .pu .duo-apercu .apercu-tel { display: none; }
 /* sous 420 px : un seul cadre, dessiné comme un téléphone */
 .pu .duo-apercu:not(.avec-tel) .apercu, .pu .duo > li:hover .prop .duo-apercu:not(.avec-tel) a.apercu, .pu .duo > li:focus-within .prop .duo-apercu:not(.avec-tel) a.apercu { box-sizing: border-box; border: 8px solid #0d0e10; border-radius: 36px; background: #0d0e10; box-shadow: 0 18px 36px #0006; transform: none; }
-/* l'exemple n'apparait qu'une fois charge (sinon on voit un instant ses couleurs par defaut) ; filet de securite : visible apres 6 s quoi qu'il arrive */
-.pu .duo-apercu iframe { opacity: 0; transition: opacity .3s ease; animation: pu-apparait .01s 6s forwards; }
-.pu .duo-apercu iframe.charge { opacity: 1; }
-@keyframes pu-apparait { to { opacity: 1; } }
 /* calque transparent au-dessus des iframes : sur iPhone, le doigt ne fait plus défiler la page à l'intérieur de l'aperçu */
 .pu .duo-apercu .apercu::before, .pu .duo-apercu .apercu-tel::before { content: ""; position: absolute; inset: 0; z-index: 2; }
 .pu .duo-apercu.avec-tel .apercu { box-sizing: border-box; border: 8px solid #0d0e10; border-radius: 14px; background: #0d0e10; box-shadow: 0 30px 60px #0007; }

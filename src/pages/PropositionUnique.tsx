@@ -18,11 +18,6 @@ const LIBELLE_ENVOYEE = "Demande envoyée";
 /** Cadre « version telephone » (390 px) : meme exemple, ouvert dans un nouvel onglet par le clic sur le telephone de l'apercu. */
 const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
 
-/** Rend l'iframe visible une fois l'exemple charge : evite d'afficher ses couleurs par defaut (violet/rose) avant sa palette. */
-function afficher(e: React.SyntheticEvent<HTMLIFrameElement>) {
-  e.currentTarget.classList.add("charge");
-}
-
 /**
  * Apercu de l'exemple (maquette S-1034, reprise de l'ecran « Un site à votre image » de la S-1071) : cadre ordinateur (iframe a
  * 1280 px mise a l'echelle) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px,
@@ -84,10 +79,10 @@ function Apercu({ pret }: { pret: boolean }) {
   return (
     <div ref={bloc} className="duo-apercu">
       <a className="apercu" href={URL_EXEMPLE} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site dans un nouvel onglet">
-        {pret && <iframe src={URL_EXEMPLE} title="Aperçu de l'exemple de site" onLoad={afficher} tabIndex={-1} loading="lazy" aria-hidden="true" />}
+        {pret && <iframe src={URL_EXEMPLE} title="Aperçu de l'exemple de site" tabIndex={-1} loading="lazy" aria-hidden="true" />}
       </a>
       <a className="apercu-tel" href={hrefTelephone} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site en version téléphone dans un nouvel onglet">
-        {pret && <iframe src={URL_EXEMPLE} title="Aperçu de l'exemple de site, version téléphone" onLoad={afficher} tabIndex={-1} loading="lazy" aria-hidden="true" />}
+        {pret && <iframe src={URL_EXEMPLE} title="Aperçu de l'exemple de site, version téléphone" tabIndex={-1} loading="lazy" aria-hidden="true" />}
       </a>
     </div>
   );
