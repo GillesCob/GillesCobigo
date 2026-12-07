@@ -8,6 +8,13 @@
 .pu.pt .prop .btn:focus-visible { outline: none; }
 .pu.pt .prop:has(.btn:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 10px; }
 .pu.pt .prop a.apercu[data-prop] { position: relative; z-index: 2; cursor: pointer; }
-@media (min-width: 768px) {
+/* Propositions 1 et 2 : liserés fins (S-121), le liseré du seul cadre survolé passe à la couleur d'accent */
+.pu.pt .duo.deux .duo-apercu.avec-tel .apercu { border: 3px solid #0d0e10; border-radius: 10px; box-shadow: 0 18px 36px #0006; }
+.pu.pt .duo.deux .duo-apercu.avec-tel .apercu-tel { border: 3px solid #0d0e10; border-radius: 16px; box-shadow: 0 18px 36px #0006; }
+.pu.pt .duo.deux .duo-apercu.avec-tel .apercu, .pu.pt .duo.deux .duo-apercu.avec-tel .apercu-tel { transition: transform .35s ease, box-shadow .35s ease, border-color .3s ease; }
+.pu.pt .duo.deux .prop .duo-apercu a.apercu:not(:hover):not(:focus-visible) { border-color: #0d0e10; }
+.pu.pt .duo.deux .prop .duo-apercu.avec-tel a.apercu:hover, .pu.pt .duo.deux .prop .duo-apercu.avec-tel a.apercu:focus-visible, .pu.pt .duo.deux .duo-apercu.avec-tel .apercu-tel:hover, .pu.pt .duo.deux .duo-apercu.avec-tel .apercu-tel:focus-visible { border-color: var(--accent); }
+/* deux propositions côte à côte seulement quand chaque colonne peut afficher les deux cadres (aperçu d'au moins 420 px) ; en dessous, l'une sous l'autre */
+@media (min-width: 1040px) {
   .pu.pt .duo.deux { grid-template-columns: 1fr 1fr; gap: 28px; }
 }
