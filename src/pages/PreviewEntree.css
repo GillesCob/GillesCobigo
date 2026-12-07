@@ -69,10 +69,35 @@
 .pe .credit .credit-gc span { text-decoration: underline; }
 .pe .credit .credit-li { gap: 6px; }
 .pe .credit .credit-li svg { width: 18px; height: 18px; }
+/* Aperçu ordinateur + téléphone (S-121 / S-1071) */
+.pe .duo-apercu { position: relative; z-index: 1; width: 100%; }
+.pe .duo-apercu .apercu-tel { display: none; }
+.pe .duo-apercu:not(.avec-tel) a.apercu { box-sizing: border-box; border: 8px solid #0d0e10; border-radius: 36px; background: #0d0e10; box-shadow: 0 18px 36px #0006; }
+.pe .duo-apercu.avec-tel .apercu { box-sizing: border-box; border: 3px solid #0d0e10; border-radius: 10px; background: #0d0e10; box-shadow: 0 18px 36px #0006; }
+.pe .duo-apercu.avec-tel .apercu, .pe .duo-apercu.avec-tel .apercu-tel { transition: transform .35s ease, box-shadow .35s ease, border-color .3s ease; }
+.pe .prop .duo-apercu a.apercu:not(:hover):not(:focus-visible) { border-color: #0d0e10; }
+.pe .prop .duo-apercu.avec-tel a.apercu:hover, .pe .prop .duo-apercu.avec-tel a.apercu:focus-visible, .pe .duo-apercu.avec-tel .apercu-tel:hover, .pe .duo-apercu.avec-tel .apercu-tel:focus-visible { border-color: var(--accent); }
+.pe .duo-apercu.avec-tel .apercu-tel { display: block; position: absolute; right: 0; bottom: .6rem; box-sizing: border-box; overflow: hidden; border: 3px solid #0d0e10; border-radius: 16px; background: #0d0e10; box-shadow: 0 18px 36px #0006; cursor: pointer; text-decoration: none; }
+.pe .duo-apercu.avec-tel .apercu-tel iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.pe .duo-apercu.avec-tel .apercu::after, .pe .duo-apercu.avec-tel .apercu-tel::after { content: "Ouvrir ↗"; position: absolute; white-space: nowrap; border-radius: 99px; background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 4px 14px #0004; transition: background .3s, color .3s, transform .3s ease; }
+.pe .duo-apercu.avec-tel .apercu::after { left: .7rem; bottom: .7rem; padding: .35rem .9rem; font-size: .8rem; line-height: 1; }
+.pe .duo-apercu.avec-tel .apercu-tel::after { left: 50%; bottom: .5rem; padding: .3rem .7rem; font-size: .7rem; line-height: 1; transform: translateX(-50%); }
+.pe .duo-apercu.avec-tel .apercu:hover::after, .pe .duo-apercu.avec-tel .apercu:focus-visible::after, .pe .duo-apercu.avec-tel .apercu-tel:hover::after, .pe .duo-apercu.avec-tel .apercu-tel:focus-visible::after { background: var(--accent); color: var(--on-accent); }
+.pe .duo-apercu.avec-tel .apercu-tel:hover::after { transform: translateX(-50%) scale(1.08); }
+.pe .prop .duo-apercu a.apercu, .pe .prop:hover .duo-apercu a.apercu, .pe .prop:focus-within .duo-apercu a.apercu { transform: none; transition: transform .35s ease, box-shadow .35s ease; }
+.pe .prop .duo-apercu.avec-tel a.apercu:hover, .pe .prop .duo-apercu.avec-tel a.apercu:focus-visible, .pe .duo-apercu.avec-tel .apercu-tel:hover, .pe .duo-apercu.avec-tel .apercu-tel:focus-visible { transform: translateY(-6px); box-shadow: 0 26px 46px #0008; }
+.pe .duo-apercu.avec-tel .apercu-tel:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* calque transparent au-dessus des iframes : sur iPhone, le doigt ne fait plus défiler la page à l'intérieur de l'aperçu */
+/* le cadre téléphone passe au-dessus du calque du cadre ordinateur (sinon c'est l'ordinateur qui reçoit le survol et le clic) */
+.pe .duo-apercu.avec-tel .apercu-tel { z-index: 3; }
+.pe .duo-apercu .apercu::before, .pe .duo-apercu .apercu-tel::before { content: ""; position: absolute; inset: 0; z-index: 2; }
+/* deux propositions côte à côte seulement quand chaque colonne peut afficher les deux cadres (aperçu d'au moins 420 px) ; en dessous, l'une sous l'autre */
+@media (min-width: 1040px) {
+.pe .duo { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
 @media (min-width: 768px) {
 .pe .wrap { padding: 0 32px; }
 .pe main.wrap { padding: 56px 32px 32px; }
-.pe .duo { grid-template-columns: 1fr 1fr; gap: 28px; }
 .pe .prop { padding: 20px; }
 .pe .etapes { grid-template-columns: repeat(3, 1fr); }
 
