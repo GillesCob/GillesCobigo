@@ -7,41 +7,77 @@ import { usePreviewTitle } from "@/hooks/usePreviewTitle";
 import { resolveTarifTheme } from "@/lib/previewTarif";
 import "./PreviewEntree.css";
 
+/** Cadre « version telephone » (390 px) : la meme proposition, ouverte dans un nouvel onglet par le clic sur le telephone de l'apercu. */
+const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
+
 /**
- * Apercu d'une proposition : l'iframe est rendue a 1280 px (390 px sous 420 px de large) puis mise a l'echelle de son cadre
- * (maquette S-121, meme script que page-entree-deux-propositions.html).
+ * Apercu d'une proposition (maquette S-121, reprise de l'ecran « Un site à votre image » de la S-1071) : cadre ordinateur (iframe a
+ * 1280 px mise a l'echelle) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px, un
+ * seul cadre, dessine comme un telephone (390 x 800).
  */
 function Apercu({ url, numero }: { url: string; numero: 1 | 2 }) {
-  const cadre = useRef<HTMLAnchorElement>(null);
+  const bloc = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const bloc = cadre.current;
-    const frame = bloc?.querySelector("iframe");
-    if (!bloc || !frame) return;
+    const el = bloc.current;
+    const pc = el?.querySelector<HTMLElement>(".apercu");
+    const tel = el?.querySelector<HTMLElement>(".apercu-tel");
+    const fPc = pc?.querySelector("iframe");
+    const fTel = tel?.querySelector("iframe");
+    if (!el || !pc || !tel || !fPc) return;
     function ajuster() {
-      if (!bloc || !frame) return;
-      const large = bloc.clientWidth >= 420;
-      const w = large ? 1280 : 390;
-      const h = large ? 800 : 560;
-      const s = bloc.clientWidth / w;
-      frame.style.width = `${w}px`;
-      frame.style.height = `${h}px`;
-      frame.style.transform = `scale(${s})`;
-      bloc.style.height = `${Math.round(h * s)}px`;
+      if (!el || !pc || !tel || !fPc) return;
+      const C = el.clientWidth;
+      const large = C >= 420;
+      el.classList.toggle("avec-tel", large);
+      if (!large) {
+        const s = (C - 16) / 390;
+        fPc.style.width = "390px";
+        fPc.style.height = "800px";
+        fPc.style.transform = `scale(${s})`;
+        pc.style.width = "";
+        pc.style.height = `${Math.round(800 * s) + 16}px`;
+        return;
+      }
+      const sp = (C - 6) / 1280;
+      pc.style.width = `${C}px`;
+      pc.style.height = `${Math.round(800 * sp) + 6}px`;
+      fPc.style.width = "1280px";
+      fPc.style.height = "800px";
+      fPc.style.transform = `scale(${sp})`;
+      const W = Math.round(C * 0.22);
+      const H = Math.round((W * 800) / 390);
+      const st = (W - 6) / 390;
+      const carte = el.closest("li") ?? document.documentElement;
+      const marge = Math.round(carte.getBoundingClientRect().right - el.getBoundingClientRect().right + 10);
+      tel.style.right = `${-Math.max(0, Math.min(Math.round(C * 0.1), marge))}px`;
+      tel.style.width = `${W}px`;
+      tel.style.height = `${H}px`;
+      if (fTel) {
+        fTel.style.width = "390px";
+        fTel.style.height = `${Math.round((H - 6) / st)}px`;
+        fTel.style.transform = `scale(${st})`;
+      }
     }
     ajuster();
     window.addEventListener("resize", ajuster);
     const obs = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(ajuster);
-    obs?.observe(bloc);
+    obs?.observe(el);
     return () => {
       window.removeEventListener("resize", ajuster);
       obs?.disconnect();
     };
   }, []);
 
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}`;
   return (
-    <a ref={cadre} className="apercu" href={url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-      <iframe src={url} title={`Aperçu de la proposition ${numero}`} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
-    </a>
+    <div ref={bloc} className="duo-apercu">
+      <a className="apercu" href={url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+        <iframe src={url} title={`Aperçu de la proposition ${numero}`} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
+      </a>
+      <a className="apercu-tel" href={hrefTelephone} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+        <iframe src={url} title={`Aperçu de la proposition ${numero}, version téléphone`} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
+      </a>
+    </div>
   );
 }
 
