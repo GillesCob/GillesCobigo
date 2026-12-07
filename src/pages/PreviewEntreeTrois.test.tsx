@@ -67,7 +67,8 @@ describe("PreviewEntreeTrois (racine /preview/<slug>/<secret>, entree: trois)", 
       expect(apercu).toHaveAttribute("target", "_blank");
       expect(document.querySelector(`iframe[src="${url}"]`)).not.toBeNull();
     }
-    expect(document.querySelectorAll("iframe")).toHaveLength(3);
+    // 3 apercus, chacun avec son cadre ordinateur et son cadre telephone (deux iframes)
+    expect(document.querySelectorAll("iframe")).toHaveLength(6);
   });
 
   it("le bouton « Voir le tarif » mene a la page de prix du club dans le meme onglet", () => {

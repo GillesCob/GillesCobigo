@@ -21,46 +21,88 @@ interface IApercuProps {
   numero?: 1 | 2;
 }
 
+/** Cadre « version telephone » (390 px) : la meme page, ouverte dans un nouvel onglet par le clic sur le telephone de l'apercu. */
+const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
+
 /**
- * Apercu : l'iframe est rendue a 1280 px (390 px sous 420 px de large) puis mise a l'echelle de son cadre
- * (hauteurs 800 et 560 px de la maquette S-1055, meme calcul que PreviewEntree et PropositionUnique).
+ * Apercu (maquette S-1055, meme principe que PropositionUnique et PreviewEntree) : cadre ordinateur (iframe a 1280 px mise a l'echelle) et,
+ * des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px, un seul cadre en forme de telephone.
+ * La proposition generale garde les liserés epais de la S-1034 ; les propositions 1 et 2 (numero) ont les liserés fins de la S-121.
  */
 function Apercu({ url, titre, decoratif, numero }: IApercuProps) {
-  const cadre = useRef<HTMLAnchorElement>(null);
+  const bloc = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const bloc = cadre.current;
-    const frame = bloc?.querySelector("iframe");
-    if (!bloc || !frame) return;
+    const el = bloc.current;
+    const pc = el?.querySelector<HTMLElement>(".apercu");
+    const tel = el?.querySelector<HTMLElement>(".apercu-tel");
+    const fPc = pc?.querySelector("iframe");
+    const fTel = tel?.querySelector("iframe");
+    if (!el || !pc || !tel || !fPc) return;
+    const fin = numero !== undefined;
+    const e = fin ? 6 : 16;
+    const t = fin ? 6 : 12;
     function ajuster() {
-      if (!bloc || !frame) return;
-      const large = bloc.clientWidth >= 420;
-      const w = large ? 1280 : 390;
-      const h = large ? 800 : 560;
-      const s = bloc.clientWidth / w;
-      frame.style.width = `${w}px`;
-      frame.style.height = `${h}px`;
-      frame.style.transform = `scale(${s})`;
-      bloc.style.height = `${Math.round(h * s)}px`;
+      if (!el || !pc || !tel || !fPc) return;
+      const C = el.clientWidth;
+      const large = C >= 420;
+      el.classList.toggle("avec-tel", large);
+      if (!large) {
+        const s = (C - 16) / 390;
+        fPc.style.width = "390px";
+        fPc.style.height = "800px";
+        fPc.style.transform = `scale(${s})`;
+        pc.style.width = "";
+        pc.style.height = `${Math.round(800 * s) + 16}px`;
+        return;
+      }
+      const sp = (C - e) / 1280;
+      pc.style.width = `${C}px`;
+      pc.style.height = `${Math.round(800 * sp) + e}px`;
+      fPc.style.width = "1280px";
+      fPc.style.height = "800px";
+      fPc.style.transform = `scale(${sp})`;
+      const W = Math.round(C * 0.22);
+      const H = Math.round((W * 800) / 390);
+      const st = (W - t) / 390;
+      const limite = fin ? (el.closest("li") ?? document.documentElement).getBoundingClientRect().right + 10 : document.documentElement.clientWidth - 8;
+      const marge = Math.round(limite - el.getBoundingClientRect().right);
+      tel.style.right = `${-Math.max(0, Math.min(Math.round(C * 0.1), marge))}px`;
+      tel.style.width = `${W}px`;
+      tel.style.height = `${H}px`;
+      if (fTel) {
+        fTel.style.width = "390px";
+        fTel.style.height = `${Math.round((H - t) / st)}px`;
+        fTel.style.transform = `scale(${st})`;
+      }
     }
     ajuster();
     window.addEventListener("resize", ajuster);
     const obs = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(ajuster);
-    obs?.observe(bloc);
+    obs?.observe(el);
     return () => {
       window.removeEventListener("resize", ajuster);
       obs?.disconnect();
     };
-  }, [url]);
+  }, [url, numero]);
 
   const marque = numero === undefined ? {} : { "data-prop": numero };
-  return decoratif ? (
-    <a ref={cadre} className="apercu" href={url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" {...marque}>
-      <iframe src={url} title={titre} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
-    </a>
-  ) : (
-    <a ref={cadre} className="apercu" href={url} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site dans un nouvel onglet">
-      <iframe src={url} title={titre} tabIndex={-1} loading="lazy" aria-hidden="true" />
-    </a>
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}`;
+  const iframeTel = <iframe src={url} title={`${titre}, version téléphone`} tabIndex={-1} loading="lazy" aria-hidden="true" {...(decoratif ? { inert: "" } : {})} />;
+  return (
+    <div ref={bloc} className="duo-apercu">
+      {decoratif ? (
+        <a className="apercu" href={url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true" {...marque}>
+          <iframe src={url} title={titre} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
+        </a>
+      ) : (
+        <a className="apercu" href={url} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site dans un nouvel onglet">
+          <iframe src={url} title={titre} tabIndex={-1} loading="lazy" aria-hidden="true" />
+        </a>
+      )}
+      <a className="apercu-tel" href={hrefTelephone} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
+        {iframeTel}
+      </a>
+    </div>
   );
 }
 
