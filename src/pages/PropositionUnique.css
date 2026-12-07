@@ -28,6 +28,20 @@
 .pu .duo > li:hover a.apercu { border-color: var(--accent); }
 .pu .duo > li:hover .prop, .pu .duo > li:focus-within .prop { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(20,18,16,.12); }
 .pu .duo > li:hover .prop a.apercu, .pu .duo > li:focus-within .prop a.apercu { transform: scale(1.02); }
+/* Aperçu ordinateur + téléphone (S-1034 / S-1071) */
+.pu .duo-apercu { position: relative; width: 100%; }
+.pu .duo-apercu .apercu-tel { display: none; }
+.pu .duo-apercu.avec-tel .apercu { box-sizing: border-box; border: 8px solid #0d0e10; border-radius: 14px; background: #0d0e10; box-shadow: 0 30px 60px #0007; }
+.pu .duo-apercu.avec-tel .apercu-tel { display: block; position: absolute; right: 0; bottom: .6rem; box-sizing: border-box; overflow: hidden; border: 6px solid #0d0e10; border-radius: 24px; background: #0d0e10; box-shadow: 0 30px 60px #0007; cursor: pointer; text-decoration: none; transition: transform .35s ease, box-shadow .35s ease; }
+.pu .duo-apercu.avec-tel .apercu-tel iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.pu .duo-apercu.avec-tel .apercu::after, .pu .duo-apercu.avec-tel .apercu-tel::after { content: "Ouvrir ↗"; position: absolute; white-space: nowrap; border-radius: 99px; background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 4px 14px #0004; transition: background .3s, color .3s, transform .3s ease; }
+.pu .duo-apercu.avec-tel .apercu::after { left: .7rem; bottom: .7rem; padding: .35rem .9rem; font-size: .8rem; line-height: 1; }
+.pu .duo-apercu.avec-tel .apercu-tel::after { left: 50%; bottom: .5rem; padding: .3rem .7rem; font-size: .7rem; line-height: 1; transform: translateX(-50%); }
+.pu .duo-apercu.avec-tel .apercu:hover::after, .pu .duo-apercu.avec-tel .apercu:focus-visible::after, .pu .duo-apercu.avec-tel .apercu-tel:hover::after, .pu .duo-apercu.avec-tel .apercu-tel:focus-visible::after { background: var(--accent); color: var(--on-accent); }
+.pu .duo-apercu.avec-tel .apercu-tel:hover::after { transform: translateX(-50%) scale(1.08); }
+.pu .duo > li .prop .duo-apercu.avec-tel a.apercu, .pu .duo > li:hover .prop .duo-apercu.avec-tel a.apercu, .pu .duo > li:focus-within .prop .duo-apercu.avec-tel a.apercu { transform: none; transition: transform .35s ease, box-shadow .35s ease; }
+.pu .duo > li .prop .duo-apercu.avec-tel a.apercu:hover, .pu .duo > li .prop .duo-apercu.avec-tel a.apercu:focus-visible, .pu .duo-apercu.avec-tel .apercu-tel:hover, .pu .duo-apercu.avec-tel .apercu-tel:focus-visible { transform: translateY(-6px); box-shadow: 0 40px 70px #0009; }
+.pu .duo-apercu.avec-tel .apercu-tel:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 .pu .duo > li:active .prop { transform: translateY(-1px); }
 .pu .btn {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 12px 22px;
