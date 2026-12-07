@@ -38,12 +38,12 @@ function Apercu({ pret }: { pret: boolean }) {
       const large = C >= 420;
       el.classList.toggle("avec-tel", large);
       if (!large) {
-        const s = C / 390;
+        const s = (C - 12) / 390;
         fPc.style.width = "390px";
         fPc.style.height = "560px";
         fPc.style.transform = `scale(${s})`;
         pc.style.width = "";
-        pc.style.height = `${Math.round(560 * s)}px`;
+        pc.style.height = `${Math.round(560 * s) + 12}px`;
         return;
       }
       const sp = (C - 16) / 1280;
