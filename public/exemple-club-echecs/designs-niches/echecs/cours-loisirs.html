@@ -31,6 +31,16 @@
       r.setAttribute("data-palette", ids.indexOf(p) > -1 ? p : ids[0]);
     })();
   </script>
+  <style>
+    /* Anti-flash (Portfolio uniquement) : la page est assemblee par des scripts qui inserent sections et styles un a un ; on la garde invisible
+       jusqu'au chargement complet pour ne jamais montrer ses couleurs par defaut. Filet de securite : visible apres 4 s quoi qu'il arrive. */
+    html.js:not(.pret) body { opacity: 0; animation: anti-flash-fin .01s 4s forwards; }
+    html.js body { transition: opacity .25s ease; }
+    @keyframes anti-flash-fin { to { opacity: 1; } }
+  </style>
+  <script>
+    window.addEventListener("load", function () { setTimeout(function () { document.documentElement.classList.add("pret"); }, 150); });
+  </script>
   <link rel="stylesheet" href="../../designs-maitres/vivants/tokens-cours-loisirs.css">
   <link rel="stylesheet" href="../../designs-maitres/vivants/base-maitres.css">
   <style>
