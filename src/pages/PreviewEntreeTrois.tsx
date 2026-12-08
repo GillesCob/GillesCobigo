@@ -19,9 +19,11 @@ interface IApercuProps {
   decoratif: boolean;
   /** Numero de la proposition (P1 ou P2) : marque le lien d'apercu cliquable au-dessus du lien etire du bouton. */
   numero?: 1 | 2;
+  /** Largeur CSS du cadre telephone : 390 par defaut (prospects deja contactes), 375 (iPhone 12 mini) pour les nouveaux prospects. */
+  largeurTel: 375 | 390;
 }
 
-/** Cadre « version telephone » (390 px) : la meme page, ouverte dans un nouvel onglet par le clic sur le telephone de l'apercu. */
+/** Cadre « version telephone » (390 px, ou 375 px selon le prospect) : la meme page, ouverte dans un nouvel onglet par le clic sur le telephone de l'apercu. */
 const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
 
 /**
@@ -29,7 +31,8 @@ const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
  * des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px, un seul cadre en forme de telephone.
  * La proposition generale garde les liserés epais de la S-1034 ; les propositions 1 et 2 (numero) ont les liserés fins de la S-121.
  */
-function Apercu({ url, titre, decoratif, numero }: IApercuProps) {
+function Apercu({ url, titre, decoratif, numero, largeurTel }: IApercuProps) {
+  const hauteurTel = largeurTel === 375 ? 812 : 800;
   const bloc = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = bloc.current;
@@ -47,12 +50,12 @@ function Apercu({ url, titre, decoratif, numero }: IApercuProps) {
       const large = C >= 420;
       el.classList.toggle("avec-tel", large);
       if (!large) {
-        const s = (C - 16) / 390;
-        fPc.style.width = "390px";
-        fPc.style.height = "800px";
+        const s = (C - 16) / largeurTel;
+        fPc.style.width = `${largeurTel}px`;
+        fPc.style.height = `${hauteurTel}px`;
         fPc.style.transform = `scale(${s})`;
         pc.style.width = "";
-        pc.style.height = `${Math.round(800 * s) + 16}px`;
+        pc.style.height = `${Math.round(hauteurTel * s) + 16}px`;
         return;
       }
       const sp = (C - e) / 1280;
@@ -62,15 +65,15 @@ function Apercu({ url, titre, decoratif, numero }: IApercuProps) {
       fPc.style.height = "800px";
       fPc.style.transform = `scale(${sp})`;
       const W = Math.round(C * 0.22);
-      const H = Math.round((W * 800) / 390);
-      const st = (W - t) / 390;
+      const H = Math.round((W * hauteurTel) / largeurTel);
+      const st = (W - t) / largeurTel;
       const limite = fin ? (el.closest("li") ?? document.documentElement).getBoundingClientRect().right + 10 : document.documentElement.clientWidth - 8;
       const marge = Math.round(limite - el.getBoundingClientRect().right);
       tel.style.right = `${-Math.max(0, Math.min(Math.round(C * 0.1), marge))}px`;
       tel.style.width = `${W}px`;
       tel.style.height = `${H}px`;
       if (fTel) {
-        fTel.style.width = "390px";
+        fTel.style.width = `${largeurTel}px`;
         fTel.style.height = `${Math.round((H - t) / st)}px`;
         fTel.style.transform = `scale(${st})`;
       }
@@ -83,10 +86,10 @@ function Apercu({ url, titre, decoratif, numero }: IApercuProps) {
       window.removeEventListener("resize", ajuster);
       obs?.disconnect();
     };
-  }, [url, numero]);
+  }, [url, numero, largeurTel, hauteurTel]);
 
   const marque = numero === undefined ? {} : { "data-prop": numero };
-  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}`;
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}${largeurTel === 375 ? "&l=375" : ""}`;
   const iframeTel = <iframe src={url} title={`${titre}, version téléphone`} tabIndex={-1} loading="lazy" aria-hidden="true" {...(decoratif ? { inert: "" } : {})} />;
   return (
     <div ref={bloc} className="duo-apercu">
@@ -114,6 +117,7 @@ function Apercu({ url, titre, decoratif, numero }: IApercuProps) {
 export default function PreviewEntreeTrois({ prospect, secret }: { prospect: IPreviewProject; secret: string }) {
   const [themePose, setThemePose] = useState(false);
   usePreviewTitle(`${prospect.projectName} | Trois propositions de site`);
+  const largeurTel = prospect.largeurTelephone ?? 390;
   usePreviewFavicon("/images/favicon.png");
   usePreviewTarifHead(null);
 
@@ -153,7 +157,7 @@ export default function PreviewEntreeTrois({ prospect, secret }: { prospect: IPr
           <li>
             <div className="prop">
               <h2>Proposition générale, le premier style</h2>
-              {themePose && <Apercu url={URL_EXEMPLE} titre="Aperçu de la proposition générale" decoratif={false} />}
+              {themePose && <Apercu url={URL_EXEMPLE} titre="Aperçu de la proposition générale" decoratif={false} largeurTel={largeurTel} />}
             </div>
           </li>
         </ul>
@@ -165,7 +169,7 @@ export default function PreviewEntreeTrois({ prospect, secret }: { prospect: IPr
               <li key={n}>
                 <div className="prop">
                   <h2>{n === 1 ? "Un deuxième style" : "Un troisième style"}</h2>
-                  <Apercu url={url} titre={`Aperçu de la proposition ${n}`} decoratif numero={n} />
+                  <Apercu url={url} titre={`Aperçu de la proposition ${n}`} decoratif numero={n} largeurTel={largeurTel} />
                   <a className="btn" href={url} target="_blank" rel="noopener">
                     Ouvrir la proposition {n}
                   </a>

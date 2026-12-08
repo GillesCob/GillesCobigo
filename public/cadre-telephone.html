@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Cadre téléphone 390 px</title>
+<title>Cadre téléphone</title>
 <style>
   body { margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; background: #2b2b2b; font-family: system-ui, sans-serif; }
   .tel { margin: 16px 0; width: 390px; height: calc(100vh - 32px); max-height: 844px; border: 10px solid #111; border-radius: 36px; overflow: hidden; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
@@ -13,6 +13,11 @@
 </head>
 <body>
 <script>
+  /* Largeur du cadre : 390 px par défaut, 375 px (iPhone 12 mini) avec ?l=375. */
+  var largeur = new URLSearchParams(location.search).get("l") === "375" ? 375 : 390;
+  var style = document.createElement("style");
+  style.textContent = ".tel { width: " + largeur + "px; max-height: " + (largeur === 375 ? 812 : 844) + "px; } iframe { width: " + largeur + "px; }";
+  document.head.append(style);
   /* N'affiche que des pages de ce même site (même origine), jamais une adresse extérieure. */
   var url = new URLSearchParams(location.search).get("url");
   var ok = false;
