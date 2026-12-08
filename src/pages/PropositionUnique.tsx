@@ -20,7 +20,7 @@ const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
 
 /**
  * Apercu de l'exemple (maquette S-1034, reprise de l'ecran « Un site à votre image » de la S-1071) : cadre ordinateur (iframe a
- * 1280 px mise a l'echelle) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px,
+ * 1440 px mise a l'echelle ; a 1280 px les designs 2, 3 et 4 affichent le hamburger au lieu de la barre de menu) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px,
  * un seul cadre, deja au format telephone.
  */
 function Apercu({ pret }: { pret: boolean }) {
@@ -46,10 +46,10 @@ function Apercu({ pret }: { pret: boolean }) {
         pc.style.height = `${Math.round(800 * s) + 16}px`;
         return;
       }
-      const sp = (C - 16) / 1280;
+      const sp = (C - 16) / 1440;
       pc.style.width = `${C}px`;
       pc.style.height = `${Math.round(800 * sp) + 16}px`;
-      fPc.style.width = "1280px";
+      fPc.style.width = "1440px";
       fPc.style.height = "800px";
       fPc.style.transform = `scale(${sp})`;
       const W = Math.round(C * 0.22);
