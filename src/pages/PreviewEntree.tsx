@@ -15,7 +15,7 @@ const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
  * 1280 px mise a l'echelle) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px, un
  * seul cadre, dessine comme un telephone (390 x 800).
  */
-function Apercu({ url, numero }: { url: string; numero: 1 | 2 }) {
+function Apercu({ url, numero, largeurPc }: { url: string; numero: 1 | 2; largeurPc: 1280 | 1440 }) {
   const bloc = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = bloc.current;
@@ -38,10 +38,10 @@ function Apercu({ url, numero }: { url: string; numero: 1 | 2 }) {
         pc.style.height = `${Math.round(800 * s) + 16}px`;
         return;
       }
-      const sp = (C - 6) / 1280;
+      const sp = (C - 6) / largeurPc;
       pc.style.width = `${C}px`;
       pc.style.height = `${Math.round(800 * sp) + 6}px`;
-      fPc.style.width = "1280px";
+      fPc.style.width = `${largeurPc}px`;
       fPc.style.height = "800px";
       fPc.style.transform = `scale(${sp})`;
       const W = Math.round(C * 0.22);
@@ -66,7 +66,7 @@ function Apercu({ url, numero }: { url: string; numero: 1 | 2 }) {
       window.removeEventListener("resize", ajuster);
       obs?.disconnect();
     };
-  }, []);
+  }, [largeurPc]);
 
   const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}`;
   return (
@@ -124,7 +124,7 @@ export default function PreviewEntree({ prospect, secret }: { prospect: IPreview
             return (
               <li className="prop" key={n}>
                 <h2>Proposition {n}</h2>
-                <Apercu url={url} numero={n} />
+                <Apercu url={url} numero={n} largeurPc={prospect.largeurApercu ?? 1280} />
                 <a className="btn" href={url} target="_blank" rel="noopener">
                   Ouvrir la proposition {n}
                 </a>

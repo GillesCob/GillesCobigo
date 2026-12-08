@@ -75,6 +75,8 @@ export interface IPreviewProject {
   entree?: "trois";
   /** Largeur du cadre telephone de la page d'entree a trois propositions : 375 (iPhone 12 mini) pour les prospects publies depuis le 08/12/2026 ; absent = 390 (prospects deja contactes, inchanges). */
   largeurTelephone?: 375;
+  /** Largeur de rendu des apercus ordinateur des pages d'entree : 1440 px (les designs 2, 3 et 4 y affichent la barre de menu au lieu du hamburger) pour les prospects publies depuis le 08/12/2026 ; absent = 1280 (prospects deja contactes, inchanges). */
+  largeurApercu?: 1440;
   rounds: IPreviewRound[];
 }
 
