@@ -16,7 +16,7 @@ vi.mock("@/data/previewProjects", () => ({
     },
     "bbbbbbbbbbbbbbbb": {
       slug: "club-375", projectName: "Club 375", logo: "/images/logo-gc-white.png", contactName: "C",
-      currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", entree: "trois", largeurTelephone: 375, tarifTheme: THEME,
+      currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", entree: "trois", largeurTelephone: 375, largeurApercu: 1440, tarifTheme: THEME,
     },
     "aaaaaaaaaaaaaaaa": {
       slug: "club-deux", projectName: "Club deux", logo: "/images/logo-gc-white.png", contactName: "C",
@@ -44,6 +44,19 @@ beforeEach(() => {
 });
 
 describe("PreviewEntreeTrois (racine /preview/<slug>/<secret>, entree: trois)", () => {
+  it("apercu ordinateur : iframe rendue a 1280 px par defaut, 1440 px pour un prospect qui porte largeurApercu", () => {
+    // jsdom n'a pas de mise en page : un cadre de 1000 px de large force la branche « grand ecran » (apercu ordinateur).
+    const espion = vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(1000);
+    const { unmount } = renderAt(OK);
+    const largeurs = () => Array.from(document.querySelectorAll<HTMLIFrameElement>(".apercu iframe")).map((f) => f.style.width);
+    expect(largeurs().length).toBeGreaterThan(0);
+    expect(largeurs().every((w) => w === "1280px")).toBe(true);
+    unmount();
+    renderAt("/preview/club-375/bbbbbbbbbbbbbbbb");
+    expect(largeurs().every((w) => w === "1440px")).toBe(true);
+    espion.mockRestore();
+  });
+
   it("cadre telephone : 390 px par defaut, 375 px (parametre l=375) pour un prospect qui porte largeurTelephone", () => {
     const { unmount } = renderAt(OK);
     const defaut = Array.from(document.querySelectorAll<HTMLAnchorElement>(".apercu-tel")).map((a) => a.getAttribute("href") ?? "");
