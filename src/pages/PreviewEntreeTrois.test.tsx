@@ -14,6 +14,10 @@ vi.mock("@/data/previewProjects", () => ({
       slug: "club-fictif", projectName: 'Club <b>"Fictif"</b>', logo: "/images/logo-gc-white.png", contactName: "C",
       currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", entree: "trois", tarifTheme: THEME,
     },
+    "bbbbbbbbbbbbbbbb": {
+      slug: "club-375", projectName: "Club 375", logo: "/images/logo-gc-white.png", contactName: "C",
+      currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", entree: "trois", largeurTelephone: 375, tarifTheme: THEME,
+    },
     "aaaaaaaaaaaaaaaa": {
       slug: "club-deux", projectName: "Club deux", logo: "/images/logo-gc-white.png", contactName: "C",
       currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", tarifTheme: THEME,
@@ -40,6 +44,18 @@ beforeEach(() => {
 });
 
 describe("PreviewEntreeTrois (racine /preview/<slug>/<secret>, entree: trois)", () => {
+  it("cadre telephone : 390 px par defaut, 375 px (parametre l=375) pour un prospect qui porte largeurTelephone", () => {
+    const { unmount } = renderAt(OK);
+    const defaut = Array.from(document.querySelectorAll<HTMLAnchorElement>(".apercu-tel")).map((a) => a.getAttribute("href") ?? "");
+    expect(defaut.length).toBeGreaterThan(0);
+    expect(defaut.every((h) => !h.includes("l=375"))).toBe(true);
+    unmount();
+    renderAt("/preview/club-375/bbbbbbbbbbbbbbbb");
+    const etroit = Array.from(document.querySelectorAll<HTMLAnchorElement>(".apercu-tel")).map((a) => a.getAttribute("href") ?? "");
+    expect(etroit.length).toBeGreaterThan(0);
+    expect(etroit.every((h) => h.endsWith("&l=375"))).toBe(true);
+  });
+
   it("affiche le nom du club en texte, le titre, les deux paragraphes, un noindex et le pied officiel", () => {
     renderAt(OK);
     expect(document.querySelector(".brand-name")).toHaveTextContent('Club <b>"Fictif"</b>');

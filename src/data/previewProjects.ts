@@ -73,6 +73,8 @@ export interface IPreviewProject {
   tarifTheme?: IPreviewTarifTheme;
   /** Page d'entree /preview/<slug>/<secret> : « trois » = proposition generale + P1 + P2 (PreviewEntreeTrois). Absent = page a deux propositions (PreviewEntree). */
   entree?: "trois";
+  /** Largeur du cadre telephone de la page d'entree a trois propositions : 375 (iPhone 12 mini) pour les prospects publies depuis le 08/12/2026 ; absent = 390 (prospects deja contactes, inchanges). */
+  largeurTelephone?: 375;
   rounds: IPreviewRound[];
 }
 
