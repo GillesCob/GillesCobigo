@@ -29,6 +29,7 @@
     if (e.vignettes) { var v = el('div', 'vignettes'); e.vignettes.forEach(function (x) { var a = lien(el('a'), { href: x.href, externe: true }); if (x.src) { var im = el('img'); im.src = x.src; im.alt = 'Aperçu : ' + x.label; a.appendChild(im); } a.appendChild(el('span', null, x.label)); v.appendChild(a); }); card.appendChild(v); }
     if (e.bilan) { var u = el('ul', 'bilan'); e.bilan.forEach(function (b) { u.appendChild(el('li', null, b)); }); card.appendChild(u); }
     if (e.lien) card.appendChild(lien(el('a', 'go', e.lien.label), e.lien));
+    if (e.liens) { var gl = el('div', 'golinks'); e.liens.forEach(function (l) { gl.appendChild(lien(el('a', 'go', l.label), l)); }); card.appendChild(gl); }
     li.appendChild(card); ol.appendChild(li);
   });
 
