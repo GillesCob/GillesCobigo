@@ -619,8 +619,8 @@ export const previewProjects: Record<string, IPreviewProject> = {
     ],
   },
   // Philippe André (cours de guitare, Rezé) : page d'échanges sans coldIntro ni phone (pas de tarif,
-  // pas de tracking). Secret distinct de celui de la maquette statique P1 (8d720daaa28e052a, déjà
-  // en ligne, jamais à réutiliser ici : le fichier statique gagnerait sur cette route).
+  // pas de tracking). Depuis le 09/12/2026 : la page d'arrivée (frise) est le fichier statique index.html de ce secret,
+  // les propositions V0 sont sous /V0/P1/ et /V0/P2/, la V1 sous /V1/ et son retour sous /V1/retour/.
   "3677b1ae2b81935e": {
     slug: "cours-guitare-philippe-andre",
     projectName: "Cours de guitare de Philippe André",
@@ -631,7 +631,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
     defaultTheme: "dark",
     shareTitle: "Cours de guitare de Philippe André",
     shareDescription: "Deux propositions pour ton site, à découvrir et à commenter.",
-    shareImage: "https://www.gillescobigo.com/preview/cours-guitare-philippe-andre/8d720daaa28e052a/assets/img/og.jpg",
+    shareImage: "https://www.gillescobigo.com/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V0/P1/assets/img/og.jpg",
     rounds: [
       {
         round: "V1",
@@ -639,8 +639,8 @@ export const previewProjects: Record<string, IPreviewProject> = {
         roundInfo:
           "Sur chaque page des deux propositions, le bouton « Couleurs » de la barre du haut permet de changer les couleurs. C'est pour te donner des idées de ce que ça peut donner, tu peux revenir aux couleurs de départ quand tu veux.",
         proposals: [
-          { label: "Proposition 1", screenshot: "/preview/cours-guitare-philippe-andre/screenshots/proposition-1.webp", htmlPath: "/preview/cours-guitare-philippe-andre/8d720daaa28e052a/", group: "V1 : à choisir" },
-          { label: "Proposition 2", screenshot: "/preview/cours-guitare-philippe-andre/screenshots/proposition-2.webp", htmlPath: "/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V1/P2/", group: "V1 : à choisir" },
+          { label: "Proposition 1", screenshot: "/preview/cours-guitare-philippe-andre/screenshots/proposition-1.webp", htmlPath: "/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V0/P1/", group: "V0 : à choisir" },
+          { label: "Proposition 2", screenshot: "/preview/cours-guitare-philippe-andre/screenshots/proposition-2.webp", htmlPath: "/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V0/P2/", group: "V0 : à choisir" },
         ],
         missingInfo: [
           "Me dire ce qui te plaît dans chaque proposition ou ce qui t'inspire. Cette première passe sert à piocher et à explorer les possibilités pour construire ensemble une version 2.",

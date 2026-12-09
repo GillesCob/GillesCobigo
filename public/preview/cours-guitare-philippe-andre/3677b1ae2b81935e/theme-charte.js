@@ -1,10 +1,10 @@
-/* Bascule clair/sombre : clé partagée, repli sur prefers-color-scheme. À charger dans le head, sans defer. */
+/* Bascule clair/sombre : clé partagée, clair par défaut pour un nouvel arrivant (prefers-color-scheme ignoré). À charger dans le head, sans defer. */
 (function () {
   "use strict";
   var KEY = "charte-theme", root = document.documentElement;
   function lire() {
     try { var s = localStorage.getItem(KEY); if (s === "dark" || s === "light") { return s; } } catch (e) {}
-    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light";
   }
   function appliquer(t) {
     root.setAttribute("data-theme", t);
