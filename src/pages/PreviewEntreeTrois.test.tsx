@@ -18,6 +18,10 @@ vi.mock("@/data/previewProjects", () => ({
       slug: "club-375", projectName: "Club 375", logo: "/images/logo-gc-white.png", contactName: "C",
       currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", entree: "trois", largeurTelephone: 375, largeurApercu: 1440, tarifTheme: THEME,
     },
+    "cccccccccccccccc": {
+      slug: "club-nouveau", projectName: "Club nouveau", logo: "/images/logo-gc-white.png", contactName: "C",
+      currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", entree: "trois", largeurTelephone: 375, largeurApercu: 1440, rendu: "nouveau", tarifTheme: THEME,
+    },
     "aaaaaaaaaaaaaaaa": {
       slug: "club-deux", projectName: "Club deux", logo: "/images/logo-gc-white.png", contactName: "C",
       currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", tarifTheme: THEME,
@@ -111,5 +115,26 @@ describe("PreviewEntreeTrois (racine /preview/<slug>/<secret>, entree: trois)", 
     renderAt("/preview/club-deux/aaaaaaaaaaaaaaaa");
     expect(document.querySelector(".pe")).not.toBeNull();
     expect(document.querySelector(".pt")).toBeNull();
+  });
+
+  it("ancien rendu (entree trois sans rendu, ex. Philippe Andre) : aucun bloc « La suite », pied avec LinkedIn, aucune classe nv", () => {
+    renderAt("/preview/club-375/bbbbbbbbbbbbbbbb");
+    expect(document.querySelector(".pu.pt.nv")).toBeNull();
+    expect(document.querySelector(".etapes")).toBeNull();
+    expect(document.querySelector(".etapes-titre")).toBeNull();
+    expect(document.querySelector(".credit .credit-li")).not.toBeNull();
+  });
+
+  it("nouveau rendu : bloc « La suite » aux textes de la maquette S-1055, pied sans LinkedIn, classe nv", () => {
+    renderAt("/preview/club-nouveau/cccccccccccccccc");
+    expect(document.querySelector(".pu.pt.nv")).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "La suite" })).toBeInTheDocument();
+    expect(Array.from(document.querySelectorAll(".etapes span")).map((e) => e.textContent)).toEqual([
+      "Vous parcourez les trois designs proposés.",
+      "On échange concernant ma prestation et vos besoins.",
+      "Je réalise votre site avec des échanges réguliers tout au long de la réalisation.",
+    ]);
+    expect(document.querySelector(".credit .credit-li")).toBeNull();
+    expect(document.querySelector(".credit .credit-gc")).not.toBeNull();
   });
 });
