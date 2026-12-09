@@ -4,8 +4,10 @@ import type { IPreviewProject } from "@/data/previewProjects";
 import { usePreviewFavicon } from "@/hooks/usePreviewFavicon";
 import { usePreviewTarifHead } from "@/hooks/usePreviewTarifHead";
 import { usePreviewTitle } from "@/hooks/usePreviewTitle";
+import { ETAPES_DEUX_ANCIEN, ETAPES_DEUX_NOUVEAU } from "@/lib/entreeEtapes";
 import { resolveTarifTheme } from "@/lib/previewTarif";
 import "./PreviewEntree.css";
+import "./PreviewEntreeNouveau.css";
 
 /** Cadre « version telephone » (390 px) : la meme proposition, ouverte dans un nouvel onglet par le clic sur le telephone de l'apercu. */
 const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
@@ -95,10 +97,12 @@ export default function PreviewEntree({ prospect, secret }: { prospect: IPreview
 
   const base = `/preview/${prospect.slug}/${secret}`;
   // Logo propre au prospect (publie sous /preview/) : repris en en-tete ; sinon le logo de repli de l'entree n'est pas affiche.
+  const nouveau = prospect.rendu === "nouveau";
+  const etapes = nouveau ? ETAPES_DEUX_NOUVEAU : ETAPES_DEUX_ANCIEN;
   const marque = prospect.logo.startsWith("/preview/") ? prospect.logo : null;
 
   return (
-    <div className="pe" style={cssVars}>
+    <div className={nouveau ? "pe nv" : "pe"} style={cssVars}>
       <header className="top">
         <div className="wrap">
           {marque !== null && <img className="brand-mark" src={marque} alt="" width={44} height={44} />}
@@ -141,19 +145,15 @@ export default function PreviewEntree({ prospect, secret }: { prospect: IPreview
 
         <h2 className="etapes-titre">La suite</h2>
         <ol className="etapes">
-          <li>
-            <span>Vous regardez mes propositions.</span>
-          </li>
-          <li>
-            <span>On échange afin d'obtenir le site qui vous correspond.</span>
-          </li>
-          <li>
-            <span>Je réalise votre site.</span>
-          </li>
+          {etapes.map((texte) => (
+            <li key={texte}>
+              <span>{texte}</span>
+            </li>
+          ))}
         </ol>
       </main>
 
-      <TarifCredit />
+      <TarifCredit sansLinkedin={nouveau} />
     </div>
   );
 }

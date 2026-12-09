@@ -77,6 +77,8 @@ export interface IPreviewProject {
   largeurTelephone?: 375;
   /** Largeur de rendu des apercus ordinateur des pages d'entree : 1440 px (les designs 2, 3 et 4 y affichent la barre de menu au lieu du hamburger) pour les prospects publies depuis le 08/12/2026 ; absent = 1280 (prospects deja contactes, inchanges). */
   largeurApercu?: 1440;
+  /** Rendu des pages d'entree (S-121, S-1055) : « nouveau » = bloc « La suite », pied sans LinkedIn, pied en bas de fenetre, paliers grand ecran (T-200, 09/12/2026). Absent = ancien rendu, inchange pour tous les prospects deja contactes. Ecrit automatiquement par l'outil de mise en ligne pour tout nouveau prospect. */
+  rendu?: "nouveau";
   rounds: IPreviewRound[];
 }
 
