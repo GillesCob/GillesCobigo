@@ -5,8 +5,10 @@ import { useDemandeProposition } from "@/hooks/useDemandeProposition";
 import { usePreviewFavicon } from "@/hooks/usePreviewFavicon";
 import { usePreviewTarifHead } from "@/hooks/usePreviewTarifHead";
 import { usePreviewTitle } from "@/hooks/usePreviewTitle";
-import { MESSAGE_ECHEC, MESSAGE_LIEN_INVALIDE } from "@/lib/propositionUnique";
+import { ETAPES_UNE } from "@/lib/entreeEtapes";
+import { lireNouveauRendu, MESSAGE_ECHEC, MESSAGE_LIEN_INVALIDE } from "@/lib/propositionUnique";
 import "./PropositionUnique.css";
+import "./PropositionNouveau.css";
 
 /** Exemple de site (copie statique de S-465, Design 3) servi par public/exemple-club-echecs, palette Ocean clair. */
 const URL_EXEMPLE = "/exemple-club-echecs/designs-niches/echecs/cours-loisirs.html?palette=ocean";
@@ -110,6 +112,7 @@ export default function PropositionUnique() {
     setThemePose(true);
   }, []);
 
+  const nouveau = lireNouveauRendu(search);
   const envoye = etat === "envoye";
   const libelle = envoye ? LIBELLE_ENVOYEE : LIBELLE_BOUTON;
   const lienTarif = new URLSearchParams();
@@ -119,7 +122,7 @@ export default function PropositionUnique() {
   const alerte = lienInvalide ? MESSAGE_LIEN_INVALIDE : etat === "echec" ? MESSAGE_ECHEC : "";
 
   return (
-    <div className="pu">
+    <div className={nouveau ? "pu nv" : "pu"}>
       <a className="skip-link" href="#main-content">
         Aller au contenu principal
       </a>
@@ -167,6 +170,19 @@ export default function PropositionUnique() {
             </p>
           )}
         </div>
+
+        {nouveau && (
+          <>
+            <h2 className="etapes-titre">La suite</h2>
+            <ol className="etapes">
+              {ETAPES_UNE.map((texte) => (
+                <li key={texte}>
+                  <span>{texte}</span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
       </main>
 
       <TarifCredit sansLinkedin />

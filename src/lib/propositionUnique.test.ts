@@ -5,6 +5,7 @@ import {
   construirePayload,
   envoiReelAutorise,
   envoyerDemande,
+  lireNouveauRendu,
   lireParametres,
 } from "./propositionUnique";
 
@@ -125,5 +126,15 @@ describe("envoyerDemande", () => {
     expect(await envoyerDemande("", "A", { envoiReel: enLigne })).toBe("echec");
     expect(await envoyerDemande("A B", "A", { envoiReel: enLigne })).toBe("echec");
     expect(fetchMock).not.toHaveBeenCalled();
+  });
+});
+
+describe("lireNouveauRendu", () => {
+  it("vrai seulement avec v=2 ; les liens deja envoyes (sans v) gardent l'ancien rendu", () => {
+    expect(lireNouveauRendu("?club=c&nom=X&v=2")).toBe(true);
+    expect(lireNouveauRendu("?club=c&nom=X")).toBe(false);
+    expect(lireNouveauRendu("")).toBe(false);
+    expect(lireNouveauRendu("?club=c&v=1")).toBe(false);
+    expect(lireNouveauRendu("?club=c&v=22")).toBe(false);
   });
 });

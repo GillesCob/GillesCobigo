@@ -44,6 +44,11 @@ export function lireParametres(search: string): IParametresProposition {
   };
 }
 
+/** Rendu T-200 de /proposition : active par ?v=2, ajoute par l'outil de mise en ligne aux nouveaux liens ; les liens deja envoyes (sans v) gardent l'ancien rendu. */
+export function lireNouveauRendu(search: string): boolean {
+  return new URLSearchParams(search).get("v") === "2";
+}
+
 /** Vrai seulement si la page est servie en ligne : ni localhost, ni file://, ni dans une iframe (meme garde que la maquette). */
 export function envoiReelAutorise(): boolean {
   const h = window.location.hostname;
