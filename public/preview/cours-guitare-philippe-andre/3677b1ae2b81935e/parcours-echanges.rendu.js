@@ -34,7 +34,8 @@
 
   /* Arrivée sur la page : après un court délai, défilement doux vers l'étape en cours (sans animation si le visiteur la réduit, et seulement si l'étape n'est pas déjà à l'écran). */
   var now = ol.querySelector('.station.now');
-  if (now && !location.hash) setTimeout(function () {
+  /* Pas de défilement quand la page est affichée en aperçu dans un cadre (vignette du Dashboard) : la vignette montre le haut de la page, avec le fond et le début de la frise. */
+  if (now && !location.hash && window.self === window.top) setTimeout(function () {
     var r = now.getBoundingClientRect();
     if (r.top >= 0 && r.bottom <= innerHeight) return;
     var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
