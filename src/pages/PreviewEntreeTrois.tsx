@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import TarifCredit from "@/components/preview/tarif/TarifCredit";
 import type { IPreviewProject } from "@/data/previewProjects";
+import { arreterCadresBloques, DELAIS_ARRET_CADRES_MS } from "@/lib/arreterCadresBloques";
 import { usePreviewFavicon } from "@/hooks/usePreviewFavicon";
 import { usePreviewTarifHead } from "@/hooks/usePreviewTarifHead";
 import { usePreviewTitle } from "@/hooks/usePreviewTitle";
@@ -123,6 +124,12 @@ export default function PreviewEntreeTrois({ prospect, secret }: { prospect: IPr
   const largeurPc = prospect.largeurApercu ?? 1280;
   usePreviewFavicon("/images/favicon.png");
   usePreviewTarifHead(null);
+
+  // Indicateur de chargement permanent de l'onglet : coupe le chargement des cadres imbriques restes incomplets (voir arreterCadresBloques).
+  useEffect(() => {
+    const minuteries = DELAIS_ARRET_CADRES_MS.map((delai) => window.setTimeout(() => arreterCadresBloques(document), delai));
+    return () => minuteries.forEach((m) => window.clearTimeout(m));
+  }, []);
 
   // L'iframe de l'exemple n'est montee qu'une fois le theme clair pose : le site type lit cette cle au chargement.
   useEffect(() => {
