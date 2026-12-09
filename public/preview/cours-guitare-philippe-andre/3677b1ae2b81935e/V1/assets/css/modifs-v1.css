@@ -1,0 +1,59 @@
+/* Couche « Modifications de la V1 » : repérage des changements demandés par Philippe.
+   Hors site : se retire en supprimant les deux inclusions (modifs-v1.css, modifs-v1.js) et le bloc window.MODS_V1 de chaque page. */
+:root{--mod-cur:#7C3AED;--mod-c:#1d6f8a;--mod-ok:#1f7a4d;--mod-ok-bg:#E3F3EA}
+[data-mod]:not(.site-header){position:relative}
+/* Liseré discret au repos, net sur la modification en cours. */
+body:not(.mods-off) [data-mod]{outline:1px solid #1d6f8a40;outline-offset:-1px;transition:outline-color .2s,box-shadow .2s}
+/* Modification en cours : violet vif, épais, avec halo. */
+body:not(.mods-off) [data-mod].actif{outline:4px solid var(--mod-cur);outline-offset:-4px;box-shadow:0 0 0 8px #7C3AED38,0 0 28px 4px #7C3AED4d;z-index:2}
+.site-header[data-mod].actif{z-index:100}
+.mod-pin{position:absolute;top:10px;left:10px;z-index:30;width:26px;height:26px;padding:0;border-radius:50%;border:2px solid #fff;background:var(--mod-c);color:#fff;font:700 .78rem/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 5px #0003;display:grid;place-items:center;opacity:.78;transition:opacity .2s,transform .2s}
+.mod-pin:hover,.mod-pin.actif{opacity:1}
+.mod-pin.actif{transform:scale(1.25);background:var(--mod-cur);box-shadow:0 0 0 4px #7C3AED55,0 1px 5px #0003}
+/* Positions particulières : dans l'en-tête (en bas à droite, ou en bas sous la marque) et au-dessus du pied de page. */
+.mod-pin.sous-droite{top:auto;bottom:3px;left:auto;right:6px}
+.mod-pin.sous-marque{top:auto;bottom:3px}
+.mod-pin.haut{top:-18px}
+.mods-off .mod-pin,.mods-off .mod-supprimee{display:none}
+/* Repère hachuré d'une section supprimée, à son emplacement d'origine. */
+.mod-supprimee{position:relative;margin:1.25rem auto;max-width:72rem;width:calc(100% - 2rem);padding:1rem 1.5rem;border:1px dashed #1d6f8a99;border-radius:10px;color:#1d6f8a;text-align:center;font:600 .9rem system-ui,sans-serif;background:repeating-linear-gradient(135deg,#1d6f8a14 0 8px,transparent 8px 16px);transition:border-color .2s,background .2s}
+.mod-supprimee.actif{border:4px solid var(--mod-cur);background:repeating-linear-gradient(135deg,#7C3AED26 0 8px,#7C3AED0d 8px 16px);color:var(--mod-cur);box-shadow:0 0 0 8px #7C3AED38}
+.mod-supprimee .mod-pin{top:50%;left:10px;margin-top:-13px}
+/* Juste la place de la barre repliée sous le pied de page ; le bandeau déplié passe par-dessus. */
+body{padding-bottom:4.6rem}
+.dock{position:fixed;z-index:200;left:50%;transform:translateX(-50%);bottom:14px;width:min(40rem,calc(100% - 24px));max-height:calc(100dvh - 28px);background:#fff;color:#16181A;border:1px solid #dcd9d1;border-radius:16px;box-shadow:0 8px 30px #0003;font:15px/1.4 system-ui,-apple-system,sans-serif;overflow:hidden;display:flex;flex-direction:column-reverse}
+/* Barre (interrupteur, flèches) toujours en bas ; le détail se déplie au-dessus. */
+.dock-head{display:flex;align-items:center;gap:.6rem;padding:.55rem .6rem .55rem 1rem;background:#f6f5f1;flex:none}
+.dock-body:not(:empty){border-bottom:1px solid #e8e5dd}
+.dock-body:empty{display:none}
+.dock-count{font-weight:600;font-size:.85rem;color:#5b5f64;margin-right:auto}
+.dock-sw{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:#5b5f64;cursor:pointer}
+.dock-sw input{width:16px;height:16px;accent-color:var(--mod-c)}
+.dock-nav{display:flex;gap:.3rem}
+.dock-nav button{width:34px;height:34px;border-radius:50%;border:1px solid #c9c6bd;background:#fff;color:#16181A;font-size:1.2rem;line-height:1;cursor:pointer}
+.dock-nav button:hover{background:var(--mod-c);color:#fff;border-color:var(--mod-c)}
+.dock-body{padding:.8rem 1rem .95rem;max-height:40vh;overflow:auto;min-height:0}
+.dock-body:has(details[open]){max-height:calc(100dvh - 6.5rem)}
+.dock-titre{display:flex;align-items:center;gap:.6rem;margin:0 0 .6rem;font-size:1.05rem;font-weight:700}
+.dock-titre .num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--mod-cur);color:#fff;font-size:.8rem;display:grid;place-items:center}
+.lignes{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.lignes li{display:grid;grid-template-columns:5.6rem 1fr;gap:.7rem;align-items:baseline}
+.chip{justify-self:start;padding:.08rem .6rem;border-radius:6px;font-size:.74rem;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.chip.ajoute{background:#E3F3EA;color:#1f7a4d}
+.chip.supprime{background:#FBE4E4;color:#B3261E}
+.chip.modifie{background:#E2EEF5;color:#1d5f7a}
+.lignes li.avec{display:block}
+.lignes summary{list-style:none;display:grid;grid-template-columns:5.6rem 1fr auto;gap:.7rem;align-items:baseline;cursor:pointer;border-radius:8px}
+.lignes summary::-webkit-details-marker{display:none}
+.lignes summary:focus-visible{outline:2px solid var(--mod-c);outline-offset:2px}
+.lignes summary .voir{font-size:.78rem;font-weight:600;color:var(--mod-c);display:inline-flex;align-items:center;gap:.3rem}
+.lignes summary .voir::after{content:"";width:.45rem;height:.45rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.lignes details[open] summary .voir::after{transform:translateY(1px) rotate(-135deg)}
+.lignes .detail{margin:.45rem 0 .2rem 6.3rem;padding:.55rem .8rem;border-left:3px solid #1d6f8a55;background:#f6f5f1;border-radius:0 8px 8px 0;font-size:.9rem;color:#33363a}
+.lignes .detail p{margin:0}
+.lignes .detail ul,.lignes .detail ol{margin:0;padding-left:1.15rem}
+.lignes .detail li{display:list-item;margin:.15rem 0}
+.mods-off .dock-nav,.mods-off .dock-count,.mods-off .dock-body{display:none}
+.mods-off .dock{width:auto}
+.mods-off{padding-bottom:4.6rem}
+@media(max-width:640px){.dock{left:0;transform:none;bottom:0;width:100%;border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;max-height:100dvh}.dock-body{max-height:50vh}.dock-body:has(details[open]){max-height:calc(100dvh - 6rem)}.lignes li{grid-template-columns:5rem 1fr;gap:.5rem}.lignes summary{grid-template-columns:5rem 1fr auto;gap:.5rem}.lignes .detail{margin-left:5.5rem}body{padding-bottom:3.6rem}.mods-off .dock{left:50%;transform:translateX(-50%);bottom:14px;width:auto;border:1px solid #dcd9d1;border-radius:16px}.mods-off{padding-bottom:4.6rem}}
