@@ -99,6 +99,14 @@ describe("PreviewEntree (racine /preview/<slug>/<secret>)", () => {
     expect(document.querySelector(".credit .credit-li")).not.toBeNull();
   });
 
+  it("logo d'attente dans les apercus du nouveau rendu seulement (T-158)", () => {
+    const ancien = renderAt(OK);
+    expect(ancien.container.querySelector(".logo-attente")).toBeNull();
+    ancien.unmount();
+    const { container } = renderAt("/preview/atelier-nouveau/dddddddddddddddd");
+    expect(container.querySelectorAll(".logo-attente")).toHaveLength(4);
+  });
+
   it("nouveau rendu : textes de la maquette S-121, pied sans LinkedIn, classe nv", () => {
     renderAt("/preview/atelier-nouveau/dddddddddddddddd");
     expect(document.querySelector(".pe.nv")).not.toBeNull();

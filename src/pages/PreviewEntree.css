@@ -87,6 +87,13 @@
 .pe .prop .duo-apercu a.apercu, .pe .prop:hover .duo-apercu a.apercu, .pe .prop:focus-within .duo-apercu a.apercu { transform: none; transition: transform .35s ease, box-shadow .35s ease; }
 .pe .prop .duo-apercu.avec-tel a.apercu:hover, .pe .prop .duo-apercu.avec-tel a.apercu:focus-visible, .pe .duo-apercu.avec-tel .apercu-tel:hover, .pe .duo-apercu.avec-tel .apercu-tel:focus-visible { transform: translateY(-6px); box-shadow: 0 26px 46px #0008; }
 .pe .duo-apercu.avec-tel .apercu-tel:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+/* logo GC a la place de l'apercu tant que sa page n'est pas peinte (T-158) */
+.pe .duo-apercu .logo-attente { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: #fff url("/images/logo-gc-black.png") center / 22% auto no-repeat; animation: logo-attente 1s ease-in-out infinite alternate; }
+.pe .duo-apercu .apercu-tel .logo-attente { background-size: 50% auto; animation-name: logo-attente-tel; }
+@keyframes logo-attente-tel { from { background-size: 50% auto; } to { background-size: 43% auto; } }
+.pe .duo-apercu .pret .logo-attente { opacity: 0; visibility: hidden; animation: none; transition: opacity .15s ease, visibility 0s .15s; }
+@keyframes logo-attente { from { background-size: 22% auto; } to { background-size: 19% auto; } }
+@media (prefers-reduced-motion: reduce) { .pe .duo-apercu .logo-attente { animation: none; } }
 /* calque transparent au-dessus des iframes : sur iPhone, le doigt ne fait plus défiler la page à l'intérieur de l'aperçu */
 /* le cadre téléphone passe au-dessus du calque du cadre ordinateur (sinon c'est l'ordinateur qui reçoit le survol et le clic) */
 .pe .duo-apercu.avec-tel .apercu-tel { z-index: 3; }
