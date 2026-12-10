@@ -1,6 +1,7 @@
 import { FORMSPREE_ENDPOINT } from "@/lib/boutiquesPricing";
 import { DEFAULT_TARIF_THEME } from "@/lib/previewTarif";
 import type { IPreviewTarifTheme } from "@/data/previewProjects";
+import { NICHES_PROPOSITION, type INicheProposition } from "@/lib/propositionNiches";
 
 /** Page /proposition (maquette S-1034 page-entree-une-proposition.html) : lecture des parametres de l'URL et envoi de la demande. */
 
@@ -31,7 +32,7 @@ export function nettoyerNom(brut: string): string {
 }
 
 /** Lit ?club= et ?nom= (URLSearchParams). Le club est valide par ^[a-z0-9-]{1,80}$, sinon vide. */
-export function lireParametres(search: string): IParametresProposition {
+export function lireParametres(search: string, nomRepli: string = NOM_REPLI): IParametresProposition {
   const q = new URLSearchParams(search);
   const clubBrut = q.get("club") ?? "";
   const clubOk = CLUB_VALIDE.test(clubBrut);
@@ -39,7 +40,7 @@ export function lireParametres(search: string): IParametresProposition {
   return {
     club: clubOk ? clubBrut : "",
     clubInvalide: clubBrut !== "" && !clubOk,
-    nom: nom || NOM_REPLI,
+    nom: nom || nomRepli,
     nomFourni: nom !== "",
   };
 }
@@ -80,12 +81,13 @@ export interface IPayloadDemande {
   message: string;
 }
 
-export function construirePayload(club: string, nom: string): IPayloadDemande {
-  const qui = nom === NOM_REPLI ? club : `${club} (${nom})`;
+export function construirePayload(club: string, nom: string, niche: INicheProposition = NICHES_PROPOSITION.echecs): IPayloadDemande {
+  const repli = nom === niche.nomRepli;
+  const qui = repli ? club : `${club} (${nom})`;
   return {
-    source: SOURCE_DEMANDE,
+    source: niche.source,
     club,
-    nom: nom === NOM_REPLI ? "Non précisé" : nom,
+    nom: repli ? "Non précisé" : nom,
     message: `${qui} est intéressé(e) par une P1 et une P2 adaptées à son site.`,
   };
 }
@@ -95,6 +97,8 @@ export interface IOptionsEnvoi {
   honeypot?: string;
   /** Injectable pour les tests, vrai envoi seulement en ligne par defaut. */
   envoiReel?: () => boolean;
+  /** Niche de la page qui envoie ; les echecs par defaut. */
+  niche?: INicheProposition;
 }
 
 /** Resultat : "envoye" (accepte ou simule hors ligne), "ignore" (honeypot ou deja envoye), "echec". */
@@ -114,7 +118,7 @@ export async function envoyerDemande(club: string, nom: string, options: IOption
     const res = await fetch(FORMSPREE_ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(construirePayload(club, nom)),
+      body: JSON.stringify(construirePayload(club, nom, options.niche)),
     });
     if (!res.ok) return "echec";
     marquerEnvoye();

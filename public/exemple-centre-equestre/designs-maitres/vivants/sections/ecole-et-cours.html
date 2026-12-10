@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-398 École et cours</title>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; display: flow-root; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: block; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+
+
+    /* ===== Base commune ===== */
+    .cp h2, .cp h3, .cp h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .cp p, .cp dl, .cp ul, .cp ol, .cp figure { margin: 0; }
+    .cp ul, .cp ol { list-style: none; padding: 0; }
+    .cp :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .bloc > * + * { margin-top: 1.25rem; }
+    .cp h3 { font-size: clamp(1.4rem, 1.15rem + 1.1vw, 1.9rem); }
+    .cp button { font: inherit; color: inherit; cursor: pointer; min-height: 2.75rem; }
+
+    /* ===== ARTISAN : escalier des niveaux (les marches portent le titre), fiches techniques en colonnes par niveau ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .esc { display: grid; padding-top: clamp(1.75rem, 5vw, 3rem); }
+    .v-artisan .esc-tete { padding-bottom: 1.5rem; }
+    .v-artisan .kick { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .esc-tete h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.8rem 0 0.6rem; }
+    .v-artisan .esc-tete p { max-width: 34rem; color: var(--muted); font-size: 1.1rem; }
+    .v-artisan .colonnes { display: grid; gap: 2rem; }
+    .v-artisan .col { display: grid; gap: 1rem; align-content: start; }
+    .v-artisan .marche { display: grid; align-content: start; gap: 0.35rem; padding: 1rem 1.1rem 1.25rem; border: 3px solid var(--text); }
+    .v-artisan .marche .no { font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: 3rem; line-height: 0.9; }
+    .v-artisan .marche h3 { font-size: 1.5rem; }
+    .v-artisan .marche .pre { margin-top: 0.4rem; padding-top: 0.5rem; border-top: 2px dashed currentColor; font-size: 0.95rem; }
+    .v-artisan .n1 { --niv-bg: var(--surface-2); --niv-fg: var(--text); }
+    :root[data-theme="dark"] .v-artisan .n1 { --niv-bg: var(--text); --niv-fg: var(--bg); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-artisan .n1 { --niv-bg: var(--text); --niv-fg: var(--bg); } }
+    .v-artisan .n2 { --niv-bg: var(--ink); --niv-fg: var(--on-ink); }
+    .v-artisan .n3 { --niv-bg: var(--accent); --niv-fg: var(--on-accent); }
+    .v-artisan .marche { background: var(--niv-bg); color: var(--niv-fg); }
+    .v-artisan .m1 { margin-right: 3.5rem; }
+    .v-artisan .m2 { margin-left: 1.75rem; margin-right: 1.75rem; }
+    .v-artisan .m3 { margin-left: 3.5rem; }
+    .v-artisan .fiche { border: 3px solid var(--text); border-top-color: var(--niv-bg); background: var(--surface); }
+    .v-artisan .fiche header { display: grid; padding: 0.6rem 1rem; background: var(--niv-bg); color: var(--niv-fg); border-bottom: 3px solid var(--text); }
+    .v-artisan .fiche header span { font-size: 0.85rem; letter-spacing: 0.08em; }
+    .v-artisan .fiche header h4 { font-size: 1.35rem; }
+    .v-artisan .fiche dl { display: grid; padding: 0.4rem 1rem 0; }
+    .v-artisan .fiche dl div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.45rem 0; border-bottom: 2px dashed var(--border); }
+    .v-artisan .fiche dt { color: var(--muted); }
+    .v-artisan .fiche dd { margin: 0; font-weight: 700; text-align: right; }
+    .v-artisan .fiche p { padding: 0.7rem 1rem 1rem; }
+
+    /* ===== COMMERCE : carte de cave, une colonne de niveaux, des lignes de cours ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .tete { padding-block: clamp(2rem, 6vw, 3.5rem) 1.5rem; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::after { content: ""; flex: 0 1 6rem; height: 1px; background: var(--accent); }
+    .v-commerce .tete h2 { margin: 0.7rem 0 0.8rem; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.4rem); line-height: 1.1; }
+    .v-commerce .accroche { font-size: 1.15rem; color: var(--muted); max-width: 32rem; }
+    .v-commerce .niveaux { display: grid; margin-bottom: 2.5rem; border-top: 3px double var(--text); }
+    .v-commerce .niveau { display: grid; gap: 1rem; padding-block: 1.75rem; border-bottom: 1px solid var(--border); }
+    .v-commerce .depart { display: block; margin-bottom: 0.3rem; font-variant: small-caps; letter-spacing: 0.1em; font-weight: 700; color: var(--accent); }
+    .v-commerce .niveau-tete h3 { font-size: 1.75rem; }
+    .v-commerce .niveau-tete p { margin-top: 0.3rem; color: var(--muted); }
+    .v-commerce .cours > li + li { margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+    .v-commerce .cours-tete { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem 0.8rem; }
+    .v-commerce .cours-tete h4 { font-size: 1.3rem; }
+    .v-commerce .cours .desc { margin-top: 0.3rem; }
+    .v-commerce .points { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.95rem; }
+    .v-commerce .points li { display: flex; align-items: baseline; gap: 0.5rem; }
+    .v-commerce .points li::before { content: ""; flex: none; width: 0.4rem; height: 0.4rem; background: var(--accent); transform: rotate(45deg); }
+
+    /* ===== COURS : en-tête franc puis trois niveaux, de haut en bas ou en trois colonnes ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .entete { margin-top: clamp(1.5rem, 4vw, 2.5rem); padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--ink); color: var(--on-ink); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .entete h2 { font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); line-height: 1; }
+    .v-cours .entete p { margin-top: 0.7rem; color: var(--on-ink-muted); font-size: 1.1rem; max-width: 34rem; }
+    .v-cours .niveaux { display: grid; gap: 3rem; padding-block: clamp(1.5rem, 4vw, 2.5rem); align-items: start; }
+    .v-cours .niveau { display: grid; gap: 0.9rem; align-content: start; }
+    .v-cours .niveau + .niveau { padding-top: 3rem; border-top: 2px solid var(--border); }
+    .v-cours .niveau[data-niv="1"] { --nc: var(--accent); --on-nc: var(--on-accent); }
+    .v-cours .niveau[data-niv="2"] { --nc: var(--ink); --on-nc: var(--on-ink); }
+    .v-cours .niveau[data-niv="3"] { --nc: color-mix(in srgb, var(--field-border) 65%, var(--text)); --on-nc: var(--bg); }
+    .v-cours .niv-tete { padding: 0.9rem 1.1rem; background: var(--nc); color: var(--on-nc); border-radius: var(--radius); }
+    .v-cours .niv-tete h3 { font-size: 1.5rem; }
+    .v-cours .niv-tete p { margin-top: 0.15rem; font-size: 0.98rem; }
+    .v-cours .carte { padding: 1.1rem 1.1rem 0.9rem; background: var(--surface); border: 2px solid var(--border); border-top: 0.4rem solid var(--nc); border-radius: var(--radius); }
+    .v-cours .carte h4 { font-size: 1.3rem; margin: 0; }
+    .v-cours .carte .desc { margin-top: 0.5rem; }
+    .v-cours .ouvrir { display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 0.8rem; padding: 0.4rem 0.9rem; background: var(--surface-2); border: 2px solid var(--field-border); border-radius: var(--radius-btn); font-weight: 700; text-align: left; transition: background-color 0.2s; }
+    .v-cours .ouvrir:hover { background: var(--accent); color: var(--on-accent); }
+    .v-cours .ouvrir::after { content: "+"; font-size: 1.4rem; line-height: 1; transition: rotate 0.25s; }
+    .v-cours .ouvrir[aria-expanded="true"]::after { rotate: 45deg; }
+    .v-cours ul.acquis { display: grid; gap: 0.35rem; margin-top: 0.7rem; padding-left: 1.1rem; list-style: disc; }
+    .v-cours .acquis[hidden] { display: none; }
+
+    /* ===== SANTÉ : choix du profil, tiroirs doux filtrés, prérequis rassurants ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .choix { text-align: center; padding-block: clamp(2rem, 6vw, 3.5rem) 1rem; }
+    .v-sante .choix h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); }
+    .v-sante .choix p { max-width: 32rem; margin: 0.8rem auto 0; color: var(--muted); }
+    .v-sante .profils { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; margin: 1.5rem 0 0; padding: 0; border: 0; }
+    .v-sante .profils legend { padding: 0; font-weight: 600; margin-bottom: 0.7rem; width: 100%; text-align: center; }
+    .v-sante .profils label { cursor: pointer; }
+    .v-sante .profils input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .v-sante .profils span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.3rem; border-radius: var(--radius-btn); border: 2px solid var(--field-border); background: var(--surface); transition: background-color 0.35s, color 0.35s, border-color 0.35s; }
+    .v-sante .profils input:checked + span { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+    .v-sante .profils input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .v-sante .tiroirs { display: grid; gap: 0.9rem; max-width: 52rem; margin-inline: auto; }
+    .v-sante .tiroir { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; align-items: start; padding: 1.25rem 1.35rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .tiroir[hidden] { display: none; }
+    .v-sante .gouttes { display: flex; gap: 0.3rem; }
+    .v-sante .gouttes i { width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--accent); }
+    .v-sante .gouttes i.on { background: var(--accent); }
+    .v-sante .tiroir h3 { font-size: 1.4rem; }
+    .v-sante .tiroir .meta { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; color: var(--muted); margin-top: 0.15rem; }
+    .v-sante .tiroir .desc { margin-top: 0.1rem; }
+    .v-sante .avant { display: grid; gap: 1rem; padding: 1.6rem 1.4rem; background: var(--surface-2); border-radius: var(--radius); }
+    .v-sante .avant h3 { text-align: center; }
+    .v-sante .avant ul { display: grid; gap: 0.8rem; }
+    .v-sante .avant li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.25rem 0.9rem; align-items: center; align-content: start; padding: 0.9rem 1.1rem; background: var(--surface); border-radius: calc(var(--radius) * 0.75); }
+        .v-sante .avant li b { font-family: var(--font-title); font-size: 1.15rem; font-weight: 600; }
+    .v-sante .avant li > span:last-child { grid-column: 2; color: var(--muted); }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      .v-artisan .marche.is-visible { animation-name: mv-monte; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-monte { from { opacity: 0; translate: 0 2.5rem; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v-artisan .fiche, .v-cours .ouvrir, .v-cours .ouvrir::after, .v-sante .profils span { transition: none; }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .colonnes { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto repeat(3, 1fr); column-gap: 1.25rem; row-gap: 1rem; }
+      .v-artisan .col { grid-row: span 4; grid-template-rows: subgrid; row-gap: 1rem; align-content: stretch; }
+      .v-artisan .marche { align-self: end; margin: 0; }
+      .v-artisan .m1 { min-height: 11rem; }
+      .v-artisan .m2 { min-height: 14rem; }
+      .v-artisan .m3 { min-height: 17rem; }
+      .v-artisan .fiche { display: grid; grid-template-rows: auto auto 1fr; }
+      .v-commerce .niveau { grid-template-columns: 13rem minmax(0, 1fr); gap: 2.5rem; }
+      .v-cours .niveaux { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+      .v-cours .niveau + .niveau { padding-top: 0; border-top: 0; }
+      .v-sante .avant ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .v-sante .avant li { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+      .v-sante .avant li > span:last-child { grid-column: 1; }
+    }
+    @media (min-width: 1000px) {
+      .v-artisan .esc-tete { padding-right: 4rem; }
+    }
+    @media (max-width: 480px) {
+      .v-artisan .m1 { margin-right: 2rem; }
+      .v-artisan .m2 { margin-left: 1rem; margin-right: 1rem; }
+      .v-artisan .m3 { margin-left: 2rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan cp" aria-labelledby="a-t">
+  <div class="wrap">
+    <div class="esc">
+      <header class="esc-tete">
+<meta name="robots" content="noindex">
+        <span class="kick">Cours et formations</span>
+        <h2 id="a-t">École et cours</h2>
+        <p>Trois niveaux, chacun une marche de plus : on entre au niveau qui correspond à son jeu.</p>
+      </header>
+    </div>
+    <div class="bloc colonnes">
+      <div class="col n1">
+        <div class="marche m1 reveal" style="--i:0"><span class="no" aria-hidden="true">1</span><h3>Débutant</h3><p>Poser les bases du jeu.</p><p class="pre"><b>Prérequis :</b> Aucun</p></div>
+        <article class="fiche reveal" style="--i:1"><header>
+<meta name="robots" content="noindex"><span>Cours 01</span><h4>Initiation</h4></header><dl><div><dt>Durée</dt><dd>1 h 30</dd></div></dl><p>Les règles du jeu, la marche des pièces et les premiers mats, pas à pas.</p></article>
+        <article class="fiche reveal" style="--i:2"><header>
+<meta name="robots" content="noindex"><span>Cours 02</span><h4>Découverte</h4></header><dl><div><dt>Durée</dt><dd>1 h</dd></div></dl><p>Groupe jeunes. Apprendre en jouant : les pièces, l'échiquier et des défis courts.</p></article>
+      </div>
+      <div class="col n2">
+        <div class="marche m2 reveal" style="--i:1"><span class="no" aria-hidden="true">2</span><h3>Intermédiaire</h3><p>Gagner en méthode et en précision.</p><p class="pre"><b>Prérequis :</b> Connaître les règles</p></div>
+        <article class="fiche reveal" style="--i:0"><header>
+<meta name="robots" content="noindex"><span>Cours 03</span><h4>Jeux tactiques</h4></header><dl><div><dt>Durée</dt><dd>1 h</dd></div></dl><p>Groupe jeunes. Fourchettes, clouages et pièges à reconnaître, sous forme de jeux.</p></article>
+        <article class="fiche reveal" style="--i:1"><header>
+<meta name="robots" content="noindex"><span>Cours 04</span><h4>Perfectionnement</h4></header><dl><div><dt>Durée</dt><dd>2 h</dd></div></dl><p>Ouvertures, plans de milieu de partie et finales essentielles.</p></article>
+        <article class="fiche reveal" style="--i:2"><header>
+<meta name="robots" content="noindex"><span>Cours 05</span><h4>Tactique des ados</h4></header><dl><div><dt>Durée</dt><dd>1 h 30</dd></div></dl><p>Groupe jeunes. Calcul de variantes et combinaisons, avec l'analyse de ses propres parties.</p></article>
+      </div>
+      <div class="col n3">
+        <div class="marche m3 reveal" style="--i:2"><span class="no" aria-hidden="true">3</span><h3>Avancé</h3><p>Affiner sa compréhension des parties.</p><p class="pre"><b>Prérequis :</b> Avoir joué en compétition, ou un niveau équivalent</p></div>
+        <article class="fiche reveal" style="--i:0"><header>
+<meta name="robots" content="noindex"><span>Cours 06</span><h4>Analyse de parties</h4></header><dl><div><dt>Durée</dt><dd>2 h</dd></div></dl><p>Parties commentées et positions critiques, étudiées en groupe.</p></article>
+        <article class="fiche reveal" style="--i:1"><header>
+<meta name="robots" content="noindex"><span>Cours 07</span><h4>Préparation compétition</h4></header><dl><div><dt>Durée</dt><dd>1 h 30</dd></div></dl><p>Répertoire d'ouvertures, gestion du temps et du calme avant une compétition.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-commerce cp" aria-labelledby="c-t">
+  <div class="wrap">
+    <header class="tete">
+<meta name="robots" content="noindex">
+      <span class="surtitre">Cours et formations</span>
+      <h2 id="c-t">École et cours</h2>
+      <p class="accroche">Des cours pour progresser, du premier pas aux parties les plus fines.</p>
+    </header>
+    <ol class="niveaux">
+      <li class="niveau reveal" style="--i:0"><div class="niveau-tete"><span class="depart">Pour commencer ici</span><h3>Débutant</h3><p>Poser les bases du jeu.</p></div>
+        <ul class="cours">
+          <li><div class="cours-tete"><h4>Initiation</h4></div><p class="desc">Les règles du jeu, la marche des pièces et les premiers mats, pas à pas.</p><ul class="points"><li>Les règles et la marche des pièces</li><li>Les mats élémentaires</li><li>Lire et noter une partie</li></ul></li>
+          <li><div class="cours-tete"><h4>Découverte</h4></div><p class="desc">Groupe jeunes. Apprendre en jouant : les pièces, l'échiquier et des défis courts.</p><ul class="points"><li>Reconnaître chaque pièce</li><li>Gagner du matériel</li><li>Mater en deux coups</li></ul></li>
+        </ul></li>
+      <li class="niveau reveal" style="--i:0"><div class="niveau-tete"><h3>Intermédiaire</h3><p>Gagner en méthode et en précision.</p></div>
+        <ul class="cours">
+          <li><div class="cours-tete"><h4>Perfectionnement</h4></div><p class="desc">Ouvertures, plans de milieu de partie et finales essentielles.</p><ul class="points"><li>Principes d'ouverture</li><li>Construire un plan</li><li>Finales de base</li></ul></li>
+          <li><div class="cours-tete"><h4>Tactique des ados</h4></div><p class="desc">Groupe jeunes. Calcul de variantes et combinaisons, avec l'analyse de ses propres parties.</p><ul class="points"><li>Calculer plusieurs coups</li><li>Combinaisons classiques</li><li>Relire ses parties</li></ul></li>
+          <li><div class="cours-tete"><h4>Jeux tactiques</h4></div><p class="desc">Groupe jeunes. Fourchettes, clouages et pièges à reconnaître, sous forme de jeux.</p><ul class="points"><li>Fourchettes et clouages</li><li>Protéger ses pièces</li><li>Déjouer un piège</li></ul></li>
+        </ul></li>
+      <li class="niveau reveal" style="--i:0"><div class="niveau-tete"><h3>Avancé</h3><p>Affiner sa compréhension des parties.</p></div>
+        <ul class="cours">
+          <li><div class="cours-tete"><h4>Analyse de parties</h4></div><p class="desc">Parties commentées et positions critiques, étudiées en groupe.</p><ul class="points"><li>Repérer le moment décisif</li><li>Comparer les plans</li><li>Tirer des leçons d'une défaite</li></ul></li>
+          <li><div class="cours-tete"><h4>Préparation compétition</h4></div><p class="desc">Répertoire d'ouvertures, gestion du temps et du calme avant une compétition.</p><ul class="points"><li>Construire un répertoire</li><li>Gérer son temps de réflexion</li><li>Rester concentré</li></ul></li>
+        </ul></li>
+    </ol>
+  </div>
+</section>
+
+<section class="variante v-cours cp" aria-labelledby="k-t">
+  <div class="wrap">
+    <div class="entete reveal"><h2 id="k-t">École et cours</h2><p>Jouer mieux, à son rythme : des cours pour chaque niveau, ouverts à tous les âges.</p></div>
+    <div class="niveaux">
+      <section class="niveau" data-niv="1" aria-labelledby="nv1"><div class="niv-tete reveal"><h3 id="nv1">Débutant</h3><p>Poser les bases du jeu.</p></div>
+      <article class="carte reveal" style="--i:0"><h4>Initiation</h4><p class="desc">Les règles du jeu, la marche des pièces et les premiers mats, pas à pas.</p><button type="button" class="ouvrir" aria-expanded="false" aria-controls="ac0">Ce qu'on y apprend</button><ul class="acquis" id="ac0" hidden><li>Les règles et la marche des pièces</li><li>Les mats élémentaires</li><li>Lire et noter une partie</li></ul></article>
+      <article class="carte reveal" style="--i:1"><h4>Découverte</h4><p class="desc">Groupe jeunes. Apprendre en jouant : les pièces, l'échiquier et des défis courts.</p><button type="button" class="ouvrir" aria-expanded="false" aria-controls="ac1">Ce qu'on y apprend</button><ul class="acquis" id="ac1" hidden><li>Reconnaître chaque pièce</li><li>Gagner du matériel</li><li>Mater en deux coups</li></ul></article>
+      </section>
+      <section class="niveau" data-niv="2" aria-labelledby="nv2"><div class="niv-tete reveal"><h3 id="nv2">Intermédiaire</h3><p>Gagner en méthode et en précision.</p></div>
+      <article class="carte reveal" style="--i:2"><h4>Jeux tactiques</h4><p class="desc">Groupe jeunes. Fourchettes, clouages et pièges à reconnaître, sous forme de jeux.</p><button type="button" class="ouvrir" aria-expanded="false" aria-controls="ac2">Ce qu'on y apprend</button><ul class="acquis" id="ac2" hidden><li>Fourchettes et clouages</li><li>Protéger ses pièces</li><li>Déjouer un piège</li></ul></article>
+      <article class="carte reveal" style="--i:0"><h4>Perfectionnement</h4><p class="desc">Ouvertures, plans de milieu de partie et finales essentielles.</p><button type="button" class="ouvrir" aria-expanded="false" aria-controls="ac3">Ce qu'on y apprend</button><ul class="acquis" id="ac3" hidden><li>Principes d'ouverture</li><li>Construire un plan</li><li>Finales de base</li></ul></article>
+      <article class="carte reveal" style="--i:1"><h4>Tactique des ados</h4><p class="desc">Groupe jeunes. Calcul de variantes et combinaisons, avec l'analyse de ses propres parties.</p><button type="button" class="ouvrir" aria-expanded="false" aria-controls="ac4">Ce qu'on y apprend</button><ul class="acquis" id="ac4" hidden><li>Calculer plusieurs coups</li><li>Combinaisons classiques</li><li>Relire ses parties</li></ul></article>
+      </section>
+      <section class="niveau" data-niv="3" aria-labelledby="nv3"><div class="niv-tete reveal"><h3 id="nv3">Avancé</h3><p>Affiner sa compréhension des parties.</p></div>
+      <article class="carte reveal" style="--i:2"><h4>Analyse de parties</h4><p class="desc">Parties commentées et positions critiques, étudiées en groupe.</p><button type="button" class="ouvrir" aria-expanded="false" aria-controls="ac5">Ce qu'on y apprend</button><ul class="acquis" id="ac5" hidden><li>Repérer le moment décisif</li><li>Comparer les plans</li><li>Tirer des leçons d'une défaite</li></ul></article>
+      <article class="carte reveal" style="--i:0"><h4>Préparation compétition</h4><p class="desc">Répertoire d'ouvertures, gestion du temps et du calme avant une compétition.</p><button type="button" class="ouvrir" aria-expanded="false" aria-controls="ac6">Ce qu'on y apprend</button><ul class="acquis" id="ac6" hidden><li>Construire un répertoire</li><li>Gérer son temps de réflexion</li><li>Rester concentré</li></ul></article>
+      </section>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-sante cp" aria-labelledby="s-t">
+  <div class="wrap">
+    <header class="choix">
+<meta name="robots" content="noindex">
+      <h2 id="s-t">École et cours</h2>
+      <p>Des cours pensés pour apprendre sans pression. Choisissez le profil pour voir les cours qui vous correspondent.</p>
+      <fieldset class="profils" id="profils">
+        <legend>Je cherche un cours pour</legend>
+        <label><input type="radio" name="profil" value="tous" checked><span>Tous les cours</span></label>
+        <label><input type="radio" name="profil" value="enfants"><span>Un enfant</span></label>
+        <label><input type="radio" name="profil" value="ados"><span>Un adolescent</span></label>
+        <label><input type="radio" name="profil" value="adultes"><span>Un adulte</span></label>
+      </fieldset>
+    </header>
+    <div class="bloc"><div class="tiroirs" id="tiroirs">
+      <article class="tiroir reveal" data-pub="enfants ados adultes" style="--i:0"><span class="gouttes" role="img" aria-label="Niveau Débutant"><i class="on"></i><i></i><i></i></span><div><h3>Initiation</h3><p class="meta"><span>Débutant</span><span>1 h 30</span></p></div><p class="desc">Les règles du jeu, la marche des pièces et les premiers mats, pas à pas.</p></article>
+      <article class="tiroir reveal" data-pub="enfants ados" style="--i:1"><span class="gouttes" role="img" aria-label="Niveau Débutant"><i class="on"></i><i></i><i></i></span><div><h3>Découverte</h3><p class="meta"><span>Débutant</span><span>1 h</span></p></div><p class="desc">Groupe jeunes. Apprendre en jouant : les pièces, l'échiquier et des défis courts.</p></article>
+      <article class="tiroir reveal" data-pub="enfants ados" style="--i:2"><span class="gouttes" role="img" aria-label="Niveau Intermédiaire"><i class="on"></i><i class="on"></i><i></i></span><div><h3>Jeux tactiques</h3><p class="meta"><span>Intermédiaire</span><span>1 h</span></p></div><p class="desc">Groupe jeunes. Fourchettes, clouages et pièges à reconnaître, sous forme de jeux.</p></article>
+      <article class="tiroir reveal" data-pub="enfants ados adultes" style="--i:0"><span class="gouttes" role="img" aria-label="Niveau Intermédiaire"><i class="on"></i><i class="on"></i><i></i></span><div><h3>Perfectionnement</h3><p class="meta"><span>Intermédiaire</span><span>2 h</span></p></div><p class="desc">Ouvertures, plans de milieu de partie et finales essentielles.</p></article>
+      <article class="tiroir reveal" data-pub="ados" style="--i:1"><span class="gouttes" role="img" aria-label="Niveau Intermédiaire"><i class="on"></i><i class="on"></i><i></i></span><div><h3>Tactique des ados</h3><p class="meta"><span>Intermédiaire</span><span>1 h 30</span></p></div><p class="desc">Groupe jeunes. Calcul de variantes et combinaisons, avec l'analyse de ses propres parties.</p></article>
+      <article class="tiroir reveal" data-pub="enfants ados adultes" style="--i:2"><span class="gouttes" role="img" aria-label="Niveau Avancé"><i class="on"></i><i class="on"></i><i class="on"></i></span><div><h3>Analyse de parties</h3><p class="meta"><span>Avancé</span><span>2 h</span></p></div><p class="desc">Parties commentées et positions critiques, étudiées en groupe.</p></article>
+      <article class="tiroir reveal" data-pub="enfants ados adultes" style="--i:0"><span class="gouttes" role="img" aria-label="Niveau Avancé"><i class="on"></i><i class="on"></i><i class="on"></i></span><div><h3>Préparation compétition</h3><p class="meta"><span>Avancé</span><span>1 h 30</span></p></div><p class="desc">Répertoire d'ouvertures, gestion du temps et du calme avant une compétition.</p></article>
+    </div></div>
+    <div class="bloc">
+      <div class="avant reveal">
+        <h3>Avant de commencer</h3>
+        <ul>
+          <li><span class="gouttes" aria-hidden="true"><i class="on"></i><i></i><i></i></span><b>Débutant</b><span>Aucun</span></li>
+          <li><span class="gouttes" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span><b>Intermédiaire</b><span>Connaître les règles</span></li>
+          <li><span class="gouttes" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span><b>Avancé</b><span>Avoir joué en compétition, ou un niveau équivalent</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Design 3 : une seule carte ouverte à la fois
+  var boutons = document.querySelectorAll(".v-cours .ouvrir");
+  Array.prototype.forEach.call(boutons, function (b) {
+    b.addEventListener("click", function () {
+      var ouvrir = b.getAttribute("aria-expanded") !== "true";
+      Array.prototype.forEach.call(boutons, function (o) {
+        var liste = document.getElementById(o.getAttribute("aria-controls"));
+        var on = o === b && ouvrir;
+        o.setAttribute("aria-expanded", on ? "true" : "false");
+        if (liste) { liste.hidden = !on; }
+              });
+    });
+  });
+
+  // Santé : filtre des cours par profil
+  var radios = document.querySelectorAll(".v-sante input[name=profil]");
+  var tiroirs = document.querySelectorAll(".v-sante .tiroir");
+  Array.prototype.forEach.call(radios, function (r) {
+    r.addEventListener("change", function () {
+      Array.prototype.forEach.call(tiroirs, function (t) { t.hidden = r.value !== "tous" && (" " + t.getAttribute("data-pub") + " ").indexOf(" " + r.value + " ") < 0; });
+    });
+  });
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+</body>
+</html>

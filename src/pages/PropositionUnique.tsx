@@ -6,18 +6,15 @@ import { usePreviewFavicon } from "@/hooks/usePreviewFavicon";
 import { usePreviewTarifHead } from "@/hooks/usePreviewTarifHead";
 import { usePreviewTitle } from "@/hooks/usePreviewTitle";
 import { ETAPES_UNE } from "@/lib/entreeEtapes";
+import { NICHES_PROPOSITION, type INicheProposition, type NicheProposition } from "@/lib/propositionNiches";
 import { lireNouveauRendu, MESSAGE_ECHEC, MESSAGE_LIEN_INVALIDE } from "@/lib/propositionUnique";
 import "./PropositionUnique.css";
 import "./PropositionNouveau.css";
 
-/** Exemple de site (copie statique de S-465, Design 3) servi par public/exemple-club-echecs, palette Ocean clair. */
-const URL_EXEMPLE = "/exemple-club-echecs/designs-niches/echecs/cours-loisirs.html?palette=ocean";
-/** Cle de theme du site type : posee a « light » avant le chargement de l'iframe (meme origine). */
-const CLE_THEME_EXEMPLE = "demo-echecs-cours-theme";
 const LIBELLE_BOUTON = "Oui, construisez mes deux propositions";
 const LIBELLE_ENVOYEE = "Demande envoyée";
 
-/** Cadre « version telephone » (390 px) : meme exemple, ouvert dans un nouvel onglet par le clic sur le telephone de l'apercu. */
+/** Cadre « version telephone » (390 px, 375 px pour les centres equestres) : meme exemple, ouvert dans un nouvel onglet par le clic sur le telephone de l'apercu. */
 const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
 
 /**
@@ -25,7 +22,8 @@ const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
  * 1440 px mise a l'echelle ; a 1280 px les designs 2, 3 et 4 affichent le hamburger au lieu de la barre de menu) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px,
  * un seul cadre, deja au format telephone.
  */
-function Apercu({ pret }: { pret: boolean }) {
+function Apercu({ pret, niche }: { pret: boolean; niche: INicheProposition }) {
+  const { urlExemple, largeurTelephone: lt } = niche;
   const bloc = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = bloc.current;
@@ -40,8 +38,8 @@ function Apercu({ pret }: { pret: boolean }) {
       const large = C >= 420;
       el.classList.toggle("avec-tel", large);
       if (!large) {
-        const s = (C - 16) / 390;
-        fPc.style.width = "390px";
+        const s = (C - 16) / lt;
+        fPc.style.width = `${lt}px`;
         fPc.style.height = "800px";
         fPc.style.transform = `scale(${s})`;
         pc.style.width = "";
@@ -55,14 +53,14 @@ function Apercu({ pret }: { pret: boolean }) {
       fPc.style.height = "800px";
       fPc.style.transform = `scale(${sp})`;
       const W = Math.round(C * 0.22);
-      const H = Math.round((W * 800) / 390);
-      const st = (W - 12) / 390;
+      const H = Math.round((W * 800) / lt);
+      const st = (W - 12) / lt;
       const marge = document.documentElement.clientWidth - el.getBoundingClientRect().right - 8;
       tel.style.right = `${-Math.max(0, Math.min(Math.round(C * 0.1), marge))}px`;
       tel.style.width = `${W}px`;
       tel.style.height = `${H}px`;
       if (fTel) {
-        fTel.style.width = "390px";
+        fTel.style.width = `${lt}px`;
         fTel.style.height = `${Math.round((H - 12) / st)}px`;
         fTel.style.transform = `scale(${st})`;
       }
@@ -75,16 +73,16 @@ function Apercu({ pret }: { pret: boolean }) {
       window.removeEventListener("resize", ajuster);
       obs?.disconnect();
     };
-  }, [pret]);
+  }, [pret, lt]);
 
-  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(`${window.location.origin}${URL_EXEMPLE}`)}`;
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(`${window.location.origin}${urlExemple}`)}${lt === 375 ? "&l=375" : ""}`;
   return (
     <div ref={bloc} className="duo-apercu">
-      <a className="apercu" href={URL_EXEMPLE} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site dans un nouvel onglet">
-        {pret && <iframe src={URL_EXEMPLE} title="Aperçu de l'exemple de site" tabIndex={-1} loading="lazy" aria-hidden="true" />}
+      <a className="apercu" href={urlExemple} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site dans un nouvel onglet">
+        {pret && <iframe src={urlExemple} title="Aperçu de l'exemple de site" tabIndex={-1} loading="lazy" aria-hidden="true" />}
       </a>
       <a className="apercu-tel" href={hrefTelephone} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site en version téléphone dans un nouvel onglet">
-        {pret && <iframe src={URL_EXEMPLE} title="Aperçu de l'exemple de site, version téléphone" tabIndex={-1} loading="lazy" aria-hidden="true" />}
+        {pret && <iframe src={urlExemple} title="Aperçu de l'exemple de site, version téléphone" tabIndex={-1} loading="lazy" aria-hidden="true" />}
       </a>
     </div>
   );
@@ -94,9 +92,10 @@ function Apercu({ pret }: { pret: boolean }) {
  * Page d'entree d'une seule proposition (/proposition?club=<slug>&nom=<nom>, maquette S-1034) : le nom du club vient de l'URL et
  * n'est jamais injecte en HTML, seulement affiche comme texte. Le bouton envoie la demande a Gilles (un seul envoi par session).
  */
-export default function PropositionUnique() {
+export default function PropositionUnique({ niche = "echecs" }: { niche?: NicheProposition }) {
+  const config = NICHES_PROPOSITION[niche];
   const { search } = useLocation();
-  const { parametres, etat, lienInvalide, honeypot, setHoneypot, soumettre } = useDemandeProposition(search);
+  const { parametres, etat, lienInvalide, honeypot, setHoneypot, soumettre } = useDemandeProposition(search, config);
   const [themePose, setThemePose] = useState(false);
   usePreviewTitle(`${parametres.nom} | Un exemple de site`);
   usePreviewFavicon("/images/favicon.png");
@@ -105,12 +104,12 @@ export default function PropositionUnique() {
   // L'iframe n'est montee qu'une fois le theme clair pose : le site type lit cette cle au chargement.
   useEffect(() => {
     try {
-      window.localStorage.setItem(CLE_THEME_EXEMPLE, "light");
+      window.localStorage.setItem(config.cleTheme, "light");
     } catch {
       /* stockage indisponible : le site type retombe sur la preference du navigateur */
     }
     setThemePose(true);
-  }, []);
+  }, [config]);
 
   const nouveau = lireNouveauRendu(search);
   const envoye = etat === "envoye";
@@ -118,7 +117,7 @@ export default function PropositionUnique() {
   const lienTarif = new URLSearchParams();
   if (parametres.club !== "") lienTarif.set("club", parametres.club);
   if (parametres.nomFourni) lienTarif.set("nom", parametres.nom);
-  const hrefTarif = lienTarif.size > 0 ? `/proposition/tarif?${lienTarif.toString()}` : "/proposition/tarif";
+  const hrefTarif = lienTarif.size > 0 ? `${config.chemin}/tarif?${lienTarif.toString()}` : `${config.chemin}/tarif`;
   const alerte = lienInvalide ? MESSAGE_LIEN_INVALIDE : etat === "echec" ? MESSAGE_ECHEC : "";
 
   return (
@@ -133,15 +132,13 @@ export default function PropositionUnique() {
       </header>
 
       <main className="wrap" id="main-content">
-        <h1>Voici à quoi peut ressembler le site d'un club d'échecs</h1>
-        <p className="principe">
-          Cet exemple vous montre ce que je peux construire pour un club. Si vous le souhaitez, je réalise gratuitement deux propositions à partir des informations de votre site actuel, pour que vous voyiez concrètement ce que le vôtre pourrait devenir.
-        </p>
+        <h1>{config.titre}</h1>
+        <p className="principe">{config.principe}</p>
 
         <ul className="duo solo">
           <li>
             <div className="prop">
-              <Apercu pret={themePose} />
+              <Apercu pret={themePose} niche={config} />
             </div>
           </li>
         </ul>

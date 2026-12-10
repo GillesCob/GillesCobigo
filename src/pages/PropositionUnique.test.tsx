@@ -141,3 +141,19 @@ describe("PropositionUnique (/proposition)", () => {
     expect(document.querySelector("footer.credit .credit-li")).toBeNull();
   });
 });
+
+describe("PropositionUnique, niche equitation (/proposition/equitation)", () => {
+  it("titre, exemple et lien du tarif propres aux centres equestres, sans aucun terme d'echecs", async () => {
+    render(
+      <MemoryRouter initialEntries={["/proposition/equitation?club=ecuries-du-lac&nom=Les%20Ecuries%20du%20lac"]}>
+        <PropositionUnique niche="equitation" />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("heading", { level: 1, name: "Voici à quoi peut ressembler le site d'un centre équestre" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Voir le tarif" })).toHaveAttribute("href", "/proposition/equitation/tarif?club=ecuries-du-lac&nom=Les+Ecuries+du+lac");
+    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
+    expect(document.querySelector("iframe")?.getAttribute("src")).toBe("/exemple-centre-equestre/designs-niches/equitation/cours-loisirs.html?palette=ocean");
+    expect(screen.getByRole("link", { name: /version téléphone/ }).getAttribute("href")).toContain("&l=375");
+    expect(document.querySelector(".pu")?.textContent).not.toMatch(/échecs|club/i);
+  });
+});

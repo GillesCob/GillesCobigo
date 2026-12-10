@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-380 À propos</title>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=(\w+)/.exec(location.search);if(m){document.documentElement.setAttribute("data-embed",m[1]);}})();</script>
+  <script>
+    document.documentElement.classList.add("js");
+    try { var t = localStorage.getItem("s380-theme"); if (t === "dark" || t === "light") { document.documentElement.setAttribute("data-theme", t); } } catch (e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; overflow-x: hidden; }
+    html { color-scheme: light dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; background: #eeeeea; color: #1b1b1b; }
+    :root[data-theme="dark"] body { background: #0e0e10; color: #ececec; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #0e0e10; color: #ececec; } }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; padding: 0.75rem clamp(1rem, 2vw, 2rem); }
+    .bar h1 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 0.75rem; }
+    .num { font: 700 0.85rem/1 ui-monospace, Menlo, monospace; padding: 0.35rem 0.55rem; border: 2px solid currentColor; }
+    .theme-btn { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+    .theme-btn:hover { background: rgba(128, 128, 128, 0.25); }
+    .compare { display: grid; gap: 1.25rem; padding: 0 clamp(1rem, 2vw, 2rem) 2rem; grid-template-columns: 1fr; }
+
+    /* ===== Jetons des 4 design maîtres (valeurs reprises de designs-maitres/vivants/*.html) ===== */
+    .variante { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+  </style>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+
+    /* ===== Base commune aux 4 variantes ===== */
+    .v-label { margin: 0; }
+    .ap h2, .ap h3, .ap h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .ap p, .ap dl, .ap ul, .ap ol, .ap figure { margin: 0; }
+    .ap ul, .ap ol { list-style: none; padding: 0; }
+    .ap a { color: var(--accent); }
+    .ap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .ap :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .bloc { padding-block: 2.25rem; }
+    .bloc > * + * { margin-top: 1.25rem; }
+    .horaires { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1.25rem; margin-top: 0.75rem !important; }
+    .horaires dt { font-weight: 700; }
+    .horaires dd { margin: 0; color: var(--muted); }
+    .resp { display: flex; gap: 1rem; align-items: center; }
+    .monogramme { flex: none; width: 3.75rem; height: 3.75rem; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--on-ink); font: 700 1.2rem/1 var(--font-title); }
+    .resp-nom { font-family: var(--font-title); font-weight: 700; font-size: 1.15rem; }
+    .resp-role { color: var(--muted); }
+    .chiffres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+    .chiffre strong { display: block; font-family: var(--font-title); font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--accent); }
+    .chiffre span { display: block; margin-top: 0.3rem; font-size: 0.9rem; color: var(--muted); }
+
+    /* ===== ARTISAN : récit en chronologie (bandeau sombre sur trame de plan, grande photo d'atelier, frise des dates, étapes, signature) ===== */
+    .v-artisan .ap h2, .v-artisan .ap h3, .v-artisan .ap h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .chantier { position: relative; overflow: clip; background: var(--ink); color: var(--on-ink); --accent: var(--accent-on-ink); --on-accent: var(--on-accent-ink); --muted: var(--on-ink-muted); --text: var(--on-ink); }
+    .v-artisan .chantier::before, .v-artisan .chantier::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-size: 2rem 2rem; }
+    .v-artisan .chantier::before { background-image: linear-gradient(color-mix(in srgb, var(--on-ink) 8%, transparent) 1px, transparent 1px); transform-origin: left center; }
+    .v-artisan .chantier::after { background-image: linear-gradient(90deg, color-mix(in srgb, var(--on-ink) 8%, transparent) 1px, transparent 1px); transform-origin: center top; }
+    .v-artisan .chantier-grid { position: relative; z-index: 1; padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+    .v-artisan .chantier h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.9rem 0; }
+    .v-artisan .tag { display: inline-block; padding: 0.3rem 0.7rem; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .lead { font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem); max-width: 40rem; color: var(--on-ink); }
+    .v-artisan .panorama { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-block: 4px solid var(--text); background: var(--ink-deep); }
+    .v-artisan .panorama figcaption { position: absolute; left: 0; bottom: 0; z-index: 2; padding: 0.4rem 0.9rem; background: var(--ink); color: var(--on-ink); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .v-artisan .origine { display: grid; gap: 1.75rem; }
+    .v-artisan .origine > * { min-width: 0; margin-top: 0; }
+    .v-artisan .origine-intro { display: grid; gap: 0.9rem; align-content: start; }
+    .v-artisan .origine-intro p { color: var(--muted); }
+    .v-artisan .chrono { display: grid; gap: 1.5rem; margin-left: 0.6rem; border-left: 6px solid var(--text); }
+    .v-artisan .chrono li { position: relative; display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.2rem 1rem; padding-left: 1.25rem; }
+    .v-artisan .chrono li::before { content: ""; position: absolute; left: calc(-3px - 0.55rem); top: 0.5rem; width: 1.1rem; height: 1.1rem; background: var(--accent); border: 3px solid var(--bg); outline: 2px solid var(--text); }
+    .v-artisan .chrono .an { grid-row: span 2; font-family: var(--font-title); font-weight: 800; font-stretch: condensed; font-size: 2.1rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .v-artisan .chrono p { color: var(--muted); }
+    .v-artisan .etapes { display: grid; gap: 1rem; counter-reset: e; }
+    .v-artisan .etapes li { position: relative; padding: 0.9rem 1rem; border-top: 4px solid var(--text); background: var(--surface-2); counter-increment: e; }
+    .v-artisan .etapes li::before { content: "0" counter(e); display: block; font-family: var(--font-title); font-weight: 800; font-size: 1.6rem; color: var(--accent); }
+    .v-artisan .etapes p { color: var(--muted); font-size: 0.97rem; }
+    .v-artisan .mot { display: grid; gap: 1.25rem; padding: 1.5rem 1.25rem; background: var(--surface); border: 2px solid var(--text); border-left: 8px solid var(--accent); }
+    .v-artisan .mot blockquote { margin: 0; font-family: var(--font-title); font-weight: 700; font-size: clamp(1.35rem, 1.05rem + 1.4vw, 2rem); line-height: 1.25; }
+    .v-artisan .mot .resp { margin-top: 0; }
+    .v-artisan .atelier-bande { background: var(--ink); color: var(--on-ink); --accent: var(--accent-on-ink); --on-accent: var(--on-accent-ink); --muted: var(--on-ink-muted); --text: var(--on-ink); --bg: var(--ink); }
+    .v-artisan .atelier-grid { display: grid; gap: 1.25rem; align-items: center; }
+    .v-artisan .atelier-grid > * { min-width: 0; margin-top: 0; }
+    .v-artisan .atelier-grid h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+    /* Créneaux d'un club (classe posée par l'adaptateur des clubs, retour de Gilles du 01/12) : jour puis horaire en dessous, public en face */
+    .v-artisan .horaires.creneaux-club { align-items: center; column-gap: 0.75rem; }
+    .v-artisan .horaires.creneaux-club dt { white-space: pre-line; line-height: 1.3; }
+
+    /* ===== COMMERCE : vitrine éditoriale (héros texte et arche, grille d'engagements, boutique et accès, équipe en cartes) ===== */
+    .v-commerce .ap h2, .v-commerce .ap h3, .v-commerce .ap h4 { font-weight: 600; }
+    .v-commerce .hero { display: grid; gap: 2rem; align-items: center; padding-block: clamp(2rem, 6vw, 4rem); }
+    .v-commerce .hero > * { min-width: 0; margin-top: 0; }
+    .v-commerce .surtitre { display: flex; align-items: center; gap: 0.75rem; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .surtitre::before { content: ""; flex: none; width: 2.5rem; height: 1px; background: var(--accent); }
+    .v-commerce .hero h2 { margin: 0.9rem 0; font-size: clamp(2.6rem, 1.8rem + 3.5vw, 4.4rem); font-style: italic; }
+    .v-commerce .accroche { font-size: 1.15rem; color: var(--muted); max-width: 34rem; }
+    .v-commerce .hero .recit { margin-top: 1rem; color: var(--muted); max-width: 34rem; }
+    .v-commerce .arche { aspect-ratio: 4 / 3; border-radius: 999px 999px 0 0; overflow: hidden; box-shadow: var(--shadow); background: linear-gradient(160deg, var(--ink), var(--accent)); max-width: 28rem; width: 100%; justify-self: center; }
+    .v-commerce .engagements { display: grid; gap: 1.25rem; }
+    .v-commerce .engagements > li { min-width: 0; }
+    .v-commerce .engagement { height: 100%; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: var(--radius); }
+    .v-commerce .engagement h4 { font-size: 1.45rem; font-style: italic; margin-bottom: 0.4rem; }
+    .v-commerce .engagement > p { color: var(--muted); }
+    .v-commerce .points { display: grid; gap: 0.5rem; margin-top: 1rem !important; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .v-commerce .points li { position: relative; padding-left: 1.2rem; }
+    .v-commerce .points li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 0.45rem; height: 0.45rem; background: var(--accent); transform: rotate(45deg); }
+    .v-commerce .boutique { display: grid; gap: 2rem; align-items: center; }
+    .v-commerce .boutique > * { min-width: 0; margin-top: 0; }
+    .v-commerce .boutique-photo { position: relative; isolation: isolate; width: 100%; }
+    .v-commerce .boutique-photo::before { content: ""; position: absolute; z-index: -1; top: 0.9rem; left: 0.9rem; right: -0.9rem; bottom: -0.9rem; border: 1px solid var(--accent); border-radius: var(--radius); }
+    .v-commerce .boutique-photo .ph { aspect-ratio: 3 / 2; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: var(--surface-2); }
+    .v-commerce .boutique-infos { display: grid; gap: 0.9rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .v-commerce .boutique-infos h3 { font-size: 1.6rem; font-style: italic; }
+    .v-commerce .acces { display: grid; gap: 0.35rem; padding-top: 0.9rem; border-top: 1px solid var(--border); }
+    .v-commerce .acces strong { font-weight: 700; }
+    .v-commerce .acces span { color: var(--muted); }
+    .v-commerce .equipe { display: grid; gap: 1.25rem; }
+    .v-commerce .equipe > li { min-width: 0; }
+    .v-commerce .membre { height: 100%; padding: 1.5rem; text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .v-commerce .membre .monogramme { width: 4.5rem; height: 4.5rem; margin: 0 auto 1rem; font-style: italic; font-size: 1.4rem; }
+    .v-commerce .membre h4 { font-size: 1.3rem; }
+    .v-commerce .membre .role { color: var(--accent); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.08em; text-transform: uppercase; margin: 0.25rem 0 0.6rem; }
+    .v-commerce .membre p:last-child { color: var(--muted); }
+
+    /* ===== COURS ET LOISIRS : affiche énergique (héros en diagonale, bandeau de chiffres, séance type, trombinoscope, planning) ===== */
+    .v-cours .ap h2, .v-cours .ap h3, .v-cours .ap h4 { font-weight: 800; }
+    .v-cours .affiche { position: relative; isolation: isolate; overflow: hidden; color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--mv-diag)), 0 100%); }
+    .v-cours .affiche .hero-bg { position: absolute; inset: 0; z-index: -2; }
+    .v-cours .affiche::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 88%, transparent), color-mix(in srgb, var(--ink) 80%, transparent)); }
+    .v-cours .affiche-inner { padding-block: clamp(3rem, 9vw, 6rem) calc(clamp(3rem, 9vw, 6rem) + var(--mv-diag)); }
+    .v-cours .surtitre { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--accent-on-ink); color: var(--on-accent-ink); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-cours .affiche h2 { margin: 1rem 0; max-width: 12ch; font-size: clamp(2.6rem, 1.6rem + 4.5vw, 5rem); text-transform: uppercase; letter-spacing: 0.01em; }
+    .v-cours .affiche .accroche { max-width: 34rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--on-ink); }
+    .v-cours .faits { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .v-cours .faits li { padding: 0.5rem 1rem; border: 2px solid var(--on-ink-muted); border-radius: 999px; font-weight: 700; }
+    .v-cours .sticker { background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .bloc-sombre { background: var(--ink); color: var(--on-ink); --accent: var(--accent-on-ink); --on-accent: var(--on-accent-ink); --text: var(--on-ink); --muted: var(--on-ink-muted); --surface: color-mix(in srgb, var(--on-ink) 9%, var(--ink)); --bg: var(--ink); clip-path: polygon(0 var(--mv-diag), 100% 0, 100% 100%, 0 100%); margin-top: calc(var(--mv-diag) * -1); padding-top: var(--mv-diag); }
+    .v-cours .bloc-sombre .chiffre { padding: 1rem 0.5rem; text-align: center; background: var(--surface); border: 2px solid var(--on-ink); border-radius: var(--radius); box-shadow: 0.3rem 0.3rem 0 var(--accent); }
+    .v-cours .bloc-sombre .chiffre strong { font-size: 2.2rem; }
+    .v-cours .barre { display: flex; gap: 0.35rem; height: 0.9rem; }
+    .v-cours .barre span { display: block; border-radius: 999px; background: var(--accent); }
+    .v-cours .barre span:nth-child(even) { background: var(--text); }
+    .v-cours .seance { display: grid; gap: 1.25rem; padding-right: var(--mv-ombre); }
+    .v-cours .barre + .seance { margin-top: 1.25rem; }
+    .v-cours .etape { height: 100%; padding: 1.25rem; }
+    .v-cours .etape .duree { display: block; font-family: var(--font-title); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent); margin-bottom: 0.5rem; }
+    .v-cours .etape p { color: var(--muted); }
+    .v-cours .trombi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-right: var(--mv-ombre); }
+    .v-cours .coach { height: 100%; padding: 1.25rem 0.75rem; text-align: center; }
+    .v-cours .coach .visage { display: grid; place-items: center; width: 5rem; height: 5rem; margin: 0 auto 0.8rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 1.6rem/1 var(--font-title); border: 3px solid var(--text); }
+    .v-cours .coach h4 { font-size: 1.15rem; }
+    .v-cours .coach p { color: var(--muted); font-size: 0.95rem; }
+    .v-cours .coach .grade { margin-top: 0.3rem; font-weight: 700; color: var(--text); }
+    .v-cours .planning { display: grid; gap: 1rem; padding: 1.25rem; margin-right: var(--mv-ombre); }
+    .v-cours .planning h3 { font-size: 1.3rem; margin-bottom: 0.3rem; }
+    .v-cours .creneaux { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .v-cours .creneaux li { padding: 0.4rem 0.95rem; border: 2px solid var(--text); border-radius: 999px; background: var(--surface-2); font-weight: 700; }
+
+    /* ===== SANTE ET BIEN-ETRE : cabinet apaisé (approche et valeurs, première consultation en frise, praticienne en portrait, cabinet en bande douce) ===== */
+    .v-sante .ap h2, .v-sante .ap h3, .v-sante .ap h4 { font-weight: 600; }
+    .v-sante .approche { position: relative; isolation: isolate; text-align: center; padding-block: clamp(2.5rem, 7vw, 4.5rem); }
+    .v-sante .approche::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 60% at 50% 20%, var(--surface-2), transparent 100%); }
+    .v-sante .approche h2 { font-size: clamp(2.2rem, 1.6rem + 2.5vw, 3.4rem); }
+    .v-sante .accroche { max-width: 36rem; margin: 0.9rem auto 1.75rem !important; font-size: 1.15rem; color: var(--muted); }
+    .v-sante .douces { display: grid; gap: 1.25rem; }
+    .v-sante .douces > li { min-width: 0; }
+    .v-sante .douce { height: 100%; padding: 1.75rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); text-align: center; }
+    .v-sante .douce .rond { display: grid; place-items: center; width: 3rem; height: 3rem; margin: 0 auto 1rem; border-radius: 50%; background: var(--surface-2); color: var(--accent); font-family: var(--font-title); font-weight: 600; }
+    .v-sante .douce h4 { font-size: 1.25rem; margin-bottom: 0.4rem; }
+    .v-sante .douce p { color: var(--muted); }
+    .v-sante .consultation { display: grid; gap: 1.75rem; align-items: start; }
+    .v-sante .consultation > * { min-width: 0; margin-top: 0; }
+    .v-sante .consultation-intro { display: grid; gap: 0.9rem; }
+    .v-sante .consultation-intro p { color: var(--muted); }
+    .v-sante .motifs { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .v-sante .motifs li { padding: 0.45rem 1rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); font-weight: 600; font-size: 0.95rem; }
+    .v-sante .parcours { position: relative; display: grid; gap: 1.5rem; padding-left: 1.9rem; }
+    .v-sante .parcours::before { content: ""; position: absolute; left: 0.5rem; top: 0.5rem; bottom: 0.5rem; width: 2px; background: linear-gradient(var(--accent), var(--border)); transform-origin: top; }
+    .v-sante .parcours li { position: relative; }
+    .v-sante .parcours li::before { content: ""; position: absolute; left: -1.9rem; top: 0.4rem; width: 1.05rem; height: 1.05rem; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+    .v-sante .parcours .an { font-family: var(--font-title); font-weight: 600; font-size: 1.3rem; color: var(--accent); }
+    .v-sante .parcours .duree { display: block; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .v-sante .parcours p { color: var(--muted); }
+    .v-sante .praticienne { display: grid; gap: 2rem; align-items: center; justify-items: center; text-align: center; }
+    .v-sante .praticienne > * { min-width: 0; margin-top: 0; }
+    .v-sante .portrait-wrap { position: relative; width: clamp(10rem, 40vw, 15rem); aspect-ratio: 1; margin: 0.75rem; }
+    .v-sante .portrait { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 4px solid var(--surface); box-shadow: var(--shadow); background: var(--surface-2); }
+    .v-sante .anneau { position: absolute; inset: -0.75rem; width: calc(100% + 1.5rem); height: calc(100% + 1.5rem); overflow: visible; }
+    .v-sante .anneau circle { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+    .v-sante .praticienne-texte { display: grid; gap: 0.9rem; max-width: 38rem; }
+    .v-sante .praticienne-texte .role { color: var(--accent); font-weight: 700; }
+    .v-sante .praticienne-texte p { color: var(--muted); }
+    .v-sante .reperes { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
+    .v-sante .reperes li { padding: 0.4rem 0.95rem; border-radius: 999px; background: var(--surface-2); font-weight: 600; font-size: 0.95rem; }
+    .v-sante .cabinet { display: grid; gap: 1.5rem; padding: 1.75rem; background: var(--surface-2); border-radius: var(--radius); }
+    .v-sante .cabinet > * { min-width: 0; margin-top: 0; }
+    .v-sante .cabinet h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible), .js .masque:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.pop.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+      @keyframes mv-trace-x { from { transform: scaleX(0); } }
+      @keyframes mv-trace-y { from { transform: scaleY(0); } }
+      @keyframes mv-zoom { from { scale: var(--mv-zoom); } }
+      @keyframes mv-arche { from { clip-path: inset(100% 0 0 0); } }
+      @keyframes mv-masque { from { opacity: 0; clip-path: inset(0 100% 0 0 round var(--radius)); } }
+      @keyframes mv-anneau { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+      @keyframes mv-respire { 0%, 100% { scale: 1; } 50% { scale: 1.035; } }
+      /* Design 1 : trame de plan qui se trace, masque qui glisse sur les photos */
+      .v-artisan .chantier::before { animation: mv-trace-x var(--mv-trace) var(--mv-ease) backwards; }
+      .v-artisan .chantier::after { animation: mv-trace-y var(--mv-trace) var(--mv-ease) 250ms backwards; }
+      .v-artisan .mask::after { content: ""; position: absolute; inset: -1px; z-index: 3; background: var(--accent-on-ink); pointer-events: none; transition: transform 900ms var(--mv-ease); }
+      .v-artisan .mask.is-visible::after { transform: translateX(101%); }
+      .v-artisan .mask img { scale: 1.14; transition: scale 1800ms var(--mv-ease); }
+      .v-artisan .mask.is-visible img { scale: 1; }
+      /* Design 2 : arche et photo de boutique qui se révèlent de bas en haut */
+      .v-commerce .arche.is-visible, .v-commerce .boutique-photo.is-visible .ph { animation: mv-arche 1400ms var(--mv-ease) backwards; }
+      .v-commerce .arche.is-visible img, .v-commerce .boutique-photo.is-visible img { animation: mv-zoom 1600ms var(--mv-ease) backwards; }
+      /* Cours : héros qui dézoome, cartes qui rebondissent */
+      .v-cours .affiche .hero-bg img { scale: 1; animation: mv-zoom 1800ms var(--mv-ease) backwards; --mv-zoom: 1.12; }
+      .v-cours .sticker { animation: none; }
+      /* Santé : anneau qui se dessine, portrait qui respire, frise qui se trace */
+      .v-sante .anneau circle { animation: mv-anneau 1400ms var(--mv-ease) 300ms backwards; }
+      .v-sante .portrait { animation: mv-respire 7s ease-in-out 2s infinite; }
+      .v-sante .parcours::before { transform: scaleY(0); }
+      .v-sante .parcours.is-visible::before { transform: scaleY(1); transition: transform 2000ms var(--mv-ease) 300ms; }
+      .v-sante .parcours li { opacity: 0; translate: 0 12px; }
+      .v-sante .parcours.is-visible li { opacity: 1; translate: 0 0; transition: opacity 0.7s ease calc(var(--i, 0) * 350ms + 300ms), translate 0.7s ease calc(var(--i, 0) * 350ms + 300ms); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+    }
+    @media print { .v-artisan .chantier::before, .v-artisan .chantier::after { display: none; } }
+
+    /* ===== Points de rupture (vraie largeur de cadre) ===== */
+    /* Mobile : bande du cabinet en empilement (libellé au-dessus, texte en dessous), sinon un libellé long écrase la colonne de texte */
+    @media (max-width: 699px) {
+      .v-sante .cabinet .horaires { grid-template-columns: minmax(0, 1fr); row-gap: 0.15rem; }
+      .v-sante .cabinet .horaires dd + dt { margin-top: 0.6rem; }
+    }
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .etapes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .v-commerce .engagements, .v-commerce .equipe { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .v-cours .seance { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .v-cours .trombi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .v-cours .planning { grid-template-columns: 1fr auto; align-items: center; }
+      .v-sante .douces { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .v-sante .cabinet { grid-template-columns: 1fr 1fr; align-items: start; }
+    }
+    @media (min-width: 1000px) {
+      .bloc { padding-block: 3.5rem; }
+      .v-artisan .panorama { aspect-ratio: 21 / 8; }
+      .v-artisan .origine { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 4rem; }
+      .v-artisan .mot { grid-template-columns: auto 1fr; align-items: center; gap: 2.5rem; padding: 2.25rem; }
+      .v-artisan .mot .resp { order: -1; flex-direction: column; text-align: center; }
+      .v-artisan .atelier-grid { grid-template-columns: 1fr auto; gap: 3rem; }
+      .v-commerce .hero { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+      .v-commerce .arche { aspect-ratio: 4 / 5; }
+      .v-commerce .boutique { grid-template-columns: 1.2fr 0.8fr; gap: 4rem; }
+      .v-sante .consultation { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+      .v-sante .praticienne { grid-template-columns: auto minmax(0, 1fr); gap: 4rem; text-align: left; justify-items: start; }
+      .v-sante .reperes { justify-content: flex-start; }
+    }
+    @media (max-width: 420px) {
+      .chiffre strong { font-size: 1.6rem; }
+      .chiffre span { font-size: 0.8rem; }
+      .v-cours .bloc-sombre .chiffre strong { font-size: 1.6rem; }
+    }
+    @media (min-width: 900px) { .compare { grid-template-columns: 1fr; } }
+
+/* ===== Vue ordinateur / mobile : chaque variante dans son propre cadre (vrais points de rupture) ===== */
+.bar-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.vue-tpl { display: flex; flex-wrap: wrap; gap: 0.4rem; min-width: 0; }
+.vue-tpl button { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; white-space: nowrap; }
+.vue-tpl button:hover { background: rgba(128, 128, 128, 0.25); }
+.vue-tpl button[aria-pressed="true"] { background: #1b1b1b; color: #eeeeea; box-shadow: none; }
+:root[data-theme="dark"] .vue-tpl button[aria-pressed="true"] { background: #ececec; color: #0e0e10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vue-tpl button[aria-pressed="true"] { background: #ececec; color: #0e0e10; } }
+.stage.off { position: absolute; left: -10000px; top: 0; visibility: hidden; pointer-events: none; }
+.vue-mode { display: flex; }
+.vue-mode button { font: inherit; font-weight: 600; min-height: 2.5rem; padding: 0.4rem 1rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+.vue-mode button + button { margin-left: -2px; }
+.vue-mode button:hover { background: rgba(128, 128, 128, 0.25); }
+.vue-mode button[aria-pressed="true"] { background: #1b1b1b; color: #eeeeea; box-shadow: none; }
+.vue { display: flex; flex-direction: column; gap: 1.25rem; padding: 0 clamp(1rem, 2vw, 2rem) 2rem; }
+.vue[data-mode="mobile"] { flex-direction: row; align-items: flex-start; column-gap: 20px; }
+.stage { position: relative; overflow: hidden; flex: none; }
+.stage iframe { display: block; border: 0; background: transparent; transform-origin: 0 0; max-width: none; }
+.viewer .compare { display: none; }
+html[data-embed] .bar { display: none; }
+html[data-embed] body { min-height: 0; }
+html[data-embed] .compare { display: block; padding: 0; gap: 0; }
+html[data-embed] .variante { border: 0; }
+:root[data-theme="dark"] .vue-mode button[aria-pressed="true"] { background: #ececec; color: #0e0e10; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vue-mode button[aria-pressed="true"] { background: #ececec; color: #0e0e10; } }
+html[data-embed="artisan"] .variante:not(.v-artisan), html[data-embed="commerce"] .variante:not(.v-commerce), html[data-embed="cours"] .variante:not(.v-cours), html[data-embed="sante"] .variante:not(.v-sante) { display: none; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+<meta name="robots" content="noindex">
+    <h1><span class="num" id="s380">S-380</span> Section À propos</h1>
+    <button class="theme-btn" type="button" id="theme" aria-pressed="false"><span>Thème clair / sombre</span></button>
+  </header>
+
+  <main>
+    <h2 class="sr-only">Variantes de la section À propos, une par template</h2>
+    <div class="compare">
+
+      <!-- Template 1 : Design 1 (récit en chronologie) -->
+      <article class="variante v-artisan" aria-labelledby="n-artisan">
+        <p class="v-label sr-only" id="n-artisan">Design 1</p>
+        <section class="ap" aria-labelledby="t-artisan">
+          <div class="chantier">
+            <div class="wrap chantier-grid">
+              <span class="tag">Plomberie et chauffage</span>
+              <h2 id="t-artisan">À propos</h2>
+              <p class="lead">Entreprise familiale à Dax, de la panne du dimanche à la rénovation complète.</p>
+            </div>
+          </div>
+          <figure class="panorama mask"><img src="../assets/artisan/chantier-geste-evier.jpg" width="1200" height="900" alt="Plombier au travail sous un évier" loading="lazy" decoding="async" style="object-position:50% 60%"><figcaption>Un chantier, depuis l'atelier de Dax</figcaption></figure>
+          <div class="wrap bloc origine">
+            <div class="origine-intro reveal">
+              <h3>D'un garage à six compagnons</h3>
+              <p>Rien n'a été décidé d'un coup : l'entreprise s'est construite chantier après chantier, avec les mêmes principes depuis le premier jour.</p>
+            </div>
+            <ol class="chrono">
+              <li class="reveal" style="--i:0"><span class="an">1998</span><h4>Le garage</h4><p>Pierre et Marc Larrieu installent leur premier atelier dans un garage de Dax et travaillent d'abord pour des voisins.</p></li>
+              <li class="reveal" style="--i:1"><span class="an">2004</span><h4>Le premier apprenti</h4><p>Un jeune arrive en alternance. Il est aujourd'hui chef d'équipe : former en interne devient la règle.</p></li>
+              <li class="reveal" style="--i:2"><span class="an">2012</span><h4>Le chauffage</h4><p>Pompes à chaleur et planchers chauffants s'ajoutent à la plomberie, avec les qualifications correspondantes.</p></li>
+              <li class="reveal" style="--i:3"><span class="an">2020</span><h4>L'atelier actuel</h4><p>Stock, atelier et bureau sous le même toit.</p></li>
+            </ol>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Un chantier, de la visite à la réception</h3>
+            <ol class="etapes">
+              <li class="reveal" style="--i:0"><h4>Visite</h4><p>Relevé sur place, sans engagement.</p></li>
+              <li class="reveal" style="--i:1"><h4>Devis</h4><p>Détaillé et daté.</p></li>
+              <li class="reveal" style="--i:2"><h4>Travaux</h4><p>Un chef d'équipe référent.</p></li>
+              <li class="reveal" style="--i:3"><h4>Réception</h4><p>Contrôle et remise des garanties.</p></li>
+            </ol>
+          </div>
+          <div class="wrap bloc">
+            <div class="mot reveal">
+              <blockquote><p>Un bon chantier, c'est celui dont on ne parle plus après la réception : tout fonctionne et la pièce est propre.</p></blockquote>
+              <div class="resp"><span class="monogramme" aria-hidden="true">PL</span><div><p class="resp-nom">Pierre Larrieu</p><p class="resp-role">Gérant, cofondateur</p></div></div>
+            </div>
+          </div>
+          <div class="atelier-bande">
+            <div class="wrap bloc atelier-grid">
+              <div class="reveal"><h3>Ce qui nous engage</h3><p>Les mêmes règles sur chaque chantier, quelle que soit sa taille.</p></div>
+              <dl class="horaires reveal" style="--i:1"><dt>Garantie</dt><dd>Décennale sur tous les travaux</dd><dt>Qualifications</dt><dd>Chauffage et énergies renouvelables</dd><dt>Équipe</dt><dd>Compagnons formés en interne</dd></dl>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Template 2 : Design 2 (grille d'engagements, boutique, équipe) -->
+      <article class="variante v-commerce" aria-labelledby="n-commerce">
+        <p class="v-label sr-only" id="n-commerce">Design 2</p>
+        <section class="ap" aria-labelledby="t-commerce">
+          <div class="wrap hero">
+            <div class="reveal">
+              <p class="surtitre">Cave et épicerie fine, depuis 2009</p>
+              <h2 id="t-commerce">À propos</h2>
+              <p class="accroche">Une cave de quartier où l'on vient chercher une bouteille et repart avec une histoire.</p>
+              <p class="recit">Un couple de passionnés a ouvert la cave avec une idée simple : vendre ce qu'il sert à sa propre table.</p>
+            </div>
+            <figure class="arche masque"><img src="../assets/commerce/vitrine-arche-etagere-ardoise.webp" width="1600" height="2800" alt="Étagère de la vitrine avec ardoise" loading="lazy" decoding="async"></figure>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Nos engagements</h3>
+            <ul class="engagements">
+              <li class="reveal" style="--i:0"><div class="engagement"><h4>Les produits</h4><p>Une sélection courte, choisie et goûtée avant d'entrer en rayon.</p><ul class="points"><li>400 références, pas une de plus</li><li>Une nouveauté à goûter chaque mois</li><li>Des bouteilles de tous les budgets</li></ul></div></li>
+              <li class="reveal" style="--i:1"><div class="engagement"><h4>L'origine</h4><p>Des vignerons et des producteurs que nous connaissons en personne.</p><ul class="points"><li>60 domaines indépendants, souvent familiaux</li><li>Chaque exploitation visitée</li><li>Fiche de provenance sur chaque étagère</li></ul></div></li>
+              <li class="reveal" style="--i:2"><div class="engagement"><h4>Le service</h4><p>Du conseil sans jamais imposer, du premier achat au cadeau.</p><ul class="points"><li>Un budget, un plat, une envie</li><li>Coffrets et paquets cadeaux sur demande</li></ul></div></li>
+            </ul>
+          </div>
+          <div class="wrap bloc boutique">
+            <div class="boutique-photo masque"><figure class="ph"><img src="../assets/commerce/galerie-devanture.webp" width="1400" height="929" alt="Devanture de la boutique" loading="lazy" decoding="async"></figure></div>
+            <div class="boutique-infos reveal">
+              <h3>L'esprit des lieux</h3>
+              <p>Une ancienne cave voûtée, des pierres apparentes et des étagères en bois : ici, chaque bouteille a son histoire.</p>
+              <ul class="acces"><li><strong>Les ardoises</strong> <span>écrites à la main, une par domaine</span></li><li><strong>Le comptoir</strong> <span>pour goûter avant de choisir</span></li><li><strong>L'épicerie</strong> <span>des producteurs que nous connaissons</span></li></ul>
+            </div>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Qui vous conseille</h3>
+            <ul class="equipe">
+              <li class="reveal" style="--i:0"><div class="membre"><span class="monogramme" aria-hidden="true">CM</span><h4>Claire Moreau</h4><p class="role">Caviste, cofondatrice</p><p>Les vins de la vallée de l'Adour et du Sud-Ouest.</p></div></li>
+              <li class="reveal" style="--i:1"><div class="membre"><span class="monogramme" aria-hidden="true">AM</span><h4>Antoine Moreau</h4><p class="role">Épicerie fine, cofondateur</p><p>Huiles, conserves, cafés et produits de saison.</p></div></li>
+              <li class="reveal" style="--i:2"><div class="membre"><span class="monogramme" aria-hidden="true">LB</span><h4>Léa Barbet</h4><p class="role">Vente et dégustations</p><p>L'accueil en boutique et les dégustations.</p></div></li>
+            </ul>
+          </div>
+</section>
+      </article>
+
+      <!-- Template 3 : Design 3 (chiffres, séance type, trombinoscope) -->
+      <article class="variante v-cours" aria-labelledby="n-cours">
+        <p class="v-label sr-only" id="n-cours">Design 3</p>
+        <section class="ap" aria-labelledby="t-cours">
+          <div class="affiche">
+            <div class="hero-bg" aria-hidden="true"><img src="../assets/cours-loisirs/boxe-gant-noir-ring-hero.webp" width="1920" height="1280" alt="" loading="lazy" decoding="async"></div>
+            <div class="wrap affiche-inner">
+              <span class="surtitre">Club de boxe</span>
+              <h2 id="t-cours">À propos</h2>
+              <p class="accroche">Le club de boxe de l'Adour, ouvert à tous depuis 1987.</p>
+              <ul class="faits"><li>Dès 8 ans</li><li>Débutants bienvenus</li><li>Tous niveaux</li></ul>
+            </div>
+          </div>
+          <div class="bloc-sombre">
+            <div class="wrap bloc">
+              <ul class="chiffres">
+                <li class="reveal pop" style="--i:0"><div class="chiffre"><strong data-count="6">6</strong><span>titres régionaux</span></div></li>
+                <li class="reveal pop" style="--i:1"><div class="chiffre"><strong data-count="120">120</strong><span>licenciés</span></div></li>
+                <li class="reveal pop" style="--i:2"><div class="chiffre"><strong data-count="12">12</strong><span>combats officiels disputés</span></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Une séance type, 90 minutes</h3>
+            <div class="barre reveal" aria-hidden="true"><span style="flex:15"></span><span style="flex:30"></span><span style="flex:30"></span><span style="flex:15"></span></div>
+            <ol class="seance">
+              <li class="reveal pop" style="--i:0"><div class="etape sticker"><span class="duree">15 min</span><h4>Échauffement</h4><p>Corde à sauter, mobilité, gainage.</p></div></li>
+              <li class="reveal pop" style="--i:1"><div class="etape sticker"><span class="duree">30 min</span><h4>Technique</h4><p>Un geste travaillé au sac, pas à pas.</p></div></li>
+              <li class="reveal pop" style="--i:2"><div class="etape sticker"><span class="duree">30 min</span><h4>Travail en binôme</h4><p>Touches contrôlées, jamais de force.</p></div></li>
+              <li class="reveal pop" style="--i:3"><div class="etape sticker"><span class="duree">15 min</span><h4>Retour au calme</h4><p>Étirements et mot de l'entraîneur.</p></div></li>
+            </ol>
+          </div>
+          <div class="wrap bloc">
+            <h3 class="reveal">Les encadrants</h3>
+            <ul class="trombi">
+              <li class="reveal pop" style="--i:0"><div class="coach sticker"><span class="visage" aria-hidden="true">SM</span><h4>Sophie Marquet</h4><p class="grade">Présidente</p><p>Boxe éducative, enfants</p></div></li>
+              <li class="reveal pop" style="--i:1"><div class="coach sticker"><span class="visage" aria-hidden="true">KD</span><h4>Karim Diallo</h4><p class="grade">Entraîneur principal</p><p>Boxe anglaise, compétition</p></div></li>
+              <li class="reveal pop" style="--i:2"><div class="coach sticker"><span class="visage" aria-hidden="true">NL</span><h4>Nadia Lasserre</h4><p class="grade">Entraîneuse</p><p>Remise en forme, loisir</p></div></li>
+              <li class="reveal pop" style="--i:3"><div class="coach sticker"><span class="visage" aria-hidden="true">TB</span><h4>Théo Bordes</h4><p class="grade">Assistant</p><p>Débutants et jeunes</p></div></li>
+            </ul>
+          </div>
+          <div class="wrap bloc">
+            <div class="planning sticker reveal pop">
+              <div><h3>L'état d'esprit du club</h3><p>On progresse à son rythme : le respect du partenaire passe avant le résultat.</p></div>
+              <ul class="creneaux"><li>Respect</li><li>Progression</li><li>Plaisir</li></ul>
+            </div>
+          </div>
+        </section>
+      </article>
+
+      <!-- Template 4 : Design 4 (approche, première consultation, praticienne en portrait) -->
+      <article class="variante v-sante" aria-labelledby="n-sante">
+        <p class="v-label sr-only" id="n-sante">Design 4</p>
+        <section class="ap" aria-labelledby="t-sante">
+          <div class="wrap approche">
+            <h2 id="t-sante" class="reveal">À propos</h2>
+            <p class="accroche reveal" style="--i:1">Un cabinet d'ostéopathie à taille humaine, pour prendre le temps d'écouter avant de soigner.</p>
+            <ul class="douces">
+              <li class="reveal" style="--i:2"><div class="douce"><span class="rond" aria-hidden="true">1</span><h4>L'écoute</h4><p>Le temps de comprendre avant de poser les mains.</p></div></li>
+              <li class="reveal" style="--i:3"><div class="douce"><span class="rond" aria-hidden="true">2</span><h4>La douceur</h4><p>Des gestes adaptés à chacun, à chaque âge.</p></div></li>
+              <li class="reveal" style="--i:4"><div class="douce"><span class="rond" aria-hidden="true">3</span><h4>Le suivi</h4><p>Des conseils simples à appliquer chez soi.</p></div></li>
+            </ul>
+          </div>
+          <div class="wrap bloc consultation">
+            <div class="consultation-intro reveal">
+              <h3>Votre première consultation</h3>
+              <p>Rien n'est brusque : chaque étape vous est expliquée avant d'être faite.</p>
+              <ul class="motifs"><li>Douleurs du dos</li><li>Tensions cervicales</li><li>Suivi de la femme enceinte</li><li>Sportifs</li></ul>
+            </div>
+            <ol class="parcours reveal-frise">
+              <li style="--i:0"><span class="an">Accueil et échange</span><span class="duree">15 minutes</span><p>Votre quotidien, vos douleurs, vos antécédents.</p></li>
+              <li style="--i:1"><span class="an">Examen et soin</span><span class="duree">25 minutes</span><p>Des gestes doux, adaptés à votre âge et à votre état.</p></li>
+              <li style="--i:2"><span class="an">Conseils et suivi</span><span class="duree">5 minutes</span><p>Quelques exercices simples et la date d'un éventuel retour.</p></li>
+            </ol>
+          </div>
+          <div class="wrap bloc praticienne">
+            <div class="portrait-wrap">
+              <svg class="anneau" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"></circle></svg>
+              <figure class="portrait"><img src="../assets/sante-bien-etre/geste-epaule-paysage.webp" width="1400" height="934" alt="Mains posées sur l'épaule d'un patient pendant un soin" loading="lazy" decoding="async" style="object-position:30% 50%"></figure>
+            </div>
+            <div class="praticienne-texte reveal">
+              <h3>Julie Fabre</h3>
+              <p class="role">Ostéopathe D.O.</p>
+              <p>Julie Fabre fait de l'échange le point de départ de chaque séance : elle commence par votre quotidien, pas seulement par votre douleur.</p>
+              <ul class="reperes"><li>Diplôme en 2011</li><li>Hôpital de 2015 à 2019</li><li>Cabinet depuis 2019</li></ul>
+            </div>
+          </div>
+          <div class="wrap bloc">
+            <div class="cabinet reveal">
+              <div><h3>Notre déontologie</h3><p>Un cabinet indépendant, où chaque geste repose sur votre accord.</p></div>
+              <dl class="horaires"><dt>Accord</dt><dd>Aucun acte sans votre consentement</dd><dt>Indépendance</dt><dd>Aucun lien avec des fabricants</dd><dt>Confidentialité</dt><dd>Dossier de suivi protégé</dd></dl>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+<script src="../contenu-niche.js"></script>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var items = document.querySelectorAll(".reveal, .reveal-frise, .masque, .mask");
+      function compter(el) {
+        var fin = parseInt(el.getAttribute("data-count"), 10);
+        if (reduce || isNaN(fin)) { return; }
+        var t0 = null;
+        function pas(t) {
+          if (t0 === null) { t0 = t; }
+          var p = Math.min(1, (t - t0) / 1200);
+          el.textContent = String(Math.round(fin * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) { requestAnimationFrame(pas); }
+        }
+        el.textContent = "0";
+        requestAnimationFrame(pas);
+      }
+      function montrer(el) {
+        el.classList.add("is-visible");
+        Array.prototype.forEach.call(el.querySelectorAll("[data-count]"), compter);
+      }
+      if (reduce || !("IntersectionObserver" in window)) {
+        Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) { if (en.isIntersecting) { montrer(en.target); io.unobserve(en.target); } });
+        }, { rootMargin: "0px", threshold: 0.01 });
+        Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('a[href="#"]'), function (a) { a.addEventListener("click", function (e) { e.preventDefault(); }); });
+      var btn = document.getElementById("theme"), r = document.documentElement;
+      function courant() { var t = r.getAttribute("data-theme"); return t || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+      function maj() { btn.setAttribute("aria-pressed", courant() === "dark" ? "true" : "false"); }
+      btn.addEventListener("click", function () {
+        var n = courant() === "dark" ? "light" : "dark";
+        r.setAttribute("data-theme", n);
+        try { localStorage.setItem("s380-theme", n); } catch (e) {}
+        maj();
+      });
+      maj();
+    })();
+  </script>
+
+<script>
+(function () {
+  var KEY = "s380-vue", root = document.documentElement;
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+    return;
+  }
+  var src = document.querySelector(".compare, .grille");
+  if (!src) { return; }
+  var vars = Array.prototype.map.call(src.querySelectorAll(".variante"), function (a) {
+    var m = /(?:^|\s)v-(\w+)/.exec(a.className), l = a.querySelector(".v-label, .nom");
+    return { k: m[1], label: l ? l.textContent : m[1] };
+  });
+  var mode = "desktop";
+  try { var saved = localStorage.getItem(KEY); if (saved === "desktop" || saved === "mobile") { mode = saved; } } catch (e) {}
+  root.classList.add("viewer");
+  var vue = document.createElement("div");
+  vue.className = "vue";
+  var stages = vars.map(function (v) {
+    var s = document.createElement("div"); s.className = "stage";
+    var f = document.createElement("iframe"); f.title = v.label; f.src = "?embed=" + v.k;
+    s.appendChild(f); vue.appendChild(s);
+    f.addEventListener("load", sendTheme);
+    return { el: s, f: f, h: 700 };
+  });
+  src.parentNode.insertBefore(vue, src);
+  function sendTheme() {
+    stages.forEach(function (s) { try { s.f.contentWindow.postMessage({ t: "vue-theme", v: root.getAttribute("data-theme") }, "*"); } catch (e) {} });
+  }
+  function layout() {
+    var cs = getComputedStyle(vue);
+    var avail = vue.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    var gap = parseFloat(cs.columnGap) || 20;
+    var W, s;
+    if (mode === "desktop") { W = Math.max(1280, avail); s = Math.min(1, avail / W); }
+    else { W = 390; s = Math.min(1, avail / W); }
+    stages.forEach(function (g) {
+      g.f.style.width = W + "px"; g.f.style.height = g.h + "px";
+      g.f.style.transform = "scale(" + s + ")";
+      g.el.style.width = Math.floor(W * s) + "px"; g.el.style.height = Math.ceil(g.h * s) + "px";
+    });
+  }
+  var tpl = 0, tplBtns = [];
+  function setTpl(i, focus) {
+    tpl = i;
+    stages.forEach(function (g, k) { g.el.classList.toggle("off", k !== i); });
+    tplBtns.forEach(function (b, k) { b.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    if (focus) { tplBtns[i].focus(); }
+  }
+  function setMode(m) {
+    mode = m; vue.setAttribute("data-mode", m);
+    Array.prototype.forEach.call(group.children, function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-mode") === m ? "true" : "false"); });
+    try { localStorage.setItem(KEY, m); } catch (e) {}
+    layout();
+  }
+  var theme = document.getElementById("theme");
+  var actions = document.createElement("div"); actions.className = "bar-actions";
+  var group = document.createElement("div"); group.className = "vue-mode"; group.setAttribute("role", "group"); group.setAttribute("aria-label", "Affichage");
+  [["desktop", "Ordinateur"], ["mobile", "Mobile"]].forEach(function (p) {
+    var b = document.createElement("button"); b.type = "button"; b.setAttribute("data-mode", p[0]); b.textContent = p[1];
+    b.addEventListener("click", function () { setMode(p[0]); });
+    group.appendChild(b);
+  });
+  var gt = document.createElement("div"); gt.className = "vue-tpl"; gt.setAttribute("role", "group"); gt.setAttribute("aria-label", "Template");
+  vars.forEach(function (v, i) {
+    var b = document.createElement("button"); b.type = "button"; b.textContent = v.label;
+    b.addEventListener("click", function () { setTpl(i, false); });
+    b.addEventListener("keydown", function (e) {
+      var n = vars.length, k = e.key;
+      if (k === "ArrowRight" || k === "ArrowDown") { setTpl((i + 1) % n, true); }
+      else if (k === "ArrowLeft" || k === "ArrowUp") { setTpl((i + n - 1) % n, true); }
+      else if (k === "Home") { setTpl(0, true); }
+      else if (k === "End") { setTpl(n - 1, true); }
+      else { return; }
+      e.preventDefault();
+    });
+    tplBtns.push(b); gt.appendChild(b);
+  });
+  actions.appendChild(gt);
+  actions.appendChild(group);
+  setTpl(0, false);
+  if (theme) { theme.parentNode.insertBefore(actions, theme); actions.appendChild(theme); theme.addEventListener("click", sendTheme); }
+  window.addEventListener("message", function (e) {
+    var d = e.data;
+    if (!d || d.t !== "vue-h") { return; }
+    stages.forEach(function (g) { if (g.f.contentWindow === e.source) { g.h = d.h; } });
+    layout();
+  });
+  window.addEventListener("resize", layout);
+  setMode(mode);
+})();
+</script>
+</body>
+</html>
