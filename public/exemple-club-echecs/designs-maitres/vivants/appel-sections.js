@@ -424,6 +424,16 @@
     return blocs.reduce(function (liste, b) { return liste.concat(b.entrees); }, tete);
   }
 
+  // « apercu-pret » : émis une seule fois, dès que toutes les sections visibles dans la fenêtre sont peintes avec la palette de la page (la page lève alors son logo d'attente)
+  var annonce = false;
+  function signalerPret() {
+    if (annonce) { return; }
+    var vh = window.innerHeight;
+    if (frames.some(function (f) { var r = f.getBoundingClientRect(); return !f.levee && r.top < vh && r.bottom > 0; })) { return; }
+    annonce = true;
+    window.dispatchEvent(new Event("apercu-pret"));
+  }
+
   fetch(base + "sections-validees.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) {
     var validees = {};
     (m.sections || []).forEach(function (s) { if (s.emplacements && s.emplacements[tpl]) { validees[s.id] = true; } });
@@ -452,7 +462,18 @@
       f.title = emp.titre || s.titre;
       f.srcPlan = base + s.fichier + "?embed=" + encodeURIComponent(emp.embed) + (root.hasAttribute("data-sans-etats") ? "&sans-etats=1" : "") + (contenuUrl ? "&contenu=" + encodeURIComponent(contenuUrl) + "&jeu=" + encodeURIComponent(jeu) + "&accueil=" + encodeURIComponent(accueilUrl) + "&actualite=" + encodeURIComponent(actuUrl) : "") + (modes[s.id] ? "&mode=" + encodeURIComponent(modes[s.id]) : "") + (Object.keys(liensPages).length ? "&pages=" + encodeURIComponent(JSON.stringify(liensPages)) : "") + (modes[s.id] === "page" && /[?&]evenement=(\w+)/.test(location.search) ? "&evenement=" + /[?&]evenement=(\w+)/.exec(location.search)[1] : "");
       f.setAttribute("scrolling", "no");
-      f.addEventListener("load", function () { envoyer(f); });
+      // Anti-flash (Portfolio uniquement, T-158) : la section peint d'abord ses jetons par défaut (Framboise), la palette de la page ne lui arrive que par postMessage (envoyer). Invisible jusqu'à la deuxième image qui suit son chargement : le message est alors traité et la palette posée. Filet : visible 3 s après le chargement quoi qu'il arrive.
+      f.style.opacity = "0"; f.style.transition = "opacity .2s ease";
+      f.addEventListener("load", function () {
+        if (!f.getAttribute("src")) { envoyer(f); return; } /* le about:blank initial déclenche aussi « load » : seule la vraie page lève le voile */
+        // Les transitions de couleur de la section feraient glisser Framboise vers la palette (mesuré le 09/12 sur les boutons du hero) : coupées le temps que la palette se pose
+        var st = null;
+        try { st = f.contentDocument.createElement("style"); st.textContent = "*, *::before, *::after { transition: none !important; }"; f.contentDocument.head.appendChild(st); } catch (e) { st = null; }
+        var lever = function () { f.style.opacity = ""; if (st) { st.remove(); st = null; } f.levee = true; signalerPret(); };
+        envoyer(f);
+        requestAnimationFrame(function () { requestAnimationFrame(lever); });
+        setTimeout(lever, 3000);
+      });
       f.addEventListener("load", finChargement);
       f.addEventListener("error", finChargement);
       sec.appendChild(f);
@@ -466,5 +487,6 @@
     ajusterFixe();
     demarrerFond();
     if (location.hash.length > 1 && sectionDe(location.hash.slice(1))) { defilerVers(location.hash.slice(1)); }
-  }).catch(function () { /* manifeste indisponible : aucune section appelée */ });
+    signalerPret();
+  }).catch(function () { window.dispatchEvent(new Event("apercu-pret")); /* manifeste indisponible : aucune section appelée */ });
 })();
