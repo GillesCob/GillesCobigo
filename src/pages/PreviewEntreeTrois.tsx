@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import TarifCredit from "@/components/preview/tarif/TarifCredit";
 import type { IPreviewProject } from "@/data/previewProjects";
+import { ETAPES_TROIS } from "@/lib/entreeEtapes";
 import { arreterCadresBloques, DELAIS_ARRET_CADRES_MS } from "@/lib/arreterCadresBloques";
 import { usePreviewFavicon } from "@/hooks/usePreviewFavicon";
 import { usePreviewTarifHead } from "@/hooks/usePreviewTarifHead";
 import { usePreviewTitle } from "@/hooks/usePreviewTitle";
 import "./PropositionUnique.css";
 import "./PreviewEntreeTrois.css";
+import "./PropositionNouveau.css";
 
 /** Exemple de site (proposition generale, Design 3 palette Ocean clair) servi par public/exemple-club-echecs, comme /proposition. */
 const URL_EXEMPLE = "/exemple-club-echecs/designs-niches/echecs/cours-loisirs.html?palette=ocean";
@@ -142,9 +144,10 @@ export default function PreviewEntreeTrois({ prospect, secret }: { prospect: IPr
   }, []);
 
   const base = `/preview/${prospect.slug}/${secret}`;
+  const nouveau = prospect.rendu === "nouveau";
 
   return (
-    <div className="pu pt">
+    <div className={nouveau ? "pu pt nv" : "pu pt"}>
       <a className="skip-link" href="#main-content">
         Aller au contenu principal
       </a>
@@ -194,9 +197,22 @@ export default function PreviewEntreeTrois({ prospect, secret }: { prospect: IPr
             Voir le tarif
           </a>
         </div>
+
+        {nouveau && (
+          <>
+            <h2 className="etapes-titre">La suite</h2>
+            <ol className="etapes">
+              {ETAPES_TROIS.map((texte) => (
+                <li key={texte}>
+                  <span>{texte}</span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
       </main>
 
-      <TarifCredit />
+      <TarifCredit sansLinkedin={nouveau} />
     </div>
   );
 }

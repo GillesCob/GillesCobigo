@@ -1,0 +1,49 @@
+/* Nouveau rendu des pages d'entree S-1034 (/proposition?v=2) et S-1055 (entree "trois", rendu "nouveau"), maquettes T-200 du 09/12/2026.
+   Tout est scope sous .pu.nv : sans la classe nv, aucune regle ne s'applique (anciens prospects inchanges). */
+/* Bloc « La suite » (charte resolue de la maquette : cartes blanches a liseré, pastille d'accent) */
+.pu.nv .etapes-titre { font-family: var(--font-title); font-weight: 800; letter-spacing: -0.01em; font-size: 24px; margin: 0 0 16px; color: var(--ink); }
+.pu.nv .etapes { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 0; padding: 0; list-style: none; counter-reset: etape; }
+.pu.nv .etapes li { counter-increment: etape; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 16px 16px 64px; position: relative; min-width: 0; display: flex; align-items: center; min-height: 66px; }
+.pu.nv .etapes li::before { content: counter(etape); position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.pu.nv .etapes span { font-size: 16px; color: var(--text); }
+@media (min-width: 768px) {
+  .pu.nv .etapes { grid-template-columns: repeat(3, 1fr); }
+}
+/* Pied de page toujours en bas de la fenetre, meme quand le contenu est court */
+.pu.nv { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.pu.nv main.wrap { flex: 1 0 auto; }
+.pu.nv .credit { margin-bottom: 0; padding-bottom: 20px; }
+/* Empilees (sous 1040 px), les propositions 2 et 3 prennent la largeur de la proposition generale : meme plafond, meme centrage */
+@media (max-width: 1039px) {
+  .pu.pt.nv .duo.deux { max-width: 760px; margin-left: auto; margin-right: auto; }
+}
+/* Grands ecrans (T-200) : rien en dessous de 1700 px */
+@media (min-width: 1700px) {
+  .pu.nv { font-size: 18px; }
+  .pu.nv .wrap { max-width: 1480px; }
+  .pu.nv header.top .brand-name { font-size: 22px; }
+  .pu.nv main.wrap { padding-top: 72px; }
+  .pu.nv h1 { font-size: 52px; }
+  .pu.nv .principe { font-size: 20px; }
+  .pu.nv .prop h2 { font-size: 26px; }
+  .pu.nv .etapes-titre { font-size: 28px; }
+  .pu.nv .etapes span { font-size: 18px; }
+  .pu.nv .btn { font-size: 15px; min-height: 50px; padding: 14px 28px; }
+  .pu.nv .btn-tarif { min-width: 260px; }
+  .pu.nv .duo:not(.deux) { max-width: 1000px; }
+}
+@media (min-width: 2200px) {
+  .pu.nv { font-size: 21px; }
+  .pu.nv .wrap { max-width: 1900px; }
+  .pu.nv header.top .brand-name { font-size: 26px; }
+  .pu.nv main.wrap { padding-top: 88px; }
+  .pu.nv h1 { font-size: 64px; }
+  .pu.nv .principe { font-size: 24px; }
+  .pu.nv .prop h2 { font-size: 32px; }
+  .pu.nv .etapes-titre { font-size: 34px; }
+  .pu.nv .etapes span { font-size: 21px; }
+  .pu.nv .btn { font-size: 18px; min-height: 58px; padding: 16px 34px; }
+  .pu.nv .btn-tarif { min-width: 320px; }
+  .pu.nv .duo:not(.deux) { max-width: 1240px; }
+  .pu.nv .credit { font-size: 17px; }
+}

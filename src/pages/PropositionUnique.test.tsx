@@ -121,4 +121,23 @@ describe("PropositionUnique (/proposition)", () => {
     renderAt("?club=Club%20Invalide!");
     expect(screen.getByRole("link", { name: "Voir le tarif" })).toHaveAttribute("href", "/proposition/tarif");
   });
+
+  it("ancien rendu (lien sans v=2, liens deja envoyes) : aucun bloc « La suite », aucune classe nv", () => {
+    renderAt("?club=condom-echecs&nom=Club%20de%20Condom");
+    expect(document.querySelector(".pu.nv")).toBeNull();
+    expect(document.querySelector(".etapes")).toBeNull();
+    expect(document.querySelector(".etapes-titre")).toBeNull();
+  });
+
+  it("nouveau rendu (?v=2) : bloc « La suite » aux textes de la maquette S-1034, classe nv, pied sans LinkedIn", () => {
+    renderAt("?club=condom-echecs&nom=Club%20de%20Condom&v=2");
+    expect(document.querySelector(".pu.nv")).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 2, name: "La suite" })).toBeInTheDocument();
+    expect(Array.from(document.querySelectorAll(".etapes span")).map((e) => e.textContent)).toEqual([
+      "Vous regardez ma proposition.",
+      "Si vous le souhaitez, je réalise deux designs qui reprennent les informations de votre site actuel.",
+      "On échange concernant ma prestation et ce dont votre site aura besoin.",
+    ]);
+    expect(document.querySelector("footer.credit .credit-li")).toBeNull();
+  });
 });
