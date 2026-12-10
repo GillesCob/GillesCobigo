@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-1172 Pension</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"cours");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: var(--zone-h, 100vh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+    /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
+    html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    html[data-embed][data-v="cours"] body { background: #e6eef4; }
+    html[data-embed][data-v="sante"] body { background: #f3f7f6; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
+      :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #0e151b; }
+      :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
+    }
+    :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
+    :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #0e151b; }
+    :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
+    :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #e6eef4; }
+    :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
+
+
+    /* ===== Base commune ===== */
+    .hl h2, .hl h3, .hl h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .hl p, .hl dl, .hl dd, .hl ul, .hl ol, .hl figure, .hl table { margin: 0; }
+    .hl ul, .hl ol { list-style: none; padding: 0; }
+    .hl :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .hl h3 { font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem); }
+
+    /* ===== COURS : tuiles à ombre décalée (mêmes règles que Tarifs S-402 et Horaires et lieu S-403) ===== */
+    .variante h2, .variante h3, .variante h4 { font-weight: 800; }
+    .variante .haut { padding-block: clamp(2rem, 5vw, 3.25rem) 0.5rem; }
+    .variante .haut h2 { display: inline-block; font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); line-height: 1; padding: 0.3rem 0.9rem; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); transform: rotate(-1.5deg); }
+    .variante .haut p { margin-top: 1.1rem; max-width: 36rem; color: var(--muted); font-size: 1.1rem; }
+    .variante .entete { padding-top: 1.25rem; }
+    .variante .haut { padding-block: 0 1rem; }
+    .variante .haut h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem); }
+    .variante .haut p { margin-top: 0.5rem; max-width: 40rem; }
+    .variante { --dehors: #3f7a4a; --au-box: #8a5a34; }
+    .variante .vies { display: grid; gap: 1.5rem; margin: 0; padding-block: 1rem 0; }
+    .variante .vie { display: grid; justify-items: center; align-content: start; gap: 0.4rem; text-align: center; padding: 1rem 0.5rem; border-radius: var(--radius); }
+    .variante .vie.phare { background: var(--surface); border: 2px solid var(--accent); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .variante .vie.phare { position: relative; }
+    .variante .etiq { position: absolute; top: 0; left: 50%; translate: -50% -50%; white-space: nowrap; padding: 0.2rem 0.85rem; background: var(--accent); color: var(--on-accent); border-radius: 999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .variante .vie h3 { font-size: 1.25rem; }
+    .variante .fer { width: 100%; max-width: 13rem; height: auto; }
+    .variante .fer { filter: drop-shadow(0 5px 4px rgb(0 0 0 / 0.3)); }
+    .variante .fer .metal { stroke: #4b4e56; stroke-width: 2; stroke-linejoin: round; }
+    .variante .fer .gorge, .variante .fer .d, .variante .fer .b { fill: none; }
+    .variante .fer .gorge { stroke: #3d4047; stroke-width: 13; }
+    .variante .fer .d, .variante .fer .b { stroke-width: 9; }
+    .variante .fer .d { stroke: var(--dehors); }
+    .variante .fer .b { stroke: var(--au-box); }
+    .variante .fer .pincon { fill: #9a9ea5; stroke: #4b4e56; stroke-width: 1.5; }
+    .variante .fer .marque { fill: #8a8e95; stroke: #3d4047; stroke-width: 2.5; }
+    .variante .fer .trou { fill: #17181b; stroke: #e8eaee; stroke-width: 1; }
+    .variante .fer .total { fill: var(--text); font-family: var(--font-title); font-weight: 800; font-size: 36px; }
+    .variante .fer .sous { fill: var(--muted); font-size: 14px; font-weight: 700; }
+    .variante .vie .prix { font-family: var(--font-title); font-weight: 800; font-size: 2rem; line-height: 1; }
+    .variante .vie .prix small { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+    .variante .inclus { display: grid; gap: 0.15rem; margin: 0.25rem 0 0; padding: 0; }
+    .variante .inclus li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
+    .variante .legende { display: flex; justify-content: center; gap: 1.5rem; padding-block: 0.75rem 2rem; font-weight: 700; font-size: 0.9rem; }
+    .variante .cle::before { content: ""; display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border-radius: 3px; vertical-align: -1px; }
+    .variante .cle.d::before { background: var(--dehors); }
+    .variante .cle.b::before { background: var(--au-box); }
+
+    /* ===== Habillage propre aux Designs 1, 2 et 4 (le Design 3 est la référence validée) ===== */
+    .v-artisan { --radius: 0px; }
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; }
+    .v-artisan .haut h2 { background: var(--text); color: var(--bg); border-radius: 0; transform: none; }
+    .v-artisan .fiche, .v-artisan .plus, .v-artisan .formule, .v-artisan .formule.phare, .v-artisan .comparatif, .v-artisan .vie.phare { border: 3px solid var(--text); border-radius: 0; box-shadow: none; }
+    .v-artisan .vie.phare { border-color: var(--accent); }
+    .v-artisan .jour, .v-artisan .etiq, .v-artisan .journee strong { border-radius: 0; }
+
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .haut, .v-sante .haut { text-align: center; }
+    .v-commerce .haut p, .v-sante .haut p { margin-inline: auto; }
+    .v-commerce .haut h2 { background: none; color: var(--text); font-style: italic; transform: none; border-radius: 0; border-bottom: 3px double var(--accent); }
+    .v-commerce .fiche, .v-commerce .plus, .v-commerce .formule, .v-commerce .vie.phare { border: 1px solid var(--border); outline: 3px double var(--accent); outline-offset: -0.5rem; border-radius: 4px; box-shadow: none; padding: 1.5rem 1.25rem; text-align: center; justify-items: center; }
+    .v-commerce .formule.phare, .v-commerce .plus.vedette { border-color: var(--ink); outline-color: var(--accent-on-ink); }
+    .v-commerce .fiche .jour, .v-commerce .plus .jour { justify-self: center; }
+    .v-commerce .formule h3 { justify-items: center; padding-inline: 2.5rem; }
+
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .haut h2 { background: none; color: var(--text); transform: none; padding-inline: 0; }
+    .v-sante .fiche, .v-sante .plus, .v-sante .formule, .v-sante .comparatif, .v-sante .vie.phare { border: 0; border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .vie.phare { box-shadow: 0 0 0 2px var(--accent), var(--shadow); }
+    .v-sante .formule.phare, .v-sante .plus.vedette { border: 0; box-shadow: var(--shadow); }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .variante .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .variante .vies { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan hl" aria-labelledby="a-t">
+  <div class="wrap">
+    <div class="entete">
+      <div class="haut"><h2 id="a-t">Pension</h2><p>Un lieu de vie pour votre cheval ou votre poney, avec trois formules au choix.</p></div>
+      
+    </div>
+    <ul class="vies">
+      <li class="vie">
+        <h3>Pré</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="24 heures dehors sur 24"><defs><linearGradient id="acier-a0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-a0)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="24 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">24 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">180 € <small>par mois</small></p>
+        <ul class="inclus"><li>Abri</li><li>Eau</li><li>Foin en hiver</li></ul>
+      </li>
+      <li class="vie">
+        <h3>Box</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="5 heures dehors sur 24"><defs><linearGradient id="acier-a1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-a1)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="10 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-10" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="9 48" stroke-dashoffset="-15" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">5 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">320 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box individuel</li><li>Foin à volonté</li><li>Litière en paille</li></ul>
+      </li>
+      <li class="vie phare">
+        <span class="etiq">Tout compris</span>
+        <h3>Pension complète</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="11 heures dehors sur 24"><defs><linearGradient id="acier-a2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-a2)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="8 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="11 48" stroke-dashoffset="-8" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-19" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">11 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">450 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box ou pré</li><li>Foin et granulés</li><li>Litière en paille</li></ul>
+      </li>
+    </ul>
+    <p class="legende" aria-hidden="true"><span class="cle d">Dehors</span><span class="cle b">Au box</span></p>
+  </div>
+</section>
+
+<section class="variante v-commerce hl" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="entete">
+      <div class="haut"><h2 id="c-t">Pension</h2><p>Un lieu de vie pour votre cheval ou votre poney, avec trois formules au choix.</p></div>
+      
+    </div>
+    <ul class="vies">
+      <li class="vie">
+        <h3>Pré</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="24 heures dehors sur 24"><defs><linearGradient id="acier-c0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-c0)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="24 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">24 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">180 € <small>par mois</small></p>
+        <ul class="inclus"><li>Abri</li><li>Eau</li><li>Foin en hiver</li></ul>
+      </li>
+      <li class="vie">
+        <h3>Box</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="5 heures dehors sur 24"><defs><linearGradient id="acier-c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-c1)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="10 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-10" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="9 48" stroke-dashoffset="-15" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">5 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">320 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box individuel</li><li>Foin à volonté</li><li>Litière en paille</li></ul>
+      </li>
+      <li class="vie phare">
+        <span class="etiq">Tout compris</span>
+        <h3>Pension complète</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="11 heures dehors sur 24"><defs><linearGradient id="acier-c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-c2)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="8 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="11 48" stroke-dashoffset="-8" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-19" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">11 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">450 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box ou pré</li><li>Foin et granulés</li><li>Litière en paille</li></ul>
+      </li>
+    </ul>
+    <p class="legende" aria-hidden="true"><span class="cle d">Dehors</span><span class="cle b">Au box</span></p>
+  </div>
+</section>
+
+<section class="variante v-cours hl" aria-labelledby="k-t">
+  <div class="wrap">
+    <div class="entete">
+      <div class="haut"><h2 id="k-t">Pension</h2><p>Un lieu de vie pour votre cheval ou votre poney, avec trois formules au choix.</p></div>
+      
+    </div>
+    <ul class="vies">
+      <li class="vie">
+        <h3>Pré</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="24 heures dehors sur 24"><defs><linearGradient id="acier-k0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-k0)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="24 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">24 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">180 € <small>par mois</small></p>
+        <ul class="inclus"><li>Abri</li><li>Eau</li><li>Foin en hiver</li></ul>
+      </li>
+      <li class="vie">
+        <h3>Box</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="5 heures dehors sur 24"><defs><linearGradient id="acier-k1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-k1)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="10 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-10" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="9 48" stroke-dashoffset="-15" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">5 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">320 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box individuel</li><li>Foin à volonté</li><li>Litière en paille</li></ul>
+      </li>
+      <li class="vie phare">
+        <span class="etiq">Tout compris</span>
+        <h3>Pension complète</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="11 heures dehors sur 24"><defs><linearGradient id="acier-k2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-k2)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="8 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="11 48" stroke-dashoffset="-8" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-19" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">11 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">450 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box ou pré</li><li>Foin et granulés</li><li>Litière en paille</li></ul>
+      </li>
+    </ul>
+    <p class="legende" aria-hidden="true"><span class="cle d">Dehors</span><span class="cle b">Au box</span></p>
+  </div>
+</section>
+
+<section class="variante v-sante hl" aria-labelledby="s-t">
+  <div class="wrap">
+    <div class="entete">
+      <div class="haut"><h2 id="s-t">Pension</h2><p>Un lieu de vie pour votre cheval ou votre poney, avec trois formules au choix.</p></div>
+      
+    </div>
+    <ul class="vies">
+      <li class="vie">
+        <h3>Pré</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="24 heures dehors sur 24"><defs><linearGradient id="acier-s0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-s0)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="24 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">24 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">180 € <small>par mois</small></p>
+        <ul class="inclus"><li>Abri</li><li>Eau</li><li>Foin en hiver</li></ul>
+      </li>
+      <li class="vie">
+        <h3>Box</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="5 heures dehors sur 24"><defs><linearGradient id="acier-s1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-s1)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="10 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-10" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="9 48" stroke-dashoffset="-15" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">5 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">320 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box individuel</li><li>Foin à volonté</li><li>Litière en paille</li></ul>
+      </li>
+      <li class="vie phare">
+        <span class="etiq">Tout compris</span>
+        <h3>Pension complète</h3>
+        <svg class="fer" viewBox="0 0 200 198" role="img" aria-label="11 heures dehors sur 24"><defs><linearGradient id="acier-s2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5d8dd"/><stop offset=".35" stop-color="#71757c"/><stop offset=".55" stop-color="#a6aab1"/><stop offset="1" stop-color="#3f4248"/></linearGradient></defs><path class="metal" fill="url(#acier-s2)" d="M45 188C21 168 4 134 4 96C4 44 46 8 100 8C154 8 196 44 196 96C196 134 179 168 155 188Q148 195 142 190Q139 186 143 180C160 159 171 132 171 104C171 66 140 40 100 40C60 40 29 66 29 104C29 132 40 159 57 180Q61 186 58 190Q52 195 45 188Z"/><path class="pincon" d="M80 10Q100 -3 120 10Q100 6 80 10Z"/><circle class="marque" cx="32" cy="158" r="7"/><circle class="marque" cx="168" cy="158" r="7"/><path class="gorge" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="8 48" stroke-dashoffset="0" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="d" pathLength="24" stroke-dasharray="11 48" stroke-dashoffset="-8" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><path class="b" pathLength="24" stroke-dasharray="5 48" stroke-dashoffset="-19" d="M28 140C20 127 16 113 16 98C16 54 52 24 100 24C148 24 184 54 184 98C184 113 180 127 172 140"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.9 128.0) rotate(-112)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(16.3 104.7) rotate(-95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(21.0 71.2) rotate(-68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(36.5 47.7) rotate(-45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(163.5 47.7) rotate(45)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(179.0 71.2) rotate(68)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(183.7 104.7) rotate(95)"/><rect class="trou" x="-4" y="-3.5" width="8" height="7" rx="1" transform="translate(178.1 128.0) rotate(112)"/><text class="total" x="100" y="112" text-anchor="middle">11 h</text><text class="sous" x="100" y="134" text-anchor="middle">dehors</text><text class="sous" x="100" y="149" text-anchor="middle">par jour</text></svg>
+        <p class="prix">450 € <small>par mois</small></p>
+        <ul class="inclus"><li>Box ou pré</li><li>Foin et granulés</li><li>Litière en paille</li></ul>
+      </li>
+    </ul>
+    <p class="legende" aria-hidden="true"><span class="cle d">Dehors</span><span class="cle b">Au box</span></p>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>
+
