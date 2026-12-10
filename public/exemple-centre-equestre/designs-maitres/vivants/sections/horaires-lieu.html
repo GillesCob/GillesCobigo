@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="../contenu-niche.js" data-tete></script>
+  <title>S-403 Horaires et lieu</title>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="stylesheet" href="tokens-sections.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; }
+    body { margin: 0; overflow-x: clip; }
+    html { color-scheme: light dark; }
+    :root[data-theme="light"] { color-scheme: light; }
+    :root[data-theme="dark"] { color-scheme: dark; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    .variante { display: none; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.65; overflow: clip; }
+    html.seul .variante { min-height: var(--zone-h, 100vh); }
+    html[data-v="artisan"] .v-artisan, html[data-v="commerce"] .v-commerce, html[data-v="cours"] .v-cours, html[data-v="sante"] .v-sante { display: flow-root; }
+    body { background: #f6f6f4; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) body { background: #111; } }
+    :root[data-theme="dark"] body { background: #111; }
+    /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
+    html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    html[data-embed][data-v="cours"] body { background: #e6eef4; }
+    html[data-embed][data-v="sante"] body { background: #f3f7f6; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
+      :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #0e151b; }
+      :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
+    }
+    :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
+    :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #0e151b; }
+    :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
+    :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
+    :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #e6eef4; }
+    :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
+
+
+    /* ===== Base commune ===== */
+    .hl h2, .hl h3, .hl h4 { font-family: var(--font-title); line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: break-word; }
+    .hl p, .hl dl, .hl dd, .hl ul, .hl ol, .hl figure, .hl table { margin: 0; }
+    .hl ul, .hl ol { list-style: none; padding: 0; }
+    .hl :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: 100%; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem; }
+    .hl h3 { font-size: clamp(1.3rem, 1.1rem + 0.9vw, 1.7rem); }
+    .hl .plan { position: relative; display: grid; place-items: center; min-height: 13rem; padding: 1rem; text-align: center; color: var(--muted); background: repeating-linear-gradient(135deg, var(--surface-2) 0 0.9rem, var(--surface) 0.9rem 1.8rem); border: 2px dashed var(--field-border); }
+    .hl .plan b { display: block; padding: 0.35rem 0.8rem; background: var(--surface); color: var(--text); border: 1px solid var(--border); font-weight: 700; }
+    .hl .plan small { display: block; margin-top: 0.4rem; background: var(--surface); padding: 0.1rem 0.5rem; }
+    .hl .pseudo-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.4rem 1.2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: var(--radius-btn); }
+
+    /* ===== ARTISAN : fiche d'atelier, tableau des horaires à filets épais, adresse sur fond sombre ===== */
+    .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
+    .v-artisan .fiche { padding-block: clamp(2rem, 5vw, 3.25rem); display: grid; gap: 1.5rem; }
+    .v-artisan .kick { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .v-artisan .fiche h2 { font-size: clamp(2.4rem, 1.6rem + 3vw, 3.8rem); margin: 0.8rem 0 0; }
+    .v-artisan .cols { display: grid; gap: 1.5rem; align-items: start; }
+    .v-artisan .cols > * { min-width: 0; }
+    .v-artisan .horaires { width: 100%; border-collapse: collapse; border: 3px solid var(--text); background: var(--surface); }
+    .v-artisan .horaires th, .v-artisan .horaires td { padding: 0.7rem 0.9rem; text-align: left; border-top: 3px solid var(--text); font-weight: 400; }
+    .v-artisan .horaires tr:first-child > * { border-top: 0; }
+    .v-artisan .horaires th { font-family: var(--font-title); font-stretch: condensed; font-weight: 800; text-transform: uppercase; font-size: 1.15rem; width: 34%; border-right: 3px solid var(--text); }
+    .v-artisan .horaires td { white-space: nowrap; }
+    .v-artisan .horaires .ferme { color: var(--muted); background: repeating-linear-gradient(135deg, transparent 0 0.5rem, var(--surface-2) 0.5rem 1rem); }
+    .v-artisan .alerte { padding: 0.8rem 1.1rem; border: 3px dashed var(--accent); }
+    .v-artisan .alerte b { text-transform: uppercase; font-family: var(--font-title); font-stretch: condensed; }
+    .v-artisan .adresse { padding: 1.4rem; background: var(--ink); color: var(--on-ink); border-bottom: 6px solid var(--accent-on-ink); }
+    .v-artisan .adresse h3 { color: var(--accent-on-ink); }
+    .v-artisan .adresse address { font-style: normal; font-size: 1.25rem; margin-top: 0.6rem; }
+    .v-artisan .adresse dl { display: grid; gap: 0.5rem; margin-top: 1rem; color: var(--on-ink-muted); }
+    .v-artisan .adresse dt { font-weight: 800; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.06em; color: var(--accent-on-ink); }
+    .v-artisan .plan { grid-column: 1 / -1; min-height: 15rem; border-width: 3px; }
+
+    /* ===== COMMERCE : carte de la boutique, points de conduite entre le jour et l'heure ===== */
+    .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
+    .v-commerce .carte { max-width: 44rem; margin: clamp(2rem, 6vw, 3.5rem) auto; padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem); background: var(--surface); border: 1px solid var(--border); outline: 3px double var(--accent); outline-offset: -0.7rem; text-align: center; }
+    .v-commerce .surtitre { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .v-commerce .carte h2 { margin: 0.5rem 0 1.5rem; font-size: clamp(2.1rem, 1.6rem + 2.4vw, 3.2rem); font-style: italic; }
+    .v-commerce .jours { display: grid; gap: 0.7rem; text-align: left; }
+    .v-commerce .jours > div { display: flex; align-items: baseline; gap: 0.6rem; }
+    .v-commerce .jours dt { font-family: var(--font-title); font-size: 1.2rem; }
+    .v-commerce .jours .pts { flex: 1 1 auto; min-width: 1rem; border-bottom: 2px dotted var(--field-border); transform: translateY(-0.25rem); }
+    .v-commerce .jours dd { color: var(--accent); font-weight: 600; text-align: right; }
+    /* Plusieurs créneaux dans un jour (mode club, classe « multi » posée par l'adaptateur) : le jour et ses pointillés sur la première ligne, puis un créneau par ligne, aligné à gauche et espacé (retour de Gilles du 01/12) */
+    .v-commerce .jours > div.multi { flex-wrap: wrap; row-gap: 0.45rem; }
+    .v-commerce .jours > div.multi dd { flex: 0 0 100%; text-align: left; padding-left: 1rem; }
+    .v-commerce .jours .off dd { color: var(--muted); font-style: italic; font-weight: 400; }
+    .v-commerce .exception { margin-top: 1.4rem; padding: 0.7rem 1rem; background: var(--surface-2); font-style: italic; border-radius: var(--radius); }
+    .v-commerce .lieu { margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--border); display: grid; gap: 0.8rem; }
+    .v-commerce .lieu address { font-style: normal; font-size: 1.15rem; }
+    .v-commerce .lieu p { color: var(--muted); }
+    .v-commerce .plan { margin-top: 0.4rem; min-height: 12rem; border-radius: var(--radius); }
+
+    /* ===== COURS : tuiles de créneaux, l'adresse en tuile vedette, plan en tuile large ===== */
+    .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
+    .v-cours .haut { padding-block: clamp(2rem, 5vw, 3.25rem) 0.5rem; }
+    .v-cours .haut h2 { display: inline-block; font-size: clamp(2.3rem, 1.6rem + 3vw, 4rem); line-height: 1; padding: 0.3rem 0.9rem; background: var(--accent); color: var(--on-accent); border-radius: var(--radius); transform: rotate(-1.5deg); }
+    .v-cours .haut p { margin-top: 1.1rem; max-width: 36rem; color: var(--muted); font-size: 1.1rem; }
+    .v-cours .tuiles { display: grid; gap: 1rem; padding-block: 1.5rem 0.5rem; align-items: stretch; }
+    .v-cours .tuile { display: grid; align-content: start; gap: 0.4rem; padding: 1.25rem; background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--border); }
+    .v-cours .tuile .h { font-family: var(--font-title); font-weight: 800; font-size: clamp(1.9rem, 1.5rem + 1.6vw, 2.5rem); line-height: 1.05; }
+    .v-cours .tuile p { color: var(--muted); }
+    .v-cours .tuile .jour { justify-self: start; padding: 0.15rem 0.7rem; background: var(--surface-2); border-radius: 999px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .v-cours .tuile.vedette { background: var(--ink); color: var(--on-ink); border-color: var(--ink); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
+    .v-cours .tuile.vedette p { color: var(--on-ink-muted); }
+    .v-cours .tuile.vedette address { font-style: normal; font-size: 1.2rem; }
+    .v-cours .tuile.pause { border-style: dashed; box-shadow: none; }
+    .v-cours .tuile.pause .jour { background: var(--accent); color: var(--on-accent); }
+    .v-cours .plan { border-radius: var(--radius); min-height: 14rem; }
+    .v-cours .acces-ligne { padding-block: 1rem 2.5rem; display: grid; gap: 1rem; }
+
+    /* ===== SANTÉ : cartes douces, horaires en lignes à pastille, plan arrondi ===== */
+    .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
+    .v-sante .accueil { text-align: center; padding-block: clamp(2rem, 6vw, 3.5rem) 1rem; }
+    .v-sante .accueil h2 { font-size: clamp(2.1rem, 1.5rem + 2.6vw, 3.4rem); }
+    .v-sante .accueil p { max-width: 32rem; margin: 0.8rem auto 0; color: var(--muted); }
+    .v-sante .cartes { display: grid; gap: 1rem; padding-block: 1rem; align-items: start; }
+    .v-sante .cartes > * { min-width: 0; }
+    .v-sante .doux { padding: 1.35rem; background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .v-sante .doux h3 { margin-bottom: 0.9rem; }
+    .v-sante .lignes { display: grid; gap: 0.5rem; }
+    /* Bulle d'un jour : le jour, puis l'information toujours sur la ligne suivante (quelle que soit la longueur), arrondi modéré pour garder le texte loin du bord (retour de Gilles du 01/12) */
+    .v-sante .lignes > div { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; padding: 0.75rem 1.25rem; background: var(--surface-2); border-radius: 1.25rem; }
+    .v-sante .lignes dt { font-weight: 600; }
+    .v-sante .lignes dd { color: var(--muted); }
+    /* Plusieurs créneaux dans un jour (mode club, classe « multi » posée par l'adaptateur) : un créneau par ligne, espacés (retour de Gilles du 01/12) */
+    .v-sante .lignes > div.multi { gap: 0.35rem; }
+    .v-sante .lignes .off { background: transparent; border: 1px dashed var(--field-border); }
+    .v-sante address { font-style: normal; font-size: 1.15rem; }
+    .v-sante .liste-acces { display: grid; gap: 0.6rem; margin-top: 1rem; color: var(--muted); }
+    .v-sante .liste-acces b { color: var(--text); }
+    .v-sante .plan { border-radius: var(--radius); min-height: 12rem; margin-top: 1rem; border-color: var(--accent); }
+    .v-sante .rassure { max-width: 40rem; margin: 0.5rem auto clamp(3rem, 7vw, 5rem); padding: 1.1rem 1.4rem; background: var(--surface-2); border-radius: var(--radius); text-align: center; }
+
+    /* ===== Carte OpenStreetMap (injectée par contenu-niche.js si le contenu de la niche fournit "carte") : cadre au ratio du design, liens en dessous, clair et sombre ===== */
+    .hl .plan.carte-osm { display: block; min-width: 0; min-height: 0; padding: 0; text-align: left; background: none; border: 0; }
+    .hl .carte-cadre { position: relative; width: 100%; min-width: 0; aspect-ratio: 16 / 9; min-height: 14rem; overflow: hidden; background: var(--surface-2); border: 1px solid var(--border); }
+    .hl .carte-cadre iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+    .hl .carte-liens { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; margin-top: 0.7rem; font-weight: 700; }
+    .hl .carte-liens a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; text-decoration: underline; text-underline-offset: 0.25em; }
+    .hl .carte-liens a:hover { text-decoration-thickness: 3px; }
+    :root[data-theme="dark"] .hl .carte-cadre iframe { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92); }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hl .carte-cadre iframe { filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92); } }
+    .v-artisan .carte-cadre { aspect-ratio: 21 / 8; min-height: 15rem; border: 3px solid var(--text); }
+    .v-commerce .carte-cadre { aspect-ratio: 16 / 10; border-radius: var(--radius); }
+    .v-cours .carte-cadre { aspect-ratio: 16 / 10; border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--border); }
+    .v-sante .carte-cadre { aspect-ratio: 16 / 10; border: 2px solid var(--accent); border-radius: var(--radius); }
+    .v-artisan .carte-liens { padding-inline: 0; }
+
+    /* ===== Mouvements (jamais si l'utilisateur réduit les animations) ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-visible) { opacity: 0; }
+      .reveal.is-visible { animation: mv-entree var(--mv-duree) var(--mv-ease) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-cours .reveal.is-visible { animation: mv-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; animation-delay: calc(var(--i, 0) * var(--mv-pas)); }
+      .v-sante .reveal.is-visible { animation-name: mv-entree-flou; }
+      .v-artisan .reveal.is-visible { animation-name: mv-glisse; }
+      @keyframes mv-entree { from { opacity: 0; translate: 0 var(--mv-decalage); } }
+      @keyframes mv-entree-flou { from { opacity: 0; translate: 0 var(--mv-decalage); filter: blur(var(--mv-flou)); } }
+      @keyframes mv-glisse { from { opacity: 0; translate: -28px 0; } }
+      @keyframes mv-pop { from { opacity: 0; scale: 0.92; } }
+    }
+
+    /* ===== Points de rupture ===== */
+    @media (min-width: 700px) {
+      .wrap { padding-inline: 2rem; }
+      .v-artisan .cols { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+      .v-cours .tuiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .v-cours .acces-ligne { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+      .v-sante .cartes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      /* Ordinateur : le tableau horaires tient dans sa colonne (créneaux sur plusieurs lignes, jour sur une seule) */
+      .v-artisan .cols > :first-child { container-type: inline-size; }
+      .v-artisan .horaires th { width: 1%; white-space: nowrap; }
+      .v-artisan .horaires td { white-space: normal; overflow-wrap: break-word; }
+    }
+    /* Colonne trop étroite pour trois cellules côte à côte (≥ 700 px seulement) : même empilement que sur mobile */
+    @container (max-width: 460px) {
+      .v-artisan .horaires, .v-artisan .horaires tbody, .v-artisan .horaires tr, .v-artisan .horaires th, .v-artisan .horaires td { display: block; width: auto; }
+      .v-artisan .horaires tr + tr { border-top: 3px solid var(--text); }
+      .v-artisan .horaires th, .v-artisan .horaires td { border-top: 0; border-right: 0; padding-block: 0.25rem; }
+      .v-artisan .horaires th { padding-top: 0.7rem; }
+      .v-artisan .horaires td { overflow-wrap: anywhere; }
+      .v-artisan .horaires tr > :last-child { padding-bottom: 0.7rem; }
+    }
+    /* Mobile : chaque ligne du tableau horaires passe en bloc empilé (jour, puis créneaux), sans défilement horizontal */
+    @media (max-width: 699px) {
+      .v-artisan .horaires, .v-artisan .horaires tbody, .v-artisan .horaires tr, .v-artisan .horaires th, .v-artisan .horaires td { display: block; width: auto; }
+      .v-artisan .horaires tr + tr { border-top: 3px solid var(--text); }
+      .v-artisan .horaires th, .v-artisan .horaires td { border-top: 0; border-right: 0; padding-block: 0.25rem; }
+      .v-artisan .horaires th { padding-top: 0.7rem; }
+      .v-artisan .horaires td { white-space: normal; overflow-wrap: anywhere; }
+      .v-artisan .horaires tr > :last-child { padding-bottom: 0.7rem; }
+    }
+    @media (max-width: 480px) {
+      .v-artisan .horaires th { width: auto; font-size: 1.05rem; padding-inline: 0.6rem; }
+      .v-artisan .horaires td { padding-inline: 0.6rem; }
+      .v-sante .doux { padding: 1.1rem 0.9rem; }
+      .v-sante .lignes > div { border-radius: 1rem; padding: 0.65rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+<section class="variante v-artisan hl" aria-labelledby="a-t">
+  <div class="wrap fiche">
+    <header>
+<meta name="robots" content="noindex">
+      <span class="kick">Passer nous voir</span>
+      <h2 id="a-t">Horaires et lieu</h2>
+    </header>
+    <div class="cols">
+      <div class="reveal" style="--i:0">
+        <table class="horaires">
+          <caption class="sr-only">Horaires d'ouverture de l'atelier</caption>
+          <tbody>
+            <tr><th scope="row">Lundi</th><td>8h30 – 12h</td><td>14h – 18h</td></tr>
+            <tr><th scope="row">Mardi</th><td>8h30 – 12h</td><td>14h – 18h</td></tr>
+            <tr><th scope="row">Mercredi</th><td>8h30 – 12h</td><td>14h – 18h</td></tr>
+            <tr><th scope="row">Jeudi</th><td>8h30 – 12h</td><td>14h – 18h</td></tr>
+            <tr><th scope="row">Vendredi</th><td>8h30 – 12h</td><td>14h – 17h</td></tr>
+            <tr><th scope="row">Samedi</th><td>9h – 12h</td><td class="ferme">Fermé</td></tr>
+            <tr><th scope="row">Dimanche</th><td class="ferme" colspan="2">Fermé</td></tr>
+          </tbody>
+        </table>
+        <p class="alerte" style="margin-top:1rem"><b>Fermeture exceptionnelle</b> : l'atelier est fermé la semaine de l'Ascension.</p>
+      </div>
+      <div class="adresse reveal" style="--i:1">
+        <h3>L'atelier</h3>
+        <address>12 rue des Tilleuls<br>00000 Votre ville</address>
+        <dl>
+          <div><dt>Accès</dt><dd>Bus ligne 4, arrêt « Les Tilleuls », à deux minutes à pied.</dd></div>
+          <div><dt>Stationnement</dt><dd>Six places devant l'atelier, parking public gratuit à cent mètres.</dd></div>
+        </dl>
+      </div>
+      <div class="plan reveal" role="img" aria-label="Zone réservée au plan d'accès"><div><b>Plan d'accès</b><small>Carte intégrée à cet emplacement</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-commerce hl" aria-labelledby="c-t">
+  <div class="wrap">
+    <div class="carte">
+      <span class="surtitre">À la boutique</span>
+      <h2 id="c-t">Horaires et lieu</h2>
+      <dl class="jours">
+        <div class="reveal" style="--i:0"><dt>Mardi au jeudi</dt><span class="pts" aria-hidden="true"></span><dd>10h – 13h et 15h – 19h30</dd></div>
+        <div class="reveal" style="--i:1"><dt>Vendredi</dt><span class="pts" aria-hidden="true"></span><dd>10h – 13h et 15h – 20h</dd></div>
+        <div class="reveal" style="--i:2"><dt>Samedi</dt><span class="pts" aria-hidden="true"></span><dd>9h30 – 19h30 sans interruption</dd></div>
+        <div class="off reveal" style="--i:3"><dt>Dimanche et lundi</dt><span class="pts" aria-hidden="true"></span><dd>Fermé</dd></div>
+      </dl>
+      <p class="exception reveal">Fermeture exceptionnelle le lundi de Pâques et le 1er mai. Ouverture prolongée jusqu'à 21h le dernier vendredi du mois.</p>
+      <div class="lieu">
+        <address class="reveal">8 place du Marché<br>00000 Votre ville</address>
+        <p class="reveal">À cinq minutes à pied de la gare. Parking souterrain de la place du Marché, première heure offerte avec votre ticket de la cave.</p>
+        <div class="plan reveal" role="img" aria-label="Zone réservée au plan d'accès"><div><b>Plan d'accès</b><small>Carte intégrée à cet emplacement</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-cours hl" aria-labelledby="k-t">
+  <div class="wrap">
+    <div class="haut"><h2 id="k-t">Horaires et lieu</h2><p>Trois créneaux par semaine dans la salle du club. Venez quand vous voulez.</p></div>
+    <div class="tuiles">
+      <article class="tuile reveal" style="--i:0"><span class="jour">Mardi</span><p class="h">18h – 20h</p><h3>Jeunes</h3><p>Initiation et progression.</p></article>
+      <article class="tuile reveal" style="--i:1"><span class="jour">Vendredi</span><p class="h">20h – 23h</p><h3>Adultes</h3><p>Parties libres et analyse en groupe.</p></article>
+      <article class="tuile reveal" style="--i:2"><span class="jour">Samedi</span><p class="h">14h – 18h</p><h3>Tournoi interne</h3><p>Ouvert à tous, sans inscription.</p></article>
+    </div>
+    <div class="acces-ligne">
+      <div class="tuiles" style="padding:0;grid-template-columns:minmax(0,1fr)">
+        <article class="tuile vedette reveal" style="--i:3"><h3>La salle</h3><address>Salle des associations<br>3 rue de l'École<br>00000 Votre ville</address><p>Entrée de plain-pied, tram arrêt « Mairie » à trois minutes. Parking gratuit derrière la salle.</p></article>
+        <article class="tuile pause reveal" style="--i:4"><span class="jour">Fermé</span><h3>Vacances de fin d'année</h3><p>La salle rouvre le premier mardi de janvier.</p></article>
+      </div>
+      <div class="plan reveal" role="img" aria-label="Zone réservée au plan d'accès"><div><b>Plan d'accès</b><small>Carte intégrée à cet emplacement</small></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="variante v-sante hl" aria-labelledby="s-t">
+  <div class="wrap">
+    <header class="accueil">
+<meta name="robots" content="noindex">
+      <h2 id="s-t">Horaires et lieu</h2>
+      <p>Le cabinet vous accueille sur rendez-vous, dans un lieu calme et facile d'accès.</p>
+    </header>
+    <div class="cartes">
+      <article class="doux reveal" style="--i:0">
+        <h3>Horaires du cabinet</h3>
+        <dl class="lignes">
+          <div><dt>Lundi, mardi, jeudi</dt><dd>9h – 12h30 et 14h – 19h</dd></div>
+          <div><dt>Mercredi</dt><dd>9h – 13h</dd></div>
+          <div><dt>Vendredi</dt><dd>9h – 12h30 et 14h – 17h</dd></div>
+          <div class="off"><dt>Samedi et dimanche</dt><dd>Fermé</dd></div>
+        </dl>
+        <p style="margin-top:1rem;color:var(--muted)">Fermeture exceptionnelle du cabinet pendant trois semaines en août.</p>
+      </article>
+      <article class="doux reveal" style="--i:1">
+        <h3>Le cabinet</h3>
+        <address>5 allée des Cèdres<br>00000 Votre ville</address>
+        <ul class="liste-acces">
+          <li><b>Accès</b> : cabinet au rez-de-chaussée, accessible aux personnes à mobilité réduite.</li>
+          <li><b>Stationnement</b> : parking gratuit dans la cour, deux places réservées aux patients.</li>
+        </ul>
+        <div class="plan" role="img" aria-label="Zone réservée au plan d'accès"><div><b>Plan d'accès</b><small>Carte intégrée à cet emplacement</small></div></div>
+      </article>
+    </div>
+    <p class="rassure reveal">En cas de retard ou d'empêchement, prévenez le cabinet la veille si possible : le créneau pourra être proposé à un autre patient.</p>
+  </div>
+</section>
+
+</main>
+
+<script src="../contenu-niche.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var root = document.documentElement;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(items, function (el) { el.classList.add("is-visible"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); } });
+    }, { threshold: 0.01 });
+    Array.prototype.forEach.call(items, function (el) { io.observe(el); });
+  }
+
+  // Intégration dans un design maître (hauteur, thème, jetons)
+  var embed = root.getAttribute("data-embed");
+  if (embed) {
+    var post = function () { try { parent.postMessage({ t: "vue-h", v: embed, h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); } catch (e) {} };
+    if (window.ResizeObserver) { new ResizeObserver(post).observe(document.body); }
+    window.addEventListener("load", post);
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (d && d.t === "vue-tokens" && d.v) { Array.prototype.forEach.call(document.querySelectorAll(".variante"), function (el) { Object.keys(d.v).forEach(function (k) { el.style.setProperty("--" + k, d.v[k]); }); }); }
+      if (d && d.t === "vue-theme") { if (d.v) { root.setAttribute("data-theme", d.v); } else { root.removeAttribute("data-theme"); } }
+    });
+    post();
+  }
+})();
+</script>
+<script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
+</body>
+</html>

@@ -10,6 +10,7 @@ import { usePreviewTitle } from "@/hooks/usePreviewTitle";
 import { useCharteTheme } from "@/hooks/useCharteTheme";
 import { useTarifOptions } from "@/hooks/useTarifOptions";
 import { CHARTE_DARK_VARS, resolveTarifTheme } from "@/lib/previewTarif";
+import { NICHES_PROPOSITION, type NicheProposition } from "@/lib/propositionNiches";
 import { lireParametres, PROPOSITION_TARIF_THEME } from "@/lib/propositionUnique";
 import "./PreviewTarif.css";
 
@@ -19,9 +20,10 @@ import "./PreviewTarif.css";
  * de la page de prix avec l'accent de /proposition (PROPOSITION_TARIF_THEME), aucun suivi de funnel (pas de slug de prospect connu). Le JSX de TarifPage (PreviewTarif.tsx) est reproduit a
  * l'identique : toute modification de la page de prix d'origine doit etre repercutee ici (un test compare les deux rendus).
  */
-export default function PropositionTarif() {
+export default function PropositionTarif({ niche = "echecs" }: { niche?: NicheProposition }) {
+  const { chemin, nomRepli } = NICHES_PROPOSITION[niche];
   const { search } = useLocation();
-  const { club, nom, nomFourni } = lireParametres(search);
+  const { club, nom, nomFourni } = lireParametres(search, nomRepli);
   const theme = useMemo(() => resolveTarifTheme(PROPOSITION_TARIF_THEME), []);
   const { theme: mode, toggle: toggleMode } = useCharteTheme();
   const dark = mode === "dark";
@@ -68,7 +70,7 @@ export default function PropositionTarif() {
 
       <main className="wrap" id="tarif">
         <div className="nav-haut">
-          <a className="btn btn-sec" href={retour.size > 0 ? `/proposition?${retour.toString()}` : "/proposition"}>
+          <a className="btn btn-sec" href={retour.size > 0 ? `${chemin}?${retour.toString()}` : chemin}>
             <span aria-hidden="true">←</span> Retour à vos deux propositions
           </a>
         </div>

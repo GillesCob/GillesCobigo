@@ -17,7 +17,7 @@ const FINAL_PAGE_PATTERN = /^\/preview\/[^/]+\/[^/]+\/?$/
 const ARTICLES_PAGE_PATTERN = /^\/articles(\/|$)/
 
 // Pages /proposition et /proposition/tarif : meme accent #2B4A4A que les boutons de la page d'entree (S-1034).
-const PROPOSITION_PAGE_PATTERN = /^\/proposition(\/tarif)?\/?$/
+const PROPOSITION_PAGE_PATTERN = /^\/proposition(\/equitation)?(\/tarif)?\/?$/
 
 export default function ScrollToTop() {
   const [visible, setVisible] = useState(false)

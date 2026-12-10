@@ -67,6 +67,8 @@ export default function App() {
           <Route path="/preview/:project/:secret/:round" element={<PreviewRound />} />
           <Route path="/proposition" element={<PropositionUnique />} />
           <Route path="/proposition/tarif" element={<PropositionTarif />} />
+          <Route path="/proposition/equitation" element={<PropositionUnique key="equitation" niche="equitation" />} />
+          <Route path="/proposition/equitation/tarif" element={<PropositionTarif niche="equitation" />} />
           <Route path="/cas-client/:round" element={<CaseStudyRound />} />
           <Route path="/cgv-boutiques" element={<CGVBoutiques />} />
           {/* Carte salon du 24/09 (mockup Projets/Portfolio/mockups/carte-salon.html) : page
