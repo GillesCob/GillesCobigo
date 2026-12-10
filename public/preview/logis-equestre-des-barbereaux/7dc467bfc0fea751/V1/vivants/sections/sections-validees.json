@@ -1,0 +1,467 @@
+{
+  "sections": [
+    {
+      "id": "accueil",
+      "numero": "S-414",
+      "titre": "Hero",
+      "fichier": "hero-accueil.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "a-propos",
+      "numero": "S-380",
+      "titre": "À propos",
+      "fichier": "a-propos.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "ecole-cours",
+      "numero": "S-398",
+      "titre": "École et cours",
+      "fichier": "ecole-et-cours.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "actualites",
+      "numero": "S-381",
+      "titre": "Actualités",
+      "fichier": "actualites.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "agenda-evenements",
+      "numero": "S-382",
+      "titre": "Agenda et évènements",
+      "fichier": "agenda-evenements.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours",
+          "titre": "Évènements"
+        }
+      }
+    },
+    {
+      "id": "galerie",
+      "numero": "S-400",
+      "titre": "Galerie",
+      "fichier": "galerie.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "documents",
+      "numero": "S-401",
+      "titre": "Documents",
+      "fichier": "documents.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "tarifs",
+      "numero": "S-402",
+      "titre": "Tarifs",
+      "fichier": "tarifs.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "horaires-lieu",
+      "numero": "S-403",
+      "titre": "Horaires et lieu",
+      "fichier": "horaires-lieu.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "probleme-du-jour",
+      "numero": "S-399",
+      "titre": "Problème du jour",
+      "fichier": "probleme-du-jour.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "contact",
+      "numero": "S-404",
+      "titre": "Contact",
+      "fichier": "contact.html",
+      "ancres": [
+        "formulaire-contact"
+      ],
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    },
+    {
+      "id": "partenaires",
+      "numero": "S-666",
+      "titre": "Partenaires",
+      "fichier": "partenaires.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    }
+  ],
+  "pages": [
+    { "id": "pension", "numero": "S-1172", "titre": "Pension", "fichier": "pension.html", "emplacements": { "commerce": { "embed": "commerce" }, "artisan": { "embed": "artisan" }, "sante": { "embed": "sante" }, "cours": { "embed": "cours" } } },
+    { "id": "stages-vacances", "numero": "S-1171", "titre": "Stages vacances", "fichier": "stages-vacances.html", "emplacements": { "commerce": { "embed": "commerce" }, "artisan": { "embed": "artisan" }, "sante": { "embed": "sante" }, "cours": { "embed": "cours" } } },
+    { "id": "cours-equitation", "numero": "S-1170", "titre": "Cours et école d'équitation", "fichier": "cours-ecole-equitation.html", "emplacements": { "commerce": { "embed": "commerce" }, "artisan": { "embed": "artisan" }, "sante": { "embed": "sante" }, "cours": { "embed": "cours" } } },
+    {
+      "id": "article",
+      "numero": "S-407",
+      "titre": "Article (page d'une actualité)",
+      "fichier": "article.html",
+      "emplacements": {
+        "commerce": {
+          "embed": "commerce"
+        },
+        "artisan": {
+          "embed": "artisan"
+        },
+        "sante": {
+          "embed": "sante"
+        },
+        "cours": {
+          "embed": "cours"
+        }
+      }
+    }
+  ],
+  "navigation": {
+    "commerce": [
+      {
+        "section": "accueil",
+        "libelle": "Accueil"
+      },
+      {
+        "section": "a-propos",
+        "libelle": "À propos"
+      },
+      {
+        "section": "produits",
+        "libelle": "Nos produits",
+        "groupe": [
+          "ecole-cours"
+        ]
+      },
+      {
+        "section": "tarifs",
+        "libelle": "Tarifs"
+      },
+      {
+        "section": "actualites",
+        "libelle": "Actualités"
+      },
+      {
+        "section": "agenda-evenements",
+        "libelle": "Agenda"
+      },
+      {
+        "section": "probleme-du-jour",
+        "libelle": "Problème du jour"
+      },
+      {
+        "section": "galerie",
+        "libelle": "Galerie"
+      },
+      {
+        "section": "documents",
+        "libelle": "Documents"
+      },
+      {
+        "section": "horaires-lieu",
+        "libelle": "Horaires et lieu"
+      },
+      {
+        "section": "contact",
+        "libelle": "Contact"
+      }
+    ],
+    "artisan": [
+      {
+        "section": "accueil",
+        "libelle": "Accueil"
+      },
+      {
+        "section": "a-propos",
+        "libelle": "À propos"
+      },
+      {
+        "section": "prestations",
+        "libelle": "Nos services",
+        "groupe": [
+          "ecole-cours"
+        ]
+      },
+      {
+        "section": "tarifs",
+        "libelle": "Tarifs"
+      },
+      {
+        "section": "actualites",
+        "libelle": "Actualités"
+      },
+      {
+        "section": "agenda-evenements",
+        "libelle": "Agenda"
+      },
+      {
+        "section": "probleme-du-jour",
+        "libelle": "Problème du jour"
+      },
+      {
+        "section": "galerie",
+        "libelle": "Galerie"
+      },
+      {
+        "section": "documents",
+        "libelle": "Documents"
+      },
+      {
+        "section": "horaires-lieu",
+        "libelle": "Horaires et lieu"
+      },
+      {
+        "section": "contact",
+        "libelle": "Contact"
+      }
+    ],
+    "sante": [
+      {
+        "section": "accueil",
+        "libelle": "Accueil"
+      },
+      {
+        "section": "a-propos",
+        "libelle": "À propos"
+      },
+      {
+        "section": "soins",
+        "libelle": "Nos soins",
+        "groupe": [
+          "ecole-cours"
+        ]
+      },
+      {
+        "section": "tarifs",
+        "libelle": "Tarifs"
+      },
+      {
+        "section": "actualites",
+        "libelle": "Actualités"
+      },
+      {
+        "section": "agenda-evenements",
+        "libelle": "Agenda"
+      },
+      {
+        "section": "probleme-du-jour",
+        "libelle": "Problème du jour"
+      },
+      {
+        "section": "galerie",
+        "libelle": "Galerie"
+      },
+      {
+        "section": "documents",
+        "libelle": "Documents"
+      },
+      {
+        "section": "horaires-lieu",
+        "libelle": "Horaires et lieu"
+      },
+      {
+        "section": "contact",
+        "libelle": "Contact"
+      }
+    ],
+    "cours": [
+      {
+        "section": "accueil",
+        "libelle": "Accueil"
+      },
+      {
+        "section": "a-propos",
+        "libelle": "À propos"
+      },
+      {
+        "section": "ecole-cours",
+        "groupe": [
+          "agenda-evenements"
+        ],
+        "libelle": "École et cours"
+      },
+      {
+        "section": "tarifs",
+        "libelle": "Tarifs"
+      },
+      {
+        "section": "probleme-du-jour",
+        "libelle": "Problème du jour"
+      },
+      {
+        "section": "actualites",
+        "libelle": "Actualités"
+      },
+      {
+        "section": "galerie",
+        "libelle": "Galerie"
+      },
+      {
+        "section": "documents",
+        "libelle": "Documents"
+      },
+      {
+        "section": "horaires-lieu",
+        "libelle": "Horaires et lieu"
+      },
+      {
+        "section": "contact",
+        "libelle": "Contact"
+      }
+    ]
+  }
+}
