@@ -826,7 +826,7 @@ function fly5Go(f){
 }
 function go(dir){
   if(busy)return false;
-  if(P[i].id==="avis"&&avisOuvert()){const l=avisOuvert().querySelector(".lire");l.classList.add("rappel");l.onanimationend=()=>l.classList.remove("rappel");return false;}
+  if(P[i].id==="avis"&&!seul&&avisOuvert()){const l=avisOuvert().querySelector(".lire");l.classList.add("rappel");l.onanimationend=()=>l.classList.remove("rappel");return false;}
   const n=+P[i].dataset.steps||1;
   const fl=dir>0&&P[i].id==="amb"&&s===n-1?flyStart():null;
   const fl2=dir>0&&P[i].id==="deroule"&&s===0?fly2Start():null;
