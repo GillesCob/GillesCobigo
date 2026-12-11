@@ -1,0 +1,937 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://sites.gillescobigo.com/">
+<title>Gilles Cobigo, création de sites web</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+@font-face{font-family:Fraunces;src:url(landing-v2/fonts/fraunces.woff2) format("woff2");font-weight:300 900}
+@font-face{font-family:Fraunces;src:url(landing-v2/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 900;font-style:italic}
+@font-face{font-family:Inter;src:url(landing-v2/fonts/inter.woff2) format("woff2");font-weight:400 700}
+:root{--bg:#F4F1EA;--ink:#16181A;--green:#2B4A4A;--coral:#E07B5F;--e:cubic-bezier(.76,0,.18,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:1.05rem/1.55 Inter,system-ui,sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+h1,h2{font-family:Fraunces,serif;font-weight:350;letter-spacing:-.025em;line-height:1.02}
+h1{font-size:clamp(3rem,10vw,9rem)}h2{font-size:clamp(2rem,5vw,4.2rem)}
+em{color:var(--coral)}
+.brand{position:fixed;top:1.25rem;left:1.5rem;z-index:20;font:600 1.05rem Inter,sans-serif;mix-blend-mode:difference;color:#fff;display:flex;align-items:center;gap:.6rem;border:0;background:none;cursor:pointer}
+.brand:focus,.brand:focus-visible{outline:none}
+.brand img{width:2.5rem;height:2.5rem;object-fit:contain}
+.logo{width:clamp(5rem,12vw,8rem);height:auto}
+/* chaque écran recouvre le précédent par un cercle qui s'ouvre */
+.p{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:4rem 1.5rem;text-align:center;overflow:hidden;background:var(--bg);clip-path:circle(0% at 50% 100%);visibility:hidden;transition:clip-path 1.1s var(--e),visibility 0s 1.1s}
+.p.seen{clip-path:circle(150% at 50% 100%);visibility:visible;transition:clip-path 1.1s var(--e)}
+.r{opacity:0;transform:translateY(30px);transition:.8s var(--e)}
+.p.on .r{opacity:1;transform:none;transition-delay:calc(.5s + var(--i,0)*.12s)}
+.down{border:1px solid currentColor;background:none;color:inherit;font:inherit;border-radius:99px;padding:.5rem 1.4rem;cursor:pointer}
+/* texte encadré */
+.frame>h2,.frame>p{position:relative;z-index:1}
+.frame{position:relative;padding:2rem 2.5rem;max-width:46rem}
+/* même animation que la bascule Perso / Pro du Dashboard : contour qui se trace puis se remplit, ici gardé pâle en fond */
+.trace{position:absolute;z-index:-1;left:50%;top:50%;translate:-50% -50%;width:min(22rem,70vw);height:auto;overflow:visible;opacity:0}
+.trace path{fill:var(--green);fill-opacity:0;stroke:var(--green);stroke-width:110;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.on .trace{animation:trace-svg 2s cubic-bezier(.45,0,.55,1) both}
+.on .trace path{animation:trace-draw 2s cubic-bezier(.45,0,.55,1) both}
+@keyframes trace-svg{0%{opacity:0;scale:.96}30%,50%{opacity:.14;scale:1}100%{opacity:.08;scale:1.12}}
+@keyframes trace-draw{0%,5%{stroke-dashoffset:1;fill-opacity:0}50%{stroke-dashoffset:0;fill-opacity:0}75%,100%{stroke-dashoffset:0;fill-opacity:1}}
+@media(prefers-reduced-motion:reduce){.on .trace{animation:none;opacity:.08}.on .trace path{animation:none;stroke-dashoffset:0;fill-opacity:1}}
+/* le texte attend la fin du logo (2 s) */
+.p.on .frame .r{transition-delay:calc(2s + var(--i,0)*.12s)}
+/* mosaïque en colonnes décalées autour du texte (disposition de Waabi) */
+.float{position:absolute;width:13vw;aspect-ratio:16/10;border-radius:.7rem;overflow:hidden;opacity:0;transform:translateY(8vh);transition:opacity .8s var(--e),transform 1.2s var(--e)}
+.on .float{opacity:1;transform:none;transition-delay:calc(.9s + var(--d)*.08s)}
+.float~.frame{max-width:36vw}
+.float~.frame h2{font-size:clamp(1.8rem,3.2vw,3.4rem)}
+/* les colonnes glissent en sens opposés puis se posent, déclenché par un seul coup de molette */
+.on .float{animation:drift 3.6s cubic-bezier(.2,.6,.15,1) both}
+@keyframes drift{from{translate:0 var(--from)}to{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.on .float{animation:none}}
+/* bande réservée à la barre : les vignettes s'effacent en fondu en passant dessous */
+.p:has(>.float)::before{content:"";position:absolute;inset:0 0 auto;height:8rem;z-index:2;background:linear-gradient(var(--bg) 55%,transparent);pointer-events:none}
+/* en quittant l'écran, chaque colonne reprend sa course et sort */
+.p.seen:not(.on) .float{opacity:1;transform:translateY(calc(var(--from) * -2));transition:transform 1.1s var(--e)}
+/* défilement horizontal */
+.green{background:var(--green);color:var(--bg)}
+/* les deux derniers écrans : le même vert nuit que le début, l'histoire se referme */
+.p.nuit{background:radial-gradient(90% 85% at 50% 115%,#245a50,#0b1413 72%);color:var(--bg)}
+.p.nuit.haut{background:radial-gradient(90% 85% at 50% -15%,#245a50,#0b1413 72%)}
+/* retours clients : l'écran est partagé entre les clients, chacun sa couleur, un dessin au trait de son métier et sa phrase en grand ; aucun visuel de leur site */
+#avis{background:#101715;color:var(--bg);padding:0;gap:0}
+#avis>h2{position:absolute;z-index:2;left:0;right:0;top:4.2rem;margin:0;font-size:clamp(2rem,3.6vw,3.2rem);pointer-events:none}
+.temoins{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;text-align:center}
+.temoin:nth-child(1){grid-column:1;grid-row:1}.temoin:nth-child(2){grid-column:2;grid-row:1}
+.temoin{position:relative;min-width:0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:10rem 3.5vw 3rem;box-sizing:border-box;background:radial-gradient(120% 90% at 50% 100%,var(--c1),var(--c2));color:#fff;cursor:pointer}
+.temoin[data-cle=mylene]{--c1:#7d3550;--c2:#3a1726;--m:#f0a58f}.temoin[data-cle=philippe]{--c1:#1f5a68;--c2:#0d262e;--m:#f2c15d}
+#avis.on .temoin{transition:opacity .8s var(--e) calc(.4s + var(--i)*.1s),transform .8s var(--e) calc(.4s + var(--i)*.1s),filter .4s}
+#avis .temoins:not(:has(.ouvert)):hover .temoin:not(:hover){filter:brightness(.72)}
+.motif{position:absolute;left:50%;bottom:-3%;translate:-50% 0;height:66%;width:auto;max-width:86%;fill:none;stroke:var(--m);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;opacity:.28;pointer-events:none}
+.motif path{stroke-dasharray:1;stroke-dashoffset:1}
+#avis.on .motif path{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s var(--e) .8s}
+#avis.on .motif path:nth-child(2){transition-delay:1.3s}#avis.on .motif path:nth-child(3){transition-delay:1.8s}
+.dit{position:relative;display:flex;flex-direction:column;align-items:center;gap:1.8rem;max-width:36rem;min-height:0}
+.dit .phrase{margin:0;font:350 clamp(2rem,3.8vw,4rem)/1.12 Fraunces,serif;letter-spacing:-.025em}
+.phrase .mot{display:inline-block;opacity:0;translate:0 .45em}
+#avis.on .phrase .mot{opacity:1;translate:0 0;transition:opacity .5s var(--e) calc(1s + var(--n)*.1s),translate .6s var(--e) calc(1s + var(--n)*.1s)}
+.phrase mark{color:var(--m);background:linear-gradient(var(--m),var(--m)) 0 100%/0% .055em no-repeat;font-style:italic;transition:background-size .3s}
+.sig{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:center;text-align:left;font:400 .84rem Inter,sans-serif;color:#ffffffb3}
+.sig i{grid-row:span 2;display:grid;place-items:center;width:2.8rem;height:2.8rem;border-radius:50%;background:var(--m);color:var(--c2);font:600 1.2rem Fraunces,serif;font-style:normal}
+.sig b{color:#fff;font-size:1rem}
+.lire{border:1px solid #fff9;background:none;color:#fff;font:600 .85rem Inter,sans-serif;border-radius:99px;padding:.55rem 1.4rem;cursor:pointer}.lire:hover{background:#fff;color:var(--c2)}
+.temoin [hidden]{display:none!important}
+/* lecture : la phrase et le nom ne bougent pas ; la couleur du client glisse sur l'autre moitié, où son avis entier apparaît (✕, « Réduire », Échap) */
+#avis.on>h2{transition:opacity .4s}#avis.lecture>h2{opacity:0}
+/* la grille entière devient son cadre : le contenu garde sa moitié grâce à la marge intérieure, le fond et le dessin restent au même endroit */
+#avis .temoin.ouvert{position:absolute;z-index:3;inset:0;grid-column:auto;grid-row:auto;cursor:auto;filter:none}
+#avis .temoin.ouvert:nth-child(1){padding-right:calc(50% + 3.5vw);background:radial-gradient(60% 90% at 25% 100%,var(--c1),var(--c2))}
+#avis .temoin.ouvert:nth-child(2){padding-left:calc(50% + 3.5vw);background:radial-gradient(60% 90% at 75% 100%,var(--c1),var(--c2))}
+.temoin.ouvert:nth-child(1) .motif{left:25%;max-width:43%}.temoin.ouvert:nth-child(2) .motif{left:75%;max-width:43%}
+.temoin.ouvert .dit{position:static} /* le texte se place par rapport au cadre entier, sur l'autre moitié */
+.temoin.ouvert .long{position:absolute;top:4rem;bottom:2rem;margin-block:auto;height:fit-content;max-height:calc(100% - 6rem);box-sizing:border-box;display:flex;flex-direction:column;gap:.9rem;padding:4rem 0 .3rem 2.4rem;overflow:auto;overscroll-behavior:contain;text-align:left;font:400 clamp(.98rem,1.1vw,1.15rem)/1.6 Inter,sans-serif;color:#ffffffd6}.long p{margin:0}
+/* relief du texte : un trait qui se trace, un grand guillemet, le premier paragraphe en tête, les autres un à un */
+.temoin.ouvert .long::before{content:"";position:absolute;left:0;top:1.2rem;bottom:0;width:3px;border-radius:3px;background:linear-gradient(var(--m),color-mix(in srgb,var(--m) 25%,transparent));transform-origin:50% 0;animation:trace .9s var(--e) .35s both}
+.temoin.ouvert .long::after{content:"“";position:absolute;left:2.2rem;top:.2rem;font:400 8rem/1 Fraunces,serif;color:var(--m);animation:monte .7s var(--e) .35s both}
+.temoin.ouvert .long p{animation:monte .7s var(--e) .5s both}.temoin.ouvert .long p:nth-child(2){animation-delay:.62s}.temoin.ouvert .long p:nth-child(3){animation-delay:.74s}.temoin.ouvert .long p:nth-child(4){animation-delay:.86s}
+.temoin.ouvert .long p:first-child{font:350 1.38em/1.4 Fraunces,serif;color:#fff}
+@keyframes trace{from{scale:1 0}}
+/* à l'ouverture, ce qui reste en place s'anime : les mots se soulèvent en vague, un trait se tire sous les mots forts, la pastille s'illumine, « Réduire » surgit, le dessin se retrace */
+@media (prefers-reduced-motion:no-preference){
+  #avis.on .temoin.ouvert .mot{animation:vague .75s var(--e) calc(.3s + var(--n)*.08s) backwards}
+  .temoin.ouvert .phrase mark{background-size:100% .055em;transition:background-size 1.1s var(--e) 1s}
+  .temoin.ouvert .sig i{animation:anneau 1.1s var(--e) .7s 2}
+  .temoin.ouvert .lire{background:#fff;color:var(--c2);animation:surgir .6s cubic-bezier(.3,1.5,.5,1) .85s backwards}
+  .temoin.ouvert .motif path{animation:redessine 2s var(--e) .3s backwards}
+}
+@keyframes vague{45%{translate:0 -.22em;color:var(--m)}}
+@keyframes anneau{0%{box-shadow:0 0 0 0 var(--m)}40%{scale:1.14}100%{box-shadow:0 0 0 18px transparent;scale:1}}
+@keyframes surgir{from{opacity:0;scale:.6}}
+@keyframes redessine{from{stroke-dashoffset:1}}
+.temoin.ouvert:nth-child(1) .long{left:calc(50% + 2.5vw);right:5vw}.temoin.ouvert:nth-child(2) .long{right:calc(50% + 2.5vw);left:5vw}
+@keyframes monte{from{opacity:0;translate:0 1.5rem}}
+.fermer{position:absolute;z-index:3;top:1.2rem;right:1.2rem;width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:#ffffff26;color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}
+.lire.rappel{animation:rappel .6s var(--e)}
+@keyframes rappel{40%{scale:1.08;background:var(--coral);border-color:var(--coral)}}
+@media(max-height:760px){#avis>h2{top:3.4rem;font-size:2.2rem}.temoin{padding-top:7rem;padding-bottom:1.5rem}.dit{gap:1.1rem}.dit .phrase{font-size:clamp(1.8rem,3vw,2.8rem)}.temoin.ouvert .long{top:3rem;bottom:1rem;max-height:calc(100% - 4rem);padding-top:2.8rem;font-size:.94rem;line-height:1.46;gap:.55rem}.temoin.ouvert .long::after{font-size:5.6rem}}
+@media(max-width:700px){.temoins{grid-template-columns:1fr;grid-template-rows:1fr 1fr;top:7rem}.temoin:nth-child(2){grid-column:1;grid-row:2}#avis>h2{top:4.2rem;font-size:1.7rem}.temoin{padding:.8rem 1.2rem}.dit{gap:.8rem}.dit .phrase{font-size:1.7rem}.sig{font-size:.72rem}.sig i{width:2.1rem;height:2.1rem;font-size:.95rem}.sig b{font-size:.88rem}.lire{padding:.4rem 1rem;font-size:.76rem}.motif{height:92%;bottom:-6%}
+  /* téléphone : l'écran n'a pas deux moitiés assez hautes, le client choisi le prend en entier */
+  #avis .temoin.ouvert:nth-child(n){padding:1rem 1.2rem;background:radial-gradient(120% 90% at 50% 100%,var(--c1),var(--c2))}.temoin.ouvert:nth-child(n) .motif{left:50%;max-width:86%;opacity:.16}.temoin.ouvert .dit{align-items:stretch;gap:.6rem;max-height:100%;overflow:auto;animation:monte .6s var(--e) .35s both}.temoin.ouvert .phrase{display:none}.temoin.ouvert .sig{order:-1}.temoin.ouvert:nth-child(n) .long{position:relative;inset:auto;height:auto;max-height:none;flex:none;overflow:visible;padding:0 0 0 1rem;font-size:.84rem;line-height:1.42;gap:.45rem}.temoin.ouvert .long::before{top:.2rem}.temoin.ouvert .long::after{display:none}.temoin.ouvert .long p:first-child{font-size:1.18em}.temoin.ouvert .lire{align-self:center}.fermer{top:.6rem;right:.6rem}}
+@media(max-width:700px) and (max-height:760px){.temoins{top:6rem}#avis>h2{top:3.6rem;font-size:1.45rem}.dit{gap:.5rem}.dit .phrase{font-size:1.35rem}.temoin.ouvert:nth-child(n) .long{font-size:.73rem;line-height:1.32;gap:.25rem}.temoin.ouvert .long p:first-child{font-size:1.12em;line-height:1.3}.temoin.ouvert .sig i{display:none}}
+.avis .court{font:350 clamp(1.1rem,2vw,1.65rem)/1.45 Fraunces,serif}
+.avis .long{display:grid;gap:.7rem;font:400 clamp(.86rem,1.15vw,1.02rem)/1.6 Inter,sans-serif}
+.avis figcaption{display:grid;font:400 .85rem Inter,sans-serif;color:#16181a99}.avis figcaption b{color:var(--ink);font-size:1rem}
+.lire{border:1px solid currentColor;background:none;color:inherit;font:600 .85rem Inter,sans-serif;border-radius:99px;padding:.5rem 1.2rem;cursor:pointer}
+/* une diapositive par design : fond à sa couleur, métier en très gros, page en grand et téléphone devant */
+#amb{transition:clip-path 1.1s var(--e),background-color 1s var(--e),visibility 0s 1.1s}
+#amb.seen{transition:clip-path 1.1s var(--e),background-color 1s var(--e)}
+/* sortie des ambiances : le Boxing Club se réduit et vole jusqu'à la Proposition 1 de l'écran suivant, tout le reste s'efface (voir flyStart/flyGo) */
+#amb.fly .vp.r{opacity:1!important;transform:none!important}
+/* d'abord tout s'efface petit à petit, l'écran ordinateur reste seul ; ensuite seulement il part */
+#amb.sortie>h2,#amb.sortie .big,#amb.sortie .line,#amb.sortie .scr.tel{opacity:0!important;transition:opacity .45s var(--e)!important}
+#amb.sortie .big{transition-delay:.05s!important}#amb.sortie .line{transition-delay:.1s!important}#amb.sortie .scr.tel{transition-delay:.18s!important}
+#amb.sortie .scr.pc::after{opacity:0;transition:opacity .3s}
+#amb.flyS .slide:last-child .scr.pc{visibility:hidden}
+/* le vol est fait par la vraie fenêtre « Proposition 1 » de l'étape 1 : elle part exactement de la place (et de l'aspect) du Boxing Club d'Ambiances, puis se pose ; aucun échange d'élément à l'arrivée */
+#deroule.fly{opacity:1!important;visibility:visible!important;clip-path:circle(150% at 50% 100%)!important;background-color:transparent!important;transition:none!important}
+#deroule .bar{transition:opacity .6s var(--e)}#deroule.fly .bar{opacity:0;transition:none}
+#deroule.fly .steps.r,#deroule.fly .step:first-child{opacity:1!important;transform:none!important;transition:none!important}
+#deroule.fly0 .step:first-child .txt,#deroule.fly0 .duo2 .b{opacity:0!important;transition:none!important}
+#deroule .step:first-child .txt{transition:opacity .7s var(--e)}
+#deroule.fly .duo2 .a{opacity:1;filter:none}
+#deroule.fly .duo2 .a .cap{opacity:0}
+#deroule.fly .duo2 .curseur{opacity:0}
+#deroule.fly .duo2 .pick{opacity:0}
+#deroule.fly .step.on .duo2 .a,#deroule.fly .step.on .duo2 .curseur,#deroule.fly .step.on .duo2 .pick{animation:none!important}
+/* pendant le vol, la Cave Voûtée garde son aspect « non choisie » avec des animations d'attente de noms différents : sinon « choisie » et « devant » démarraient au début du vol, bien avant le clic du curseur */
+@keyframes choisie0{from,to{transform:none;box-shadow:0 30px 60px #0006}}
+@keyframes devant0{from,to{z-index:1}}
+#deroule.fly .step.on .duo2 .b{animation:apparait 1s var(--e) .15s both,choisie0 1s both,devant0 1s both!important}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+/* étape 1 vers étape 2 : la page se découpe en trois bandes qui rejoignent les vignettes (voir fly2Start/fly2Go) ;
+   pendant le vol, l'étape 2 est affichée d'avance, vide : seules les vignettes sont visibles, le cadre et le texte se révèlent à mi-parcours */
+/* le fond blanc des vignettes passait sous leur bordure transparente (liseré blanc sur 3 côtés) ; les trois morceaux sont promus sur leur propre calque pour que le mouvement soit fluide */
+#deroule.fly2 .rg2-prev .crop{background-clip:padding-box;will-change:transform,clip-path}
+/* étape 2 vers 3 : les trois sections se recollent en une page, qui rétrécit jusqu'à la seule section du haut, posée dans le laptop de l'étape 3 (voir fly3Start/fly3Go) */
+#deroule.fly3 .step:nth-child(2){opacity:1!important;transform:none!important;transition:none!important;position:relative;z-index:6}
+#deroule.fly3 .step:nth-child(2) :is(.txt,.tb,.pick.fixe,.rg2-pills,.rg2-ctl,.pv .num){opacity:0;transition:opacity .5s var(--e)}
+#deroule.fly3 .step:nth-child(2) .rg2{background:transparent;box-shadow:none;border-color:transparent;transition:background-color .6s var(--e),box-shadow .6s var(--e)}
+#deroule.fly3 .step:nth-child(2) .rg2{overflow:visible}
+#deroule.fly3 .step:nth-child(3){position:relative;z-index:2}
+#deroule.fly3:not(.fly3b) .step:nth-child(3) .viz{opacity:0}
+/* « On publie » : le texte attend la fin du vol, puis apparaît en fondu */
+#deroule .step:nth-child(3) .txt{transition:opacity .6s var(--e)}
+#deroule.fly3 .step:nth-child(3) .txt{opacity:0;transition:none}
+#deroule.fly3 .step:nth-child(3) .shot img{visibility:hidden}
+#deroule.fly3 .step:nth-child(3) .viz{transition:opacity .6s var(--e)}
+#deroule.fly3 .rg2-prev .crop{background:transparent;overflow:visible;will-change:transform,clip-path}
+#deroule.fly2 .step:nth-child(1){transform:none!important;transition:opacity .3s!important} /* l'étape 1 s'efface sur place, sans descendre */
+#deroule.fly2 .step:nth-child(2){opacity:1!important;transform:none!important;transition:none!important}
+#deroule .step:nth-child(2) :is(.txt,.tb,.pick.fixe,.rg2-pills,.rg2-ctl,.pv .num){transition:opacity .6s var(--e)}
+/* étape 3 vers 4 : le portable se referme, la page affichée se détache et devient des cartes qui se rangent dans le dossier (voir fly4Start/fly4Go) */
+#deroule.fly4 .step:nth-child(3),#deroule.fly4 .step:nth-child(4){opacity:1!important;transform:none!important;transition:none!important;position:relative;z-index:2}
+#deroule.fly4 .step:nth-child(4){z-index:6}
+#deroule.fly4 .step:nth-child(3) .txt{opacity:0;transition:opacity .35s var(--e)}
+#deroule.fly4 .step:nth-child(3) .shot img{visibility:hidden}
+#deroule.fly4 .step:nth-child(3) .win{background:#0d0e10;box-shadow:none}
+#deroule.fly4 .laptop{position:relative}
+#deroule.fly4 .step:nth-child(3) .tb{opacity:0;transition:opacity .25s linear}
+#deroule.fly4 .step:nth-child(4) .txt{transition:opacity .6s var(--e)}
+#deroule.fly4:not(.fly4b) .step:nth-child(4) .txt{opacity:0;transition:none}
+#deroule .step:nth-child(2) .rg2{transition:background-color .6s var(--e),box-shadow .6s var(--e)}
+#deroule.fly2 .step:nth-child(2) .rg2{overflow:visible}
+#deroule.fly2:not(.fly2b) .step:nth-child(2) :is(.txt,.tb,.pick.fixe,.rg2-pills,.rg2-ctl,.pv .num){opacity:0;transition:none}
+#deroule.fly2:not(.fly2b) .step:nth-child(2) .rg2{background:transparent;box-shadow:none;transition:none}
+#deroule.apres .step.on .duo2 .b{animation:choisie 1.5s var(--e) .1s both,devant 1.5s var(--e) .1s both}
+.vp{width:100vw;overflow:hidden}
+.rail{display:flex;transition:transform 1.1s var(--e)}
+.slide{position:relative;flex:0 0 100vw;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.big{position:absolute;top:50%;left:50%;translate:-50% -60%;font:italic 350 22vw/1 Fraunces,serif;opacity:.13;white-space:nowrap}
+.duo{position:relative;margin-right:4vw}
+.scr{box-sizing:content-box;overflow:hidden;background:#0d0e10;box-shadow:0 30px 60px #0007}
+.scr iframe{position:absolute;top:0;left:0;width:100%;border:0;transform-origin:0 0;pointer-events:none;height:800px}
+.scr.pc{position:relative;width:min(58vw,86vh);aspect-ratio:1280/800;border:8px solid #0d0e10;border-radius:14px}
+.scr.tel{position:absolute;right:-6vw;bottom:.6rem;width:min(13vw,19vh);aspect-ratio:390/800;border:6px solid #0d0e10;border-radius:24px}
+.scr.pc iframe{width:1280px}.scr.tel iframe{width:391px}
+.scr{cursor:pointer;transition:transform .35s var(--e),box-shadow .35s var(--e)}
+/* pastille « Ouvrir » : toujours visible (pas de survol sur téléphone), plus marquée au survol  */
+.scr::after{content:"Ouvrir ↗";white-space:nowrap;position:absolute;left:.7rem;bottom:.7rem;padding:.35rem .9rem;border-radius:99px;background:var(--bg);color:var(--ink);font:600 .8rem/1 Inter,sans-serif;box-shadow:0 4px 14px #0004;transition:background .3s,color .3s,transform .3s var(--e)}
+.scr.tel::after{left:50%;right:auto;bottom:.5rem;transform:translateX(-50%);padding:.3rem .7rem;font-size:.7rem}
+.scr:hover::after,.scr:focus-visible::after{background:var(--coral);color:#fff}
+.scr.pc:hover::after{transform:scale(1.08)}
+.scr.tel:hover::after{transform:translateX(-50%) scale(1.08)}
+.scr:hover,.scr:focus-visible{transform:translateY(-6px);box-shadow:0 40px 70px #0009}.scr:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+.line{width:min(40rem,80vw);height:2px;background:#f4f1ea40}.line span{display:block;height:100%;background:var(--bg);transition:width 1.1s var(--e)}
+@media(max-width:700px){.scr.pc{width:78vw}.scr.tel{width:22vw;right:-5vw;bottom:0}}
+/* étapes avec barre à droite */
+.steps{display:grid;width:min(62rem,calc(100% - 3rem));margin-right:3rem;text-align:left}
+.step{grid-area:1/1;opacity:0;transform:translateY(40px);transition:.7s var(--e)}
+.step.on{opacity:1;transform:none;transition-delay:.25s}
+.step{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+.step small{font:300 4.5rem/1 Fraunces,serif;color:var(--coral)}
+.step h2{font-size:clamp(1.6rem,3vw,2.6rem)}
+/* texte encadré de quatre carrés aux angles, comme sur Waabi */
+.txt{position:relative;padding:1.8rem 2rem;border:1px solid #f4f1ea33;background:
+  linear-gradient(currentColor,currentColor) 0 0/9px 9px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/9px 9px no-repeat,
+  linear-gradient(currentColor,currentColor) 0 100%/9px 9px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/9px 9px no-repeat}
+.txt p{margin-top:.8rem;opacity:.85}
+/* chaque étape change la couleur de fond de l'écran, et montre à droite ce qui s'y passe vraiment */
+#deroule{color:var(--bg);clip-path:none;opacity:0;transition:opacity .9s var(--e),background-color 1s var(--e),visibility 0s .9s}
+#deroule.seen{opacity:1;transition:opacity .9s var(--e),background-color 1s var(--e)}
+/* même vert nuit que les deux premiers écrans : c'est de nouveau ma proposition qui parle ; la lueur revient en douceur après le vol depuis les Ambiances */
+#deroule::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 85% at 50% 115%,#245a50,#0000 72%);transition:opacity 1.2s var(--e)}
+#deroule.fly::before{opacity:0;transition:none}
+#deroule .bar::before{border-color:var(--bg)}#deroule .bar button::after{background:var(--bg)}
+.viz{display:grid;place-items:center}
+.win{width:min(100%,25rem);background:var(--bg);color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px #0006}
+.win .tb{display:flex;align-items:center;gap:5px;height:1.8rem;padding:0 .8rem;background:#16181a14}
+.win .tb i{width:8px;height:8px;border-radius:50%;background:#16181a40}
+.win img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#111}.shot iframe{position:absolute;top:0;left:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}
+.duo2{position:relative;width:min(100%,25rem);aspect-ratio:1/.9}
+.duo2 .tb{display:none}/* étape 1 : pas de bandeau de fenêtre, sinon le Boxing Club saute à son arrivée */
+.duo2 .win{position:absolute;width:76%}.duo2 .a{left:0;top:0;rotate:-3deg}.duo2 .b{right:0;bottom:0;rotate:2.5deg}
+/* l'étape 1 se joue seule : un curseur choisit la proposition 2 (La Cave Voûtée), qui se lève, s'entoure et reçoit « Ma préférée », l'autre s'estompe */
+.duo2 .cap{position:absolute;left:.7rem;bottom:.6rem;padding:.2rem .6rem;border-radius:99px;background:var(--bg);font:600 .7rem Inter,sans-serif;font-style:normal;box-shadow:0 3px 10px #0003;transition:opacity .5s}
+.duo2 .pick,.pick.fixe{position:absolute;right:.7rem;top:2.3rem;padding:.3rem .75rem;border-radius:99px;background:var(--coral);color:#fff;font:700 .75rem Inter,sans-serif;box-shadow:0 6px 16px #0004}
+.duo2 .a{z-index:2}.duo2 .b{z-index:1}.duo2 .curseur{z-index:5}
+@keyframes devant{0%,83%{z-index:1}84%,100%{z-index:3}}
+.duo2 .b{transform:translateY(-.6rem) scale(1.05);box-shadow:0 0 0 4px var(--coral),0 40px 70px #0008}
+.duo2 .a{opacity:.4;filter:grayscale(.7)}
+.curseur{position:absolute;width:1.9rem;right:-4%;bottom:-12%;opacity:0;filter:drop-shadow(0 3px 4px #0005);pointer-events:none}
+.step.on .duo2 .curseur{animation:curseur 1.5s var(--e) .1s both}
+.step.on .duo2 .b{animation:choisie 1.5s var(--e) .1s both,devant 1.5s var(--e) .1s both}
+.step.on .duo2 .a{animation:ecartee 1.5s var(--e) .1s both}
+.step.on .duo2 .pick{animation:pastille 1.5s var(--e) .1s both}
+@keyframes curseur{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}55%{opacity:1;transform:translate(-5.5rem,-6.5rem) scale(1)}62%{transform:translate(-5.5rem,-6.5rem) scale(.82)}70%{opacity:1;transform:translate(-5.5rem,-6.5rem) scale(1)}100%{opacity:0;transform:translate(-5.5rem,-6.5rem)}}
+@keyframes choisie{0%,84%{transform:none;box-shadow:0 30px 60px #0006}100%{transform:translateY(-.6rem) scale(1.05);box-shadow:0 0 0 4px var(--coral),0 40px 70px #0008}}
+@keyframes ecartee{0%,84%{opacity:1;filter:none}100%{opacity:.4;filter:grayscale(.7)}}
+@keyframes pastille{0%,85%{opacity:0;scale:.6}100%{opacity:1;scale:1}}
+/* la proposition choisie garde son cadre et sa pastille à l'étape 2, où elle devient l'écran de retour */
+.rg2{position:relative;box-shadow:0 0 0 4px var(--coral),0 30px 60px #0006}.rg2 .pick.fixe{top:.3rem;right:.7rem;padding:.2rem .6rem;font-size:.68rem}
+@media(prefers-reduced-motion:reduce){.step.on .duo2 .curseur,.step.on .duo2 .b,.step.on .duo2 .a,.step.on .duo2 .pick{animation-duration:.01s;animation-delay:0s}}
+/* écran de la page de retour guidée : pages en haut, sections numérotées à gauche, choix à droite (styles repris de retour-guide-v0.html) */
+.step.wide{grid-template-columns:.75fr 1.9fr;gap:2rem}.step.wide .win{width:min(100%,40rem)}
+.rg2{text-align:left;font-size:.72rem}
+.rg2-pills{display:flex;gap:.35rem;padding:.7rem .8rem 0;flex-wrap:wrap}
+.rg2-pills span{padding:.25rem .65rem;border-radius:99px;border:1px dashed #16181a55;font-size:.68rem;font-weight:500}
+.rg2-pills .ok{background:#2f7d4a;border:1px solid #2f7d4a;color:#fff}.rg2-pills .cur{background:#2B4A4A;border:1px solid #2B4A4A;color:#fff}
+.rg2-body{display:grid;grid-template-columns:11rem 1fr;gap:.9rem;padding:.8rem}
+.rg2-prev{display:grid;gap:.4rem;align-content:start}
+.crop{position:relative;height:5.2rem;overflow:hidden;border:1px solid #E6E4DF;border-radius:6px;background:#fff}
+/* aperçus à partir de « Je vous montre » : images fixes (landing-v2/capturer-apercus.cjs), à la largeur du cadre, quel que soit l'écran */
+.shot img,.crop img{position:absolute;top:0;left:0;width:100%;height:auto;display:block;pointer-events:none}
+.num{display:grid;place-items:center;flex:none;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;border:2px solid #16181A;color:#16181A;font:700 .65rem Inter,sans-serif}
+.pv{display:flex;align-items:center;gap:.4rem}.pv .crop{flex:1;min-width:0}
+.rg2-keep,.rg2-row{border:1px solid #E6E4DF;border-radius:8px;background:#fff;padding:.5rem .6rem}
+.rg2-keep{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-weight:500}
+.rg2-h{margin:.7rem 0 .4rem;font-weight:700;font-size:.78rem}
+.rg2-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .5rem;margin-top:.35rem;font-weight:500}.rg2-row>span{flex:1;min-width:0}
+.seg2{display:inline-flex;border:1px solid #E6E4DF;border-radius:8px;overflow:hidden;flex:none}
+.seg2 span{padding:.22rem .5rem;font-size:.64rem;font-weight:500;background:#FAFAF8}.seg2 span+span{border-left:1px solid #E6E4DF}
+.seg2 .on{background:#2f7d4a;color:#fff}.seg2 .mod{background:#a8561a;color:#fff}
+.rg2-opt{flex-basis:100%;display:grid;gap:.35rem;border-top:1px solid #E6E4DF;margin-top:.3rem;padding-top:.5rem}
+.rg2-opt label{display:flex;align-items:center;gap:.45rem;font-weight:400}
+.cb{display:inline-grid;place-items:center;flex:none;width:.9rem;height:.9rem;border-radius:3px;border:1.5px solid #6E7378}.cb.on{background:#2B4A4A;border-color:#2B4A4A}
+.cb.on::after{content:"";width:.26rem;height:.46rem;border:solid #fff;border-width:0 1.6px 1.6px 0;rotate:45deg;translate:0 -.06rem}
+.rg2-cmt{border:1px solid #E6E4DF;border-radius:6px;background:#FAFAF8;padding:.35rem .5rem;min-height:1.9rem}
+.url{margin-left:.6rem;flex:1;display:flex;justify-content:space-between;align-items:center;padding:.15rem .7rem;border-radius:99px;background:#fff;font-size:.78rem}
+.url em{color:#1d8a4d;font-style:normal;font-weight:600}
+/* étape 3, à l'arrivée : la barre d'adresse entière s'illumine et un reflet la traverse, pour montrer que le site est en ligne */
+@media (prefers-reduced-motion:no-preference){
+  .laptop .url{position:relative;overflow:hidden}
+  #deroule.on:not(.fly3):not(.fly4) .step.on .laptop .url{animation:enligne 1.1s var(--e) .1s both}
+  #deroule.on:not(.fly3):not(.fly4) .step.on .laptop .url::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,#5fe39ab3,transparent);animation:reflet 1.1s ease-in-out .1s both}
+}
+@keyframes enligne{0%,100%{box-shadow:0 0 0 0 #2fbf6b00;scale:1}45%{box-shadow:0 0 0 2px #2fbf6b,0 0 14px 4px #2fbf6b77;scale:1.015}}
+@keyframes reflet{from{translate:-110% 0}to{translate:340% 0}}
+.url .adr{display:inline-flex;align-items:center;gap:.35rem}.url .adr svg{color:#1d8a4d;flex:none}
+/* ordinateur portable : écran cerclé de noir, socle un peu plus large avec son encoche d'ouverture */
+.laptop{position:relative;width:min(100%,44rem);justify-self:center}
+.capot{position:absolute;left:0;right:0;bottom:16px;height:8px;border-radius:9px 9px 2px 2px;background:linear-gradient(#eef0f2,#c0c4c9 55%,#8b9096);opacity:0;pointer-events:none} /* capot refermé : une tranche fine posée sur le socle */.laptop .win{width:90%!important;margin:0 auto;border:10px solid #0d0e10;border-bottom-width:14px;border-radius:18px 18px 4px 4px}
+.socle{position:relative;height:15px;border-radius:2px 2px 14px 14px;background:linear-gradient(#e3e5e8,#a9adb3 60%,#6f747a);box-shadow:0 22px 40px #0007}
+.socle::before{content:"";position:absolute;left:50%;top:0;translate:-50% 0;width:16%;height:6px;border-radius:0 0 10px 10px;background:#8b9096}
+.esp{padding:1rem;display:grid;gap:.7rem;grid-template-columns:1fr 1.9fr 1fr;grid-template-areas:"actu site visi" "agenda site suite";align-items:stretch;text-align:center}
+.mod{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:.7rem .4rem;border:1px solid #E6E4DF;border-radius:10px;background:#fff;font-size:.82rem;font-weight:600}
+.mod b{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--green);color:#fff;font-size:.9rem}
+.mod small{font:400 .68rem/1.3 Inter,sans-serif;color:#6E7378}
+.m-actu{grid-area:actu}.m-agenda{grid-area:agenda}.m-visi{grid-area:visi}.m-suite{grid-area:suite;border-style:dashed;background:transparent}.m-suite b{background:#6E7378}
+.ajout{font:600 .7rem Inter,sans-serif;font-style:normal;white-space:nowrap;padding:.25rem .7rem;border-radius:99px;background:#D4573A;color:#fff}
+.mod .fait{color:var(--green);font-weight:600;white-space:nowrap}
+.courbe{width:80%;color:var(--green)}
+.monsite{grid-area:site;position:relative;align-self:center;margin:0;aspect-ratio:16/10;border-radius:8px;overflow:hidden;box-shadow:0 10px 22px #0003}
+.monsite img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.souris5{position:absolute;left:0;top:0;z-index:3;width:1.7rem;height:1.7rem;opacity:0;pointer-events:none;filter:drop-shadow(0 2px 3px #0006)}
+/* étape 4 vers 5 : « Votre site » ressort du dossier et devient le centre de « Votre espace », les modules se posent autour (voir fly5Start/fly5Go) */
+#deroule.fly5 .step:nth-child(4),#deroule.fly5 .step:nth-child(5){opacity:1!important;transform:none!important;transition:none!important;position:relative;z-index:2}
+#deroule.fly5 .step:nth-child(4){z-index:6;pointer-events:none}
+#deroule.fly5 .step:nth-child(4) .txt{opacity:0;transition:opacity .35s var(--e)}
+#deroule.fly5 .step:nth-child(5) .txt{transition:opacity .6s var(--e)}
+#deroule.fly5:not(.fly5b) .step:nth-child(5) .txt{opacity:0;transition:none}
+.espw{position:relative;width:min(100%,25rem)}.espw .win{width:100%}
+.abo{position:absolute;left:-10.2rem;top:-2.3rem;z-index:2;display:flex;align-items:center;justify-content:center;width:7.4rem;height:7.4rem;box-sizing:border-box;border-radius:50%;background:#D4573A;color:#fff;text-align:center;font:700 .9rem/1.2 Inter,sans-serif;rotate:-8deg;box-shadow:0 12px 28px #0006;padding:.9rem}
+/* étape 4 : le site devient un dossier ; les pages et la notice dépassent derrière le rabat */
+.dossier{position:relative;width:min(100%,30rem);aspect-ratio:4/3}
+.dos{position:absolute;inset:22% 0 0;border-radius:0 16px 16px 16px;background:#B7A57D}
+.dos::before{content:"";position:absolute;left:0;bottom:100%;width:38%;height:9%;border-radius:14px 14px 0 0;background:inherit}
+.feuilles{position:absolute;inset:0}
+.fe{position:absolute;margin:0;width:31%;height:52%;box-sizing:border-box;padding:4px;border-radius:8px;background:#fff;overflow:hidden;box-shadow:0 14px 28px #0006;transform:rotate(var(--r))}
+.fe:nth-child(1){left:2%;top:8%;--r:-6deg}.fe:nth-child(2){left:34.5%;top:3%;--r:0deg}.fe:nth-child(3){left:67%;top:8%;--r:6deg}
+.fe img,.fe i{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:5px}
+.fe i{background:linear-gradient(var(--green),var(--green)) 12% 24%/46% 6% no-repeat,repeating-linear-gradient(#fff 0 9px,#c9c7c0 9px 12px) 50% 70%/76% 46% no-repeat}
+.fe figcaption{position:absolute;left:0;right:0;top:0;padding:.3rem .5rem;background:#fff;color:var(--ink);font:600 .75rem Inter,sans-serif;white-space:nowrap}
+.fe pre{margin:0;height:100%;box-sizing:border-box;padding:1.9rem .45rem .3rem;overflow:hidden;border-radius:5px;background:#151a1f;color:#d5dde5;font:400 clamp(.46rem,.56vw,.78rem)/1.5 ui-monospace,Menlo,monospace;text-align:left}
+.fe pre b{color:#7fc3ff;font-weight:400}.fe pre i{color:#f0b27a;font-style:normal}
+.devant{position:absolute;left:0;right:0;bottom:0;height:54%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;border-radius:6px 6px 16px 16px;background:linear-gradient(#F2EAD8,#E0D3B6);color:var(--ink);text-align:center;box-shadow:0 -6px 18px #0003,0 30px 50px #0006}
+.devant b{font:600 clamp(1.3rem,2.2vw,2rem) Fraunces,serif}.devant span{font:400 .85rem Inter,sans-serif;color:#16181aa6;padding:0 .8rem}
+/* grands écrans : les aperçus de l'écran « Comment ça se passe » suivent la largeur de la fenêtre (bornés aussi par la hauteur) */
+@media(min-width:701px){
+  .steps{width:min(clamp(62rem,84vw,120rem),calc(100% - 3rem))}
+  .duo2{width:min(100%,clamp(25rem,34vw,52rem),68vh)}
+  .step.wide .win{width:min(100%,clamp(40rem,56vw,72rem))}
+  .laptop{width:min(100%,clamp(40rem,56vw,72rem),calc(68vh * 1.55))}
+  .espw{width:min(100%,clamp(25rem,34vw,48rem))}
+  .dossier{width:min(100%,clamp(24rem,34vw,48rem),84vh)}
+}
+/* écran d'écriture : titre et coordonnées à gauche, formulaire à droite */
+.ecrire{flex-direction:row;gap:clamp(2rem,6vw,6rem);text-align:left}
+.ecrire .col{width:min(100%,26rem)}.ecrire h2{font-size:clamp(2rem,4.2vw,3.6rem)}
+.ecrire .mail{display:inline-block;margin-top:1.4rem;color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.ecrire form{display:grid;gap:.9rem;width:min(100%,26rem)}
+.ecrire label{display:grid;gap:.35rem;font:600 .85rem Inter,sans-serif}
+.ecrire input,.ecrire textarea{font:400 1rem Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #D9D6CE;border-radius:10px;padding:.75rem .9rem;width:100%}
+.ecrire textarea{min-height:7rem;resize:vertical}
+.ecrire input:focus,.ecrire textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+.ecrire button.cta{border:0;cursor:pointer;font:600 1rem Inter,sans-serif;justify-self:start}
+.ecrire .ok{display:none;font-weight:600;color:var(--green)}.ecrire form.sent .ok{display:block}.ecrire form.sent button{display:none}.ecrire .err{margin:0;font-weight:600;color:var(--coral)}.ecrire .err:empty{display:none}.ecrire button:disabled{opacity:.6}
+/* mobile : texte au-dessus, encart illustré dessous, tout lisible sans défiler */
+@media(max-width:700px){
+  .ecrire{flex-direction:column;gap:1rem;padding:3.5rem 1.2rem 1rem}.ecrire .mail{margin-top:.6rem}.ecrire form{gap:.55rem}.ecrire textarea{min-height:4.5rem}.ecrire label{font-size:.78rem}.ecrire input,.ecrire textarea{padding:.55rem .75rem}
+  .step,.step.wide{grid-template-columns:1fr;gap:.9rem}
+  .step small{font-size:2.4rem}.step h2{font-size:1.45rem}
+  .txt{padding:.9rem 1rem}.txt p{font-size:.88rem;margin-top:.4rem}
+  .win{width:100%}.step.wide .win{width:100%}
+  .duo2{width:min(100%,15rem);margin-inline:auto}
+  .rg2{font-size:.75rem}.rg2-body{grid-template-columns:1fr;gap:.6rem;padding:.6rem}
+  .rg2-prev{grid-template-columns:repeat(3,1fr);gap:.4rem}.pv{flex-direction:column;align-items:stretch;gap:.25rem}.pv .num{align-self:flex-start}
+  .crop{height:3.6rem}
+  .rg2-pills{padding:.5rem .6rem 0}.rg2-pills span{font-size:.7rem}
+  .seg2 span{font-size:.68rem;padding:.25rem .45rem}
+  .rg2-opt label:nth-of-type(n+3){display:none}
+  .rg2-keep{display:none}.rg2-row{padding:.4rem .5rem}.rg2-pills{gap:.25rem}
+  .step small{font-size:1.9rem}.txt{padding:.7rem .9rem}.txt p{font-size:.82rem;line-height:1.4}
+  .abo{left:auto;right:-.2rem;top:-3.6rem;width:5.6rem;height:5.6rem;font-size:.7rem;padding:.6rem}
+  .esp{gap:.4rem;padding:.6rem;grid-template-columns:1fr 1fr;grid-template-areas:"site site" "actu agenda" "visi suite"}.mod{padding:.35rem .3rem;gap:.2rem;font-size:.74rem}.mod b{width:1.4rem;height:1.4rem;font-size:.75rem}.m-visi small{display:none}.m-suite small{font-size:.62rem}.mod .fait{font-size:.62rem}.courbe{width:50%}.monsite{width:62%;justify-self:center}
+  .dossier{width:min(100%,17rem);margin-inline:auto}.fe figcaption{font-size:.62rem;padding:.2rem .3rem}.devant span{font-size:.72rem}
+}
+@media(max-width:700px) and (max-height:700px){
+  #deroule>h2.r{display:none}
+  .step small{font-size:1.7rem}.txt{padding:.7rem .9rem}.txt p{font-size:.8rem}
+  .rg2-opt,.rg2-keep{display:none}.rg2-h{margin-top:.1rem}
+  .dossier{width:min(100%,14rem)}.devant span{display:none}
+  .espw .mod small{display:none}.espw .courbe{width:34%}.espw .monsite{width:48%}.espw .mod{padding:.25rem .3rem}
+}
+/* indicateur de Semaloop : une seule capsule glisse d'un losange à l'autre ; seul transform est animé, sans temps d'attente */
+.bar{position:absolute;right:1.5rem;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;padding:.75rem 0}
+.bar::before{content:"";position:absolute;top:0;left:0;right:0;height:4.5rem;border:1px solid var(--ink);border-radius:99px;transform:translateY(calc(var(--s,0) * 3rem));transition:transform .8s cubic-bezier(.34,1.25,.5,1)}
+.bar button{position:relative;width:1.4rem;height:3rem;border:0;background:none;cursor:pointer}
+.bar button::after{content:"";position:absolute;top:50%;left:50%;width:6px;height:6px;translate:-50% -50%;rotate:45deg;background:var(--ink);opacity:.25;transition:opacity .5s,scale .5s}
+.bar button.on::after{opacity:1;scale:1.4}
+@media(prefers-reduced-motion:reduce){.bar::before{transition:none}}
+.cta{background:var(--coral);color:var(--ink);text-decoration:none;border-radius:99px;padding:.9rem 2rem;font-weight:600}
+@media(max-width:700px){.float{width:27vw}.float.mid{display:none}.float~.frame{max-width:100%}.frame{padding:1.5rem 1rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* accueil : fond vert nuit, « ressemble. » souligné d'un coup de pinceau qui se dessine */
+.acc{background:radial-gradient(90% 85% at 50% 115%,#245a50,#0b1413 72%);color:var(--bg)}
+.acc h1 em{position:relative;display:inline-block}
+.pinceau{position:absolute;left:0;bottom:-.16em;width:100%;height:.24em;overflow:visible;fill:none;stroke:var(--coral);stroke-linecap:round;stroke-width:5}
+.pinceau path{stroke-dasharray:1 2;stroke-dashoffset:1}.pinceau path+path{stroke-width:2;opacity:.6}
+.acc.on .pinceau path{stroke-dashoffset:0;transition:stroke-dashoffset 1s var(--e) 1.3s}.acc.on .pinceau path+path{transition-delay:1.75s}
+@media(prefers-reduced-motion:reduce){.pinceau path{stroke-dashoffset:0;transition:none!important}}
+/* retours clients : contenu remonté sous le titre, dessins entiers */
+@media(min-width:701px){.temoin{justify-content:flex-start;padding-top:max(9.5rem,23vh)}.motif{bottom:3%;height:62%}}
+/* page au logo : la nuit de l'accueil continue, immense logo tracé en corail derrière le texte */
+.qui{background:radial-gradient(90% 85% at 50% -15%,#245a50,#0b1413 72%);color:var(--bg)}
+.qui .frame{position:static;max-width:62rem}
+.qui h2{font-size:clamp(2.2rem,min(5.4vw,9.5vh),6rem)}
+.qui .trace{width:min(94vh,86vw);height:auto;scale:1}.qui .trace path{fill:#8fc9b8;stroke:var(--coral)}
+.qui.seen .trace{animation:logo-nuit 3.4s ease both}
+.qui.seen .trace path{animation:logo-trait 2.6s cubic-bezier(.45,0,.55,1) .2s both}
+/* vers les Ambiances, le texte et le logo restent en place : c'est le cercle de l'écran suivant qui les recouvre */
+.qui.seen:not(.on) .r{opacity:1;transform:none;transition:none}
+@keyframes logo-trait{0%{stroke-dashoffset:1;fill-opacity:0;stroke-width:60}55%{stroke-dashoffset:0;fill-opacity:0;stroke-width:60}100%{stroke-dashoffset:0;fill-opacity:1;stroke-width:0}}
+@keyframes logo-nuit{0%{opacity:0;scale:.94}12%,60%{opacity:.85}100%{opacity:.13;scale:1}}
+@media(prefers-reduced-motion:reduce){.qui.seen .trace,.qui.seen .trace path{animation:none}.qui .trace{opacity:.13}.qui .trace path{stroke-dashoffset:0;fill-opacity:1;stroke-width:0}}
+/* 2e écran : de l'air entre le titre et la phrase du dessous */
+.qui .frame p{margin-top:clamp(1.6rem,5vh,3.4rem)}
+.p.nuit .mail,.p.nuit .ok{color:#8fc9b8}.p.nuit input:focus,.p.nuit textarea:focus{outline-color:var(--coral)}.p.nuit input,.p.nuit textarea{border-color:transparent}
+/* téléphone, déroulé : titre sous le logo, barre des étapes à plat en bas, texte sur toute la largeur, texte et visuel groupés au centre */
+@media(max-width:700px){
+  #deroule{padding:4.6rem 1rem 3rem;gap:.8rem}
+  #deroule>h2{font-size:1.55rem}
+  #deroule .steps{width:100%;margin-right:0}
+  #deroule .step{align-content:center}
+  #deroule .bar{right:auto;left:50%;top:auto;bottom:.7rem;translate:-50% 0;flex-direction:row;padding:0 .75rem}
+  #deroule .bar::before{top:0;bottom:0;right:auto;width:4.5rem;height:auto;transform:translateX(calc(var(--s,0)*3rem))}
+  #deroule .bar button{width:3rem;height:1.5rem}
+  .duo2{width:min(100%,20rem,42vh);aspect-ratio:1/1.03;margin-top:.4rem}
+  .step.on .duo2 .curseur{animation-name:curseur-tel}
+  .rg2-prev .pv .crop{flex:none;height:auto;aspect-ratio:16/9} /* vignettes visibles : elles servent de pièces aux transitions 1→2 et 2→3 */
+  .rg2-opt label{display:none}.rg2-cmt{min-height:0}
+}
+@media(max-width:700px) and (max-height:700px){.rg2-pills,.rg2-h{display:none}.rg2-body{padding:.45rem;gap:.4rem}.rg2-prev .pv .crop{aspect-ratio:2/1}.rg2-row{margin-top:.25rem;padding:.3rem .45rem}}
+@media(max-width:700px){
+  .laptop .url{white-space:nowrap;font-size:.7rem;margin-left:.35rem;padding:.15rem .55rem;gap:.4rem}.laptop .url .adr,.laptop .url em{white-space:nowrap}
+}
+#deroule>h2.r{transition-property:opacity,transform}#deroule>h2.r.glisse{transition-property:opacity,transform,translate}#deroule>h2.glisse{transition-delay:0s}
+@keyframes curseur-tel{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}55%{opacity:1;transform:translate(-4.5rem,-5.2rem)}62%{transform:translate(-4.5rem,-5.2rem) scale(.82)}70%{opacity:1;transform:translate(-4.5rem,-5.2rem)}100%{opacity:0;transform:translate(-4.5rem,-5.2rem)}}
+.legal{position:absolute;bottom:.8rem;left:50%;translate:-50% 0;z-index:3;white-space:nowrap;font-size:.75rem;color:inherit;opacity:.65}.legal:hover,.legal:focus-visible{opacity:1}
+.temoins.seul .lire,.temoins.seul .fermer{display:none}.temoins.seul .temoin{cursor:auto}
+</style>
+</head>
+<body>
+<button class="brand" type="button" aria-label="Revenir au début"><img src="landing-v2/img/logo-gc-white.png" alt="">Gilles Cobigo</button>
+
+<section class="p acc">
+  <h1 class="r">Un site qui vous <em>ressemble.<svg class="pinceau" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 21C58 8 170 4 296 12"/><path pathLength="1" d="M30 27C96 17 190 15 270 20"/></svg></em></h1>
+    <p class="r" style="--i:2">Votre histoire, vos mots, vos couleurs.<br>Confiez-les-moi, je vous envoie alors deux propositions et l'aventure ne continue que si elles vous plaisent.</p>
+  <button class="down r" style="--i:4">Découvrir ↓</button>
+</section>
+
+<section class="p qui">
+  <div class="frame"><svg class="trace" aria-hidden="true" viewBox="0 0 1012 1020" focusable="false"><g transform="translate(0,1020) scale(0.1,-0.1)"><path pathLength="1" d="M4790 10049 c-1207 -73 -2341 -590 -3191 -1456 -750 -764 -1230 -1727 -1378 -2763 -34 -238 -41 -357 -41 -725 0 -463 19 -664 97 -1040 251 -1214 991 -2332 2014 -3040 372 -258 825 -485 1247 -624 669 -221 1402 -295 2121 -216 904 100 1760 476 2480 1088 137 116 453 433 560 562 264 318 466 621 649 980 l87 170 3 -1357 2 -1358 260 0 260 0 0 1940 0 1940 -283 0 -282 0 -28 -113 c-41 -161 -145 -469 -216 -635 -453 -1070 -1315 -1933 -2405 -2407 -395 -172 -837 -277 -1320 -316 -192 -15 -645 -7 -826 16 -996 122 -1882 566 -2605 1306 -176 180 -314 344 -440 523 -78 110 -36 72 74 -67 267 -336 545 -592 906 -831 395 -262 774 -433 1205 -541 323 -81 553 -107 970 -107 307 -1 444 10 684 53 968 174 1871 748 2469 1571 311 427 516 893 636 1440 l19 86 -22 6 c-11 3 -111 6 -221 6 l-201 0 -28 -117 c-185 -773 -658 -1475 -1334 -1980 -519 -389 -1114 -615 -1745 -664 -187 -14 -555 -6 -722 16 -613 81 -1185 329 -1690 731 -137 109 -403 374 -518 515 -430 528 -703 1160 -783 1815 -22 184 -29 539 -15 731 104 1352 1008 2555 2278 3034 421 158 883 225 1373 199 747 -39 1445 -324 2035 -833 292 -252 563 -572 744 -881 112 -191 255 -503 307 -669 l18 -58 217 3 c120 2 220 6 224 10 8 8 -90 303 -151 452 -342 836 -1023 1559 -1867 1982 -367 185 -730 300 -1142 364 -348 55 -855 53 -1208 -4 -1463 -236 -2685 -1316 -3120 -2756 -102 -336 -146 -635 -154 -1040 -8 -405 20 -666 111 -1065 19 -82 33 -151 31 -153 -13 -13 -103 345 -139 553 -52 305 -61 416 -61 780 1 364 10 488 61 777 121 693 421 1373 854 1933 197 255 512 578 754 771 137 111 389 284 540 373 122 72 399 210 542 270 347 145 758 250 1149 293 152 17 809 16 940 -1 736 -94 1322 -314 1926 -723 262 -176 543 -416 751 -639 436 -467 722 -934 943 -1539 l53 -145 179 -8 c166 -7 379 -5 389 5 8 9 -98 335 -162 498 -78 196 -244 539 -342 702 -481 803 -1190 1456 -2046 1885 -602 302 -1242 464 -1941 493 -259 11 -342 11 -535 -1z"/></g></svg><h2 class="r">Vous savez faire. Je sais <em>le montrer.</em></h2><p class="r" style="--i:2">Je vous écoute d'abord, je construis ensuite. Un seul interlocuteur du premier échange à la mise en ligne.</p></div>
+</section>
+
+<section class="p green" id="amb" data-steps="3">
+  <h2 class="r">Un site <em>à votre image.</em></h2>
+  <div class="vp r" style="--i:2"><div class="rail">
+    <div class="slide" data-c="#1B1E22"><b class="big" aria-hidden="true">Artisan</b>
+      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/artisan.html?apercu=accueil,a-propos" title="Larrieu Plomberie Chauffage, version ordinateur" tabindex="-1" loading="lazy"></iframe></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/artisan.html?apercu=accueil,a-propos" title="Larrieu Plomberie Chauffage, version téléphone" tabindex="-1" loading="lazy"></iframe></div></div></div>
+    <div class="slide" data-c="#5A1F2A"><b class="big" aria-hidden="true">Commerce</b>
+      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/commerce.html?apercu=accueil,a-propos" title="La Cave Voûtée, version ordinateur" tabindex="-1" loading="lazy"></iframe></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/commerce.html?apercu=accueil,a-propos" title="La Cave Voûtée, version téléphone" tabindex="-1" loading="lazy"></iframe></div></div></div>
+    <div class="slide" data-c="#143A5E"><b class="big" aria-hidden="true">Association</b>
+      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/cours-loisirs.html?apercu=accueil,a-propos" title="Boxing Club de l'Adour, version ordinateur" tabindex="-1" loading="lazy"></iframe></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/cours-loisirs.html?apercu=accueil,a-propos" title="Boxing Club de l'Adour, version téléphone" tabindex="-1" loading="lazy"></iframe></div></div></div>
+  </div></div>
+  <div class="line" aria-hidden="true"><span></span></div>
+</section>
+
+<section class="p" id="deroule" data-steps="5">
+  <h2 class="r">Comment ça <em>se passe.</em></h2>
+  <div class="steps r" style="--i:2">
+    <div class="step" data-c="#0b1413"><div class="txt"><small>1</small><h2>Je vous propose</h2><p>Deux versions de votre site, à comparer. C'est gratuit et ne vous engage à rien.</p></div>
+      <div class="viz"><div class="duo2"><div class="win a"><div class="tb"><i></i><i></i><i></i></div><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="landing-v2/img/apercu-cours-haut-sombre.jpg?v=2"><img src="landing-v2/img/apercu-cours-haut.jpg?v=2" alt="Boxing Club de l'Adour" decoding="async"></picture></div><em class="cap">Proposition 1</em></div><div class="win b"><div class="tb"><i></i><i></i><i></i></div><div class="shot"><img src="landing-v2/img/apercu-commerce-haut.jpg?v=2" alt="La Cave Voûtée" decoding="async"></div><em class="cap">Proposition 2</em><span class="pick">✓ Ma préférée</span></div><svg class="curseur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l15 9-7 1.5L8.5 20z" fill="#fff" stroke="#16181A" stroke-width="1.5" stroke-linejoin="round"/></svg></div></div></div>
+    <div class="step wide" data-c="#0b1413"><div class="txt"><small>2</small><h2>On peaufine</h2><p>Une interface vous guide pour noter tous vos retours sans rien oublier.<br>Deux allers-retours sont inclus. Les suivants sont à 90 € l'unité.</p></div>
+      <div class="viz"><div class="win rg2"><div class="tb"><i></i><i></i><i></i></div><span class="pick fixe">✓ Ma préférée</span>
+        <div class="rg2-pills"><span class="ok">✓ Général</span><span class="cur">Accueil</span><span>À propos</span><span>Galerie</span><span>Contact</span></div>
+        <div class="rg2-body">
+          <div class="rg2-prev"><div class="pv"><b class="num">1</b><div class="crop"><img src="landing-v2/img/apercu-commerce-haut.jpg?v=2" alt="Section 1 de la page" decoding="async"></div></div><div class="pv"><b class="num">2</b><div class="crop"><img src="landing-v2/img/apercu-commerce-a-propos.jpg?v=2" alt="Section 2 de la page" decoding="async"></div></div><div class="pv"><b class="num">3</b><div class="crop"><img src="landing-v2/img/apercu-commerce-galerie.jpg?v=2" alt="Section 3 de la page" decoding="async"></div></div></div>
+          <div class="rg2-ctl">
+            <div class="rg2-keep"><span>Voulez-vous garder cette page ?</span><div class="seg2"><span class="on">Oui</span><span>Non</span></div></div>
+            <p class="rg2-h">Les sections de la page</p>
+            <div class="rg2-row"><b class="num">1</b><span>Le haut de la page</span><div class="seg2"><span class="on">Garder</span><span>Modifier</span><span>Supprimer</span></div></div>
+            <div class="rg2-row open"><b class="num">2</b><span>À propos</span><div class="seg2"><span>Garder</span><span class="mod">Modifier</span><span>Supprimer</span></div>
+              <div class="rg2-opt"><label><i class="cb on"></i>Les titres</label><div class="rg2-cmt">Je préférerais un titre plus court.</div><label><i class="cb"></i>Les textes</label><label><i class="cb"></i>Les boutons</label><label><i class="cb"></i>La photo</label></div></div>
+            <div class="rg2-row"><b class="num">3</b><span>Galerie</span><div class="seg2"><span>Garder</span><span>Modifier</span><span>Supprimer</span></div></div>
+          </div></div></div></div></div>
+    <div class="step wide" data-c="#0b1413"><div class="txt"><small>3</small><h2>On publie</h2><p>Vous donnez votre feu vert, je m'occupe de la technique jusqu'à ce que votre site soit en ligne.</p></div>
+      <div class="viz"><div class="laptop"><div class="win"><div class="tb"><i></i><i></i><i></i><span class="url"><span class="adr"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Connexion sécurisée"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>https://votre-site.fr</span><em>● En ligne</em></span></div><div class="shot"><img src="landing-v2/img/apercu-commerce-haut.jpg?v=2" alt="La Cave Voûtée" decoding="async"></div></div><div class="capot" aria-hidden="true"></div><div class="socle" aria-hidden="true"></div></div></div></div>
+    <div class="step" data-c="#0b1413"><div class="txt"><small>4</small><h2>Vous restez libre</h2><p>Votre site et son code sont à vous. Je reste disponible pour le modifier et le tenir à jour. Vous pouvez aussi le confier à quelqu'un d'autre.</p></div>
+      <div class="viz"><div class="dossier"><div class="dos" aria-hidden="true"></div><div class="feuilles"><figure class="fe"><img src="landing-v2/img/apercu-commerce-haut.jpg?v=2" alt="" decoding="async"><figcaption>Votre site</figcaption></figure><figure class="fe code"><pre><b>&lt;h1</b> id=<i>"c-t"</i><b>&gt;</b>
+  La Cave Voûtée
+<b>&lt;/h1&gt;</b>
+<b>&lt;p</b> class=<i>"lead"</i><b>&gt;</b>
+  Des bouteilles
+  choisies une à une
+<b>&lt;/p&gt;</b>
+<b>&lt;a</b> class=<i>"btn"</i><b>&gt;</b>
+  Découvrir
+<b>&lt;/a&gt;</b></pre><figcaption>Code source</figcaption></figure><figure class="fe note"><i aria-hidden="true"></i><figcaption>Notice</figcaption></figure></div><div class="devant"><b>votre-site.zip</b><span>Le code de votre site, avec sa notice</span></div></div></div></div>
+    <div class="step" data-c="#0b1413"><div class="txt"><small>5</small><h2>Et après ?</h2><p>Pour faire vivre votre site, un abonnement vous ouvre un espace pour actualiser ses rubriques et suivre son trafic. Les nouvelles fonctionnalités développées seront disponibles sans supplément.</p></div>
+      <div class="viz"><div class="espw"><div class="win espace"><div class="tb"><i></i><i></i><i></i><span class="url">Votre espace<em>● Connecté</em></span></div>
+        <div class="esp"><div class="mod m-actu"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7 9h7M7 12.5h7M7 16h4"/></svg></b><span>Actualités</span><em class="ajout">＋ Ajouter</em><small class="fait">✓ Actu ajoutée</small></div><div class="mod m-agenda"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg></b><span>Agenda</span><em class="ajout">＋ Ajouter</em><small class="fait">✓ Évènement ajouté</small></div><figure class="monsite"><img src="landing-v2/img/apercu-commerce-haut.jpg?v=2" alt="Aperçu de votre site" decoding="async"></figure><div class="mod m-visi"><b>↗</b><span>Trafic</span><svg class="courbe" viewBox="0 0 100 36" aria-hidden="true"><polyline points="2,32 18,27 32,29 48,20 62,22 78,11 98,4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="mod m-suite"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></b><span>Fonctionnalités à venir</span><small>Incluses dans votre abonnement</small></div></div></div><span class="abo">Avec abonnement</span><svg class="souris5" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 1.6L9.6 20z" fill="#fff" stroke="#16181a" stroke-width="1.5"/></svg></div></div></div>
+  </div>
+  <div class="bar"><button type="button" aria-label="Étape 1"></button><button type="button" aria-label="Étape 2"></button><button type="button" aria-label="Étape 3"></button><button type="button" aria-label="Étape 4"></button><button type="button" aria-label="Étape 5"></button></div>
+</section>
+
+<section class="p" id="avis">
+  <h2 class="r">La parole aux <em>clients.</em></h2>
+  <div class="temoins">
+    <article class="temoin r" data-cle="mylene" style="--i:2">
+      <button type="button" class="fermer" aria-label="Fermer l'avis complet" hidden>✕</button>
+      <svg class="motif" viewBox="0 0 200 170" aria-hidden="true"><path pathLength="1" d="M86 40a14 14 0 1 1 21 12c-5 3-7 6-7 12v8"/><path pathLength="1" d="M100 72L22 126c-9 6-5 19 6 19h144c11 0 15-13 6-19L100 72"/></svg>
+      <div class="dit">
+        <p class="phrase"><span class="mot" style="--n:0">«</span> <span class="mot" style="--n:1">Une</span> <span class="mot" style="--n:2">solution</span> <span class="mot" style="--n:3">qui</span> <mark><span class="mot" style="--n:4">me</span> <span class="mot" style="--n:5">ressemble</span> <span class="mot" style="--n:6">vraiment</span></mark> <span class="mot" style="--n:7">»</span></p>
+        <div class="long" hidden><p>Un immense merci à Gilles pour tout le travail accompli ! Dès le départ, il a pris le temps de comprendre mon activité et mes produits, pour me proposer une solution qui me ressemble vraiment.</p><p>Il a d'abord créé un site marchand qui m'a permis de vendre à distance, en complément de ma boutique. Le site était fiable et très apprécié de mes clients ; même les habitants du coin prenaient plaisir à découvrir les articles avant de pousser la porte du magasin.</p><p>Quand je n'ai plus eu le temps de mener les deux activités de front, Gilles m'a conseillée de rebasculer sur un site vitrine, tout en gardant le site marchand en veille. Et en seulement deux jours, c'était fait !</p><p>Il a toujours été là quand j'en avais besoin, que ce soit pour une mise à jour défectueuse ou un souci de messagerie. À l'écoute, inventif et incroyablement impliqué, c'est un vrai plaisir de travailler avec lui !</p></div>
+        <div class="sig"><i aria-hidden="true">M</i><b>Mylène</b><span>Gérante du Dressing de Maïlys, Mont-de-Marsan</span></div>
+        <button type="button" class="lire" aria-expanded="false">Lire son avis</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="p nuit">
+  <img class="logo r" src="landing-v2/img/logo-gc-white.png" alt="Logo de Gilles Cobigo">
+  <h1 class="r">Envie d'en <em>parler ?</em></h1>
+  <a class="cta r" style="--i:2" href="#ecrire">Me contacter</a>
+  <p class="r" style="--i:4">Besoin d'un outil sur mesure ?<br>C'est également possible, sur devis.</p>
+  <a class="legal" href="mentions-legales.html">Mentions légales</a>
+</section>
+
+<section class="p nuit haut ecrire">
+  <div class="col r"><h2>Dites-moi ce dont vous <em>avez besoin.</em></h2><a class="mail" href="mailto:contact@gillescobigo.com">contact@gillescobigo.com</a></div>
+  <form class="r" style="--i:2" novalidate>
+    <label>Nom<input name="nom" autocomplete="name" required></label>
+    <label>E-mail ou téléphone<input name="contact" autocomplete="email" required></label>
+    <label>Votre message<textarea name="message" required></textarea></label>
+    <button class="cta" type="submit">Envoyer</button>
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+    <p class="ok" role="status">Message envoyé.</p>
+    <p class="err" role="alert"></p>
+  </form>
+  <a class="legal" href="mentions-legales.html">Mentions légales</a>
+</section>
+
+<script src="demo-barre.js"></script>
+
+<script>
+const P=[...document.querySelectorAll(".p")];
+/* chargement par proximité : aucun site n'est chargé à l'ouverture. L'écran affiché charge ses pages tout de suite, les pages de l'écran suivant
+   arrivent une par une en arrière-plan (une toutes les 450 ms, pour ne pas saturer un téléphone ou une connexion lente) ; ce qui est chargé reste en place */
+document.querySelectorAll(".p iframe,.p video").forEach(f=>{f.dataset.src=f.getAttribute("src");f.removeAttribute("src");});
+const file=[];let pompe,calme=0; /* calme : instant avant lequel on ne charge rien, pour ne pas saccader un mouvement en cours */
+function lancer(f){if(f.dataset.charge)return;f.dataset.charge="1";f.loading="eager";f.addEventListener("load",()=>{f.dataset.t=performance.now();},{once:true});f.src=f.dataset.src;}
+function pump(){if(pompe||!file.length)return;pompe=setTimeout(()=>{pompe=null;if(performance.now()<calme){pump();return;}lancer(file.shift());pump();},450);}
+function proximite(){
+  P[i].querySelectorAll("iframe,video").forEach(lancer);
+  const nx=P[i+1];if(!nx)return;
+  nx.querySelectorAll(".step:first-child iframe").forEach(lancer);
+  nx.querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}));
+  nx.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge&&!file.includes(f))file.push(f);});pump();
+}
+let i=0,s=0,busy=false,dev,rejoue=-1,precedent=-1;
+/* téléphone : le titre du déroulé descend juste au-dessus de l'encadré, avec le même écart à chaque étape */
+let avantTitre=null;
+function placerTitre(){
+  const d=document.getElementById("deroule"),h=d.querySelector(":scope>h2");
+  if(P[i]!==d){avantTitre=null;h.classList.remove("glisse");return;}
+  const haut=e=>{let t=0;for(;e&&e!==d;e=e.offsetParent)t+=e.offsetTop;return t;};
+  const y=innerWidth<701?Math.max(0,haut(d.querySelectorAll(".step")[s].querySelector(".txt"))-14-h.offsetHeight-haut(h)):0;
+  h.classList.toggle("glisse",avantTitre===d);
+  h.style.translate=y?`0 ${y}px`:"";
+  avantTitre=d;
+}
+addEventListener("resize",()=>placerTitre());addEventListener("load",()=>placerTitre());
+function show(){
+  if(finVol5&&!(P[i].id==="deroule"&&s===4))finVol5();
+  if(finVol4&&!(P[i].id==="deroule"&&s===3))finVol4();
+  if(finVol3&&!(P[i].id==="deroule"&&s===2))finVol3();
+  if(finVol2&&!(P[i].id==="deroule"&&s===1))finVol2();
+  /* on quitte l'étape 1 ou on revient sur Ambiances : plus aucun reste du vol */
+  if(finVol&&P[i].id!=="deroule")finVol();
+  if(P[i].id==="amb"){clearTimeout(tAmb);P[i].classList.remove("fly","flyS","sortie");}
+  P.forEach((p,k)=>{p.classList.toggle("seen",k<=i);p.classList.toggle("on",k===i);p.inert=k!==i;p.style.zIndex=k;});
+  const p=P[i],n=+p.dataset.steps||1,rail=p.querySelector(".rail"),bar=p.querySelector(".bar");
+  if(rail){
+    rail.style.transform=`translateX(-${s*100}vw)`;
+    p.style.backgroundColor=rail.children[s].dataset.c;
+    p.querySelector(".line span").style.width=(s+1)/n*100+"%";
+  }
+  const st=p.querySelector(".steps");if(st)p.style.backgroundColor=st.children[s].dataset.c;
+  /* ambiances : la page chargée en arrière-plan a déjà joué son animation d'apparition hors de vue ; on la rejoue une seule fois, à la première arrivée sur la diapositive */
+  if(rail&&p.id==="amb"){const sl=rail.children[s];if(!sl.dataset.vu){sl.dataset.vu="1";sl.querySelectorAll("iframe").forEach(f=>{if(s===0&&precedent!==i)demoRetenir(f,1000);else if(performance.now()-(+f.dataset.t||0)>3500)setTimeout(()=>demoRejouer(f),300);});}}
+  precedent=i;
+  /* étape 1 de « Comment ça se passe » : l'animation d'entrée de la page de droite se rejoue (pas celle du Boxing Club, déjà affiché à l'écran par la transition) à l'affichage, avant le clic */
+  if(p.id!=="deroule")rejoue=-1;
+  else if(rejoue!==s)rejoue=s;
+  if(bar){bar.style.setProperty("--s",s);p.querySelectorAll(".step").forEach((e,k)=>e.classList.toggle("on",k===s));bar.querySelectorAll("button").forEach((b,k)=>b.classList.toggle("on",k===s));}
+  placerTitre();
+}
+/* un clic sur un écran ouvre la vraie page : page-visionneuse pleine largeur pour l'ordinateur, cadre de 390 px de large pour le téléphone ; la barre y est la même que dans l'aperçu */
+document.querySelectorAll(".scr").forEach(b=>{
+  const url=b.querySelector("iframe").dataset.src,tel=b.classList.contains("tel");
+  b.setAttribute("role","link");b.tabIndex=0;
+  b.setAttribute("aria-label",tel?"Ouvrir ce site en version téléphone":"Ouvrir ce site en version ordinateur");
+  const rel=url.slice(url.indexOf("designs-maitres/")).split("?")[0],open=()=>window.open("apercu.html?format="+(tel?"mobile":"ordinateur")+"&src="+encodeURIComponent(rel),"_blank","noopener");
+  b.onclick=open;b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}};
+});
+/* barre des exemples : tri des liens commun à l'aperçu et aux pages ouvertes au clic (demo-barre.js) */
+document.querySelectorAll("#amb iframe,iframe[data-barre]").forEach(demoBarre);
+/* mise à l'échelle des pages affichées dans les diapositives */
+/* la page remplit tout l'intérieur du cadre : sa hauteur est calculée sur celle du cadre, pas fixée */
+function screens(){document.querySelectorAll(".scr").forEach(b=>{
+  const k=b.clientWidth/+b.dataset.w,f=b.firstElementChild;
+  f.style.transform=`scale(${k})`;f.style.height=(b.classList.contains("pc")?800:Math.round(b.clientHeight/k))+"px";
+});}
+document.querySelectorAll("iframe[data-demo-mode]").forEach(f=>demoTheme(f,f.dataset.demoMode,f.dataset.demoPal));
+addEventListener("resize",screens);screens();
+let tGo=0;
+/* sortie des ambiances : l'écran ordinateur du Boxing Club se réduit et vole jusqu'à la Proposition 1 de « Je vous montre » */
+const REDUIT=matchMedia("(prefers-reduced-motion: reduce)"),dec=el=>new DOMMatrix(getComputedStyle(el).transform).m42||0;
+function flyStart(){
+  const amb=P[i],der=document.getElementById("deroule");
+  const src=amb.querySelector(".slide:last-child .scr.pc"),duo=der&&der.querySelector(".duo2"),a=duo&&duo.querySelector(".a");
+  if(!src||!a||REDUIT.matches)return null;
+  const st=der.querySelector(".steps"),r=src.getBoundingClientRect(),d=duo.getBoundingClientRect(),cs=getComputedStyle(src);
+  const bw=parseFloat(cs.borderLeftWidth)||0,rad=parseFloat(cs.borderTopLeftRadius)||0,W=a.offsetWidth,s0=src.clientWidth/W;
+  /* centre d'arrivée au repos : on retire les décalages d'entrée encore appliqués à l'écran */
+  const acx=d.left+a.offsetLeft+W/2,acy=d.top-dec(st)-dec(st.children[0])+a.offsetTop+a.offsetHeight/2;
+  return{amb,der,a,S0:`translate(${r.left+r.width/2-acx}px,${r.top+r.height/2-acy}px) scale(${s0})`,ring:bw/s0,rin:Math.max(0,rad-bw)/s0};
+}
+/* avant le vol : la fenêtre prend la place et l'aspect du Boxing Club (encadré noir compris), puis l'encadré s'estompe vite ; le vol ne commence qu'ensuite */
+function flyPre(f){
+  f.der.classList.add("fly","fly0");f.amb.classList.add("flyS");
+  f.pre=f.a.animate([{boxShadow:`0 0 0 ${f.ring}px #0d0e10,0 30px 60px #0007`,borderRadius:f.rin+"px"},{boxShadow:"0 0 0 0 rgba(13,14,16,0),0 30px 60px #0006",borderRadius:"14px"}],{duration:300,easing:"ease-out",fill:"both"});
+  f.fl=f.a.animate([{transform:f.S0,rotate:"0deg"},{transform:"none",rotate:"-3deg"}],{duration:900,delay:300,easing:"cubic-bezier(.65,0,.3,1)",fill:"both"});
+}
+/* fin du vol : jouée une seule fois, et garantie (promesse de fin, délai de secours, ou changement d'écran). L'événement « onfinish » seul pouvait être manqué
+   quand le navigateur était chargé : l'étape 1 restait alors transparente, par-dessus tous les écrans */
+let finVol=null,tAmb;
+function flyGo(f){
+  f.der.classList.remove("fly0","apres");f.amb.classList.add("fly");
+  /* pendant le vol le fond passe à la couleur de l'étape 1 : aucun changement de couleur à l'arrivée */
+  f.amb.style.backgroundColor=f.der.querySelector(".step").dataset.c;
+  const fin=()=>{
+    if(finVol!==fin)return;finVol=null;f.fl.cancel();f.pre.cancel();f.der.classList.remove("fly","fly0");f.der.classList.add("apres");
+    /* l'écran d'Ambiances reste masqué le temps que le fond de l'étape 1 devienne opaque, sinon le Boxing Club d'Ambiances réapparaît en grand dessous */
+    tAmb=setTimeout(()=>f.amb.classList.remove("fly","flyS","sortie"),1400);
+  };
+  finVol=fin;f.fl.finished.then(fin,()=>{});setTimeout(fin,1500);
+}
+/* étape 1 vers étape 2 : les trois vignettes de l'étape 2 (déjà chargées) partent de la page de la Cave Voûtée, qui s'agrandit pour montrer ses trois sections, puis rejoignent leur place */
+function fly2Start(){
+  const der=P[i],duo=der.querySelector(".duo2"),bw=duo&&duo.querySelector(".b"),crops=[...der.querySelectorAll(".rg2-prev .crop")];
+  if(crops.length!==3||!bw||REDUIT.matches)return null;
+  const st=der.querySelector(".steps"),dy=dec(st)+dec(st.children[1]),dy1=dec(st)+dec(st.children[0]),d=duo.getBoundingClientRect();
+  const it=crops.map(c=>{const r=c.getBoundingClientRect();return{c,cx:r.left+r.width/2,cy:r.top-dy+r.height/2,w:r.width,h:r.height};});
+  if(it[0].h<24)return null; /* téléphone : vignettes réduites à un trait, simple fondu entre les deux étapes */
+  /* la page agrandie occupe l'essentiel de la hauteur de l'écran : trois sections l'une sous l'autre */
+  /* hauteur de l'image seule, moins un léger recouvrement : pendant le premier temps les trois morceaux se touchent, sans filet entre eux, et forment une seule page */
+  const kc=it[0].w/1280,H0=(it[0].h-2.6)/kc,ks=Math.min(innerHeight*.8/(3*H0),innerWidth*(innerWidth<701?.86:.5)/1280);
+  /* départ : exactement la place actuelle de la Cave Voûtée (agrandissement, hauteur et inclinaison lus sur la fenêtre, choisie ou non) */
+  const cs=getComputedStyle(bw),m=new DOMMatrix(cs.transform),k=m.a||1,bW=bw.offsetWidth*k,bH=bw.offsetHeight*k;
+  const bx=d.left+bw.offsetLeft+bw.offsetWidth/2+m.m41,by=d.top-dy1+bw.offsetTop+bw.offsetHeight/2+m.m42,angle=parseFloat(cs.rotate)||0,kb=bW/1280;
+  return{der,it,kc,ks,kb,H0,hS:H0*ks,hB:bH/kb,angle,bx:bx+Math.sin(angle*Math.PI/180)*bH/2,top:by-Math.cos(angle*Math.PI/180)*bH/2};
+}
+/* deux temps enchaînés, sans pause ni écartement à part : 1) la page de La Cave Voûtée, partie de sa place, s'allonge vers le bas en venant au centre ;
+   2) elle se coupe en trois et chaque section file vers sa vignette. Les trois morceaux sont les vignettes elles-mêmes : aucun contenu ne change en route. */
+let finVol2=null;
+function fly2Go(f){
+  f.der.classList.add("fly2");
+  const D=2000,CUT=.46,E="cubic-bezier(.65,0,.35,1)",cx=innerWidth/2,tot=3*f.hS,R=f.angle*Math.PI/180;
+  const H=Math.min(f.hB,3*f.H0); /* hauteur de page visible au départ : celle de la fenêtre choisie */
+  const anims=[];
+  f.it.forEach((e,n)=>{
+    e.c.style.transformOrigin="50% 50%";
+    const T=(x,y,k,r)=>`translate(${x-e.cx}px,${y-e.cy}px) rotate(${r}deg) scale(${k/f.kc})`;
+    const d=(n*f.H0+f.H0/2)*f.kb,xA=f.bx-Math.sin(R)*d,yA=f.top+Math.cos(R)*d;
+    const yB=innerHeight/2-tot/2+n*f.hS+f.hS/2;
+    anims.push(e.c.animate([
+      {transform:T(xA,yA,f.kb,f.angle),borderColor:"rgba(230,228,223,0)",borderRadius:"0px",offset:0,easing:E},
+      {transform:T(cx,yB,f.ks,0),borderColor:"rgba(230,228,223,0)",borderRadius:"0px",offset:CUT,easing:E},
+      {transform:"none",borderColor:"#E6E4DF",borderRadius:"6px",offset:1}],{duration:D,fill:"both"}));
+    /* découpe vers le bas : la limite visible descend de H à la page entière pendant le premier temps */
+    const part=v=>Math.max(0,Math.min(1,(v-n*f.H0)/f.H0)),clip=v=>`inset(0 0 ${((1-part(v))*100).toFixed(2)}% 0)`;
+    const pts=[0,n*f.H0,(n+1)*f.H0,3*f.H0].map(v=>Math.max(H,v)).sort((a,b)=>a-b),span=Math.max(1,3*f.H0-H);
+    anims.push(e.c.animate(pts.map(v=>({clipPath:clip(v),offset:(v-H)/span*CUT})).concat({clipPath:"inset(0 0 0% 0)",offset:1}),{duration:D,fill:"both"}));
+  });
+  const reveler=setTimeout(()=>f.der.classList.add("fly2b"),D*.72);
+  const fin=()=>{if(finVol2!==fin)return;finVol2=null;clearTimeout(reveler);anims.forEach(a=>a.cancel());f.it.forEach(e=>e.c.style.transformOrigin="");f.der.classList.remove("fly2","fly2b");};
+  finVol2=fin;anims[0].finished.then(fin,()=>{});setTimeout(fin,D+400);
+}
+/* étape 2 vers 3, l'inverse du passage 1 vers 2 : 1) les trois sections se recollent en une seule page, sans filet ; 2) la section du haut grandit et pousse les autres hors de la page,
+   qui rétrécit jusqu'à l'écran du portable, où il ne reste que le haut du site */
+function fly3Start(){
+  const der=P[i],st=der.querySelector(".steps"),crops=[...der.querySelectorAll(".rg2-prev .crop")],sh=st.children[2]&&st.children[2].querySelector(".shot");
+  if(crops.length!==3||!sh||REDUIT.matches)return null;
+  const dy=dec(st)+dec(st.children[1]),dy3=dec(st)+dec(st.children[2]);
+  const it=crops.map(c=>{const r=c.getBoundingClientRect();return{c,cx:r.left+r.width/2,cy:r.top-dy+r.height/2,w:r.width,h:r.height};});
+  if(it[0].h<24)return null;
+  const kc=(it[0].w-2)/1280,H0=(it[0].h-2.6)/kc,ks=Math.min(innerHeight*.8/(3*H0),innerWidth*(innerWidth<701?.86:.5)/1280);
+  const r3=sh.getBoundingClientRect();
+  return{der,it,kc,ks,H0,kS:r3.width/1280,Hs:r3.height/(r3.width/1280),tx:r3.left+r3.width/2,ty:r3.top-dy3};
+}
+let finVol3=null;
+function fly3Go(f){
+  f.der.classList.add("fly3");
+  const D=2400,CUT=.42,N=60,cx=innerWidth/2,haut=innerHeight/2-1.5*f.H0*f.ks;
+  const doux=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,mix=(a,b,k)=>a+(b-a)*k;
+  const anims=f.it.map((e,n)=>{
+    e.c.style.transformOrigin="50% 50%";e.c.style.zIndex=3-n;
+    const dedans=e.h/2-1; /* du haut de l'image au centre de la vignette, en pixels de la vignette */
+    const x0=e.cx,y0=e.cy-dedans; /* haut de l'image à sa place de départ */
+    const images=[];
+    for(let j=0;j<=N;j++){
+      const t=j/N,un=t<=CUT,p=doux(un?t/CUT:(t-CUT)/(1-CUT));
+      let x,y,k,V,vu;
+      if(un){
+        x=mix(x0,cx,p);y=mix(y0,haut+n*f.H0*f.ks,p);k=mix(f.kc,f.ks,p);
+        V=f.H0;vu=n===0?V:f.H0;
+      }else{
+        /* haut : hauteur de la première section ; bas : hauteur totale de la page, de trois sections à l'écran du portable */
+        const h1=mix(f.H0,f.Hs,p),total=mix(3*f.H0,f.Hs,p);
+        k=mix(f.ks,f.kS,p);x=mix(cx,f.tx,p);
+        const y1=mix(haut,f.ty,p);
+        y=n===0?y1:y1+(h1+(n-1)*f.H0)*k;
+        vu=n===0?h1:Math.max(0,Math.min(f.H0,total-h1-(n-1)*f.H0));
+      }
+      const S=k/f.kc,bas=e.h-1-vu*f.kc;
+      const bord=un?1-p:0;
+      images.push({offset:t,
+        transform:`translate(${x-e.cx}px,${y+dedans*S-e.cy}px) scale(${S})`,
+        clipPath:vu<1?"inset(0px 0px 100% 0px)":`inset(0px 0px ${bas.toFixed(2)}px 0px)`,
+        borderColor:`rgba(230,228,223,${bord.toFixed(2)})`,borderRadius:`${(6*bord).toFixed(1)}px`});
+    }
+    return e.c.animate(images,{duration:D,fill:"both"});
+  });
+  const reveler=setTimeout(()=>f.der.classList.add("fly3b"),Math.round(D*.6));
+  const deux=f.der.querySelectorAll(".step")[1];
+  const fin=()=>{
+    if(finVol3!==fin)return;finVol3=null;clearTimeout(reveler);
+    deux.style.transition="none"; /* l'étape 2 disparaît d'un coup : ses vignettes ne doivent pas réapparaître en fondu */
+    f.der.classList.remove("fly3","fly3b");anims.forEach(a=>a.cancel());f.it.forEach(e=>{e.c.style.transformOrigin="";e.c.style.zIndex="";});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>deux.style.transition=""));
+  };
+  finVol3=fin;anims[0].finished.then(fin,()=>{});setTimeout(fin,D+400);
+}
+let finVol4=null;
+function fly4Start(){
+  const der=P[i],st=der.querySelector(".steps"),trois=st.children[2],quatre=st.children[3];
+  const sh=trois&&trois.querySelector(".shot"),doss=quatre&&quatre.querySelector(".dossier");
+  if(!sh||!doss||REDUIT.matches)return null;
+  const R=sh.getBoundingClientRect(),B=doss.getBoundingClientRect(),dy3=dec(st)+dec(trois),dy4=dec(st)+dec(quatre);
+  return{der,trois,quatre,doss,ecran:{l:R.left-B.left,t:(R.top-dy3)-(B.top-dy4),w:R.width,h:R.height},B:{l:B.left,w:B.width,h:B.height}};
+}
+function fly4Go(f){
+  f.der.classList.add("fly4");
+  const D=2800,E="cubic-bezier(.65,0,.3,1)",e=f.ecran,B=f.B,anims=[],A=(el,k)=>anims.push(el.animate(k,{duration:D,fill:"both"}));
+  const feuilles=[...f.doss.querySelectorAll(".fe")],N=feuilles.length;
+  const lap=f.trois.querySelector(".laptop"),lid=lap.querySelector(".win");
+  /* rangée du milieu : toutes les cartes côte à côte, dans la largeur disponible */
+  const rangee=Math.min(B.w*1.25,innerWidth-32),cw=rangee/N-8,ch=Math.min(cw*1.25,B.h*.55),x0=Math.max(B.w/2-rangee/2+4,12-B.l),yR=B.h*.04;
+  const px=o=>({left:o.l+"px",top:o.t+"px",width:o.w+"px",height:o.h+"px"});
+  const rang=n=>({...px({l:x0+n*(cw+8),t:yR,w:cw,h:ch}),transform:"rotate(0deg)",padding:"4px",borderRadius:"8px"});
+  const place=c=>({...px({l:c.offsetLeft,t:c.offsetTop,w:c.offsetWidth,h:c.offsetHeight}),transform:`rotate(${getComputedStyle(c).getPropertyValue("--r").trim()})`,padding:"4px",borderRadius:"8px"});
+  /* le dossier monte sous les cartes avant qu'elles s'y rangent */
+  const monter=(t1,t2)=>f.doss.querySelectorAll(".dos,.devant").forEach(x=>A(x,[{opacity:0,transform:"translateY(60px)",offset:0},{opacity:0,transform:"translateY(60px)",offset:t1,easing:E},{opacity:1,transform:"none",offset:t2},{opacity:1,transform:"none",offset:1}]));
+  const lift={w:e.w*.78,h:e.h*.78};lift.l=B.w/2-lift.w/2;lift.t=Math.max(e.t-e.h*.08,0);
+  feuilles.forEach((c,n)=>{
+    const plat={...px(e),transform:"rotate(0deg)",padding:"0px",borderRadius:"0px"},mi={...px(lift),transform:"rotate(0deg)",padding:"4px",borderRadius:"8px"};
+    c.style.zIndex=N-n;
+    A(c,[{...plat,offset:0},{...plat,offset:.06,easing:E},{...mi,offset:.28,easing:E},{...rang(n),offset:.52,easing:"linear"},{...rang(n),offset:.64,easing:E},{...place(c),offset:1}]);
+    A(c,n?[{opacity:0,offset:0},{opacity:0,offset:.24},{opacity:1,offset:.3},{opacity:1,offset:1}]:[{opacity:1},{opacity:1}]);
+    A(c.querySelector("figcaption"),[{opacity:0,offset:0},{opacity:0,offset:.2},{opacity:1,offset:.32},{opacity:1,offset:1}]);
+  });
+  /* le portable se referme à plat, sans perspective : le capot s'abaisse jusqu'à une tranche fine, le portable fermé reste un instant puis s'efface */
+  lid.style.transformOrigin="50% 100%";
+  const ferme=`scale(${(1/.9).toFixed(3)},${(8/lid.offsetHeight).toFixed(4)})`;
+  A(lid,[{transform:"scale(1,1)",offset:0},{transform:"scale(1,1)",offset:.06,easing:"cubic-bezier(.55,0,.3,1)"},{transform:ferme,offset:.34},{transform:ferme,offset:1}]);
+  A(lid,[{opacity:1,offset:0},{opacity:1,offset:.30},{opacity:0,offset:.34},{opacity:0,offset:1}]);
+  A(lap.querySelector(".capot"),[{opacity:0,offset:0},{opacity:0,offset:.29},{opacity:1,offset:.34},{opacity:1,offset:1}]);
+  A(lap,[{opacity:1,offset:0},{opacity:1,offset:.46,easing:"ease-in-out"},{opacity:0,offset:.78},{opacity:0,offset:1}]);
+  monter(.44,.7);
+  const ordre=setTimeout(()=>feuilles.forEach(c=>c.style.zIndex=""),Math.round(D*.6));
+  const reveler=setTimeout(()=>f.der.classList.add("fly4b"),Math.round(D*.66));
+  const fin=()=>{
+    if(finVol4!==fin)return;finVol4=null;clearTimeout(reveler);clearTimeout(ordre);
+    f.trois.style.transition="none"; /* l'étape 3 disparaît d'un coup : le portable ne doit pas réapparaître en fondu */
+    f.der.classList.remove("fly4","fly4b");anims.forEach(a=>a.cancel());feuilles.forEach(c=>c.style.zIndex="");lid.style.transformOrigin="";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>f.trois.style.transition=""));
+  };
+  finVol4=fin;anims[0].finished.then(fin,()=>{});setTimeout(fin,D+400);
+}
+let finVol5=null;
+function fly5Start(){
+  const der=P[i],st=der.querySelector(".steps"),quatre=st.children[3],cinq=st.children[4];
+  const doss=quatre&&quatre.querySelector(".dossier"),site=cinq&&cinq.querySelector(".monsite");
+  if(!doss||!site||REDUIT.matches)return null;
+  const B=doss.getBoundingClientRect(),R=site.getBoundingClientRect(),dy4=dec(st)+dec(quatre),dy5=dec(st)+dec(cinq);
+  return{der,quatre,cinq,doss,but:{l:R.left-B.left,t:(R.top-dy5)-(B.top-dy4),w:R.width,h:R.height}};
+}
+function fly5Go(f){
+  f.der.classList.add("fly5");
+  const D=3400,E="cubic-bezier(.65,0,.3,1)",b=f.but,anims=[],A=(el,k)=>anims.push(el.animate(k,{duration:D,fill:"both"}));
+  const px=o=>({left:o.l+"px",top:o.t+"px",width:o.w+"px",height:o.h+"px"});
+  const carte=f.doss.querySelector(".fe"),r=getComputedStyle(carte).getPropertyValue("--r").trim();
+  const d={l:carte.offsetLeft,t:carte.offsetTop,w:carte.offsetWidth,h:carte.offsetHeight},haut={l:d.l+d.w*.25,t:d.t-d.h*.6,w:d.w*1.2,h:d.h*1.1};
+  carte.style.zIndex=1;
+  /* la carte sort du dossier, puis va se poser à la place exacte de l'aperçu du site, qui prend le relais */
+  A(carte,[{...px(d),transform:`rotate(${r})`,padding:"4px",borderRadius:"8px",offset:0},{...px(d),transform:`rotate(${r})`,padding:"4px",borderRadius:"8px",offset:.04,easing:E},{...px(haut),transform:"rotate(0deg)",padding:"4px",borderRadius:"8px",offset:.24,easing:E},{...px(b),transform:"rotate(0deg)",padding:"0px",borderRadius:"8px",offset:.54},{...px(b),transform:"rotate(0deg)",padding:"0px",borderRadius:"8px",offset:1}]);
+  A(carte,[{opacity:1,offset:0},{opacity:1,offset:.545},{opacity:0,offset:.55},{opacity:0,offset:1}]);
+  A(carte.querySelector("figcaption"),[{opacity:1,offset:0},{opacity:1,offset:.24},{opacity:0,offset:.44},{opacity:0,offset:1}]);
+  f.doss.querySelectorAll(".dos,.devant,.fe:not(:first-child)").forEach(x=>A(x,[{opacity:1,translate:"0 0",offset:0},{opacity:1,translate:"0 0",offset:.14,easing:E},{opacity:0,translate:"0 60px",offset:.42},{opacity:0,translate:"0 60px",offset:1}]));
+  const q=c=>f.cinq.querySelector(c),poser=(x,t,s0=.8)=>A(x,[{opacity:0,transform:`scale(${s0})`,offset:0},{opacity:0,transform:`scale(${s0})`,offset:t,easing:"cubic-bezier(.3,1.4,.5,1)"},{opacity:1,transform:"scale(1)",offset:t+.09},{opacity:1,transform:"scale(1)",offset:1}]);
+  poser(q(".espace .tb"),.38,.96);
+  A(q(".espace"),[{background:"transparent",boxShadow:"none",offset:0},{background:"transparent",boxShadow:"none",offset:.36},{offset:.52},{offset:1}].map(k=>k.background?k:{background:getComputedStyle(q(".espace")).backgroundColor,boxShadow:getComputedStyle(q(".espace")).boxShadow,offset:k.offset}));
+  A(q(".monsite img"),[{opacity:0,offset:0},{opacity:0,offset:.545},{opacity:1,offset:.55},{opacity:1,offset:1}]);
+  A(q(".monsite"),[{boxShadow:"none",offset:0},{boxShadow:"none",offset:.54},{boxShadow:"0 10px 22px #0003",offset:.62},{boxShadow:"0 10px 22px #0003",offset:1}]);
+  [".m-actu",".m-agenda",".m-visi",".m-suite"].forEach((c,n)=>poser(q(c),.50+n*.065));
+  poser(q(".abo"),.76,.5);
+  /* le curseur ajoute une actualité, puis un évènement à l'agenda, sur un rythme plus posé que le reste (D2) */
+  const D2=4600,lent=(el,k)=>{const a=el.animate(k,{duration:D2,fill:"both"});anims.push(a);return a;};
+  const zone=q(".espw"),Z=zone.getBoundingClientRect(),T=(x,y)=>`translate(${x}px,${y}px)`;
+  const [b1,b2]=[...f.cinq.querySelectorAll(".ajout")],centre=el=>{const K=el.getBoundingClientRect();return T(K.left-Z.left+K.width/2,K.top-Z.top+K.height/2);},dep=T(Z.width*.6,Z.height*.95);
+  const curseur=lent(q(".souris5"),[{opacity:0,transform:dep,offset:0},{opacity:0,transform:dep,offset:.5},{opacity:1,transform:dep,offset:.533,easing:E},{opacity:1,transform:centre(b1),offset:.63},{opacity:1,transform:centre(b1),offset:.74,easing:E},{opacity:1,transform:centre(b2),offset:.87},{opacity:1,transform:centre(b2),offset:.955},{opacity:0,transform:centre(b2),offset:.99},{opacity:0,transform:centre(b2),offset:1}]);
+  [[b1,.645],[b2,.885]].forEach(([btn,t])=>lent(btn,[{transform:"scale(1)",offset:0},{transform:"scale(1)",offset:t},{transform:"scale(.86)",offset:t+.015},{transform:"scale(1)",offset:t+.035},{transform:"scale(1)",offset:1}]));
+  [...f.cinq.querySelectorAll(".fait")].forEach((el,n)=>{const t=[.665,.905][n];lent(el,[{opacity:0,transform:"translateY(6px)",offset:0},{opacity:0,transform:"translateY(6px)",offset:t},{opacity:1,transform:"none",offset:t+.045},{opacity:1,transform:"none",offset:1}]);});
+  const reveler=setTimeout(()=>f.der.classList.add("fly5b"),Math.round(D*.5));
+  const fin=()=>{
+    if(finVol5!==fin)return;finVol5=null;clearTimeout(reveler);
+    f.quatre.style.transition="none"; /* l'étape 4 disparaît d'un coup : le dossier ne doit pas réapparaître en fondu */
+    f.der.classList.remove("fly5","fly5b");anims.forEach(a=>a.cancel());carte.style.zIndex="";
+    requestAnimationFrame(()=>requestAnimationFrame(()=>f.quatre.style.transition=""));
+  };
+  finVol5=fin;curseur.finished.then(fin,()=>{});setTimeout(fin,D2+400);
+}
+function go(dir){
+  if(busy)return false;
+  if(P[i].id==="avis"&&avisOuvert()){const l=avisOuvert().querySelector(".lire");l.classList.add("rappel");l.onanimationend=()=>l.classList.remove("rappel");return false;}
+  const n=+P[i].dataset.steps||1;
+  const fl=dir>0&&P[i].id==="amb"&&s===n-1?flyStart():null;
+  const fl2=dir>0&&P[i].id==="deroule"&&s===0?fly2Start():null;
+  const fl3=dir>0&&P[i].id==="deroule"&&s===1?fly3Start():null;
+  const fl4=dir>0&&P[i].id==="deroule"&&s===2?fly4Start():null;
+  const fl5=dir>0&&P[i].id==="deroule"&&s===3?fly5Start():null;
+  const appliquer=()=>{
+    if(s+dir>=0&&s+dir<n)s+=dir;
+    else{i+=dir;s=dir<0?(+P[i].dataset.steps||1)-1:0;}
+    show();
+  };
+  if(!(s+dir>=0&&s+dir<n)&&!P[i+dir])return false;
+  busy=true;tGo=performance.now();
+  if(fl){fl.amb.classList.add("sortie");setTimeout(()=>{flyPre(fl);setTimeout(()=>{appliquer();flyGo(fl);},300);},650);setTimeout(()=>busy=false,2100);return true;}
+  if(fl5){
+    setTimeout(()=>busy=false,4700);calme=performance.now()+4700;appliquer();fly5Go(fl5);return true;
+  }
+  if(fl4){
+    setTimeout(()=>busy=false,2900);calme=performance.now()+2900;appliquer();fly4Go(fl4);return true;
+  }
+  if(fl3){
+    setTimeout(()=>busy=false,2500);calme=performance.now()+2500;appliquer();fly3Go(fl3);return true;
+  }
+  setTimeout(()=>busy=false,fl2?2100:1100);if(fl2)calme=performance.now()+2100;appliquer();
+  if(fl2)fly2Go(fl2);
+  return true;
+}
+/* un geste = un écran. Le geste est « consommé » seulement si l'écran change (une molette en butée ou pendant la transition ne bloque plus le suivant).
+   Un nouveau geste est reconnu : après 120 ms de silence, ou quand la force remonte (nouvelle poussée pendant l'inertie), ou après 1,5 s de défilement continu */
+let quiet,armed=true,lastMag=0,acc=0;
+const typing=e=>e.target.closest&&e.target.closest("input,textarea,.dit.defile,.long.defile");
+/* axe dominant (un geste en diagonale ne s'annule plus) ; les petits mouvements lents s'additionnent jusqu'à 30 */
+addEventListener("wheel",e=>{
+  if(typing(e))return;
+  const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,mag=Math.abs(d);
+  clearTimeout(quiet);quiet=setTimeout(()=>{armed=true;lastMag=0;acc=0;},120);
+  if(acc&&Math.sign(acc)!==Math.sign(d))acc=0;
+  acc+=d;
+  if(!busy&&(mag>lastMag*1.6+8||(mag>=40&&performance.now()-tGo>1500)))armed=true;
+  lastMag=mag;
+  if(!armed||Math.abs(acc)<30)return;
+  if(go(Math.sign(acc))){armed=false;acc=0;}
+},{passive:true});
+let y,x;
+addEventListener("touchstart",e=>{if(typing(e)){y=null;return;}y=e.touches[0].clientY;x=e.touches[0].clientX;},{passive:true});
+addEventListener("touchend",e=>{if(y==null)return;const dy=y-e.changedTouches[0].clientY,dx=x-e.changedTouches[0].clientX,d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>40)go(Math.sign(d));},{passive:true});
+addEventListener("keydown",e=>{if(typing(e))return;if(["ArrowDown","ArrowRight","PageDown"].includes(e.key))go(1);if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key))go(-1);});
+/* maquette : l'envoi est simulé, rien ne part */
+/* envoi par le formulaire Formspree déjà utilisé par le Portfolio */
+document.querySelector(".ecrire form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const f=e.target,b=f.querySelector("button"),err=f.querySelector(".err");
+  if(b.disabled||!f.reportValidity())return;
+  const d=Object.fromEntries(new FormData(f)),c=d.contact.trim();
+  if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c))d.email=c;
+  d._subject="Site : nouveau message de "+d.nom;
+  b.disabled=true;err.textContent="";
+  try{
+    const r=await fetch("https://formspree.io/f/mykarjar",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});
+    if(!r.ok)throw new Error(r.status);
+    f.classList.add("sent");
+  }catch{b.disabled=false;err.textContent="L'envoi a échoué. Écrivez-moi à contact@gillescobigo.com.";}
+});
+document.querySelector(".down").onclick=()=>go(1);
+document.querySelector(".brand").onclick=()=>{i=0;s=0;show();};
+document.querySelectorAll(".bar button").forEach((b,k)=>b.onclick=()=>{s=k;show();});
+/* ancres : l'adresse retient l'écran affiché (#accueil, #qui…), l'actualisation y revient */
+const ANCHORS=["accueil","qui","ambiances","deroule","avis","contact","ecrire"];
+/* retours clients : un seul avis ouvert à la fois, refermé dès qu'on quitte l'écran */
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.querySelectorAll("#avis [data-fictif]").forEach(c=>c.remove()); /* jamais d'avis d'exemple en ligne */
+const temoins=[...document.querySelectorAll("#avis .temoin")],avisOuvert=()=>document.querySelector("#avis .temoin.ouvert");
+/* partie de l'écran occupée par un client avant ouverture (gauche ou droite ; haut ou bas sur téléphone) */
+const moitie=t=>{const un=temoins.indexOf(t)===0;return matchMedia("(max-width:700px)").matches?(un?"inset(0% 0% 50% 0%)":"inset(50% 0% 0% 0%)"):(un?"inset(0% 50% 0% 0%)":"inset(0% 0% 0% 50%)");};
+const VOLET={easing:"cubic-bezier(.76,0,.18,1)",fill:"both"},plein="inset(0% 0% 0% 0%)";
+let enFermeture=null;
+function etatAvis(t,o){const l=t.querySelector(".lire");t.classList.toggle("ouvert",o);t.querySelector(".long").hidden=!o;t.querySelector(".fermer").hidden=!o;l.setAttribute("aria-expanded",o);l.textContent=o?"Réduire":"Lire son avis";document.getElementById("avis").classList.toggle("lecture",o);
+  const g=t.querySelector(".long");g.scrollTop=0;g.classList.toggle("defile",o&&g.scrollHeight>g.clientHeight+1);const d=t.querySelector(".dit");d.classList.toggle("defile",o&&d.scrollHeight>d.clientHeight+1);}
+/* un seul avis publié : il reste déplié, pour ne laisser aucune moitié d'écran vide */
+const seul=temoins.length===1;
+if(seul)document.querySelector(".temoins").classList.add("seul");
+function finirFermeture(){const f=enFermeture;if(!f)return;enFermeture=null;etatAvis(f.t,false);f.anims.forEach(a=>a.cancel());}
+function ouvrirAvis(qui){
+  if(seul){etatAvis(temoins[0],true);return;}
+  finirFermeture();
+  const avant=avisOuvert();
+  if(qui){etatAvis(qui,true);if(!REDUIT.matches){const a=qui.animate([{clipPath:moitie(qui)},{clipPath:plein}],{duration:800,easing:VOLET.easing});a.id="volet";}return;}
+  if(!avant){temoins.forEach(t=>etatAvis(t,false));return;}
+  if(REDUIT.matches||P[i].id!=="avis"){etatAvis(avant,false);return;}
+  /* fermeture : le texte s'efface, puis la couleur se retire et découvre l'autre avis */
+  const texte=avant.querySelector(matchMedia("(max-width:700px)").matches?".dit":".long");
+  const a1=texte.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"});
+  const a2=avant.animate([{clipPath:plein},{clipPath:moitie(avant)}],{...VOLET,duration:650,delay:160});
+  document.getElementById("avis").classList.remove("lecture");
+  enFermeture={t:avant,anims:[a1,a2]};a2.finished.then(finirFermeture,()=>{});setTimeout(finirFermeture,1100);
+}
+document.getElementById("avis").addEventListener("click",e=>{const t=e.target.closest(".temoin"),o=avisOuvert();
+  if(o){if(e.target.closest(".fermer,.lire")||!t)ouvrirAvis(null);}
+  else if(t)ouvrirAvis(t);});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&avisOuvert())ouvrirAvis(null);});
+ouvrirAvis(null);
+const base=show;
+show=function(){base();if(P[i].id!=="avis")ouvrirAvis(null);setTimeout(proximite,Math.max(0,calme-performance.now()));history.replaceState(null,"","#"+ANCHORS[i]);};
+function jump(){const k=ANCHORS.indexOf(location.hash.slice(1));i=Math.max(0,k);s=0;show();}
+addEventListener("hashchange",jump);
+requestAnimationFrame(()=>requestAnimationFrame(jump));
+</script>
+</body>
+</html>
