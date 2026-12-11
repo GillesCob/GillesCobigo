@@ -429,6 +429,22 @@ em{color:var(--coral)}
 @keyframes curseur-tel{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}55%{opacity:1;transform:translate(-4.5rem,-5.2rem)}62%{transform:translate(-4.5rem,-5.2rem) scale(.82)}70%{opacity:1;transform:translate(-4.5rem,-5.2rem)}100%{opacity:0;transform:translate(-4.5rem,-5.2rem)}}
 .legal{position:absolute;bottom:.8rem;left:50%;translate:-50% 0;z-index:3;white-space:nowrap;font-size:.75rem;color:inherit;opacity:.65}.legal:hover,.legal:focus-visible{opacity:1}
 .temoins.seul .lire,.temoins.seul .fermer{display:none}.temoins.seul .temoin{cursor:auto}
+/* téléphone : fonds sans coupure avec les barres du navigateur (haut et bas de chaque écran dans la couleur de la page) */
+@media(max-width:700px){
+  .p.acc,.p.qui,.p.nuit,.p.nuit.haut{background:radial-gradient(110% 30% at 50% 72%,#245a50,#0b1413 90%)}
+  #deroule::before{background:radial-gradient(110% 30% at 50% 72%,#245a50,#0000 90%)}
+  #amb{background-image:radial-gradient(110% 30% at 50% 72%,#ffffff26,#fff0 90%)}
+  #avis .temoins.seul{top:0}
+  #avis .temoins.seul .temoin.ouvert:nth-child(n){padding:4.8rem 1.2rem 1rem;background:radial-gradient(110% 36% at 50% 62%,var(--c1),var(--c2) 90%)}
+  #avis .temoins.seul .temoin.ouvert .long{padding-top:1.9rem}
+  #avis .temoins.seul .temoin.ouvert .long::after{display:block;left:1rem;top:0;font-size:4rem;animation:none}
+  .abo{position:static;display:block;width:max-content;height:auto;margin:0 0 .4rem auto;padding:.3rem .8rem;border-radius:99px;rotate:-3deg;font-size:.7rem;box-shadow:0 6px 14px #0005}
+}
+@media(max-width:700px) and (max-height:700px){
+  .esp{gap:.3rem;padding:.45rem}.espw .monsite{width:42%}
+  .espw .esp .mod{flex-direction:row;justify-content:flex-start;gap:.35rem;padding:.35rem .4rem;font-size:.7rem;text-align:left}
+  .espw .mod b{width:1.2rem;height:1.2rem;flex:none}.espw .mod .ajout,.espw .mod .fait,.espw .courbe{display:none}
+}
 </style>
 </head>
 <body>
@@ -927,8 +943,18 @@ document.getElementById("avis").addEventListener("click",e=>{const t=e.target.cl
   else if(t)ouvrirAvis(t);});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&avisOuvert())ouvrirAvis(null);});
 ouvrirAvis(null);
+/* téléphone : le fond de la page, visible derrière les barres du navigateur, prend la couleur de l'écran affiché */
+function teinte(){
+  if(!matchMedia("(max-width:700px)").matches){document.documentElement.style.backgroundColor=document.body.style.backgroundColor="";return;}
+  const p=P[i],c=p.id==="amb"?p.querySelector(".rail").children[s].dataset.c:p.id==="avis"&&seul?getComputedStyle(temoins[0]).getPropertyValue("--c2").trim():"#0b1413";
+  document.documentElement.style.backgroundColor=document.body.style.backgroundColor=c;
+  let m=document.querySelector('meta[name="theme-color"]');
+  if(!m){m=document.head.appendChild(document.createElement("meta"));m.name="theme-color";}
+  m.content=c;
+}
+addEventListener("resize",teinte);
 const base=show;
-show=function(){base();if(P[i].id!=="avis")ouvrirAvis(null);setTimeout(proximite,Math.max(0,calme-performance.now()));history.replaceState(null,"","#"+ANCHORS[i]);};
+show=function(){base();if(P[i].id!=="avis")ouvrirAvis(null);setTimeout(proximite,Math.max(0,calme-performance.now()));history.replaceState(null,"","#"+ANCHORS[i]);teinte();};
 function jump(){const k=ANCHORS.indexOf(location.hash.slice(1));i=Math.max(0,k);s=0;show();}
 addEventListener("hashchange",jump);
 requestAnimationFrame(()=>requestAnimationFrame(jump));
