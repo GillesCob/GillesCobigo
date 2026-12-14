@@ -18,21 +18,26 @@ const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
  * 1280 px mise a l'echelle) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px, un
  * seul cadre, dessine comme un telephone (390 x 800).
  */
-function Apercu({ url, numero, largeurPc, avecLogo }: { url: string; numero: 1 | 2; largeurPc: 1280 | 1440; avecLogo: boolean }) {
+function Apercu({ url, numero, largeurPc, avecLogo, images }: { url: string; numero: 1 | 2; largeurPc: 1280 | 1440; avecLogo: boolean; images: boolean }) {
   const bloc = useRef<HTMLDivElement>(null);
   useLogoAttente(bloc);
   useEffect(() => {
     const el = bloc.current;
     const pc = el?.querySelector<HTMLElement>(".apercu");
     const tel = el?.querySelector<HTMLElement>(".apercu-tel");
-    const fPc = pc?.querySelector("iframe");
-    const fTel = tel?.querySelector("iframe");
+    const fPc = pc?.querySelector<HTMLElement>("iframe, img");
+    const fTel = tel?.querySelector<HTMLElement>("iframe, img");
     if (!el || !pc || !tel || !fPc) return;
     function ajuster() {
       if (!el || !pc || !tel || !fPc) return;
       const C = el.clientWidth;
       const large = C >= 420;
       el.classList.toggle("avec-tel", large);
+      // Images (14/12) : l'image téléphone sert de cadre unique sous 420 px
+      if (images && fPc instanceof HTMLImageElement) {
+        const voulu = `${url}${large ? "apercu-pc" : "apercu-tel"}.webp`;
+        if (fPc.getAttribute("src") !== voulu) fPc.setAttribute("src", voulu);
+      }
       if (!large) {
         const s = (C - 16) / 390;
         fPc.style.width = "390px";
@@ -70,18 +75,26 @@ function Apercu({ url, numero, largeurPc, avecLogo }: { url: string; numero: 1 |
       window.removeEventListener("resize", ajuster);
       obs?.disconnect();
     };
-  }, [largeurPc]);
+  }, [largeurPc, images, url]);
 
   const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}`;
   return (
     <div ref={bloc} className="duo-apercu">
       <a className="apercu" href={url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-        <iframe src={url} title={`Aperçu de la proposition ${numero}`} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
-        {avecLogo && <span className="logo-attente" />}
+        {images ? (
+          <img src={`${url}apercu-pc.webp`} alt="" width={largeurPc} height={800} decoding="async" />
+        ) : (
+          <iframe src={url} title={`Aperçu de la proposition ${numero}`} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
+        )}
+        {avecLogo && !images && <span className="logo-attente" />}
       </a>
       <a className="apercu-tel" href={hrefTelephone} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
-        <iframe src={url} title={`Aperçu de la proposition ${numero}, version téléphone`} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
-        {avecLogo && <span className="logo-attente" />}
+        {images ? (
+          <img src={`${url}apercu-tel.webp`} alt="" width={390} height={844} decoding="async" />
+        ) : (
+          <iframe src={url} title={`Aperçu de la proposition ${numero}, version téléphone`} tabIndex={-1} loading="lazy" aria-hidden="true" {...{ inert: "" }} />
+        )}
+        {avecLogo && !images && <span className="logo-attente" />}
       </a>
     </div>
   );
@@ -132,7 +145,7 @@ export default function PreviewEntree({ prospect, secret }: { prospect: IPreview
             return (
               <li className="prop" key={n}>
                 <h2>Proposition {n}</h2>
-                <Apercu url={url} numero={n} largeurPc={prospect.largeurApercu ?? 1280} avecLogo={nouveau} />
+                <Apercu url={url} numero={n} largeurPc={prospect.largeurApercu ?? 1280} avecLogo={nouveau} images={prospect.imagesApercu === true} />
                 <a className="btn" href={url} target="_blank" rel="noopener">
                   Ouvrir la proposition {n}
                 </a>

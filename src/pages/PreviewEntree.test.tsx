@@ -24,6 +24,15 @@ vi.mock("@/data/previewProjects", () => ({
         fontTitle: '"Fraunces", Georgia, serif', fontBody: '"DM Sans", system-ui, sans-serif', tagline: "",
       },
     },
+    "bbbbbbbbbbbbbbbb": {
+      slug: "atelier-images", projectName: "Atelier images", logo: "/images/logo-gc-white.png", contactName: "C",
+      currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour", imagesApercu: true,
+      tarifTheme: {
+        bg: "#f4ecdc", surface: "#fbf6ea", surface2: "#ebe0c9", border: "#d3c5a8", text: "#1a2a30", muted: "#4f5f63",
+        accent: "#94500c", onAccent: "#fffaf0", ink: "#10262f", inkSub: "#b0bcc0",
+        fontTitle: '"Fraunces", Georgia, serif', fontBody: '"DM Sans", system-ui, sans-serif', tagline: "",
+      },
+    },
     "aaaaaaaaaaaaaaaa": {
       slug: "sans-identite", projectName: "Sans identité", logo: "/images/logo-gc-white.png", contactName: "C",
       currentRound: "V1", feedbackFormId: "f", rounds: [], coldIntro: "Bonjour",
@@ -59,6 +68,16 @@ describe("PreviewEntree (racine /preview/<slug>/<secret>)", () => {
       expect(lien).toHaveAttribute("href", url);
       expect(lien).toHaveAttribute("target", "_blank");
       expect(document.querySelector(`iframe[src="${url}"]`)).not.toBeNull();
+    }
+  });
+
+  it("avec imagesApercu, les apercus sont des images (ordinateur et telephone) et non des iframes", () => {
+    renderAt("/preview/atelier-images/bbbbbbbbbbbbbbbb");
+    expect(document.querySelectorAll("iframe")).toHaveLength(0);
+    for (const n of [1, 2]) {
+      const url = `/preview/atelier-images/bbbbbbbbbbbbbbbb/V1/P${n}/`;
+      // jsdom n'a pas de largeur : le cadre ordinateur affiche alors l'image telephone, seule la famille d'images compte ici
+      expect(document.querySelectorAll(`.apercu img[src^="${url}apercu-"], .apercu-tel img[src^="${url}apercu-"]`)).toHaveLength(2);
     }
   });
 

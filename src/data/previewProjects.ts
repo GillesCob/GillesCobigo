@@ -79,6 +79,8 @@ export interface IPreviewProject {
   largeurApercu?: 1440;
   /** Rendu des pages d'entree (S-121, S-1055) : « nouveau » = bloc « La suite », pied sans LinkedIn, pied en bas de fenetre, paliers grand ecran (T-200, 09/12/2026). Absent = ancien rendu, inchange pour tous les prospects deja contactes. Ecrit automatiquement par l'outil de mise en ligne pour tout nouveau prospect. */
   rendu?: "nouveau";
+  /** Aperçus de la page d'entrée à deux propositions rendus par des images (V1/P1 et V1/P2 : apercu-pc.webp, apercu-tel.webp) au lieu d'iframes, bien plus rapide (14/12/2026). Absent = iframes. */
+  imagesApercu?: true;
   rounds: IPreviewRound[];
 }
 
@@ -3144,6 +3146,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "f17269fdbb3694da": {
     slug: "centre-equestre-de-la-riviere-de-corps",
+    imagesApercu: true,
     projectName: "Centre équestre · La Rivière-de-Corps",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · La Rivière-de-Corps",
@@ -3182,6 +3185,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "2fa6fbe85242e045": {
     slug: "les-ecuries-des-1000",
+    imagesApercu: true,
     projectName: "Centre équestre · Chilly",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Chilly",
@@ -3220,6 +3224,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "9fbf4882659d7ab3": {
     slug: "poney-club-du-mas",
+    imagesApercu: true,
     projectName: "Centre équestre · Donzenac",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Donzenac",
@@ -3258,6 +3263,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "a37d8adf03886745": {
     slug: "centre-equestre-le-comte",
+    imagesApercu: true,
     projectName: "Centre équestre · Hem",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Hem",
@@ -3296,6 +3302,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "eeda59a08ac1d473": {
     slug: "domaine-et-ecuries-de-novert",
+    imagesApercu: true,
     projectName: "Centre équestre · Ussac",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Ussac",
@@ -3334,6 +3341,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "f72569e4112d11f9": {
     slug: "ecuries-jul-hyppos",
+    imagesApercu: true,
     projectName: "Centre équestre · Étriché",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Étriché",
@@ -3372,6 +3380,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "f9d4764903661fd5": {
     slug: "centre-equestre-de-la-pommeraye",
+    imagesApercu: true,
     projectName: "Centre équestre · La Pommeraye",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · La Pommeraye",
@@ -3410,6 +3419,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "7dc467bfc0fea751": {
     slug: "logis-equestre-des-barbereaux",
+    imagesApercu: true,
     projectName: "Centre équestre · Roullet-Saint-Estèphe",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Roullet-Saint-Estèphe",
@@ -3448,6 +3458,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "6dc69982d3da3f05": {
     slug: "ranch-le-petit-canada",
+    imagesApercu: true,
     projectName: "Centre équestre · Viam",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Viam",
@@ -3486,6 +3497,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
   },
   "e9cbba50b8627784": {
     slug: "centre-equestre-d-andernos",
+    imagesApercu: true,
     projectName: "Centre équestre · Andernos-les-Bains",
     logo: "/images/logo-gc-white.png",
     contactName: "L'équipe Centre équestre · Andernos-les-Bains",
