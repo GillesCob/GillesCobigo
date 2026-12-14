@@ -13,6 +13,8 @@
   var nom = script.getAttribute("data-section");
   var variante = root.getAttribute("data-template");
   if (!nom || !variante) { return; }
+  // miniature (?apercu=, landing) : le pied de page n'est jamais visible, il n'est pas chargé (moins de requêtes bloquantes)
+  if (nom === "footer" && /[?&]apercu=/.test(location.search)) { script.remove(); return; }
   var source = new URL("sections/" + nom + ".html", script.src).href;
   var cache = window.__sectionsIncluses || (window.__sectionsIncluses = {});
 
@@ -45,6 +47,11 @@
   // Textes propres au site, posés avant l'insertion (aucun saut visible)
   function personnaliser(frag) {
     var I = (contenu() || {}).identite;
+    // data-sans-telephone sur <html> : bouton d'appel de la navbar retiré pour cette seule page (demande de Gilles du 14/12, P1 de la Rivière de Corps), sans toucher au contenu partagé avec la P2
+    var sansTel = document.documentElement.hasAttribute("data-sans-telephone");
+    if (sansTel) {
+      Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
+    }
     if (I) {
       if (typeof I.nom === "string") { poserTexte(frag, "nom", I.nom); }
       if (typeof I.initiales === "string") { poserTexte(frag, "logo", I.initiales); }
@@ -52,7 +59,7 @@
       // Téléphone : null = le site n'en a pas, le bouton d'appel est retiré (décision de Gilles du 28/11) ; { texte, lien } = numéro affiché et adresse tel:
       if (I.telephone === null) {
         Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
-      } else if (I.telephone && typeof I.telephone === "object") {
+      } else if (!sansTel && I.telephone && typeof I.telephone === "object") {
         poserTexte(frag, "telephone", I.telephone.texte);
         Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.setAttribute("href", I.telephone.lien); });
       }

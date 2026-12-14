@@ -68,7 +68,7 @@
 
     /* ===== ARTISAN : page de journal de chantier, fiche technique à filets épais ===== */
     .v-artisan h2, .v-artisan h3, .v-artisan h4 { font-stretch: condensed; text-transform: uppercase; letter-spacing: 0.01em; font-weight: 800; }
-    .v-artisan .art { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.75rem; }
+    .v-artisan .art { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
     .v-artisan .retour { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 800; border-bottom: 3px solid var(--text); justify-self: start; min-height: 2.75rem; }
     .v-artisan .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; }
     .v-artisan .cat { display: inline-block; padding: 0.3rem 0.7rem; background: var(--text); color: var(--bg); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -93,7 +93,7 @@
 
     /* ===== COMMERCE : billet de gazette, colonne centrée, lettrine et filet double ===== */
     .v-commerce h2, .v-commerce h3, .v-commerce h4 { font-weight: 600; }
-    .v-commerce .art { max-width: 44rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.5rem; }
+    .v-commerce .art { max-width: 44rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .v-commerce header { text-align: center; padding-bottom: 1.5rem; border-bottom: 3px double var(--accent); }
     .v-commerce .rubrique { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
     .v-commerce time { display: block; margin-top: 0.4rem; font-style: italic; color: var(--muted); }
@@ -114,7 +114,7 @@
 
     /* ===== COURS : titre en tuile inclinée, photo autocollante, encadré « à retenir » ===== */
     .v-cours h2, .v-cours h3, .v-cours h4 { font-weight: 800; }
-    .v-cours .art { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.75rem; }
+    .v-cours .art { padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
     .v-cours .retour { justify-self: start; padding: 0.4rem 1rem; background: var(--surface); border: 2px solid var(--border); border-radius: 999px; font-weight: 800; }
     .v-cours .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; margin-bottom: 1.1rem; }
     .v-cours .rub { padding: 0.15rem 0.8rem; background: var(--ink); color: var(--on-ink); border-radius: 999px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
@@ -131,7 +131,7 @@
 
     /* ===== SANTÉ : en-tête centré, photo arrondie, encadré « bon à savoir » doux ===== */
     .v-sante h2, .v-sante h3, .v-sante h4 { font-weight: 600; }
-    .v-sante .art { max-width: 46rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; gap: 1.75rem; }
+    .v-sante .art { max-width: 46rem; margin-inline: auto; padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(2.5rem, 6vw, 4rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
     .v-sante .retour { justify-self: start; }
     .v-sante header { text-align: center; }
     .v-sante .pastille { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 0.8rem; padding: 0.3rem 1rem; background: var(--surface-2); border-radius: 999px; font-size: 0.9rem; color: var(--muted); }

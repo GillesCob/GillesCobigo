@@ -75,7 +75,8 @@
     paintPalette();
     palBtn.addEventListener("click", function () { setPop(palPop.hidden, false); });
     palOpts.forEach(function (o, i) {
-      o.addEventListener("click", function () { setPalette(o.getAttribute("data-pal")); });
+      /* Sur mobile (moins de 40 rem), choisir une couleur referme la fenetre Couleurs tout de suite */
+      o.addEventListener("click", function () { setPalette(o.getAttribute("data-pal")); if (window.matchMedia("(max-width: 40rem)").matches) { setPop(false, false); } });
       o.addEventListener("keydown", function (e) {
         var k = e.key, n = -1;
         if (k === "ArrowRight" || k === "ArrowDown") { n = (i + 1) % palOpts.length; }
@@ -92,6 +93,34 @@
       if (!palPop.hidden && document.activeElement && document.activeElement.tagName === "IFRAME") { setPop(false, false); }
     });
   }
+
+  // Verrou de défilement (demande de Gilles, 14/12) : tant qu'un menu est ouvert (menu hamburger, Couleurs, Polices), la page derrière ne défile plus,
+  // sous 72 rem (là où le menu hamburger existe). overflow: hidden sur <html> + blocage de la molette et du glissement du doigt hors du menu :
+  // pas de body en position fixed, qui ferait sortir l'en-tête collant de l'écran. Le menu lui-même reste défilable. Un seul observateur couvre les trois menus.
+  var verrou = false, overflowAvant = "";
+  function menuOuvert() {
+    var pops = document.querySelectorAll(".palette-pop");
+    for (var i = 0; i < pops.length; i++) { if (!pops[i].hidden) { return true; } }
+    return !!document.querySelector(".nav-menu[open]");
+  }
+  function bloquer(e) { if (!(e.target.closest && e.target.closest(".palette-pop, .nav-liste"))) { e.preventDefault(); } }
+  function majVerrou() {
+    var doit = menuOuvert() && window.matchMedia("(max-width: 72rem)").matches;
+    if (doit === verrou) { return; }
+    verrou = doit;
+    if (doit) {
+      overflowAvant = root.style.overflow;
+      root.style.overflow = "hidden";
+      document.addEventListener("wheel", bloquer, { passive: false });
+      document.addEventListener("touchmove", bloquer, { passive: false });
+    } else {
+      root.style.overflow = overflowAvant;
+      document.removeEventListener("wheel", bloquer);
+      document.removeEventListener("touchmove", bloquer);
+    }
+  }
+  if (window.MutationObserver) { new MutationObserver(majVerrou).observe(root, { subtree: true, attributes: true, attributeFilter: ["hidden", "open"] }); }
+  window.addEventListener("resize", majVerrou);
 
   // Mode clair ou sombre, dans la fenêtre Couleurs
   var modeOpts = palPop ? Array.prototype.slice.call(palPop.querySelectorAll(".mode-opt")) : [];
@@ -111,7 +140,8 @@
   if (modeOpts.length) {
     paintMode();
     modeOpts.forEach(function (o, i) {
-      o.addEventListener("click", function () { setMode(o.getAttribute("data-mode")); });
+      /* Sur mobile (moins de 40 rem), choisir clair ou sombre referme aussi la fenetre Couleurs */
+      o.addEventListener("click", function () { setMode(o.getAttribute("data-mode")); if (window.matchMedia("(max-width: 40rem)").matches) { setPop(false, false); } });
       o.addEventListener("keydown", function (e) {
         var k = e.key, n = -1;
         if (k === "ArrowRight" || k === "ArrowDown") { n = (i + 1) % modeOpts.length; }
