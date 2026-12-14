@@ -50,8 +50,9 @@
     .ct-erreur { padding: 0.7rem 1rem; border: 2px solid var(--accent); background: var(--surface-2); color: var(--text); font-weight: 700; border-radius: var(--radius-champ, var(--radius-btn)); }
     .ct-erreur:empty, .ct-statut:empty { display: none; }
     .ct-statut { color: var(--text); font-weight: 600; }
-    .ct-envoi { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 3rem; padding: 0.6rem 1.5rem; background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); border-radius: var(--radius-btn); font-weight: 800; line-height: 1.2; text-align: center; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-    .ct-envoi:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+    /* `.cp button { color: inherit }` l'emportait sur `.ct-envoi` : texte sombre sur le bouton coloré, illisible (14/12, Gilles). Sélecteur renforcé pour garder le texte « sur accent ». */
+    .cp .ct-envoi { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 3rem; padding: 0.6rem 1.5rem; background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); border-radius: var(--radius-btn); font-weight: 800; line-height: 1.2; text-align: center; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .cp .ct-envoi:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
     .ct-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-block: 0.75rem; }
     .ct-demo > span { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
     .ct-demo button { padding: 0.3rem 0.9rem; border: 2px solid var(--field-border); border-radius: 999px; background: var(--bg); color: var(--text); font-size: 0.95rem; font-weight: 600; }
@@ -79,6 +80,8 @@
     .v-artisan .ct-a-appel { display: grid; gap: 0.35rem; padding: 1.25rem 1.4rem; border: 3px solid var(--text); }
     .v-artisan .ct-a-appel h3 { font-size: 1.6rem; color: var(--accent-on-ink); }
     .v-artisan .ct-a-appel p { color: var(--on-ink-muted); }
+    /* adresse mail collée à « Ou par courriel : » : texte en haut de sa zone de toucher de 2,75 rem, la zone reste intacte (retour de Gilles du 14/12) */
+    .v-artisan .ct-a-appel .ct-lien { align-items: flex-start; }
     .v-artisan .ct-a-appel .ct-tel { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-title); font-stretch: condensed; font-weight: 800; font-size: clamp(2rem, 1.5rem + 2vw, 2.7rem); line-height: 1.1; color: var(--on-ink); text-decoration: none; white-space: nowrap; }
     .v-artisan .ct-a-appel .ct-tel:hover { color: var(--accent-on-ink); }
     .v-artisan .ct-a-form { gap: 0; border: 3px solid var(--text); background: var(--surface); --champ-fond: var(--bg); }
@@ -174,7 +177,6 @@
 <section class="variante v-artisan cp" aria-labelledby="a-t">
   <div class="wrap ct-a">
     <header class="ct-a-tete">
-<meta name="robots" content="noindex">
       <span class="kick">Fiche de demande</span>
       <h2 id="a-t">Demander un devis</h2>
       <p>Décrivez votre besoin.</p>
@@ -479,6 +481,7 @@
   }
 })();
 </script>
+<script src="repere-mockup.js" data-numero="S-404" defer></script>
 <script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
 </body>
 </html>

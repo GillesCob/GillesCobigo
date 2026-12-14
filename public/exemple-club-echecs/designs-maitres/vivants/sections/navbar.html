@@ -1,18 +1,21 @@
 <!doctype html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
+<meta name="robots" content="noindex">
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>S-912 Navbar</title>
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
   <!-- S-912 Navbar (01/12) : section de structure, fichier unique, 4 variantes (Design 1, Design 2, Design 3, Design 4), une par design maître.
        Incluse dans la page même, à sa place, par vivants/inclure-section.js (data-section="navbar") : designs maîtres, templates Échecs (S-465) et P1/P2 des clubs (outil/clubs/construire-pages.ts).
        Chaque variante : un <template data-variante> (balisage) et un <style data-variante> inerte ici (media="not all"), activé dans la page qui l'inclut.
        Balisage et style repris à l'identique des designs maîtres S-317 à S-320 au 01/12 (aucune réinterprétation). Textes propres au site : clé « identite » du contenu de la page (voir inclure-section.js).
        Ouverte seule (?embed=artisan|commerce|cours|sante, Design 1 par défaut) : aperçu dans le design maître correspondant (apercu-structure.js). -->
   <script src="apercu-structure.js"></script>
+  <!-- Bouton Polices (10/12) : fait partie de la navbar. data-commun : posé par inclure-section.js dans toute page qui inclut la section. -->
+  <link rel="stylesheet" data-commun href="../polices.css">
+  <script type="text/plain" data-commun src="../polices.js"></script>
   <style media="not all" data-variante="artisan">
     /* Design 1 */
     .site-header { position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -154,8 +157,8 @@
         <div class="palette-pop" id="palette-pop" role="group" aria-labelledby="palette-title" hidden>
           <p class="palette-title" id="palette-title">Choisir une palette</p>
           <div class="palette-list" role="radiogroup" aria-labelledby="palette-title">
-            <button type="button" role="radio" aria-checked="true" data-pal="framboise" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Framboise</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-            <button type="button" role="radio" aria-checked="false" data-pal="ocean" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Océan</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="radio" aria-checked="true" data-pal="ocean" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Océan</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+            <button type="button" role="radio" aria-checked="false" data-pal="framboise" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Framboise</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
             <button type="button" role="radio" aria-checked="false" data-pal="sauge" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Sauge</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
             <button type="button" role="radio" aria-checked="false" data-pal="prune" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Prune</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
             <button type="button" role="radio" aria-checked="false" data-pal="ambre" class="pal-opt"><span class="pal-sw" aria-hidden="true"></span><span class="pal-name">Ambre</span><svg class="pal-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>

@@ -7,7 +7,11 @@
   <title>S-913 Footer</title>
   <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
   <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
-  
+  <!-- S-913 Footer (01/12) : section de structure, fichier unique, 4 variantes (Design 1, Design 2, Design 3, Design 4), une par design maître.
+       Incluse dans la page même, à sa place, par vivants/inclure-section.js (data-section="footer") : designs maîtres, templates Échecs (S-465) et P1/P2 des clubs (outil/clubs/construire-pages.ts).
+       Chaque variante : un <template data-variante> (balisage) et un <style data-variante> inerte ici (media="not all"), activé dans la page qui l'inclut.
+       Balisage et style repris à l'identique des designs maîtres S-317 à S-320 au 01/12 (aucune réinterprétation). Textes propres au site : clé « identite » du contenu de la page (voir inclure-section.js).
+       Ouverte seule (?embed=artisan|commerce|cours|sante, Design 1 par défaut) : aperçu dans le design maître correspondant (apercu-structure.js). -->
   <script src="apercu-structure.js"></script>
   <style media="not all" data-commun>
     /* Pied de page collant et marge haute, communs aux 4 variantes (01/12, Gilles) : la dernière section ne touche jamais le pied de page (4rem, l'écart standard entre deux sections) ;
@@ -165,5 +169,6 @@
 </template>
 <main id="main-content"></main>
 <script src="../inclure-section.js" data-section="footer"></script>
+<script src="repere-mockup.js" data-numero="S-913" defer></script>
 </body>
 </html>

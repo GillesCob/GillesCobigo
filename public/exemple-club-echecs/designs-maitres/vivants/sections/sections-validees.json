@@ -246,6 +246,9 @@
     }
   ],
   "pages": [
+    { "id": "pension", "numero": "S-1172", "titre": "Pension", "fichier": "pension.html", "emplacements": { "commerce": { "embed": "commerce" }, "artisan": { "embed": "artisan" }, "sante": { "embed": "sante" }, "cours": { "embed": "cours" } } },
+    { "id": "stages-vacances", "numero": "S-1171", "titre": "Stages vacances", "fichier": "stages-vacances.html", "emplacements": { "commerce": { "embed": "commerce" }, "artisan": { "embed": "artisan" }, "sante": { "embed": "sante" }, "cours": { "embed": "cours" } } },
+    { "id": "cours-equitation", "numero": "S-1170", "titre": "Cours et école d'équitation", "fichier": "cours-ecole-equitation.html", "emplacements": { "commerce": { "embed": "commerce" }, "artisan": { "embed": "artisan" }, "sante": { "embed": "sante" }, "cours": { "embed": "cours" } } },
     {
       "id": "article",
       "numero": "S-407",
@@ -434,10 +437,6 @@
       {
         "section": "tarifs",
         "libelle": "Tarifs"
-      },
-      {
-        "section": "resultats",
-        "libelle": "Compétitions"
       },
       {
         "section": "probleme-du-jour",

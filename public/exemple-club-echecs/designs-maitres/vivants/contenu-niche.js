@@ -71,6 +71,50 @@
     // { retirer: true, remonter?: "<sélecteur de l'ancêtre à retirer>" } ; { garder: [indices] } retire les autres éléments trouvés ; { n: i } restreint à l'élément i ;
     // { texte: "..." } remplace le premier nœud de texte de l'élément (ou son contenu s'il n'en a pas), { texte: ["a", "b"] } remplace les nœuds de texte non vides dans l'ordre ;
     // { attr: { nom: valeur } } (valeur « @page:<nom> » ou « @page:<nom>#<ancre> » = adresse absolue d'une page du site, lue dans ?pages=) ; { degrouper: true } remplace l'élément par son contenu ; { classe: "x" } ajoute une classe ; { cloner: k } insère k copies après l'élément.
+    // Bouton « [data-sujet-contact] » d'une section : défile jusqu'au formulaire de la section Contact de la page et y pré-remplit le sujet (la section Contact peut ne se charger qu'à ce moment, d'où les essais répétés)
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-sujet-contact]");
+      if (!b) { return; }
+      ev.preventDefault();
+      var sujet = b.getAttribute("data-sujet-contact"), p = parent.document, a = p.createElement("a"), essais = 0;
+      // Page de contact distincte (P1/P2 de clubs : pas de section Contact sur cette page) : on arrive sur la page de contact avec le sujet dans l'adresse (?sujet=), la section Contact le pré-remplit et défile jusqu'au formulaire
+      if (!p.getElementById("contact")) {
+        var pc = /[?&]pages=([^&]+)/.exec(location.search), PC = {};
+        try { PC = pc ? JSON.parse(decodeURIComponent(pc[1])) : {}; } catch (er) { PC = {}; }
+        if (PC.contact) { parent.location.href = PC.contact.split("#")[0] + "?sujet=" + encodeURIComponent(sujet) + "#formulaire-contact"; return; }
+      }
+      a.href = "#formulaire-contact"; p.body.appendChild(a); a.click(); a.remove();
+      (function poser() {
+        var f = p.querySelector("#contact iframe"), s = f && f.contentDocument && f.contentDocument.querySelector(".v-" + document.documentElement.getAttribute("data-v") + " select");
+        if (s && Array.prototype.some.call(s.options, function (o) { return o.text === sujet; })) { s.value = sujet; return; }
+        if (essais++ < 40) { setTimeout(poser, 100); }
+      })();
+    });
+    // Bouton « [data-aller] » d'une section : défile jusqu'à la section nommée de la page
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("[data-aller]");
+      if (!b) { return; }
+      ev.preventDefault();
+      var p = parent.document, a = p.createElement("a");
+      a.href = "#" + b.getAttribute("data-aller"); p.body.appendChild(a); a.click(); a.remove();
+    });
+    // Section Contact ouverte avec ?sujet= dans l'adresse de la page : pré-remplit la nature de la demande et défile jusqu'au formulaire (« 1. Vos coordonnées »), sans montrer l'en-tête ni l'appel téléphonique
+    if (id === "contact") {
+      var ms = /[?&]sujet=([^&]+)/.exec(parent.location.search);
+      if (ms) {
+        var sujetUrl = decodeURIComponent(ms[1].replace(/\+/g, " ")), essaisS = 0;
+        (function poserSujet() {
+          var v = ".v-" + document.documentElement.getAttribute("data-v"), s = document.querySelector(v + " select"), fo = document.querySelector(v + " [data-ancre='formulaire-contact']");
+          if (s && fo && Array.prototype.some.call(s.options, function (o) { return o.text === sujetUrl; })) {
+            s.value = sujetUrl;
+            var defiler = function () { try { parent.postMessage({ t: "vue-defiler", y: Math.round(fo.getBoundingClientRect().top + window.scrollY), marge: 12, calme: true }, "*"); } catch (er) { /* hors cadre */ } };
+            defiler(); setTimeout(defiler, 400);
+            return;
+          }
+          if (essaisS++ < 40) { setTimeout(poserSujet, 100); }
+        })();
+      }
+    }
     var OPS = (C.operations || {})[id];
     if (OPS) {
       var mp = /[?&]pages=([^&]+)/.exec(location.search), PAGES = {};
@@ -91,15 +135,28 @@
           }
           if (op.attr) { Object.keys(op.attr).forEach(function (k) { el.setAttribute(k, valeur(op.attr[k])); }); }
           if (op.classe) { el.classList.add(op.classe); }
+          if (op.apres) { el.insertAdjacentHTML("afterend", op.apres); } // balisage écrit par le fichier de contenu (jamais une saisie de visiteur)
+          if (op.html !== undefined) { el.innerHTML = op.html; } // idem : balisage du fichier de contenu
           if (op.cloner) { for (var q = 0; q < op.cloner; q++) { el.parentNode.insertBefore(el.cloneNode(true), el.nextSibling); } }
           if (op.degrouper) { while (el.firstChild) { el.parentNode.insertBefore(el.firstChild, el); } el.remove(); }
         });
       });
     }
     // Carte OpenStreetMap : si le fichier de contenu fournit "carte" (lat, lon, rue, cp, ville, etendue), chaque plan d'accès « .plan » devient un embed openstreetmap.org (sans cookie) suivi des liens « Ouvrir la carte » et « Itinéraire » ; sinon le placeholder reste
+    // Jamais un mot seul en fin de texte : les deux derniers mots d'un texte d'au moins trois mots restent liés (espace insécable)
+    var vw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), v;
+    while ((v = vw.nextNode())) {
+      if (/^(SCRIPT|STYLE|NOSCRIPT|OPTION|TEXTAREA)$/.test(v.parentNode.nodeName) || v.parentNode.closest(".sr-only")) { continue; }
+      if (v.nodeValue.trim().split(/ +/).length > 2) { v.nodeValue = v.nodeValue.replace(/ +(?=[^ \n]+\s*$)/, "\u00a0"); }
+    }
     // Styles de niche : voile de la carte ; en-tête Design 1 des actualités sans filet plein ni blanc sous lui (en-tête et cartes dans la même section, même fond)
     var stN = document.createElement("style");
-    stN.textContent = ".carte-cadre iframe { pointer-events: none; } .carte-cadre.carte-active iframe { pointer-events: auto; } .carte-voile { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; width: 100%; margin: 0; padding: 1rem; border: 0; border-radius: 0; background: color-mix(in srgb, var(--ink, #000) 28%, transparent); color: var(--on-ink, #fff); font: inherit; font-weight: 800; text-align: center; cursor: pointer; } .carte-voile[hidden] { display: none; } .carte-voile:focus-visible { outline: 3px solid var(--accent, currentColor); outline-offset: -6px; } .v-artisan .entete { border-bottom: 0; } .v-artisan .entete-inner { padding-bottom: 0; }";
+    stN.textContent = ".variante.v-cours .tuiles { padding-top: 0.25rem; } " + // formules rapprochées de leur introduction : un seul bloc jusqu'à la ligne de règlement
+      ".variante.v-cours .ct-k { padding-top: 1rem; } " + // l'encart « Une question » arrive juste sous la navbar
+      "@media (max-width: 30rem) { .variante.v-cours .haut h2 { font-size: 1.9rem; } } " +
+      ".variante.v-cours .haut p { max-width: none; } " + // introduction de section sur une ligne dès que la largeur le permet
+      ".variante p, .variante li, .variante h2, .variante h3, .variante h4 { text-wrap: balance; } " + // lignes équilibrées : jamais un mot seul à la ligne (retour de Gilles du 10/12)
+      ".carte-cadre iframe { pointer-events: none; } .carte-cadre.carte-active iframe { pointer-events: auto; } .carte-voile { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; width: 100%; margin: 0; padding: 1rem; border: 0; border-radius: 0; background: color-mix(in srgb, var(--ink, #000) 28%, transparent); color: var(--on-ink, #fff); font: inherit; font-weight: 800; text-align: center; cursor: pointer; } .carte-voile[hidden] { display: none; } .carte-voile:focus-visible { outline: 3px solid var(--accent, currentColor); outline-offset: -6px; } .v-artisan .entete { border-bottom: 0; } .v-artisan .entete-inner { padding-bottom: 0; }";
     document.head.appendChild(stN);
     var K = C.carte;
     if (K && typeof K.lat === "number" && typeof K.lon === "number") {
@@ -206,10 +263,15 @@
         new MutationObserver(function () { if (!rafLien) { rafLien = requestAnimationFrame(function () { rafLien = 0; lier(); }); } }).observe(document.body, { childList: true, subtree: true });
       }
       if (id === "article") {
-        Array.prototype.forEach.call(document.querySelectorAll("a.retour"), function (a) { vers(a, aAccueil + "#actualites"); });
+        // Retour vers la page Actualités du site : adresse transmise par la page (?pages=, clé actualites) quand les pages du site sont des fichiers distincts (P1/P2 de clubs) ; sinon l'accueil du template, qui porte la section
+        var pg = /[?&]pages=([^&]+)/.exec(location.search), liensP = {};
+        try { liensP = pg ? JSON.parse(decodeURIComponent(pg[1])) : {}; } catch (e) { liensP = {}; }
+        var retourActu = liensP.actualites || (aAccueil + "#actualites");
+        Array.prototype.forEach.call(document.querySelectorAll("a.retour"), function (a) { vers(a, retourActu); });
         Array.prototype.forEach.call(document.querySelectorAll("a.voisin"), function (a) { vers(a, aActu); });
         if (A.datetime) { Array.prototype.forEach.call(document.querySelectorAll(".art time"), function (t) { t.setAttribute("datetime", A.datetime); }); }
-        if (A.fictive) {
+        // Une page d'article qui porte déjà la note « Article d'exemple » n'affiche pas en plus l'avis « actualité fictive » (doublon, décision de Gilles du 14/12)
+        if (A.fictive && !document.querySelector(".art .note-exemple")) {
           var st = document.createElement("style");
           st.textContent = ".art .avis-fictif { display: block; width: fit-content; max-width: 100%; margin: 0 0 1rem; padding: 0.45rem 0.85rem; font-family: var(--font-body); font-size: 0.875rem; font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.4; text-align: left; color: var(--muted); background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: min(var(--radius, 0px), 0.75rem); } .v-commerce .art .avis-fictif, .v-sante .art .avis-fictif { margin-inline: auto; }";
           document.head.appendChild(st);
@@ -253,3 +315,56 @@
   // Chargement synchrone du fichier de contenu, puis application, avant le script suivant de la section
   document.write("<script src=\"" + url.replace(/"/g, "%22") + "\"><\/script><script>window.__appliquerContenuNiche();<\/script>");
 })();
+
+/* Jamais de mot coupé (décision de Gilles, 14/12) : un titre dont le mot le plus long ne tient pas dans sa boîte voit sa taille réduite jusqu'à ce qu'il tienne
+   (le mot passe entier à la ligne, la taille baisse seulement si la ligne ne suffit pas). Remplace la coupure de mot « overflow-wrap: break-word » des titres. */
+(function () {
+  "use strict";
+  var SEL = "h1, h2, h3, h4, .ttl";
+  var st = document.createElement("style");
+  st.textContent = SEL + " { overflow-wrap: normal !important; word-break: normal !important; hyphens: manual !important; }";
+  (document.head || document.documentElement).appendChild(st);
+  var raf = 0;
+  function ajuster() {
+    raf = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(SEL), function (e) {
+      e.style.fontSize = "";
+      if (!e.clientWidth) { return; }
+      var fs = parseFloat(getComputedStyle(e).fontSize), n = 0;
+      while (e.scrollWidth > e.clientWidth + 1 && n < 14) { fs *= 0.94; e.style.fontSize = fs + "px"; n++; }
+    });
+  }
+  function planifier() { if (!raf) { raf = requestAnimationFrame(ajuster); } }
+  function demarrer() {
+    planifier();
+    window.addEventListener("resize", planifier);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(planifier); }
+    if (window.MutationObserver) { new MutationObserver(planifier).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", demarrer); } else { demarrer(); }
+})();
+
+/* Typographie française (décision de Gilles du 14/12) : une ponctuation ne commence jamais une ligne. L'espace avant « : ; ! ? » » (et après « « ») devient insécable
+   (insécable fine avant ; ! ?, insécable avant : et »), sans quoi le navigateur coupe dessus et rejette le signe seul sur la ligne suivante. Une parenthèse ouvrante peut commencer une ligne, jamais la fermante. */
+(function () {
+  "use strict";
+  var NBSP = "\u00A0", FINE = "\u202F";
+  function corriger(t) {
+    return t.replace(/ +([;!?])/g, FINE + "$1").replace(/ +([:»])/g, NBSP + "$1").replace(/(«) +/g, "$1" + NBSP);
+  }
+  var raf = 0;
+  function passer() {
+    raf = 0;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return /SCRIPT|STYLE|TEXTAREA|NOSCRIPT/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    }), n, a;
+    while ((n = w.nextNode())) { a = corriger(n.nodeValue); if (a !== n.nodeValue) { n.nodeValue = a; } }
+  }
+  function planifier() { if (!raf) { raf = requestAnimationFrame(passer); } }
+  function demarrer() {
+    passer();
+    if (window.MutationObserver) { new MutationObserver(planifier).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", demarrer); } else { demarrer(); }
+})();
+

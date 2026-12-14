@@ -13,6 +13,8 @@
   var nom = script.getAttribute("data-section");
   var variante = root.getAttribute("data-template");
   if (!nom || !variante) { return; }
+  // miniature (?apercu=, landing) : le pied de page n'est jamais visible, il n'est pas chargé (moins de requêtes bloquantes)
+  if (nom === "footer" && /[?&]apercu=/.test(location.search)) { script.remove(); return; }
   var source = new URL("sections/" + nom + ".html", script.src).href;
   var cache = window.__sectionsIncluses || (window.__sectionsIncluses = {});
 
@@ -45,6 +47,9 @@
   // Textes propres au site, posés avant l'insertion (aucun saut visible)
   function personnaliser(frag) {
     var I = (contenu() || {}).identite;
+    // Plus aucun bouton d'appel dans la navbar, pour tous les designs et toutes les pages (décision de Gilles du 14/12 : remplace l'attribut data-sans-telephone, devenu inutile)
+    var sansTel = true;
+    Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
     if (I) {
       if (typeof I.nom === "string") { poserTexte(frag, "nom", I.nom); }
       if (typeof I.initiales === "string") { poserTexte(frag, "logo", I.initiales); }
@@ -52,7 +57,7 @@
       // Téléphone : null = le site n'en a pas, le bouton d'appel est retiré (décision de Gilles du 28/11) ; { texte, lien } = numéro affiché et adresse tel:
       if (I.telephone === null) {
         Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
-      } else if (I.telephone && typeof I.telephone === "object") {
+      } else if (!sansTel && I.telephone && typeof I.telephone === "object") {
         poserTexte(frag, "telephone", I.telephone.texte);
         Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.setAttribute("href", I.telephone.lien); });
       }
@@ -95,6 +100,13 @@
       document.head.appendChild(s);
     });
   }
+  // Fichiers communs aux 4 variantes (<link data-commun>, <script data-commun src>), chemins relatifs à la section
+  Array.prototype.forEach.call(doc.querySelectorAll("link[data-commun]"), function (l) {
+    var feuille = document.createElement("link");
+    feuille.rel = "stylesheet";
+    feuille.href = new URL(l.getAttribute("href"), source).href;
+    document.head.appendChild(feuille);
+  });
   var frag = document.importNode(modele.content, true);
   personnaliser(frag);
   // Scripts de la variante (comportement propre à la navbar ou au footer) : recréés pour s'exécuter une fois le balisage en place
@@ -104,6 +116,14 @@
   scripts.forEach(function (s) {
     var n = document.createElement("script");
     n.textContent = s.textContent;
+    script.parentNode.insertBefore(n, script);
+    n.remove();
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll("script[data-commun][src]"), function (c) {
+    var code = lire(new URL(c.getAttribute("src"), source).href);
+    if (!code) { return; }
+    var n = document.createElement("script");
+    n.textContent = code;
     script.parentNode.insertBefore(n, script);
     n.remove();
   });

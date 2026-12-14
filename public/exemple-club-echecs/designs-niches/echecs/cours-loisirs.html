@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="fr" data-theme="light" data-theme-fixe="light" data-palettes="framboise ocean sauge prune ambre graphite neige nuit" data-template="cours" data-navbar="cours" data-cle="demo-echecs-cours" data-sections-base="../../designs-maitres/vivants/sections/" data-exclure="resultats" data-contenu="contenu.js" data-sans-etats>
+<html lang="fr" data-palettes="ocean framboise sauge prune ambre graphite neige nuit" data-template="cours" data-navbar="cours" data-cle="demo-echecs-cours" data-sections-base="../../designs-maitres/vivants/sections/" data-exclure="resultats" data-contenu="contenu.js" data-sans-etats>
 <head>
+<meta name="robots" content="noindex">
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!--
     S-465 : TEMPLATE ÉCHECS du design maître « Design 3 » (S-320), club d'échecs fictif.
@@ -10,41 +10,24 @@
     Mouvements pilotés par les variables --mv-* (début du bloc de style), tous coupés si prefers-reduced-motion: reduce.
     Aucune ressource externe, aucun bandeau de funnel (variables --decalage-haut et --decalage-bas prévues pour eux).
   -->
-  <title>Exemple de site de club d'échecs</title>
+  <title>S-465 | Club d'échecs Exemple, échecs à [Ville] | Templates Échecs, Design 3</title>
   <meta name="description" content="Club d'échecs : école, cours, tarifs, problème du jour, séance d'essai offerte.">
   <meta name="theme-color" content="#1e1442">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" type="image/png" href="../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../Portfolio/mockups/favicon.png">
   <script>
     (function () {
       var r = document.documentElement, c = r.getAttribute("data-cle") || "site", p = null;
       var ids = (r.getAttribute("data-palettes") || "").split(" ");
       try { history.scrollRestoration = "manual"; } catch (e) {}
       r.classList.add("js");
-      // Exemple impose en clair : le theme ne vient ni de localStorage ni de la preference systeme (data-theme-fixe)
-      r.setAttribute("data-theme", r.getAttribute("data-theme-fixe") || "light");
+      try { var t = localStorage.getItem(c + "-theme"); if (t === "dark" || t === "light") { r.setAttribute("data-theme", t); } } catch (e) {}
       try {
         var q = new URLSearchParams(location.search).get("palette");
         if (q !== null) { p = ids.indexOf(q) > -1 ? q : ids[0]; try { localStorage.setItem(c + "-palette", p); } catch (e) {} }
         else { p = localStorage.getItem(c + "-palette"); }
       } catch (e) {}
       r.setAttribute("data-palette", ids.indexOf(p) > -1 ? p : ids[0]);
-    })();
-  </script>
-  <style>
-    /* Anti-flash (Portfolio uniquement, T-158) : la page est assemblee par des scripts qui inserent sections et styles un a un ; on la garde invisible,
-       logo GC a la place, jusqu'a ce que les sections visibles soient peintes (evenement « apercu-pret » d'appel-sections.js). Aucune duree minimale, filet a 4 s. */
-    html.js:not(.pret) body { opacity: 0; }
-    html.js body { transition: opacity .15s ease; }
-    html.js:not(.pret)::before { content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none; background: url("/images/logo-gc-black.png") center / clamp(5rem, 12vw, 11rem) auto no-repeat; animation: logo-attente 1s ease-in-out infinite alternate; }
-    @keyframes logo-attente { from { opacity: 1; transform: scale(1); } to { opacity: .45; transform: scale(.94); } }
-    @media (prefers-reduced-motion: reduce) { html.js:not(.pret)::before { animation: none; } }
-  </style>
-  <script>
-    (function () {
-      function pret() { document.documentElement.classList.add("pret"); }
-      window.addEventListener("apercu-pret", pret);
-      setTimeout(pret, 4000);
     })();
   </script>
   <link rel="stylesheet" href="../../designs-maitres/vivants/tokens-cours-loisirs.css">

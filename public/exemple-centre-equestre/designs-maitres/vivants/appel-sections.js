@@ -197,6 +197,8 @@
     liste.addEventListener("click", function (e) { if (e.target.closest("a[href]")) { det.open = false; } });
     det.addEventListener("keydown", function (e) { if (e.key === "Escape" && det.open) { det.open = false; sum.focus(); } });
     document.addEventListener("click", function (e) { if (det.open && !det.contains(e.target)) { det.open = false; } });
+    // Un clic dans une section (iframe) n'atteint pas ce document : la fenêtre perd le focus au profit de l'iframe, le menu se ferme (même principe que Couleurs et Polices)
+    window.addEventListener("blur", function () { if (det.open && document.activeElement && document.activeElement.tagName === "IFRAME") { det.open = false; } });
     var pb = inner.querySelector(".palette-toggle");
     if (pb) { pb.addEventListener("click", function () { det.open = false; }); }
     // Entrée active : dernière section dont le haut est passé sous la navbar (marge de 35 % de la fenêtre)
@@ -263,6 +265,19 @@
     try { f.contentWindow.postMessage({ t: "vue-theme", v: root.getAttribute("data-theme") }, "*"); f.contentWindow.postMessage({ t: "vue-tokens", v: tokens() }, "*"); } catch (e) { /* iframe pas prête */ }
   }
   function envoyerTous() { frames.forEach(envoyer); }
+
+  // Page affichée dans un cadre (aperçu téléphone, aperçus de la fiche) : un lien de section qui vise _top ouvrirait l'article dans la fenêtre entière, donc en version ordinateur.
+  // Dans un cadre, il vise la page (_parent) : l'article s'ouvre dans le cadre, à la largeur du téléphone. Hors cadre, rien ne change (_parent et _top sont la même fenêtre).
+  var cadree = window.top !== window.self;
+  function garderDansCadre(f) {
+    if (!cadree) { return; }
+    try {
+      f.contentDocument.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[target="_top"]');
+        if (a) { a.setAttribute("target", "_parent"); }
+      }, true);
+    } catch (err) { /* section d'une autre origine : rien à faire */ }
+  }
 
   // Image agrandie d'une section : son iframe passe en plein écran (classe, sans toucher à sa hauteur en ligne) et la page est figée à sa place.
   // body en position fixed : seul blocage qui tient aussi au doigt sur iOS (overflow: hidden n'y suffit pas). La section garde sa hauteur pour que rien ne bouge dessous.
@@ -440,16 +455,6 @@
     return blocs.reduce(function (liste, b) { return liste.concat(b.entrees); }, tete);
   }
 
-  // « apercu-pret » : émis une seule fois, dès que toutes les sections visibles dans la fenêtre sont peintes avec la palette de la page (la page lève alors son logo d'attente)
-  var annonce = false;
-  function signalerPret() {
-    if (annonce) { return; }
-    var vh = window.innerHeight;
-    if (frames.some(function (f) { var r = f.getBoundingClientRect(); return !f.levee && r.top < vh && r.bottom > 0; })) { return; }
-    annonce = true;
-    window.dispatchEvent(new Event("apercu-pret"));
-  }
-
   var manifeste = null, premierePage = true;
   function construirePage(m) {
     var validees = {};
@@ -477,23 +482,14 @@
       sec.setAttribute("aria-label", emp.titre || s.titre);
       var f = document.createElement("iframe");
       f.title = emp.titre || s.titre;
-      f.srcPlan = base + s.fichier + "?embed=" + encodeURIComponent(emp.embed) + (s.id === "accueil" && /^\d+$/.test(root.getAttribute("data-hero") || "") ? "&hero=" + root.getAttribute("data-hero") : "") + (s.id === "contact" && /^\d+$/.test(root.getAttribute("data-contact") || "") ? "&contact=" + root.getAttribute("data-contact") : "") + (root.hasAttribute("data-sans-etats") ? "&sans-etats=1" : "") + (contenuUrl ? "&contenu=" + encodeURIComponent(contenuUrl) + "&jeu=" + encodeURIComponent(jeu) + "&accueil=" + encodeURIComponent(accueilUrl) + "&actualite=" + encodeURIComponent(actuUrl) : "") + (modes[s.id] ? "&mode=" + encodeURIComponent(modes[s.id]) : "") + (Object.keys(liensPages).length ? "&pages=" + encodeURIComponent(JSON.stringify(liensPages)) : "") + (modes[s.id] === "page" && /[?&]evenement=(\w+)/.test(location.search) ? "&evenement=" + /[?&]evenement=(\w+)/.exec(location.search)[1] : "");
+      // ?apercu=id,id (miniatures de la landing) : seules ces sections sont chargées ; les autres gardent leur place, vides (ordre et navbar inchangés)
+      var apercu = /[?&]apercu=([\w,-]+)/.exec(location.search);
+      f.srcPlan = apercu && apercu[1].split(",").indexOf(s.id) < 0 ? "" : base + s.fichier + "?embed=" + encodeURIComponent(emp.embed) + (s.id === "accueil" && /^\d+$/.test(root.getAttribute("data-hero") || "") ? "&hero=" + root.getAttribute("data-hero") : "") + (s.id === "contact" && /^\d+$/.test(root.getAttribute("data-contact") || "") ? "&contact=" + root.getAttribute("data-contact") : "") + (root.hasAttribute("data-sans-etats") ? "&sans-etats=1" : "") + (contenuUrl ? "&contenu=" + encodeURIComponent(contenuUrl) + "&jeu=" + encodeURIComponent(jeu) + "&accueil=" + encodeURIComponent(accueilUrl) + "&actualite=" + encodeURIComponent(actuUrl) : "") + (modes[s.id] ? "&mode=" + encodeURIComponent(modes[s.id]) : "") + (Object.keys(liensPages).length ? "&pages=" + encodeURIComponent(JSON.stringify(liensPages)) : "") + (modes[s.id] === "page" && /[?&]evenement=(\w+)/.test(location.search) ? "&evenement=" + /[?&]evenement=(\w+)/.exec(location.search)[1] : "");
       f.setAttribute("scrolling", "no");
       f.dataset.sectionId = s.id;
       var hm = hauteurMemorisee(f);
       if (hm) { f.style.minHeight = "0"; f.style.height = hm + "px"; }
-      // Anti-flash (Portfolio uniquement, T-158) : la section peint d'abord ses jetons par défaut (Framboise), la palette de la page ne lui arrive que par postMessage (envoyer). Invisible jusqu'à la deuxième image qui suit son chargement : le message est alors traité et la palette posée. Filet : visible 3 s après le chargement quoi qu'il arrive.
-      f.style.opacity = "0"; f.style.transition = "opacity .2s ease";
-      f.addEventListener("load", function () {
-        if (!f.getAttribute("src")) { envoyer(f); return; } /* le about:blank initial déclenche aussi « load » : seule la vraie page lève le voile */
-        // Les transitions de couleur de la section feraient glisser Framboise vers la palette (mesuré le 09/12 sur les boutons du hero) : coupées le temps que la palette se pose
-        var st = null;
-        try { st = f.contentDocument.createElement("style"); st.textContent = "*, *::before, *::after { transition: none !important; }"; f.contentDocument.head.appendChild(st); } catch (e) { st = null; }
-        var lever = function () { f.style.opacity = ""; if (st) { st.remove(); st = null; } f.levee = true; signalerPret(); };
-        envoyer(f);
-        requestAnimationFrame(function () { requestAnimationFrame(lever); });
-        setTimeout(lever, 3000);
-      });
+      f.addEventListener("load", function () { envoyer(f); garderDansCadre(f); });
       f.addEventListener("load", finChargement);
       f.addEventListener("error", finChargement);
       sec.appendChild(f);
@@ -509,9 +505,8 @@
     ajusterFixe();
     demarrerFond();
     if (location.hash.length > 1 && sectionDe(location.hash.slice(1))) { defilerVers(location.hash.slice(1)); }
-    signalerPret();
   }
-  fetch(base + "sections-validees.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) { manifeste = m; construirePage(m); }).catch(function () { window.dispatchEvent(new Event("apercu-pret")); /* manifeste indisponible : aucune section appelée */ });
+  fetch(base + "sections-validees.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) { manifeste = m; construirePage(m); }).catch(function () { /* manifeste indisponible : aucune section appelée */ });
 
   // Navigation entre les pages d'un club sans rechargement (T-193) : navbar, bandeaux, pied de page et palette ne sont jamais reconstruits, seules les sections de la page changent.
   // Les pages d'un club ne diffèrent que par le titre, la description et trois attributs de <html> (sections, navbar, liens) ; sans manifeste chargé, hors navbar de pages ou page d'un autre design, le lien garde son comportement d'origine.

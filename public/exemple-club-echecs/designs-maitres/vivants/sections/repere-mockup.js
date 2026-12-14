@@ -7,7 +7,7 @@
   var inFrame = true;
   try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
   if (inFrame) { return; }
-  var NOMS = { artisan: "Artisan", commerce: "Commerce", cours: "Design 3", "cours-loisirs": "Design 3", sante: "Design 4", "sante-bien-etre": "Design 4" };
+  var NOMS = { artisan: "Design 1", commerce: "Design 2", cours: "Design 3", "cours-loisirs": "Design 3", sante: "Design 4", "sante-bien-etre": "Design 4" };
   var m = /[?&]embed=([\w-]+)/.exec(location.search);
   var nom = NOMS[m ? m[1] : ""] || NOMS.artisan;
   var texte = numero + " \u00b7 " + nom;

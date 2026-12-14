@@ -88,6 +88,12 @@
     .variante .inclus { display: grid; gap: 0.15rem; margin: 0.25rem 0 0; padding: 0; }
     .variante .inclus li::before { content: "✓ "; color: var(--accent); font-weight: 800; }
     .variante .legende { display: flex; justify-content: center; gap: 1.5rem; padding-block: 0.75rem 2rem; font-weight: 700; font-size: 0.9rem; }
+    /* Mobile (14/12, Gilles) : la légende Dehors / Au box se lit avant les formules, juste sous le titre, pas après les avoir fait défiler. */
+    @media (max-width: 699px) {
+      .variante > .wrap { display: flex; flex-direction: column; }
+      .variante .legende { order: -1; padding-block: 0.25rem 1rem; }
+      .variante .entete { order: -2; }
+    }
     .variante .cle::before { content: ""; display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border-radius: 3px; vertical-align: -1px; }
     .variante .cle.d::before { background: var(--dehors); }
     .variante .cle.b::before { background: var(--au-box); }
@@ -288,6 +294,7 @@
   }
 })();
 </script>
+<script src="repere-mockup.js" data-numero="S-1172" defer></script>
 <script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
 </body>
 </html>
