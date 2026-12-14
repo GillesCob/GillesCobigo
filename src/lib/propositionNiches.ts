@@ -6,6 +6,9 @@ export interface INicheProposition {
   /** Route de la page ; la page de prix est sous <chemin>/tarif. */
   chemin: string;
   urlExemple: string;
+  /** Images d'apercu du site type (ordinateur 1440 px, telephone en densite 2), prises sur l'exemple : evitent de charger le site entier dans deux iframes (14/12/2026). */
+  imagePc: string;
+  imageTel: string;
   /** Cle de theme du site type, posee a « light » avant le chargement de l'iframe. */
   cleTheme: string;
   /** Largeur du cadre telephone de l'apercu, en pixels. */
@@ -21,6 +24,8 @@ export const NICHES_PROPOSITION: Record<NicheProposition, INicheProposition> = {
   echecs: {
     chemin: "/proposition",
     urlExemple: "/exemple-club-echecs/designs-niches/echecs/cours-loisirs.html?palette=ocean",
+    imagePc: "/images/proposition/echecs-pc.webp",
+    imageTel: "/images/proposition/echecs-tel.webp",
     cleTheme: "demo-echecs-cours-theme",
     largeurTelephone: 390,
     nomRepli: "votre club",
@@ -32,6 +37,8 @@ export const NICHES_PROPOSITION: Record<NicheProposition, INicheProposition> = {
   equitation: {
     chemin: "/proposition/equitation",
     urlExemple: "/exemple-centre-equestre/designs-niches/equitation/cours-loisirs.html?palette=ocean",
+    imagePc: "/images/proposition/equitation-pc.webp",
+    imageTel: "/images/proposition/equitation-tel.webp",
     cleTheme: "demo-equitation-cours-theme",
     largeurTelephone: 375,
     nomRepli: "votre centre équestre",

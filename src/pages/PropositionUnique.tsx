@@ -23,20 +23,25 @@ const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
  * un seul cadre, deja au format telephone.
  */
 function Apercu({ pret, niche }: { pret: boolean; niche: INicheProposition }) {
-  const { urlExemple, largeurTelephone: lt } = niche;
+  const { urlExemple, imagePc, imageTel, largeurTelephone: lt } = niche;
   const bloc = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = bloc.current;
     const pc = el?.querySelector<HTMLElement>(".apercu");
     const tel = el?.querySelector<HTMLElement>(".apercu-tel");
-    const fPc = pc?.querySelector("iframe");
-    const fTel = tel?.querySelector("iframe");
+    const fPc = pc?.querySelector<HTMLElement>("img");
+    const fTel = tel?.querySelector<HTMLElement>("img");
     if (!el || !pc || !tel || !fPc) return;
     function ajuster() {
       if (!el || !pc || !tel || !fPc) return;
       const C = el.clientWidth;
       const large = C >= 420;
       el.classList.toggle("avec-tel", large);
+      // Images (14/12) : sous 420 px, l'image telephone sert de cadre unique.
+      if (fPc instanceof HTMLImageElement) {
+        const voulu = large ? imagePc : imageTel;
+        if (fPc.getAttribute("src") !== voulu) fPc.setAttribute("src", voulu);
+      }
       if (!large) {
         const s = (C - 16) / lt;
         fPc.style.width = `${lt}px`;
@@ -73,16 +78,16 @@ function Apercu({ pret, niche }: { pret: boolean; niche: INicheProposition }) {
       window.removeEventListener("resize", ajuster);
       obs?.disconnect();
     };
-  }, [pret, lt]);
+  }, [pret, lt, imagePc, imageTel]);
 
   const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(`${window.location.origin}${urlExemple}`)}${lt === 375 ? "&l=375" : ""}`;
   return (
     <div ref={bloc} className="duo-apercu">
       <a className="apercu" href={urlExemple} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site dans un nouvel onglet">
-        {pret && <iframe src={urlExemple} title="Aperçu de l'exemple de site" tabIndex={-1} loading="lazy" aria-hidden="true" />}
+        <img src={imagePc} alt="" width={1440} height={800} decoding="async" />
       </a>
       <a className="apercu-tel" href={hrefTelephone} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site en version téléphone dans un nouvel onglet">
-        {pret && <iframe src={urlExemple} title="Aperçu de l'exemple de site, version téléphone" tabIndex={-1} loading="lazy" aria-hidden="true" />}
+        <img src={imageTel} alt="" width={lt} height={800} decoding="async" />
       </a>
     </div>
   );
