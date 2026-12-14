@@ -122,6 +122,7 @@ export default function PropositionUnique({ niche = "echecs" }: { niche?: NicheP
   const lienTarif = new URLSearchParams();
   if (parametres.club !== "") lienTarif.set("club", parametres.club);
   if (parametres.nomFourni) lienTarif.set("nom", parametres.nom);
+  if (nouveau) lienTarif.set("v", "2");
   const hrefTarif = lienTarif.size > 0 ? `${config.chemin}/tarif?${lienTarif.toString()}` : `${config.chemin}/tarif`;
   const alerte = lienInvalide ? MESSAGE_LIEN_INVALIDE : etat === "echec" ? MESSAGE_ECHEC : "";
 

@@ -80,6 +80,11 @@ describe("PropositionUnique (/proposition)", () => {
     expect(document.querySelector("a.apercu")).toHaveAttribute("rel", "noopener");
   });
 
+  it("le lien « Voir le tarif » garde ?v=2 quand la page l'a, et seulement dans ce cas", () => {
+    renderAt("?club=c&nom=X&v=2");
+    expect(screen.getByRole("link", { name: "Voir le tarif" })).toHaveAttribute("href", "/proposition/tarif?club=c&nom=X&v=2");
+  });
+
   it("clic : confirmation, bouton verrouille, rien n'est envoye hors ligne (localhost), un seul envoi par session", async () => {
     renderAt("?club=condom-echecs&nom=Club");
     const bouton = screen.getByRole("button", { name: "Oui, construisez mes deux propositions" });
