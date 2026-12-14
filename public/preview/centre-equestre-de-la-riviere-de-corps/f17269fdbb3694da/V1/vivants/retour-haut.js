@@ -8,6 +8,8 @@
     + " .retour-haut.est-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }"
     + " .retour-haut:hover { transform: translateY(-2px); } .retour-haut:focus-visible { outline: 3px solid var(--text, currentColor); outline-offset: 3px; }"
     + " .retour-haut svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }"
+    /* Mobile (14/12, Gilles) : remonté de 4 rem, la barre du navigateur (retour, partage, signets, onglets) recouvrait le bouton collé en bas. */
+    + " @media (max-width: 699px) { .retour-haut { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4rem + var(--decalage-bas, 0px)); } }"
     + " @media (prefers-reduced-motion: reduce) { .retour-haut { transition: none; } }";
   document.head.appendChild(st);
   var b = document.createElement("button");

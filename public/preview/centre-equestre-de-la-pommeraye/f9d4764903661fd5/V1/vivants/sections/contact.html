@@ -50,8 +50,9 @@
     .ct-erreur { padding: 0.7rem 1rem; border: 2px solid var(--accent); background: var(--surface-2); color: var(--text); font-weight: 700; border-radius: var(--radius-champ, var(--radius-btn)); }
     .ct-erreur:empty, .ct-statut:empty { display: none; }
     .ct-statut { color: var(--text); font-weight: 600; }
-    .ct-envoi { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 3rem; padding: 0.6rem 1.5rem; background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); border-radius: var(--radius-btn); font-weight: 800; line-height: 1.2; text-align: center; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
-    .ct-envoi:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+    /* `.cp button { color: inherit }` l'emportait sur `.ct-envoi` : texte sombre sur le bouton coloré, illisible (14/12, Gilles). Sélecteur renforcé pour garder le texte « sur accent ». */
+    .cp .ct-envoi { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 3rem; padding: 0.6rem 1.5rem; background: var(--accent); color: var(--on-accent); border: 2px solid var(--accent); border-radius: var(--radius-btn); font-weight: 800; line-height: 1.2; text-align: center; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+    .cp .ct-envoi:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
     .ct-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-block: 0.75rem; }
     .ct-demo > span { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-right: 0.25rem; }
     .ct-demo button { padding: 0.3rem 0.9rem; border: 2px solid var(--field-border); border-radius: 999px; background: var(--bg); color: var(--text); font-size: 0.95rem; font-weight: 600; }
