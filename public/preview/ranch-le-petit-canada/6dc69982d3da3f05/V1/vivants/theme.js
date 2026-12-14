@@ -97,7 +97,7 @@
   // Verrou de défilement (demande de Gilles, 14/12) : tant qu'un menu est ouvert (menu hamburger, Couleurs, Polices), la page derrière ne défile plus,
   // sous 72 rem (là où le menu hamburger existe). overflow: hidden sur <html> + blocage de la molette et du glissement du doigt hors du menu :
   // pas de body en position fixed, qui ferait sortir l'en-tête collant de l'écran. Le menu lui-même reste défilable. Un seul observateur couvre les trois menus.
-  var verrou = false, overflowAvant = "";
+  var verrou = false, overflowAvant = "", voile = null;
   function menuOuvert() {
     var pops = document.querySelectorAll(".palette-pop");
     for (var i = 0; i < pops.length; i++) { if (!pops[i].hidden) { return true; } }
@@ -109,11 +109,18 @@
     if (doit === verrou) { return; }
     verrou = doit;
     if (doit) {
+      // Voile transparent sous l'en-tête, au-dessus du contenu (iframes comprises) : le clic qui ferme un menu n'atteint jamais la page (lien, courriel, bouton) ; un second clic est nécessaire (demande de Gilles, 14/12)
+      voile = document.createElement("div");
+      voile.setAttribute("aria-hidden", "true");
+      voile.style.cssText = "position:fixed;inset:0;z-index:90;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent";
+      document.body.appendChild(voile);
       overflowAvant = root.style.overflow;
       root.style.overflow = "hidden";
       document.addEventListener("wheel", bloquer, { passive: false });
       document.addEventListener("touchmove", bloquer, { passive: false });
     } else {
+      if (voile && voile.parentNode) { voile.parentNode.removeChild(voile); }
+      voile = null;
       root.style.overflow = overflowAvant;
       document.removeEventListener("wheel", bloquer);
       document.removeEventListener("touchmove", bloquer);

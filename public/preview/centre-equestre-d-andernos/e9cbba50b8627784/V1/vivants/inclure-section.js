@@ -47,11 +47,9 @@
   // Textes propres au site, posés avant l'insertion (aucun saut visible)
   function personnaliser(frag) {
     var I = (contenu() || {}).identite;
-    // data-sans-telephone sur <html> : bouton d'appel de la navbar retiré pour cette seule page (demande de Gilles du 14/12, P1 de la Rivière de Corps), sans toucher au contenu partagé avec la P2
-    var sansTel = document.documentElement.hasAttribute("data-sans-telephone");
-    if (sansTel) {
-      Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
-    }
+    // Plus aucun bouton d'appel dans la navbar, pour tous les designs et toutes les pages (décision de Gilles du 14/12 : remplace l'attribut data-sans-telephone, devenu inutile)
+    var sansTel = true;
+    Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
     if (I) {
       if (typeof I.nom === "string") { poserTexte(frag, "nom", I.nom); }
       if (typeof I.initiales === "string") { poserTexte(frag, "logo", I.initiales); }

@@ -156,7 +156,9 @@
     .v-cours .etape .duree { display: block; font-family: var(--font-title); font-weight: 800; font-size: 2rem; line-height: 1; color: var(--accent); margin-bottom: 0.5rem; }
     .v-cours .etape p { color: var(--muted); }
     .v-cours .trombi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-right: var(--mv-ombre); }
-    .v-cours .coach { height: 100%; padding: 1.25rem 0.75rem; text-align: center; }
+    /* Marge intérieure fixe de 1rem de chaque côté (la bordure et l'ombre ne sont pas comptées) : un mot long passe à la ligne, jamais au bord de la carte (14/12, Gilles). */
+    .v-cours .coach { height: 100%; padding: 1.25rem 1rem; text-align: center; min-width: 0; }
+    .v-cours .coach h4, .v-cours .coach p { overflow-wrap: break-word; text-wrap: balance; }
     .v-cours .coach .visage { display: grid; place-items: center; width: 5rem; height: 5rem; margin: 0 auto 0.8rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font: 800 1.6rem/1 var(--font-title); border: 3px solid var(--text); }
     .v-cours .coach h4 { font-size: 1.15rem; }
     .v-cours .coach p { color: var(--muted); font-size: 0.95rem; }
