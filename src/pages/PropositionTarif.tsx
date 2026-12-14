@@ -11,7 +11,7 @@ import { useCharteTheme } from "@/hooks/useCharteTheme";
 import { useTarifOptions } from "@/hooks/useTarifOptions";
 import { CHARTE_DARK_VARS, resolveTarifTheme } from "@/lib/previewTarif";
 import { NICHES_PROPOSITION, type NicheProposition } from "@/lib/propositionNiches";
-import { lireParametres, PROPOSITION_TARIF_THEME } from "@/lib/propositionUnique";
+import { lireNouveauRendu, lireParametres, PROPOSITION_TARIF_THEME } from "@/lib/propositionUnique";
 import "./PreviewTarif.css";
 
 /**
@@ -37,6 +37,8 @@ export default function PropositionTarif({ niche = "echecs" }: { niche?: NichePr
   const retour = new URLSearchParams();
   if (club !== "") retour.set("club", club);
   if (nomFourni) retour.set("nom", nom);
+  // Le nouveau rendu (?v=2) est conserve au retour : sans lui, la page de depart perdrait son bloc « La suite ».
+  if (lireNouveauRendu(search)) retour.set("v", "2");
 
   function openDialog() {
     setOpenSignal((n) => n + 1);

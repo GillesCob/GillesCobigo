@@ -94,6 +94,13 @@ describe("PropositionTarif (/proposition/tarif)", () => {
     expect(retour).not.toContain("<");
   });
 
+  it("le nouveau rendu (?v=2) est conserve dans le lien de retour, absent sinon", () => {
+    const avec = rendre("/proposition/tarif?club=c&nom=X&v=2").container.querySelector<HTMLAnchorElement>(".nav-haut a")?.getAttribute("href");
+    expect(avec).toBe("/proposition?club=c&nom=X&v=2");
+    const sans = rendre("/proposition/tarif?club=c&nom=X").container.querySelector<HTMLAnchorElement>(".nav-haut a")?.getAttribute("href");
+    expect(sans).toBe("/proposition?club=c&nom=X");
+  });
+
   it("nom de 500 caracteres : tronque a 80", () => {
     const { container } = rendre(`/proposition/tarif?club=c&nom=${"a".repeat(500)}`);
     expect(container.querySelector(".brand-name")?.textContent).toHaveLength(80);
