@@ -67,12 +67,15 @@ describe("PropositionUnique (/proposition)", () => {
     expect(screen.getByRole("alert")).toBeInTheDocument();
   });
 
-  it("l'exemple est une iframe de meme origine sur le site statique, theme clair pose avant son chargement", async () => {
+  it("l'apercu est une image (aucune iframe), le clic ouvre l'exemple, theme clair pose", async () => {
     renderAt("?club=c&nom=X");
     expect(window.localStorage.getItem("demo-echecs-cours-theme")).toBe("light");
-    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
     const url = "/exemple-club-echecs/designs-niches/echecs/cours-loisirs.html?palette=ocean";
-    expect(document.querySelector("iframe")).toHaveAttribute("src", url);
+    await waitFor(() => expect(document.querySelector("a.apercu img")).not.toBeNull());
+    expect(document.querySelector("iframe")).toBeNull();
+    // jsdom n'a pas de largeur : cadre etroit, donc l'image telephone sert de cadre unique (sous 420 px).
+    expect(document.querySelector("a.apercu img")).toHaveAttribute("src", "/images/proposition/echecs-tel.webp");
+    expect(document.querySelector("a.apercu-tel img")).toHaveAttribute("src", "/images/proposition/echecs-tel.webp");
     expect(document.querySelector("a.apercu")).toHaveAttribute("href", url);
     expect(document.querySelector("a.apercu")).toHaveAttribute("rel", "noopener");
   });
@@ -151,8 +154,10 @@ describe("PropositionUnique, niche equitation (/proposition/equitation)", () => 
     );
     expect(screen.getByRole("heading", { level: 1, name: "Voici à quoi peut ressembler le site d'un centre équestre" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Voir le tarif" })).toHaveAttribute("href", "/proposition/equitation/tarif?club=ecuries-du-lac&nom=Les+Ecuries+du+lac");
-    await waitFor(() => expect(document.querySelector("iframe")).not.toBeNull());
-    expect(document.querySelector("iframe")?.getAttribute("src")).toBe("/exemple-centre-equestre/designs-niches/equitation/cours-loisirs.html?palette=ocean");
+    await waitFor(() => expect(document.querySelector("a.apercu img")).not.toBeNull());
+    expect(document.querySelector("iframe")).toBeNull();
+    expect(document.querySelector("a.apercu")?.getAttribute("href")).toBe("/exemple-centre-equestre/designs-niches/equitation/cours-loisirs.html?palette=ocean");
+    expect(document.querySelector("a.apercu-tel img")?.getAttribute("src")).toBe("/images/proposition/equitation-tel.webp");
     expect(screen.getByRole("link", { name: /version téléphone/ }).getAttribute("href")).toContain("&l=375");
     expect(document.querySelector(".pu")?.textContent).not.toMatch(/échecs|club/i);
   });
