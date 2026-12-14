@@ -142,7 +142,9 @@
     }
     /* Design 1 sur mobile : chaque ligne devient un bloc encadré distinct, le prix posé en bas de son libellé (retour de Gilles du 30/11, ordinateur inchangé) */
     @media (max-width: 699px) {
-      .v-artisan .table { display: grid; gap: 1rem; border: 0; background: none; }
+      .v-artisan .table { display: grid; gap: 1.75rem; border: 0; background: none; }
+      /* prix tous sur le fond d'accent (plus d'alternance avec le fond sombre) : lecture uniforme sur mobile, ordinateur inchangé (retour de Gilles du 14/12) */
+      .v-artisan .table .ligne:nth-child(even) .px { background: var(--accent); color: var(--on-accent); }
       .v-artisan .table .ligne, .v-artisan .table .ligne:first-child { border: 3px solid var(--text); background: var(--surface); }
       .v-artisan .table .lib { padding: 1.1rem 1.1rem 1rem; }
       .v-artisan .table .lib p { margin-top: 0.4rem; }
@@ -161,7 +163,6 @@
 <section class="variante v-artisan cp" aria-labelledby="a-t">
   <div class="wrap bord">
     <header>
-<meta name="robots" content="noindex">
       <span class="kick">Bordereau de prix</span>
       <h2 id="a-t">Tarifs</h2>
     </header>
@@ -207,7 +208,6 @@
 <section class="variante v-sante cp" aria-labelledby="s-t">
   <div class="wrap">
     <header class="accueil">
-<meta name="robots" content="noindex">
       <h2 id="s-t">Tarifs</h2>
       <p>Des soins à tarif clair, adaptés à chacun.</p>
     </header>
@@ -279,6 +279,7 @@
   window.addEventListener("message", function (e) { if (e.data && e.data.t === "vue-tokens") { requestAnimationFrame(ajusterAnneaux); } });
 })();
 </script>
+<script src="repere-mockup.js" data-numero="S-402" defer></script>
 <script src="tampon-navbar.js" data-designs='{"artisan":{"url":"../artisan.html","repli":[[108,262],[101,257]]},"commerce":{"url":"../commerce.html","repli":[[108,262],[101,257]]},"cours":{"url":"../cours-loisirs.html","repli":[[108,189],[101,185]]},"sante":{"url":"../sante-bien-etre.html","repli":[[69,262],[101,257]]}}' defer></script>
 </body>
 </html>

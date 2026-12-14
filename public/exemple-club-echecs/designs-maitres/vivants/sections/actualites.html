@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
+<meta name="robots" content="noindex">
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../contenu-niche.js" data-tete></script>
   <title>S-381 Actualités</title>
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
   <script>(function(){var m=/[?&]embed=(\w+)/.exec(location.search);if(m){document.documentElement.setAttribute("data-embed",m[1]);}})();</script>
   <script>
     document.documentElement.classList.add("js");
@@ -130,6 +130,8 @@
     .v-cours .une-tete .accroche { max-width: 34rem; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--muted); }
     .v-cours .une-photo { margin: 0 var(--mv-ombre) var(--mv-ombre) 0; aspect-ratio: 4 / 3; overflow: hidden; rotate: 2deg; background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); box-shadow: var(--mv-ombre) var(--mv-ombre) 0 var(--accent); }
     .v-cours .une-photo img { width: 100%; height: 100%; object-fit: cover; }
+    /* Mobile (14/12, Gilles) : pas de photo dans l'en-tête, pour que les filtres et le début des actualités tiennent dans le premier écran. */
+    @media (max-width: 699px) { .v-cours .une-photo { display: none; } .v-cours .une-inner { gap: 0; padding-block: 1.5rem 1.25rem; } }
     .v-cours .une-tete .chip { border-color: var(--text); color: var(--text); }
     .v-cours .une-tete .chip:hover { background: var(--surface); }
     .v-cours .surtitre { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--accent-on-ink); color: var(--on-accent-ink); font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }

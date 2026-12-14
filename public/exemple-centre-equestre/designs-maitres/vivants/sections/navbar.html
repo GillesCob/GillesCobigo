@@ -7,7 +7,11 @@
   <title>S-912 Navbar</title>
   <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
   <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
-  
+  <!-- S-912 Navbar (01/12) : section de structure, fichier unique, 4 variantes (Design 1, Design 2, Design 3, Design 4), une par design maître.
+       Incluse dans la page même, à sa place, par vivants/inclure-section.js (data-section="navbar") : designs maîtres, templates Échecs (S-465) et P1/P2 des clubs (outil/clubs/construire-pages.ts).
+       Chaque variante : un <template data-variante> (balisage) et un <style data-variante> inerte ici (media="not all"), activé dans la page qui l'inclut.
+       Balisage et style repris à l'identique des designs maîtres S-317 à S-320 au 01/12 (aucune réinterprétation). Textes propres au site : clé « identite » du contenu de la page (voir inclure-section.js).
+       Ouverte seule (?embed=artisan|commerce|cours|sante, Design 1 par défaut) : aperçu dans le design maître correspondant (apercu-structure.js). -->
   <script src="apercu-structure.js"></script>
   <!-- Bouton Polices (10/12) : fait partie de la navbar. data-commun : posé par inclure-section.js dans toute page qui inclut la section. -->
   <link rel="stylesheet" data-commun href="../polices.css">
@@ -59,7 +63,6 @@
 <template data-variante="artisan">
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
   <header class="site-header">
-<meta name="robots" content="noindex">
     <div class="container header-inner">
       <a class="brand" href="#main-content">
         <span class="brand-logo" data-slot="logo" aria-hidden="true">LPC</span>
@@ -100,7 +103,6 @@
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
   <div class="reserve-haut" aria-hidden="true"></div>
   <header class="site-header">
-<meta name="robots" content="noindex">
     <div class="container header-inner">
       <a class="brand" href="#main-content">
         <span class="brand-logo" data-slot="logo" aria-hidden="true">Logo</span>
@@ -141,7 +143,6 @@
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
   <div class="sentinelle" id="sentinelle" aria-hidden="true"></div>
   <header class="site-header" id="entete">
-<meta name="robots" content="noindex">
     <div class="container header-inner">
       <a class="brand" href="#main-content">
         <span class="brand-logo" data-slot="logo" aria-hidden="true">BC</span>
@@ -186,7 +187,6 @@
 <template data-variante="sante">
   <a class="skip-link" href="#main-content">Aller au contenu principal</a>
   <header class="site-header">
-<meta name="robots" content="noindex">
     <div class="container header-inner">
       <a class="brand" href="#main-content">
         <span class="brand-logo" data-slot="logo" aria-hidden="true">Logo</span>
@@ -225,5 +225,6 @@
 <main id="main-content"></main>
 <script src="../theme.js"></script>
 <script src="../appel-sections.js" defer></script>
+<script src="repere-mockup.js" data-numero="S-912" defer></script>
 </body>
 </html>

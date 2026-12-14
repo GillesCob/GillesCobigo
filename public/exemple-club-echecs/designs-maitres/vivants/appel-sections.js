@@ -12,7 +12,7 @@
     var cs = document.currentScript;
     if (cs && cs.src) { var rh = document.createElement("script"); rh.src = cs.src.replace(/[^\/]*(\?.*)?$/, "retour-haut.js"); rh.defer = true; document.head.appendChild(rh); }
   } catch (e) {}
-  var TOKENS = ["bg", "surface", "surface-2", "text", "muted", "border", "field-border", "accent", "on-accent", "ink", "ink-deep", "on-ink", "on-ink-muted", "accent-on-ink", "on-accent-ink", "shadow"];
+  var TOKENS = ["bg", "surface", "surface-2", "text", "muted", "border", "field-border", "accent", "on-accent", "ink", "ink-deep", "on-ink", "on-ink-muted", "accent-on-ink", "on-accent-ink", "shadow", "font-title", "font-body"];
   var frames = [];
   // Template de niche (mockups/designs-niches/<niche>/) : dossier des sections et ids exclus lus sur <html> ; sans ces attributs, comportement inchangé
   var base = root.getAttribute("data-sections-base") || "sections/";
@@ -30,10 +30,15 @@
   // data-sections-page = « id[:mode] id[:mode] ... » (sections de CETTE page, dans cet ordre, au lieu du manifeste complet ; le mode est transmis à la section en ?mode=, ex. agenda-evenements:apercu) ;
   // data-nav-pages = JSON [{ "libelle": "Accueil", "href": "index.html", "courant": true }] (la navbar du design maître devient une navigation entre pages) ;
   // data-liens-pages = JSON { "agenda": "agenda.html" } (adresses des pages, résolues en absolu et transmises aux sections en ?pages=, pour leurs liens « Voir plus »).
-  var sectionsPage = (root.getAttribute("data-sections-page") || "").split(/\s+/).filter(Boolean);
-  var navPages = null, liensPages = {};
-  try { navPages = JSON.parse(root.getAttribute("data-nav-pages") || "null"); } catch (e) { navPages = null; }
-  try { var lp = JSON.parse(root.getAttribute("data-liens-pages") || "{}"); Object.keys(lp).forEach(function (k) { liensPages[k] = new URL(lp[k], location.href).href; }); } catch (e) { liensPages = {}; }
+  var sectionsPage = [], navPages = null, liensPages = {};
+  // Lu au chargement, relu à chaque changement de page sans rechargement (T-193)
+  function lireAttributsPage() {
+    sectionsPage = (root.getAttribute("data-sections-page") || "").split(/\s+/).filter(Boolean);
+    navPages = null; liensPages = {};
+    try { navPages = JSON.parse(root.getAttribute("data-nav-pages") || "null"); } catch (e) { navPages = null; }
+    try { var lp = JSON.parse(root.getAttribute("data-liens-pages") || "{}"); Object.keys(lp).forEach(function (k) { liensPages[k] = new URL(lp[k], location.href).href; }); } catch (e) { liensPages = {}; }
+  }
+  lireAttributsPage();
   var accueilUrl = location.pathname + "?jeu=" + jeu;
   var actuUrl = location.pathname + "?jeu=" + jeu + "&page=actualite";
   if (pageActu) {
@@ -153,6 +158,12 @@
         var a = document.createElement("a");
         a.textContent = e.libelle;
         // Navigation entre pages d'un club : lien direct, page courante marquée, jamais suivi par le suivi de section
+        // « #<section> » : entrée d'ancre sur la même page, suivie au défilement comme les entrées du manifeste (surbrillance et défilement doux)
+        if (e.href && e.href.charAt(0) === "#" && e.href.length > 1) {
+          var idA = e.href.slice(1);
+          a.href = e.href; liens.push({ a: a, ids: [idA] }); idsNav[idA] = true; n.appendChild(a);
+          return;
+        }
         if (e.href) {
           a.href = e.href;
           if (e.courant) { a.setAttribute("aria-current", "page"); }
@@ -186,6 +197,8 @@
     liste.addEventListener("click", function (e) { if (e.target.closest("a[href]")) { det.open = false; } });
     det.addEventListener("keydown", function (e) { if (e.key === "Escape" && det.open) { det.open = false; sum.focus(); } });
     document.addEventListener("click", function (e) { if (det.open && !det.contains(e.target)) { det.open = false; } });
+    // Un clic dans une section (iframe) n'atteint pas ce document : la fenêtre perd le focus au profit de l'iframe, le menu se ferme (même principe que Couleurs et Polices)
+    window.addEventListener("blur", function () { if (det.open && document.activeElement && document.activeElement.tagName === "IFRAME") { det.open = false; } });
     var pb = inner.querySelector(".palette-toggle");
     if (pb) { pb.addEventListener("click", function () { det.open = false; }); }
     // Entrée active : dernière section dont le haut est passé sous la navbar (marge de 35 % de la fenêtre)
@@ -253,6 +266,19 @@
   }
   function envoyerTous() { frames.forEach(envoyer); }
 
+  // Page affichée dans un cadre (aperçu téléphone, aperçus de la fiche) : un lien de section qui vise _top ouvrirait l'article dans la fenêtre entière, donc en version ordinateur.
+  // Dans un cadre, il vise la page (_parent) : l'article s'ouvre dans le cadre, à la largeur du téléphone. Hors cadre, rien ne change (_parent et _top sont la même fenêtre).
+  var cadree = window.top !== window.self;
+  function garderDansCadre(f) {
+    if (!cadree) { return; }
+    try {
+      f.contentDocument.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[target="_top"]');
+        if (a) { a.setAttribute("target", "_parent"); }
+      }, true);
+    } catch (err) { /* section d'une autre origine : rien à faire */ }
+  }
+
   // Image agrandie d'une section : son iframe passe en plein écran (classe, sans toucher à sa hauteur en ligne) et la page est figée à sa place.
   // body en position fixed : seul blocage qui tient aussi au doigt sur iOS (overflow: hidden n'y suffit pas). La section garde sa hauteur pour que rien ne bouge dessous.
   var pleinEcran = null;
@@ -277,8 +303,6 @@
 
   window.addEventListener("message", function (e) {
     var d = e.data;
-    // Une section demande d'aller à une autre section de la page (bouton du héros, ex. « Voir le planning »)
-    if (d && d.t === "vue-ancre" && typeof d.id === "string") { if (sectionDe(d.id)) { try { history.replaceState(null, "", "#" + d.id); } catch (x) { /* file:// */ } defilerVers(d.id); } return; }
     if (d && d.t === "vue-plein-ecran") { frames.forEach(function (f) { if (f.contentWindow === e.source) { (d.ouvert ? ouvrirPleinEcran : fermerPleinEcran)(f); } }); return; }
     // Une section demande de faire défiler la fenêtre pour amener sa barre de filtres sous la navbar (jamais vers le haut)
     if (d && d.t === "vue-defiler" && typeof d.y === "number") {
@@ -304,8 +328,12 @@
     // Parallaxe du fond du hero (variante santé) : la section s'inscrit, le parent lui transmet sa position par rapport à la fenêtre (un seul écouteur passif, une image à la fois)
     if (d && d.t === "vue-parallaxe") { frames.forEach(function (f) { if (f.contentWindow === e.source && parFrames.indexOf(f) < 0) { parFrames.push(f); } }); parDemarrer(); return; }
     if (!d || d.t !== "vue-h") { return; }
-    frames.forEach(function (f) { if (f.contentWindow === e.source && !f.hautFixe && !f.plein) { f.style.minHeight = "0"; f.style.height = d.h + "px"; } /* la réserve min-height des CSS de page (24rem, avant chargement) tombe dès que la section a rendu sa vraie hauteur : plus de bande vide (29/11) */ });
+    frames.forEach(function (f) { if (f.contentWindow === e.source && !f.hautFixe && !f.plein) { memoriserHauteur(f, d.h); f.style.minHeight = "0"; f.style.height = d.h + "px"; } /* la réserve min-height des CSS de page (24rem, avant chargement) tombe dès que la section a rendu sa vraie hauteur : plus de bande vide (29/11) */ });
   });
+  // Hauteur mémorisée des sections (T-193) : à chaque changement de page, la page est rechargée et chaque iframe repart sans hauteur connue, puis saute à son rendu. La dernière hauteur mesurée est gardée par section, design et largeur de fenêtre (sessionStorage, partagée entre les pages du site) et posée dès l'insertion de l'iframe ; le message "vue-h" reste la référence et la corrige.
+  function cleHauteur(f) { return "vue-h:" + tpl + ":" + (f.dataset.sectionId || "") + ":" + window.innerWidth; }
+  function memoriserHauteur(f, h) { try { if (f.dataset.sectionId && h > 0) { sessionStorage.setItem(cleHauteur(f), String(Math.round(h))); } } catch (x) { /* stockage indisponible : comportement d'origine */ } }
+  function hauteurMemorisee(f) { try { var h = parseInt(sessionStorage.getItem(cleHauteur(f)) || "", 10); return h > 0 ? h : 0; } catch (x) { return 0; } }
   var parFrames = [], parRaf = 0, parOn = false;
   function parEnvoyer() {
     parRaf = 0;
@@ -313,6 +341,9 @@
     parFrames.forEach(function (f) {
       var r = f.getBoundingClientRect();
       if (r.bottom < -50 || r.top > vh + 50) { return; }
+      try {
+        if (f.contentWindow.vueScroll) { f.contentWindow.vueScroll(-r.top); return; }
+      } catch (x) { /* autre origine (file://) : message */ }
       try { f.contentWindow.postMessage({ t: "vue-scroll", y: -r.top, vh: vh }, "*"); } catch (x) { /* iframe pas prête */ }
     });
   }
@@ -399,7 +430,7 @@
 
   var pending = 0;
   function rafEnvoi() { if (pending) { return; } pending = requestAnimationFrame(function () { pending = 0; envoyerTous(); }); }
-  new MutationObserver(rafEnvoi).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-palette", "style"] });
+  new MutationObserver(rafEnvoi).observe(root, { attributes: true, attributeFilter: ["data-theme", "data-palette", "data-police", "style"] });
   if (window.matchMedia) {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
     if (mq.addEventListener) { mq.addEventListener("change", rafEnvoi); }
@@ -424,17 +455,8 @@
     return blocs.reduce(function (liste, b) { return liste.concat(b.entrees); }, tete);
   }
 
-  // « apercu-pret » : émis une seule fois, dès que toutes les sections visibles dans la fenêtre sont peintes avec la palette de la page (la page lève alors son logo d'attente)
-  var annonce = false;
-  function signalerPret() {
-    if (annonce) { return; }
-    var vh = window.innerHeight;
-    if (frames.some(function (f) { var r = f.getBoundingClientRect(); return !f.levee && r.top < vh && r.bottom > 0; })) { return; }
-    annonce = true;
-    window.dispatchEvent(new Event("apercu-pret"));
-  }
-
-  fetch(base + "sections-validees.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) {
+  var manifeste = null, premierePage = true;
+  function construirePage(m) {
     var validees = {};
     (m.sections || []).forEach(function (s) { if (s.emplacements && s.emplacements[tpl]) { validees[s.id] = true; } });
     var liste = pageActu ? (m.pages || []).filter(function (p) { return p.id === "article"; }) : (m.sections || []), modes = {};
@@ -460,20 +482,14 @@
       sec.setAttribute("aria-label", emp.titre || s.titre);
       var f = document.createElement("iframe");
       f.title = emp.titre || s.titre;
-      f.srcPlan = base + s.fichier + "?embed=" + encodeURIComponent(emp.embed) + (root.hasAttribute("data-sans-etats") ? "&sans-etats=1" : "") + (contenuUrl ? "&contenu=" + encodeURIComponent(contenuUrl) + "&jeu=" + encodeURIComponent(jeu) + "&accueil=" + encodeURIComponent(accueilUrl) + "&actualite=" + encodeURIComponent(actuUrl) : "") + (modes[s.id] ? "&mode=" + encodeURIComponent(modes[s.id]) : "") + (Object.keys(liensPages).length ? "&pages=" + encodeURIComponent(JSON.stringify(liensPages)) : "") + (modes[s.id] === "page" && /[?&]evenement=(\w+)/.test(location.search) ? "&evenement=" + /[?&]evenement=(\w+)/.exec(location.search)[1] : "");
+      // ?apercu=id,id (miniatures de la landing) : seules ces sections sont chargées ; les autres gardent leur place, vides (ordre et navbar inchangés)
+      var apercu = /[?&]apercu=([\w,-]+)/.exec(location.search);
+      f.srcPlan = apercu && apercu[1].split(",").indexOf(s.id) < 0 ? "" : base + s.fichier + "?embed=" + encodeURIComponent(emp.embed) + (s.id === "accueil" && /^\d+$/.test(root.getAttribute("data-hero") || "") ? "&hero=" + root.getAttribute("data-hero") : "") + (s.id === "contact" && /^\d+$/.test(root.getAttribute("data-contact") || "") ? "&contact=" + root.getAttribute("data-contact") : "") + (root.hasAttribute("data-sans-etats") ? "&sans-etats=1" : "") + (contenuUrl ? "&contenu=" + encodeURIComponent(contenuUrl) + "&jeu=" + encodeURIComponent(jeu) + "&accueil=" + encodeURIComponent(accueilUrl) + "&actualite=" + encodeURIComponent(actuUrl) : "") + (modes[s.id] ? "&mode=" + encodeURIComponent(modes[s.id]) : "") + (Object.keys(liensPages).length ? "&pages=" + encodeURIComponent(JSON.stringify(liensPages)) : "") + (modes[s.id] === "page" && /[?&]evenement=(\w+)/.test(location.search) ? "&evenement=" + /[?&]evenement=(\w+)/.exec(location.search)[1] : "");
       f.setAttribute("scrolling", "no");
-      // Anti-flash (Portfolio uniquement, T-158) : la section peint d'abord ses jetons par défaut (Framboise), la palette de la page ne lui arrive que par postMessage (envoyer). Invisible jusqu'à la deuxième image qui suit son chargement : le message est alors traité et la palette posée. Filet : visible 3 s après le chargement quoi qu'il arrive.
-      f.style.opacity = "0"; f.style.transition = "opacity .2s ease";
-      f.addEventListener("load", function () {
-        if (!f.getAttribute("src")) { envoyer(f); return; } /* le about:blank initial déclenche aussi « load » : seule la vraie page lève le voile */
-        // Les transitions de couleur de la section feraient glisser Framboise vers la palette (mesuré le 09/12 sur les boutons du hero) : coupées le temps que la palette se pose
-        var st = null;
-        try { st = f.contentDocument.createElement("style"); st.textContent = "*, *::before, *::after { transition: none !important; }"; f.contentDocument.head.appendChild(st); } catch (e) { st = null; }
-        var lever = function () { f.style.opacity = ""; if (st) { st.remove(); st = null; } f.levee = true; signalerPret(); };
-        envoyer(f);
-        requestAnimationFrame(function () { requestAnimationFrame(lever); });
-        setTimeout(lever, 3000);
-      });
+      f.dataset.sectionId = s.id;
+      var hm = hauteurMemorisee(f);
+      if (hm) { f.style.minHeight = "0"; f.style.height = hm + "px"; }
+      f.addEventListener("load", function () { envoyer(f); garderDansCadre(f); });
       f.addEventListener("load", finChargement);
       f.addEventListener("error", finChargement);
       sec.appendChild(f);
@@ -483,10 +499,55 @@
       ajusterFixe();
     });
     // Navbar construite une fois les sections en place : son ordre suit celui de la page (voir ordonnerEntrees)
+    if (!premierePage) { marquerPageCourante(); } else { premierePage = false;
     if (navPages && navMaitre) { construireNav(navPages, validees); } else construireNav(ordonnerEntrees(((m.navigation || {})[tpl] || []).filter(function (e) { return exclus.indexOf(e.section) < 0; }), validees, (m.sections || []).map(function (s) { return s.id; })), validees);
+    }
     ajusterFixe();
     demarrerFond();
     if (location.hash.length > 1 && sectionDe(location.hash.slice(1))) { defilerVers(location.hash.slice(1)); }
-    signalerPret();
-  }).catch(function () { window.dispatchEvent(new Event("apercu-pret")); /* manifeste indisponible : aucune section appelée */ });
+  }
+  fetch(base + "sections-validees.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (m) { manifeste = m; construirePage(m); }).catch(function () { /* manifeste indisponible : aucune section appelée */ });
+
+  // Navigation entre les pages d'un club sans rechargement (T-193) : navbar, bandeaux, pied de page et palette ne sont jamais reconstruits, seules les sections de la page changent.
+  // Les pages d'un club ne diffèrent que par le titre, la description et trois attributs de <html> (sections, navbar, liens) ; sans manifeste chargé, hors navbar de pages ou page d'un autre design, le lien garde son comportement d'origine.
+  var pageCourante = location.pathname, navEnCours = 0;
+  function dossier(chemin) { return chemin.replace(/[^\/]*$/, ""); }
+  function marquerPageCourante() {
+    Array.prototype.forEach.call(document.querySelectorAll(".site-header nav a[href]"), function (a) {
+      if (new URL(a.getAttribute("href"), location.href).pathname === location.pathname) { a.setAttribute("aria-current", "page"); } else { a.removeAttribute("aria-current"); }
+    });
+  }
+  function viderPage() {
+    arreter();
+    if (io) { io.disconnect(); }
+    frames.forEach(function (f) { var sec = f.parentNode; if (sec && sec.parentNode) { sec.parentNode.removeChild(sec); } });
+    frames.length = 0; parFrames.length = 0; ancresInternes = {};
+    enCours = 0; liberer(); clearTimeout(fondTimer);
+  }
+  function naviguer(url, empiler) {
+    var num = ++navEnCours;
+    fetch(url).then(function (r) { return r.ok ? r.text() : Promise.reject(new Error("page indisponible")); }).then(function (texte) {
+      if (num !== navEnCours) { return; }
+      var autre = new DOMParser().parseFromString(texte, "text/html").documentElement;
+      if (autre.getAttribute("data-template") !== tpl || autre.getAttribute("data-sections-base") !== root.getAttribute("data-sections-base") || !autre.hasAttribute("data-sections-page")) { location.href = url; return; }
+      ["data-sections-page", "data-nav-pages", "data-liens-pages"].forEach(function (k) { if (autre.hasAttribute(k)) { root.setAttribute(k, autre.getAttribute(k)); } else { root.removeAttribute(k); } });
+      var titre = autre.querySelector("title"); if (titre) { document.title = titre.textContent; }
+      var desc = document.querySelector('meta[name="description"]'), desc2 = autre.querySelector('meta[name="description"]');
+      if (desc && desc2) { desc.setAttribute("content", desc2.getAttribute("content") || ""); }
+      if (empiler) { history.pushState({}, "", url); }
+      pageCourante = location.pathname;
+      lireAttributsPage(); viderPage(); window.scrollTo(0, 0);
+      construirePage(manifeste);
+    }).catch(function () { location.href = url; });
+  }
+  document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !manifeste || !navPages || !navMaitre) { return; }
+    var a = e.target.closest && e.target.closest(".site-header a[href], .site-footer a[href]");
+    if (!a || a.target || a.hasAttribute("download")) { return; }
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || !/\.html$/.test(u.pathname) || dossier(u.pathname) !== dossier(location.pathname) || u.pathname === location.pathname) { return; }
+    e.preventDefault();
+    naviguer(u.href, true);
+  });
+  window.addEventListener("popstate", function () { if (manifeste && navPages && location.pathname !== pageCourante) { naviguer(location.href, false); } });
 })();

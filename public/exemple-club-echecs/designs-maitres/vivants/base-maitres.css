@@ -130,6 +130,3 @@ a[href^="tel:"]:not(.btn):not(.icon-btn), a[href^="mailto:"]:not(.btn) { display
 .legal p:last-child { margin-bottom: 0; }
 .proposal p { margin: 0; }
 .proposal a { color: #f1e8d6; display: inline-flex; align-items: center; min-height: 2.75rem; }
-
-/* Thème imposé (exemple en clair) : la bascule clair/sombre n'est pas proposée */
-html[data-theme-fixe] .mode-title, html[data-theme-fixe] .mode-list { display: none !important; }

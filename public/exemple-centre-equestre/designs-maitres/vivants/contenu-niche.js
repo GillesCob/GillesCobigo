@@ -77,6 +77,12 @@
       if (!b) { return; }
       ev.preventDefault();
       var sujet = b.getAttribute("data-sujet-contact"), p = parent.document, a = p.createElement("a"), essais = 0;
+      // Page de contact distincte (P1/P2 de clubs : pas de section Contact sur cette page) : on arrive sur la page de contact avec le sujet dans l'adresse (?sujet=), la section Contact le pré-remplit et défile jusqu'au formulaire
+      if (!p.getElementById("contact")) {
+        var pc = /[?&]pages=([^&]+)/.exec(location.search), PC = {};
+        try { PC = pc ? JSON.parse(decodeURIComponent(pc[1])) : {}; } catch (er) { PC = {}; }
+        if (PC.contact) { parent.location.href = PC.contact.split("#")[0] + "?sujet=" + encodeURIComponent(sujet) + "#formulaire-contact"; return; }
+      }
       a.href = "#formulaire-contact"; p.body.appendChild(a); a.click(); a.remove();
       (function poser() {
         var f = p.querySelector("#contact iframe"), s = f && f.contentDocument && f.contentDocument.querySelector(".v-" + document.documentElement.getAttribute("data-v") + " select");
@@ -92,6 +98,23 @@
       var p = parent.document, a = p.createElement("a");
       a.href = "#" + b.getAttribute("data-aller"); p.body.appendChild(a); a.click(); a.remove();
     });
+    // Section Contact ouverte avec ?sujet= dans l'adresse de la page : pré-remplit la nature de la demande et défile jusqu'au formulaire (« 1. Vos coordonnées »), sans montrer l'en-tête ni l'appel téléphonique
+    if (id === "contact") {
+      var ms = /[?&]sujet=([^&]+)/.exec(parent.location.search);
+      if (ms) {
+        var sujetUrl = decodeURIComponent(ms[1].replace(/\+/g, " ")), essaisS = 0;
+        (function poserSujet() {
+          var v = ".v-" + document.documentElement.getAttribute("data-v"), s = document.querySelector(v + " select"), fo = document.querySelector(v + " [data-ancre='formulaire-contact']");
+          if (s && fo && Array.prototype.some.call(s.options, function (o) { return o.text === sujetUrl; })) {
+            s.value = sujetUrl;
+            var defiler = function () { try { parent.postMessage({ t: "vue-defiler", y: Math.round(fo.getBoundingClientRect().top + window.scrollY), marge: 12, calme: true }, "*"); } catch (er) { /* hors cadre */ } };
+            defiler(); setTimeout(defiler, 400);
+            return;
+          }
+          if (essaisS++ < 40) { setTimeout(poserSujet, 100); }
+        })();
+      }
+    }
     var OPS = (C.operations || {})[id];
     if (OPS) {
       var mp = /[?&]pages=([^&]+)/.exec(location.search), PAGES = {};
@@ -240,10 +263,15 @@
         new MutationObserver(function () { if (!rafLien) { rafLien = requestAnimationFrame(function () { rafLien = 0; lier(); }); } }).observe(document.body, { childList: true, subtree: true });
       }
       if (id === "article") {
-        Array.prototype.forEach.call(document.querySelectorAll("a.retour"), function (a) { vers(a, aAccueil + "#actualites"); });
+        // Retour vers la page Actualités du site : adresse transmise par la page (?pages=, clé actualites) quand les pages du site sont des fichiers distincts (P1/P2 de clubs) ; sinon l'accueil du template, qui porte la section
+        var pg = /[?&]pages=([^&]+)/.exec(location.search), liensP = {};
+        try { liensP = pg ? JSON.parse(decodeURIComponent(pg[1])) : {}; } catch (e) { liensP = {}; }
+        var retourActu = liensP.actualites || (aAccueil + "#actualites");
+        Array.prototype.forEach.call(document.querySelectorAll("a.retour"), function (a) { vers(a, retourActu); });
         Array.prototype.forEach.call(document.querySelectorAll("a.voisin"), function (a) { vers(a, aActu); });
         if (A.datetime) { Array.prototype.forEach.call(document.querySelectorAll(".art time"), function (t) { t.setAttribute("datetime", A.datetime); }); }
-        if (A.fictive) {
+        // Une page d'article qui porte déjà la note « Article d'exemple » n'affiche pas en plus l'avis « actualité fictive » (doublon, décision de Gilles du 14/12)
+        if (A.fictive && !document.querySelector(".art .note-exemple")) {
           var st = document.createElement("style");
           st.textContent = ".art .avis-fictif { display: block; width: fit-content; max-width: 100%; margin: 0 0 1rem; padding: 0.45rem 0.85rem; font-family: var(--font-body); font-size: 0.875rem; font-style: normal; font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.4; text-align: left; color: var(--muted); background: var(--surface-2); border-left: 3px solid var(--accent); border-radius: min(var(--radius, 0px), 0.75rem); } .v-commerce .art .avis-fictif, .v-sante .art .avis-fictif { margin-inline: auto; }";
           document.head.appendChild(st);
@@ -287,3 +315,56 @@
   // Chargement synchrone du fichier de contenu, puis application, avant le script suivant de la section
   document.write("<script src=\"" + url.replace(/"/g, "%22") + "\"><\/script><script>window.__appliquerContenuNiche();<\/script>");
 })();
+
+/* Jamais de mot coupé (décision de Gilles, 14/12) : un titre dont le mot le plus long ne tient pas dans sa boîte voit sa taille réduite jusqu'à ce qu'il tienne
+   (le mot passe entier à la ligne, la taille baisse seulement si la ligne ne suffit pas). Remplace la coupure de mot « overflow-wrap: break-word » des titres. */
+(function () {
+  "use strict";
+  var SEL = "h1, h2, h3, h4, .ttl";
+  var st = document.createElement("style");
+  st.textContent = SEL + " { overflow-wrap: normal !important; word-break: normal !important; hyphens: manual !important; }";
+  (document.head || document.documentElement).appendChild(st);
+  var raf = 0;
+  function ajuster() {
+    raf = 0;
+    Array.prototype.forEach.call(document.querySelectorAll(SEL), function (e) {
+      e.style.fontSize = "";
+      if (!e.clientWidth) { return; }
+      var fs = parseFloat(getComputedStyle(e).fontSize), n = 0;
+      while (e.scrollWidth > e.clientWidth + 1 && n < 14) { fs *= 0.94; e.style.fontSize = fs + "px"; n++; }
+    });
+  }
+  function planifier() { if (!raf) { raf = requestAnimationFrame(ajuster); } }
+  function demarrer() {
+    planifier();
+    window.addEventListener("resize", planifier);
+    if (document.fonts && document.fonts.ready) { document.fonts.ready.then(planifier); }
+    if (window.MutationObserver) { new MutationObserver(planifier).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", demarrer); } else { demarrer(); }
+})();
+
+/* Typographie française (décision de Gilles du 14/12) : une ponctuation ne commence jamais une ligne. L'espace avant « : ; ! ? » » (et après « « ») devient insécable
+   (insécable fine avant ; ! ?, insécable avant : et »), sans quoi le navigateur coupe dessus et rejette le signe seul sur la ligne suivante. Une parenthèse ouvrante peut commencer une ligne, jamais la fermante. */
+(function () {
+  "use strict";
+  var NBSP = "\u00A0", FINE = "\u202F";
+  function corriger(t) {
+    return t.replace(/ +([;!?])/g, FINE + "$1").replace(/ +([:»])/g, NBSP + "$1").replace(/(«) +/g, "$1" + NBSP);
+  }
+  var raf = 0;
+  function passer() {
+    raf = 0;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) { return /SCRIPT|STYLE|TEXTAREA|NOSCRIPT/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+    }), n, a;
+    while ((n = w.nextNode())) { a = corriger(n.nodeValue); if (a !== n.nodeValue) { n.nodeValue = a; } }
+  }
+  function planifier() { if (!raf) { raf = requestAnimationFrame(passer); } }
+  function demarrer() {
+    passer();
+    if (window.MutationObserver) { new MutationObserver(planifier).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  }
+  if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", demarrer); } else { demarrer(); }
+})();
+

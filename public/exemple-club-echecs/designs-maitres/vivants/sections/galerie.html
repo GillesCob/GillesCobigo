@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
+<meta name="robots" content="noindex">
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../contenu-niche.js" data-tete></script>
   <title>S-399 Problème du jour</title>
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
   <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
   <link rel="stylesheet" href="tokens-sections.css">
   <style>
@@ -28,21 +28,21 @@
     /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
     html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
     html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
-    html[data-embed][data-v="cours"] body { background: #f7f5fb; }
+    html[data-embed][data-v="cours"] body { background: #e6eef4; }
     html[data-embed][data-v="sante"] body { background: #f3f7f6; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
       :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
-      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #110d1d; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #0e151b; }
       :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
     }
     :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
     :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
-    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #110d1d; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #0e151b; }
     :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
     :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
     :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
-    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #f7f5fb; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #e6eef4; }
     :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
 
 
@@ -136,6 +136,8 @@
     .cp .lb img { display: block; flex: none; width: min(calc(100vw - 2rem), calc((100vh - 2rem) * var(--r, 1.5))); width: min(calc(100vw - 2rem), calc((100dvh - 2rem) * var(--r, 1.5))); height: auto; aspect-ratio: var(--r, 1.5); object-fit: contain; border-radius: var(--radius); box-shadow: var(--shadow); }
     .cp .lb-fermer { position: absolute; top: 0.75rem; right: 0.75rem; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 2px solid var(--field-border); border-radius: var(--radius-btn); background: var(--surface); color: var(--text); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
     .cp .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; width: 3rem; height: 3rem; padding: 0; border: 2px solid var(--field-border); border-radius: var(--radius-btn); background: var(--surface); color: var(--text); font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+    /* chevrons et croix en SVG : parfaitement centrés dans leur bulle (les caractères ‹ › × ne le sont pas, leur boîte de texte est décalée) */
+    .cp .lb-nav svg, .cp .lb-fermer svg { display: block; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
     .cp .lb-prec { left: 0.75rem; }
     .cp .lb-suiv { right: 0.75rem; }
     .cp .lb-nav:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
@@ -146,9 +148,10 @@
     @media (max-width: 640px) {
       .cp .lb { padding-block: 4rem; }
       .cp .lb img { max-width: none; width: min(calc(100vw - 2rem), calc((100dvh - 8.5rem) * var(--r, 1.5))); }
-      .cp .lb-nav { top: auto; bottom: 0.75rem; transform: none; }
-      .cp .lb-prec { left: calc(50% - 3.5rem); }
-      .cp .lb-suiv { right: calc(50% - 3.5rem); }
+      /* chevrons posés sur la photo, à gauche et à droite, centrés verticalement ; la croix reste en haut (retours de Gilles du 14/12) : rien en bas de l'écran, que la barre d'outils du navigateur peut recouvrir */
+      .cp .lb-nav { top: 50%; bottom: auto; transform: translateY(-50%); width: 2.75rem; height: 2.75rem; }
+      .cp .lb-prec { left: 0.5rem; right: auto; }
+      .cp .lb-suiv { right: 0.5rem; left: auto; }
     }
     @media (prefers-reduced-motion: no-preference) { .cp .lb[open] { animation: lb-fondu 0.25s ease-out; } @keyframes lb-fondu { from { opacity: 0; } } }
 
@@ -168,6 +171,9 @@
       .chip, .v-artisan .planche .cadre img, .v-commerce .photo img, .v-cours .polaroid, .v-sante .vue img, .v-sante .nav button { transition: none; }
       .v-sante .rail { scroll-behavior: auto; }
     }
+
+    /* marge latérale de base sur mobile (14/12, Gilles) : sans elle, titre, puces et photos étaient collés aux bords du téléphone */
+    .wrap { padding-inline: 1.25rem; }
 
     /* ===== Points de rupture ===== */
     @media (min-width: 700px) {
@@ -340,10 +346,10 @@
     dlg.className = "lb"; dlg.setAttribute("aria-modal", "true"); dlg.setAttribute("aria-label", "Image agrandie");
     var big = document.createElement("img");
     var x = document.createElement("button");
-    x.type = "button"; x.className = "lb-fermer"; x.setAttribute("aria-label", "Fermer l'image agrandie"); x.innerHTML = "<span aria-hidden=\"true\">&times;</span>";
+    x.type = "button"; x.className = "lb-fermer"; x.setAttribute("aria-label", "Fermer l'image agrandie"); x.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg>";
     var pre = document.createElement("button"), sui = document.createElement("button");
-    pre.type = "button"; pre.className = "lb-nav lb-prec"; pre.setAttribute("aria-label", "Photo précédente"); pre.innerHTML = "<span aria-hidden=\"true\">&#8249;</span>";
-    sui.type = "button"; sui.className = "lb-nav lb-suiv"; sui.setAttribute("aria-label", "Photo suivante"); sui.innerHTML = "<span aria-hidden=\"true\">&#8250;</span>";
+    pre.type = "button"; pre.className = "lb-nav lb-prec"; pre.setAttribute("aria-label", "Photo précédente"); pre.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M15.5 5l-7 7 7 7\"/></svg>";
+    sui.type = "button"; sui.className = "lb-nav lb-suiv"; sui.setAttribute("aria-label", "Photo suivante"); sui.innerHTML = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.5 5l7 7-7 7\"/></svg>";
     dlg.appendChild(big); dlg.appendChild(pre); dlg.appendChild(sui); dlg.appendChild(x); v.appendChild(dlg);
     var declencheur = null;
     function visibles() { return Array.prototype.filter.call(v.querySelectorAll("button.zoom"), function (z) { return !z.closest("[hidden]"); }); }

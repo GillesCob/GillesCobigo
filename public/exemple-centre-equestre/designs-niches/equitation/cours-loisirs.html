@@ -1,22 +1,25 @@
 <!doctype html>
-<html lang="fr" data-theme="light" data-theme-fixe="light" data-palettes-ordre data-palettes="ocean framboise sauge prune ambre graphite neige nuit" data-template="cours" data-navbar="cours" data-cle="demo-equitation-cours" data-sections-base="../../designs-maitres/vivants/sections/" data-sections-page="accueil a-propos cours-equitation stages-vacances pension tarifs agenda-evenements actualites galerie documents partenaires horaires-lieu contact" data-liens-pages="{&quot;accueil&quot;:&quot;cours-loisirs.html&quot;}" data-nav-pages="[{&quot;libelle&quot;:&quot;Accueil&quot;,&quot;href&quot;:&quot;#accueil&quot;},{&quot;libelle&quot;:&quot;À propos&quot;,&quot;href&quot;:&quot;#a-propos&quot;},{&quot;libelle&quot;:&quot;Cours et école&quot;,&quot;href&quot;:&quot;#cours-equitation&quot;},{&quot;libelle&quot;:&quot;Stages&quot;,&quot;href&quot;:&quot;#stages-vacances&quot;},{&quot;libelle&quot;:&quot;Pension&quot;,&quot;href&quot;:&quot;#pension&quot;},{&quot;libelle&quot;:&quot;Tarifs&quot;,&quot;href&quot;:&quot;#tarifs&quot;},{&quot;libelle&quot;:&quot;Agenda&quot;,&quot;href&quot;:&quot;#agenda-evenements&quot;},{&quot;libelle&quot;:&quot;Actualités&quot;,&quot;href&quot;:&quot;#actualites&quot;},{&quot;libelle&quot;:&quot;Galerie&quot;,&quot;href&quot;:&quot;#galerie&quot;},{&quot;libelle&quot;:&quot;Documents&quot;,&quot;href&quot;:&quot;#documents&quot;},{&quot;libelle&quot;:&quot;Horaires et lieu&quot;,&quot;href&quot;:&quot;#horaires-lieu&quot;},{&quot;libelle&quot;:&quot;Contact&quot;,&quot;href&quot;:&quot;#contact&quot;}]" data-contenu="contenu.js" data-sans-etats>
+<html lang="fr" data-palettes-ordre data-palettes="ocean framboise sauge prune ambre graphite neige nuit" data-template="cours" data-navbar="cours" data-cle="demo-equitation-cours" data-sections-base="../../designs-maitres/vivants/sections/" data-sections-page="accueil a-propos cours-equitation stages-vacances pension tarifs agenda-evenements actualites galerie documents partenaires horaires-lieu contact" data-liens-pages="{&quot;accueil&quot;:&quot;cours-loisirs.html&quot;}" data-nav-pages="[{&quot;libelle&quot;:&quot;Accueil&quot;,&quot;href&quot;:&quot;#accueil&quot;},{&quot;libelle&quot;:&quot;À propos&quot;,&quot;href&quot;:&quot;#a-propos&quot;},{&quot;libelle&quot;:&quot;Cours et école&quot;,&quot;href&quot;:&quot;#cours-equitation&quot;},{&quot;libelle&quot;:&quot;Stages&quot;,&quot;href&quot;:&quot;#stages-vacances&quot;},{&quot;libelle&quot;:&quot;Pension&quot;,&quot;href&quot;:&quot;#pension&quot;},{&quot;libelle&quot;:&quot;Tarifs&quot;,&quot;href&quot;:&quot;#tarifs&quot;},{&quot;libelle&quot;:&quot;Agenda&quot;,&quot;href&quot;:&quot;#agenda-evenements&quot;},{&quot;libelle&quot;:&quot;Actualités&quot;,&quot;href&quot;:&quot;#actualites&quot;},{&quot;libelle&quot;:&quot;Galerie&quot;,&quot;href&quot;:&quot;#galerie&quot;},{&quot;libelle&quot;:&quot;Documents&quot;,&quot;href&quot;:&quot;#documents&quot;},{&quot;libelle&quot;:&quot;Horaires et lieu&quot;,&quot;href&quot;:&quot;#horaires-lieu&quot;},{&quot;libelle&quot;:&quot;Contact&quot;,&quot;href&quot;:&quot;#contact&quot;}]" data-contenu="contenu.js" data-sans-etats>
 <head>
 <meta name="robots" content="noindex">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <title>Exemple de site de centre équestre</title>
+  <!--
+    S-1173 : DESIGN CENTRES ÉQUESTRES, Design 3. Dérivé de S-465 (design maître S-320). Construit section par section, l'accueil d'abord.
+    Le contenu vient de contenu.js (même dossier). Centre fictif, photos de démonstration.
+  -->
+  <title>S-1173 | Centre équestre des Tilleuls | Design Centres équestres, Design 3</title>
   <meta name="description" content="Centre équestre : cours, stages, pension, séance d'essai.">
   <meta name="theme-color" content="#1e1442">
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
+  <link rel="icon" type="image/png" href="../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../Portfolio/mockups/favicon.png">
   <script>
     (function () {
       var r = document.documentElement, c = r.getAttribute("data-cle") || "site", p = null;
       var ids = (r.getAttribute("data-palettes") || "").split(" ");
       try { history.scrollRestoration = "manual"; } catch (e) {}
       r.classList.add("js");
-      r.setAttribute("data-theme", r.getAttribute("data-theme-fixe") || "light");
+      try { var t = localStorage.getItem(c + "-theme"); if (t === "dark" || t === "light") { r.setAttribute("data-theme", t); } } catch (e) {}
       try {
         var q = new URLSearchParams(location.search).get("palette");
         if (q !== null) { p = ids.indexOf(q) > -1 ? q : ids[0]; try { localStorage.setItem(c + "-palette", p); } catch (e) {} }
@@ -25,23 +28,7 @@
       r.setAttribute("data-palette", ids.indexOf(p) > -1 ? p : ids[0]);
     })();
   </script>
-    <style>
-    /* Anti-flash (Portfolio uniquement, T-158) : la page est assemblee par des scripts qui inserent sections et styles un a un ; on la garde invisible,
-       logo GC a la place, jusqu'a ce que les sections visibles soient peintes (evenement « apercu-pret » d'appel-sections.js). Aucune duree minimale, filet a 4 s. */
-    html.js:not(.pret) body { opacity: 0; }
-    html.js body { transition: opacity .15s ease; }
-    html.js:not(.pret)::before { content: ""; position: fixed; inset: 0; z-index: 999; pointer-events: none; background: url("/images/logo-gc-black.png") center / clamp(5rem, 12vw, 11rem) auto no-repeat; animation: logo-attente 1s ease-in-out infinite alternate; }
-    @keyframes logo-attente { from { opacity: 1; transform: scale(1); } to { opacity: .45; transform: scale(.94); } }
-    @media (prefers-reduced-motion: reduce) { html.js:not(.pret)::before { animation: none; } }
-  </style>
-  <script>
-    (function () {
-      function pret() { document.documentElement.classList.add("pret"); }
-      window.addEventListener("apercu-pret", pret);
-      setTimeout(pret, 4000);
-    })();
-  </script>
-<link rel="stylesheet" href="../../designs-maitres/vivants/tokens-cours-loisirs.css">
+  <link rel="stylesheet" href="../../designs-maitres/vivants/tokens-cours-loisirs.css">
   <link rel="stylesheet" href="../../designs-maitres/vivants/base-maitres.css">
   <style>
 html { overflow-x: hidden; scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }

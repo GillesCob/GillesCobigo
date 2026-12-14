@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
+<meta name="robots" content="noindex">
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../contenu-niche.js" data-tete></script>
   <title>S-414 Hero</title>
-  <link rel="icon" type="image/png" href="/images/favicon.png">
-  <link rel="apple-touch-icon" href="/images/favicon.png">
-  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
+  <link rel="icon" type="image/png" href="../../../../../Portfolio/mockups/favicon.png">
+  <link rel="apple-touch-icon" href="../../../../../Portfolio/mockups/favicon.png">
+  <script>(function(){var m=/[?&]embed=([\w-]+)/.exec(location.search),A={artisan:"artisan",commerce:"commerce",cours:"cours","cours-loisirs":"cours",sante:"sante","sante-bien-etre":"sante"},r=document.documentElement;r.setAttribute("data-v",A[m?m[1]:""]||"artisan");if(m){r.setAttribute("data-embed",m[1]);}var h=/[?&]hero=(\d+)/.exec(location.search);if(h){r.setAttribute("data-hero",h[1]);}document.documentElement.classList.add("js");if(window.top===window){document.documentElement.classList.add("seul");}})();</script>
   <link rel="stylesheet" href="tokens-sections.css">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -28,21 +28,21 @@
     /* Intégré (?embed=) : le fond de la page reprend celui du design, pour qu'aucune bande de fond ne reste sous une section plus basse que son cadre (page Templates) */
     html[data-embed][data-v="artisan"] body { background: #f2f2ef; }
     html[data-embed][data-v="commerce"] body { background: #f6f1ea; }
-    html[data-embed][data-v="cours"] body { background: #f7f5fb; }
+    html[data-embed][data-v="cours"] body { background: #e6eef4; }
     html[data-embed][data-v="sante"] body { background: #f3f7f6; }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"])[data-embed][data-v="artisan"] body { background: #121416; }
       :root:not([data-theme="light"])[data-embed][data-v="commerce"] body { background: #16100f; }
-      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #110d1d; }
+      :root:not([data-theme="light"])[data-embed][data-v="cours"] body { background: #0e151b; }
       :root:not([data-theme="light"])[data-embed][data-v="sante"] body { background: #0f1716; }
     }
     :root[data-theme="dark"][data-embed][data-v="artisan"] body { background: #121416; }
     :root[data-theme="dark"][data-embed][data-v="commerce"] body { background: #16100f; }
-    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #110d1d; }
+    :root[data-theme="dark"][data-embed][data-v="cours"] body { background: #0e151b; }
     :root[data-theme="dark"][data-embed][data-v="sante"] body { background: #0f1716; }
     :root[data-theme="light"][data-embed][data-v="artisan"] body { background: #f2f2ef; }
     :root[data-theme="light"][data-embed][data-v="commerce"] body { background: #f6f1ea; }
-    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #f7f5fb; }
+    :root[data-theme="light"][data-embed][data-v="cours"] body { background: #e6eef4; }
     :root[data-theme="light"][data-embed][data-v="sante"] body { background: #f3f7f6; }
 
     /* ===== Base commune (reprise des socles des 4 designs maîtres) ===== */
@@ -116,6 +116,7 @@
     .v-cours h1 { font-weight: 800; letter-spacing: -0.02em; font-size: clamp(2.6rem, 1.4rem + 5.5vw, 5.2rem); line-height: 0.98; }
     .v-cours .affiche { position: relative; isolation: isolate; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--mv-diag)), 0 100%); }
     .v-cours .affiche .hero-bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+    .v-cours .affiche.parallaxe .hero-bg { top: -30%; bottom: auto; height: 130%; will-change: transform; }
     .v-cours .affiche::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 88%, transparent), color-mix(in srgb, var(--ink) 80%, transparent)); }
     .v-cours .affiche-inner { position: relative; padding-block: clamp(3rem, 9vw, 7rem) calc(clamp(3rem, 9vw, 7rem) + var(--mv-diag)); }
     .v-cours .affiche h1 { max-width: 14ch; }
@@ -217,6 +218,12 @@
         }
     @media (min-width: 56rem) {
       .v-artisan .chantier-grid { grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+      /* Hero v2 (04/12), activé seulement par ?hero=2 (html[data-hero="2"], posé par data-hero="2" de la page du club, appel-sections.js) : les clubs dont la v1 est déjà envoyée ne sont jamais modifiés. Colonne gauche centrée face à la fiche « En bref » (et non face à la colonne droite entière, qui la poussait sous la ligne de flottaison) : la colonne droite se déplie dans la grille, fiche en ligne 1, photo en ligne 2 */
+      html[data-hero="2"] .v-artisan .chantier-grid { row-gap: 1.25rem; }
+      html[data-hero="2"] .v-artisan .chantier-grid > :first-child { grid-column: 1; grid-row: 1; align-self: center; }
+      html[data-hero="2"] .v-artisan .chantier-droite { display: contents; }
+      html[data-hero="2"] .v-artisan .chantier-droite > .fiche { grid-column: 2; grid-row: 1; align-self: center; }
+      html[data-hero="2"] .v-artisan .chantier-droite > .chantier-photo { grid-column: 2; grid-row: 2; }
     }
     @media (max-width: 30rem) {
       .v-commerce .cachet { width: 5.5rem; height: 5.5rem; }
@@ -281,8 +288,8 @@
       <h1 id="k-t"><span class="mot"><span style="--i:0">Boxing</span></span> <span class="mot"><span style="--i:1">Club</span></span> <span class="mot"><span style="--i:2">de</span></span> <span class="mot"><span style="--i:3">l'Adour</span></span></h1>
       <p class="lead hero-haut" style="--i:2">Un club où l'on vient apprendre, transpirer et progresser à son rythme, des premiers gants jusqu'à la compétition.</p>
       <div class="btn-row hero-haut" style="--i:3">
-        <a class="btn btn-primary" href="#contact" data-vers-section="contact">Réserver un cours d'essai</a>
-        <a class="btn btn-outline" href="#horaires-lieu" data-vers-section="horaires-lieu">Voir le planning</a>
+        <a class="btn btn-primary" href="#">Réserver un cours d'essai</a>
+        <a class="btn btn-outline" href="#">Voir le planning</a>
       </div>
       <ul class="faits">
         <li class="hero-haut" style="--i:4">Espace cardio</li>
@@ -348,30 +355,27 @@
     var mono = g.closest("svg"); if (mono) { mono.setAttribute("aria-label", "Logo du club : un cavalier"); }
   }
 
-  // Parallaxe du fond (variante santé intégrée dans un design maître) : le parent transmet le défilement de la page, le fond descend de 30 % du défilement (il se déplace donc plus lentement que le contenu), borné pour ne jamais découvrir son bord haut (le fond dépasse de 9 rem au-dessus du cadre) ; aucun mouvement si l'utilisateur réduit les animations
-  var accueil = document.querySelector(".v-sante .accueil"), fond = accueil && accueil.querySelector(".hero-bg");
-  if (root.getAttribute("data-embed") && root.getAttribute("data-v") === "sante" && fond && !reduce) {
+  // Parallaxe du fond du hero (Design 3 et Design 4 intégrés dans une page) : le parent transmet le défilement, le fond descend moins vite que le contenu, borné pour ne jamais découvrir son bord haut (le fond dépasse au-dessus du cadre) ; aucun mouvement si l'utilisateur réduit les animations.
+  // Le parent appelle window.vueScroll directement (même image que son défilement, sans le retard d'un message) ; le message "vue-scroll" reste le repli.
+  var dv = root.getAttribute("data-v");
+  var hero = document.querySelector(dv === "sante" ? ".v-sante .accueil" : dv === "cours" ? ".v-cours .affiche" : null), fond = hero && hero.querySelector(".hero-bg");
+  if (root.getAttribute("data-embed") && fond && !reduce) {
     var dernier = -1;
-    window.addEventListener("message", function (e) {
-      var d = e.data;
-      if (e.source !== parent || !d || d.t !== "vue-scroll" || typeof d.y !== "number") { return; }
-      var rem = parseFloat(getComputedStyle(root).fontSize) || 16;
-      var t = Math.round(Math.min(Math.max(d.y, 0), accueil.offsetHeight) * 0.3 * 10) / 10;
-      t = Math.min(t, rem * 8.5);
+    var borne = function () { return dv === "sante" ? (parseFloat(getComputedStyle(root).fontSize) || 16) * 8.5 : hero.offsetHeight * 0.28; };
+    var facteur = dv === "sante" ? 0.3 : 0.28;
+    window.vueScroll = function (y) {
+      var t = Math.round(Math.min(Math.min(Math.max(y, 0), hero.offsetHeight) * facteur, borne()) * 10) / 10;
       if (t === dernier) { return; }
       dernier = t;
       fond.style.transform = "translate3d(0," + t + "px,0)";
+    };
+    hero.classList.add("parallaxe");
+    window.addEventListener("message", function (e) {
+      var d = e.data;
+      if (e.source === parent && d && d.t === "vue-scroll" && typeof d.y === "number") { window.vueScroll(d.y); }
     });
     try { parent.postMessage({ t: "vue-parallaxe" }, "*"); } catch (x) { /* hors design maître */ }
   }
-
-  // Lien vers une section de la page parente (data-vers-section) : la section vit dans cette iframe, l'ancre n'existe pas ici, on demande donc au parent de défiler
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a[data-vers-section]");
-    if (!a || window.parent === window) { return; }
-    e.preventDefault();
-    try { parent.postMessage({ t: "vue-ancre", id: a.getAttribute("data-vers-section") }, "*"); } catch (x) { /* hors design maître */ }
-  });
 
   // Intégration dans un design maître (hauteur, thème, jetons)
   var embed = root.getAttribute("data-embed");
