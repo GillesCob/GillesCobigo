@@ -18,7 +18,7 @@ const URL_CADRE_TELEPHONE = "/cadre-telephone.html";
  * 1280 px mise a l'echelle) et, des 420 px de large, cadre telephone (390 px) en bas a droite, a cheval sur son bord. Sous 420 px, un
  * seul cadre, dessine comme un telephone (390 x 800).
  */
-function Apercu({ url, numero, largeurPc, avecLogo, images }: { url: string; numero: 1 | 2; largeurPc: 1280 | 1440; avecLogo: boolean; images: boolean }) {
+function Apercu({ url, numero, largeurPc, avecLogo, images, site }: { url: string; numero: 1 | 2; largeurPc: 1280 | 1440; avecLogo: boolean; images: boolean; site?: string }) {
   const bloc = useRef<HTMLDivElement>(null);
   useLogoAttente(bloc);
   useEffect(() => {
@@ -77,7 +77,7 @@ function Apercu({ url, numero, largeurPc, avecLogo, images }: { url: string; num
     };
   }, [largeurPc, images, url]);
 
-  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}`;
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}${site ? `&site=${encodeURIComponent(site)}` : ""}`;
   return (
     <div ref={bloc} className="duo-apercu">
       <a className="apercu" href={url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
@@ -145,7 +145,7 @@ export default function PreviewEntree({ prospect, secret }: { prospect: IPreview
             return (
               <li className="prop" key={n}>
                 <h2>Proposition {n}</h2>
-                <Apercu url={url} numero={n} largeurPc={prospect.largeurApercu ?? 1280} avecLogo={nouveau} images={prospect.imagesApercu === true} />
+                <Apercu url={url} numero={n} largeurPc={prospect.largeurApercu ?? 1280} avecLogo={nouveau} images={prospect.imagesApercu === true} site={prospect.siteActuel} />
                 <a className="btn" href={url} target="_blank" rel="noopener">
                   Ouvrir la proposition {n}
                 </a>

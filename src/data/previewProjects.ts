@@ -81,6 +81,8 @@ export interface IPreviewProject {
   rendu?: "nouveau";
   /** Aperçus de la page d'entrée à deux propositions rendus par des images (V1/P1 et V1/P2 : apercu-pc.webp, apercu-tel.webp) au lieu d'iframes, bien plus rapide (14/12/2026). Absent = iframes. */
   imagesApercu?: true;
+  /** Nom de domaine du site actuel du prospect, affiché dans la barre d'adresse du cadre téléphone de l'aperçu (14/12/2026). Absent = gillescobigo.com. */
+  siteActuel?: string;
   rounds: IPreviewRound[];
 }
 
