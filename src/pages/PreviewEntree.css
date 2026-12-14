@@ -22,7 +22,7 @@
 .pe a.apercu { display: block; cursor: pointer; text-decoration: none; color: inherit; }
 .pe a.apercu:hover { border-color: var(--accent); }
 .pe .apercu { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: #fff; height: 200px; }
-.pe .apercu iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.pe .apercu iframe, .pe .apercu img { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
 .pe .btn {
       display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px;
       background: var(--accent); color: var(--on-accent); border-radius: 999px; font-weight: 700; font-size: 16px;
@@ -78,7 +78,7 @@
 .pe .prop .duo-apercu a.apercu:not(:hover):not(:focus-visible) { border-color: #0d0e10; }
 .pe .prop .duo-apercu.avec-tel a.apercu:hover, .pe .prop .duo-apercu.avec-tel a.apercu:focus-visible, .pe .duo-apercu.avec-tel .apercu-tel:hover, .pe .duo-apercu.avec-tel .apercu-tel:focus-visible { border-color: var(--accent); }
 .pe .duo-apercu.avec-tel .apercu-tel { display: block; position: absolute; right: 0; bottom: .6rem; box-sizing: border-box; overflow: hidden; border: 3px solid #0d0e10; border-radius: 16px; background: #0d0e10; box-shadow: 0 18px 36px #0006; cursor: pointer; text-decoration: none; }
-.pe .duo-apercu.avec-tel .apercu-tel iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
+.pe .duo-apercu.avec-tel .apercu-tel iframe, .pe .apercu img, .pe .duo-apercu.avec-tel .apercu-tel img { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; background: #fff; }
 .pe .duo-apercu.avec-tel .apercu::after, .pe .duo-apercu.avec-tel .apercu-tel::after { content: "Ouvrir ↗"; position: absolute; white-space: nowrap; border-radius: 99px; background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 4px 14px #0004; transition: background .3s, color .3s, transform .3s ease; }
 .pe .duo-apercu.avec-tel .apercu::after { left: .7rem; bottom: .7rem; padding: .35rem .9rem; font-size: .8rem; line-height: 1; }
 .pe .duo-apercu.avec-tel .apercu-tel::after { left: 50%; bottom: .5rem; padding: .3rem .7rem; font-size: .7rem; line-height: 1; transform: translateX(-50%); }
@@ -111,3 +111,5 @@
     }
 
   
+/* Images d'aperçu (imagesApercu, 14/12) : mêmes boîtes que les iframes, image cadrée en haut, jamais étirée */
+.pe .apercu img, .pe .duo-apercu.avec-tel .apercu-tel img { position: absolute; top: 0; left: 0; max-width: none; object-fit: cover; object-position: top; transform-origin: 0 0; pointer-events: none; background: #fff; }
