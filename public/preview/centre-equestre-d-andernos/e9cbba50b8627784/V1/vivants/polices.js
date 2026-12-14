@@ -66,7 +66,8 @@
   /* La fenêtre Couleurs se ferme d'elle-même (clic hors d'elle, theme.js) ; celle des Polices fait de même ci-dessous. */
   bouton.addEventListener("click", function () { ouvrir(pop.hidden, false); });
   options.forEach(function (o, i) {
-    o.addEventListener("click", function () { appliquer(o.getAttribute("data-police")); });
+    /* Sur mobile (moins de 40 rem), choisir une police referme la fenetre Polices tout de suite */
+    o.addEventListener("click", function () { appliquer(o.getAttribute("data-police")); if (window.matchMedia("(max-width: 40rem)").matches) { ouvrir(false, false); } });
     o.addEventListener("keydown", function (e) {
       var pas = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
       if (!pas) { return; }

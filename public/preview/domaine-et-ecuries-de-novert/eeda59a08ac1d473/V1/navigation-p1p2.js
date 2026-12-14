@@ -41,5 +41,21 @@
 
   }
 
+  // Titre de l'onglet en local seulement (jamais sur le site publié) : « P1 laptop 012 · Accueil… » ou « P1 mobile 012 · … », 012 = numéro fixe du prospect (data/numeros-prospects.json).
+  // Mobile = page ouverte dans le cadre téléphone ou fenêtre étroite. Le préfixe est reposé si la page change son titre (navigation interne).
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && id) {
+    var cadre = false;
+    try { cadre = window.parent !== window && /cadre-telephone\.html$/.test(window.parent.location.pathname); } catch (e) { cadre = false; }
+    var machine = cadre || window.innerWidth <= 600 ? "mobile" : "laptop";
+    fetch("/Projets/Sites/data/numeros-prospects.json").then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (nums) {
+      var n = nums[id], num = n ? String(n).padStart(3, "0") : "";
+      var prefixe = (root.getAttribute("data-jeu") === "P2" ? "P2 " : "P1 ") + machine + (num ? " " + num : "") + " · ";
+      var poser = function () { if (document.title.indexOf(prefixe) !== 0) { document.title = prefixe + document.title; } };
+      poser();
+      var t = document.querySelector("title");
+      if (t && window.MutationObserver) { new MutationObserver(poser).observe(t, { childList: true }); }
+    });
+  }
+
   if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", init); } else { init(); }
 })();
