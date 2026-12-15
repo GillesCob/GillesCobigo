@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exemple de site</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<style>
+html,body{height:100%;margin:0}
+body{background:#e9e6df}
+iframe{display:block;border:0;background:#fff}
+/* ordinateur : la page occupe tout l'onglet */
+body.ordinateur iframe{width:100%;height:100%}
+/* téléphone : cadre de 390 px de large, la page s'y affiche en version mobile ; sur un vrai téléphone, plein écran */
+body.mobile{display:flex;align-items:center;justify-content:center}
+body.mobile .tel{width:390px;height:min(844px,calc(100vh - 2.5rem));border:10px solid #16181A;border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 30px 60px #0004}
+body.mobile iframe{width:100%;height:100%}
+@media(max-width:500px){body.mobile{display:block;background:#fff}body.mobile .tel{width:100%;height:100%;border:0;border-radius:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="tel"><iframe id="page" title="Exemple de site"></iframe></div>
+<script src="demo-barre.js"></script>
+<script>
+/* seules les pages des designs maîtres, dans ce dossier, sont acceptées */
+const q=new URLSearchParams(location.search),src=q.get("src")||"",f=document.getElementById("page");
+document.body.className=q.get("format")==="mobile"?"mobile":"ordinateur";
+if(/^designs-maitres\/vivants\/[a-z0-9-]+\.html$/.test(src)){f.setAttribute("src",src);demoBarre(f);}
+</script>
+</body>
+</html>
