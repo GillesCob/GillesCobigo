@@ -60,7 +60,7 @@ a{color:inherit}
 .trace path{fill:#8fc9b8}
 
 /* 3 à 5. « Un site à votre image » : une page par design, fond à sa couleur, métier en très gros, page en grand et téléphone devant */
-.amb{background-color:var(--c)}
+.amb{background-color:var(--nuit)}/* fond identique pour les trois designs (15/12, Gilles) : plus de couleur propre à chaque proposition */
 .big{position:absolute;top:50%;left:50%;translate:-50% -60%;font:italic 350 22vw/1 Fraunces,serif;opacity:.13;white-space:nowrap}
 .duo{position:relative;margin-right:4vw}
 .scr{display:block;position:relative;box-sizing:content-box;overflow:hidden;background:#0d0e10;box-shadow:0 30px 60px #0007;cursor:pointer}
@@ -237,6 +237,7 @@ a{color:inherit}
   /* avis ouvert : le client choisi prend l'écran en entier */
   .temoin.ouvert:nth-child(n){padding:8rem 1.2rem 1rem;background:radial-gradient(110% 36% at 50% 62%,var(--c1),var(--c2) 90%)}
   .temoin.ouvert:nth-child(n) .motif{left:50%;max-width:86%;opacity:.16}
+  .temoin:nth-child(2):not(.ouvert) .motif{bottom:4rem;height:70%}/* guitare entière au-dessus du chevron, plus coupée en bas (15/12, Gilles) */
   .temoin.ouvert .dit{align-items:stretch;gap:.6rem;max-height:100%;overflow:auto}
   .temoin.ouvert .phrase{display:none}.temoin.ouvert .sig{order:-1}
   .temoin.ouvert:nth-child(n) .long{position:relative;inset:auto;height:auto;max-height:none;flex:none;overflow:visible;padding:0 0 0 1rem;font-size:.84rem;line-height:1.42;gap:.45rem}
@@ -279,7 +280,7 @@ a{color:inherit}
   <div class="frame"><svg class="trace" aria-hidden="true" viewBox="0 0 1012 1020" focusable="false"><g transform="translate(0,1020) scale(0.1,-0.1)"><path d="M4790 10049 c-1207 -73 -2341 -590 -3191 -1456 -750 -764 -1230 -1727 -1378 -2763 -34 -238 -41 -357 -41 -725 0 -463 19 -664 97 -1040 251 -1214 991 -2332 2014 -3040 372 -258 825 -485 1247 -624 669 -221 1402 -295 2121 -216 904 100 1760 476 2480 1088 137 116 453 433 560 562 264 318 466 621 649 980 l87 170 3 -1357 2 -1358 260 0 260 0 0 1940 0 1940 -283 0 -282 0 -28 -113 c-41 -161 -145 -469 -216 -635 -453 -1070 -1315 -1933 -2405 -2407 -395 -172 -837 -277 -1320 -316 -192 -15 -645 -7 -826 16 -996 122 -1882 566 -2605 1306 -176 180 -314 344 -440 523 -78 110 -36 72 74 -67 267 -336 545 -592 906 -831 395 -262 774 -433 1205 -541 323 -81 553 -107 970 -107 307 -1 444 10 684 53 968 174 1871 748 2469 1571 311 427 516 893 636 1440 l19 86 -22 6 c-11 3 -111 6 -221 6 l-201 0 -28 -117 c-185 -773 -658 -1475 -1334 -1980 -519 -389 -1114 -615 -1745 -664 -187 -14 -555 -6 -722 16 -613 81 -1185 329 -1690 731 -137 109 -403 374 -518 515 -430 528 -703 1160 -783 1815 -22 184 -29 539 -15 731 104 1352 1008 2555 2278 3034 421 158 883 225 1373 199 747 -39 1445 -324 2035 -833 292 -252 563 -572 744 -881 112 -191 255 -503 307 -669 l18 -58 217 3 c120 2 220 6 224 10 8 8 -90 303 -151 452 -342 836 -1023 1559 -1867 1982 -367 185 -730 300 -1142 364 -348 55 -855 53 -1208 -4 -1463 -236 -2685 -1316 -3120 -2756 -102 -336 -146 -635 -154 -1040 -8 -405 20 -666 111 -1065 19 -82 33 -151 31 -153 -13 -13 -103 345 -139 553 -52 305 -61 416 -61 780 1 364 10 488 61 777 121 693 421 1373 854 1933 197 255 512 578 754 771 137 111 389 284 540 373 122 72 399 210 542 270 347 145 758 250 1149 293 152 17 809 16 940 -1 736 -94 1322 -314 1926 -723 262 -176 543 -416 751 -639 436 -467 722 -934 943 -1539 l53 -145 179 -8 c166 -7 379 -5 389 5 8 9 -98 335 -162 498 -78 196 -244 539 -342 702 -481 803 -1190 1456 -2046 1885 -602 302 -1242 464 -1941 493 -259 11 -342 11 -535 -1z"/></g></svg><h2>Vous savez faire. Je sais <em>le montrer.</em></h2><p>Je vous écoute d'abord, je construis ensuite. Un seul interlocuteur du premier échange à la mise en ligne.</p></div>
 </section>
 
-<section class="p amb" id="ambiance-1" style="--c:#1B1E22" data-haut="#1B1E22">
+<section class="p amb" id="ambiance-1">
   <h2>Un site <em>à votre image.</em></h2><b class="big" aria-hidden="true">Artisan</b>
   <div class="duo">
     <a class="scr pc" href="apercu.html?format=ordinateur&amp;src=designs-maitres%2Fvivants%2Fartisan.html" target="_blank" rel="noopener" aria-label="Ouvrir le site de Larrieu Plomberie Chauffage, version ordinateur"><img src="landing-statique/img/artisan-pc.jpg" alt="Larrieu Plomberie Chauffage, version ordinateur"></a>
@@ -287,7 +288,7 @@ a{color:inherit}
   </div>
 </section>
 
-<section class="p amb" id="ambiance-2" style="--c:#5A1F2A" data-haut="#5A1F2A">
+<section class="p amb" id="ambiance-2">
   <h2>Un site <em>à votre image.</em></h2><b class="big" aria-hidden="true">Commerce</b>
   <div class="duo">
     <a class="scr pc" href="apercu.html?format=ordinateur&amp;src=designs-maitres%2Fvivants%2Fcommerce.html" target="_blank" rel="noopener" aria-label="Ouvrir le site de La Cave Voûtée, version ordinateur"><img src="landing-statique/img/commerce-pc.jpg" alt="La Cave Voûtée, version ordinateur"></a>
@@ -295,7 +296,7 @@ a{color:inherit}
   </div>
 </section>
 
-<section class="p amb" id="ambiance-3" style="--c:#143A5E" data-haut="#143A5E">
+<section class="p amb" id="ambiance-3">
   <h2>Un site <em>à votre image.</em></h2><b class="big" aria-hidden="true">Association</b>
   <div class="duo">
     <a class="scr pc" href="apercu.html?format=ordinateur&amp;src=designs-maitres%2Fvivants%2Fcours-loisirs.html" target="_blank" rel="noopener" aria-label="Ouvrir le site du Boxing Club de l'Adour, version ordinateur"><img src="landing-statique/img/cours-pc.jpg" alt="Boxing Club de l'Adour, version ordinateur"></a>
