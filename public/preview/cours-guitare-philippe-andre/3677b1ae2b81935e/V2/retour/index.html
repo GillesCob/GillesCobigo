@@ -409,9 +409,10 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
 .frame.phone .ubar i{display:block;width:16px;height:11px;background:linear-gradient(#111 0 0) 0 0/100% 2px no-repeat,linear-gradient(#111 0 0) 0 50%/70% 2px no-repeat,linear-gradient(#111 0 0) 0 100%/100% 2px no-repeat}
 .frame.phone .ubar em{font-style:normal;font-size:19px}
 .frame.phone .tbar{position:sticky;bottom:30px;z-index:20;height:54px;margin:-54px auto 0;width:calc(100% - 44px);border-radius:27px;background:rgba(236,236,236,.94);border:1px solid #d8d8d8;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:space-around;color:#111}
-.frame.phone .hbar{position:sticky;bottom:0;z-index:20;height:24px;box-sizing:border-box;background:transparent;display:flex;justify-content:center;align-items:flex-end;padding-bottom:7px;margin-top:0}
+/* Indicateur d'accueil par-dessus le bas de la page (comme sur l'iPhone) : l'écran du site descend jusqu'au bord, plus de bande blanche sous lui. */
+.frame.phone .hbar{position:absolute;left:0;right:0;bottom:0;z-index:20;height:24px;box-sizing:border-box;background:transparent;display:flex;justify-content:center;align-items:flex-end;padding-bottom:7px;margin-top:0;pointer-events:none}
 .frame.phone .hbar i{display:block;width:128px;height:5px;border-radius:3px;background:#000}
-.frame.phone .burger-frame{height:calc(100% - 126px)}
+.frame.phone .burger-frame{height:100%}
 /* Boutons latéraux du téléphone : action et volumes à gauche, verrouillage à droite. */
 .phone-wrap{position:relative;width:min(100%,395px);margin-inline:auto}
 .phone-wrap .frame.phone{width:100%;margin-inline:0}
