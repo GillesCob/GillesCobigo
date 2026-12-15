@@ -91,7 +91,7 @@ a{color:inherit}
 .shot img,.crop img{position:absolute;top:0;left:0;width:100%;height:auto;display:block}
 /* étape 1 : deux propositions */
 .duo2{position:relative;width:min(100%,25rem);aspect-ratio:1/.9}
-.duo2 .win{position:absolute;width:76%}.duo2 .a{left:0;top:0;rotate:-3deg;z-index:2}.duo2 .b{right:0;bottom:0;rotate:2.5deg;z-index:1}
+.duo2 .win{position:absolute;width:76%;outline:1px solid transparent;backface-visibility:hidden;will-change:transform;-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}/* bords des écrans inclinés lissés : plus d'effet de pointillé (15/12, Gilles) */.duo2 .a{left:0;top:0;rotate:-3deg;z-index:2}.duo2 .b{right:0;bottom:0;rotate:2.5deg;z-index:1}
 .duo2 .cap{position:absolute;left:.7rem;bottom:.6rem;padding:.2rem .6rem;border-radius:99px;background:var(--bg);color:var(--ink);font:600 .7rem Inter,sans-serif;font-style:normal;box-shadow:0 3px 10px #0003}
 /* étape 2 : les trois sections de la page, numérotées, posées sur le fond */
 .rg2{width:100%}
