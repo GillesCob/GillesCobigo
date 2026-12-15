@@ -2,6 +2,7 @@
 <html lang="fr" class="intro">
 <head>
 <meta charset="UTF-8">
+<script>if(location.hash&&location.hash!=="#accueil")document.documentElement.classList.remove("intro");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://sites.gillescobigo.com/">
 <title>Gilles Cobigo, création de sites web</title>
@@ -35,8 +36,8 @@ em{color:var(--coral)}
 /* couleur de bord (haut, bas) de chaque écran, lue par le cadre téléphone pour que les bandeaux du navigateur suivent la bulle de la page */
 .p.acc,.p.qui,.p.nuit{--edge-haut:#0b1413;--edge-bas:#0b1413}
 #avis{--edge-haut:#3a1726;--edge-bas:#0d262e}
-.p.acc.intro{clip-path:circle(0% at 50% 50%)}
-.p.acc.intro.seen{clip-path:circle(150% at 50% 50%);transition:clip-path 1.8s var(--e)}
+:root.intro .p.acc{clip-path:circle(0% at 50% 50%)}
+:root.intro .p.acc.seen{clip-path:circle(150% at 50% 50%);transition:clip-path 1.8s var(--e)}
 .r{opacity:0;transform:translateY(30px);transition:.8s var(--e)}
 .p.on .r{opacity:1;transform:none;transition-delay:calc(.5s + var(--i,0)*.12s)}
 .down{border:1px solid currentColor;background:none;color:inherit;font:inherit;border-radius:99px;padding:.5rem 1.4rem;cursor:pointer}
@@ -497,7 +498,7 @@ em{color:var(--coral)}
 <body>
 <button class="brand" type="button" aria-label="Revenir au début"><img src="landing-v2/img/logo-gc-white.png" alt="">Gilles Cobigo</button>
 
-<section class="p acc intro">
+<section class="p acc">
   <h1 class="r">Un site qui vous <em>ressemble.<svg class="pinceau" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 21C58 8 170 4 296 12"/><path pathLength="1" d="M30 27C96 17 190 15 270 20"/></svg></em></h1>
     <p class="r" style="--i:2">Votre histoire, vos mots, vos couleurs.<br>Confiez-les-moi, je vous envoie alors deux propositions et l'aventure ne continue que si elles vous plaisent.</p>
   <button class="down r" style="--i:4">Découvrir ↓</button>
@@ -604,7 +605,7 @@ function proximite(){
   nx.querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}));
   nx.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge&&!file.includes(f))file.push(f);});pump();
 }
-var introFond=true; /* arrivée : les bandeaux du navigateur restent blancs avec la page tant que la bulle n'a pas atteint les bords */
+var introFond=document.documentElement.classList.contains("intro"); /* arrivée : les bandeaux du navigateur restent blancs avec la page tant que la bulle n'a pas atteint les bords */
 let ecranAffiche=-1,i=0,s=0,busy=false,dev,rejoue=-1,precedent=-1;
 /* téléphone : le titre du déroulé descend juste au-dessus de l'encadré, avec le même écart à chaque étape */
 let avantTitre=null;
@@ -1016,7 +1017,7 @@ function teinte(){
 }
 addEventListener("resize",teinte);
 setTimeout(()=>{introFond=false;teinte();},1150);
-setTimeout(()=>{document.documentElement.classList.remove("intro");document.querySelector(".p.acc").classList.remove("intro");},2100);
+setTimeout(()=>{document.documentElement.classList.remove("intro");},2100);
 const base=show;
 show=function(){base();if(P[i].id!=="avis")ouvrirAvis(null);setTimeout(proximite,Math.max(0,calme-performance.now()));history.replaceState(null,"","#"+ANCHORS[i]+(P[i].id==="deroule"&&s>0?"-"+(s+1):""));teinte();};
 function jump(){const m=location.hash.slice(1).match(/^(.*?)(?:-(\d+))?$/),k=ANCHORS.indexOf(m[1]);i=Math.max(0,k);s=0;if(P[i].id==="deroule"&&m[2])s=Math.min(Math.max(+m[2]-1,0),(+P[i].dataset.steps||1)-1);show();}

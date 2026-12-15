@@ -84,7 +84,7 @@
   if (url && /^(https:\/\/www\.gillescobigo\.com|http:\/\/localhost:8420)\//.test(url)) {
     const tel = document.createElement("div"); tel.className = "tel";
     /* landing : tant que la page n'est pas chargée et détectée, bandeaux blancs comme la page (sinon des bandeaux sombres encadraient une page blanche au rechargement, 15/12, Gilles) */
-    let attente = /landing-mix|sites\.gillescobigo\.com/.test(url); if (attente) { tel.classList.add("trans"); }
+    let attente = !embed && /landing-mix|sites\.gillescobigo\.com/.test(url); if (attente) { tel.classList.add("trans"); }
     /* ancre de la page affichée reportée dans l'adresse du cadre (et inversement au chargement) : un rechargement revient à l'écran en cours (15/12, Gilles) */
     const f = document.createElement("iframe"); f.src = location.hash && !url.includes("#") ? url + location.hash : url; f.title = "Aperçu téléphone";
     if (!embed) { setInterval(() => { try { const w = f.contentWindow; if (w.location.href === "about:blank") { return; } const h = w.location.hash; if (h !== location.hash) { history.replaceState(null, "", location.pathname + location.search + h); } } catch (e) { /* autre origine : rien à reporter */ } }, 400); }
@@ -147,7 +147,12 @@
         tel.style.setProperty("--encre", encre(ch)); tel.style.setProperty("--encre-bas", encre(cb)); }
       return true;
     } catch (e) { return false; } };
-    f.addEventListener("load", teinter); if (!embed) { const suivre = () => { if (suivreLanding()) { attente = false; } else if (!attente) { teinter(); } requestAnimationFrame(suivre); }; f.addEventListener("load", () => { attente = false; }); requestAnimationFrame(suivre); }
+    f.addEventListener("load", teinter); if (!embed) { let dernierTeinte = 0;
+      /* page sans sections de landing : couleurs lues toutes les 400 ms comme avant ; si on vient de quitter la landing, état du calque remis à zéro */
+      const suivre = () => { if (suivreLanding()) { attente = false; } else {
+        if (cle !== "") { cle = ""; derniere = ""; tel.classList.remove("trans"); ["--encre", "--encre-bas"].forEach((n) => tel.style.removeProperty(n)); }
+        const t = performance.now(); if (!attente && t - dernierTeinte > 400) { dernierTeinte = t; teinter(); } }
+        requestAnimationFrame(suivre); }; f.addEventListener("load", () => { attente = false; }); requestAnimationFrame(suivre); }
     /* barres du haut et du bas : la barre d'adresse se rétracte et la barre du bas se masque au défilement vers le bas, elles réapparaissent au défilement vers le haut, comme Safari sur iPhone (15/12, Gilles) ; lecture du défilement possible seulement pour une page de même origine (localhost:8420), sans effet sur gillescobigo.com (barre fixe) */
     if (!embed) { f.addEventListener("load", () => { try {
       const w = f.contentWindow; let dernier = w.scrollY, cumul = 0, gel = 0;
