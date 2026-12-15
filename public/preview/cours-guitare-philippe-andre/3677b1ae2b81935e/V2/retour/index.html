@@ -461,7 +461,7 @@ html.fit #main-wrap{flex:1 1 auto;min-height:0;padding:.75rem 1rem 0;display:fle
 html.fit #inner{flex:1 1 auto;min-height:0;max-width:none;width:100%;display:flex;flex-direction:column}
 html.fit .round{display:none}
 html.fit #app{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-html.fit .split{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(520px,38vw,780px);gap:1.25rem;align-items:stretch;position:relative}
+html.fit .split{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(520px,38vw,780px);grid-template-rows:minmax(0,1fr);gap:1.25rem;align-items:stretch;position:relative}
 html.fit .stick,html.fit .stick:has(.frame.phone){position:static;min-height:0;display:flex;flex-direction:column;align-items:stretch;gap:.5rem}
 html.fit .viewbar{margin:0;flex:none}
 html.fit .stage{flex:1 1 auto;min-height:0;align-self:stretch;position:relative;display:flex;align-items:flex-start;justify-content:center;container-type:size}
@@ -497,6 +497,9 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   html.fit .panel.big{position:absolute;left:0;right:0;bottom:0;max-height:66dvh;z-index:5}
   html.fit .pnav{display:flex;flex:none;align-items:center;gap:.4rem;padding:.5rem 0 .4rem}
   html.fit .pnav .pt{flex:1;min-width:0;text-align:center;font-weight:600;font-size:.85rem;line-height:1.2;color:var(--text)}
+  html.fit .pnav .pt{cursor:pointer;touch-action:none;user-select:none}
+  html.fit .panel.big .pt::after{content:' ▾';color:var(--accent)}
+  html.fit .panel.big.fold .pt::after{content:' ▴'}
   html.fit .pnav .pn{flex:none;width:2.25rem;height:2.25rem;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--text);font-size:1.2rem;line-height:1;cursor:pointer}
   html.fit .pnav .pn:disabled{opacity:.35;cursor:default}
   html.fit .pnav .pf{display:none;flex:none;border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on-accent);padding:.45rem .75rem;font-size:.8rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
@@ -507,6 +510,11 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   html.fit #pbody .pg-zone>.sub{display:none}
   html.fit .panel.fold #pbody{display:none}
   html.fit .nav-row .btn{flex:1;height:2.5rem}
+  html.fit .hs-head .arrows{display:none}
+  html.fit .hs-head>.mk,html.fit .hs-head>.hs-name{display:none}
+  html.fit .hs-head>.seg{grid-row:1}
+  html.fit .pnav .pt{display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:left}
+  html.fit .pnav .pt .mk{flex:none}
   html.fit .nav-row .credit-inline{display:none}
   html.in-cadre.fit .nav-row{padding-bottom:70px}
 }
@@ -684,7 +692,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     PAGES.forEach(function (pg) { pg.photos.forEach(function (ph, i) { if (phoState(pg, i) === state) out.push({ page: pg.name, t: ph.t, k: phoKey(pg, i), c: (S.phoc[phoKey(pg, i)] || '').trim(), f: S.phof[phoKey(pg, i)] || '' }); }); });
     return out;
   }
-  var EL_DEF = [['titres', 'Les titres', 't', 'les titres'], ['textes', 'Les textes', 'x', 'les textes'], ['mise', 'La mise en page', '', 'la mise en page'], ['boutons', 'Les boutons', 'b', 'les boutons'], ['deroul', 'Les menus déroulants', 'd', 'les menus déroulants']];
+  var EL_DEF = [['titres', 'Les titres', 't', 'les titres'], ['textes', 'Les textes', 'x', 'les textes'], ['mise', 'La mise en page', '', 'la mise en page'], ['boutons', 'Les boutons', 'b', 'les boutons'], ['deroul', 'Les menus déroulants', 'd', 'les menus déroulants'], ['autre', 'Autre', '', 'autre']];
   var CONTENT_LABEL = { tarifs: 'Les tarifs', dates: 'Les dates', conditions: 'Les conditions', coord: 'Les coordonnées' };
   function elDefs(page, si) {
     var types = page.types[si] || '', d = EL_DEF.filter(function (x) { return x[2] === '' || types.indexOf(x[2]) >= 0; }), ck = page.contents && page.contents[si];
@@ -879,7 +887,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   var LAP_BOTTOM = '</div><div class="lap-base"><i></i></div></div>';
   var PHONE_BTNS = '<i class="pb pb-act" aria-hidden="true"></i><i class="pb pb-vup" aria-hidden="true"></i><i class="pb pb-vdn" aria-hidden="true"></i><i class="pb pb-pwr" aria-hidden="true"></i>';
   var PHONE_BOTTOM = '<div class="hbar" aria-hidden="true"><i></i></div>'; /* Pas de barre d'outils du navigateur (retour, partage, signets, onglets) : elle disparaît au défilement vers le bas et masquerait le bas de la page. */
-  var PNAV = '<div class="pnav" id="pnav"><button class="pn" type="button" id="sp" aria-label="Section précédente">‹</button><span class="pt" id="grip-t"></span><button class="pn" type="button" id="sn" aria-label="Section suivante">›</button><button class="pf" type="button" id="fold" aria-expanded="true">Voir le rendu</button></div>';
+  var PNAV = '<div class="pnav" id="pnav"><button class="pn" type="button" id="sp" aria-label="Section précédente">‹</button><span class="pt" id="grip-t" role="button" tabindex="0" aria-expanded="true"></span><button class="pn" type="button" id="sn" aria-label="Section suivante">›</button></div>';
   function homeView(cur) {
     var n = PAGES.length, pg = S.pg, list = secList(cur), gen = !!cur.general;
     if (gen && typeof S.sel === 'number') S.sel = 'menu';
@@ -897,7 +905,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
       var sub = '';
       if (mode === 'mod') {
         var items = defs.map(function (d) {
-          var e = elGet(cur, i, d[0], r), on = e.st === 'mod', sid = elSupId(cur, i, d[0]), what = d[0] === 'boutons' ? v('Que veux-tu changer : texte, destination ou aspect ?', 'Que voulez-vous changer : texte, destination ou aspect ?') : v('Que veux-tu changer ?', 'Que voulez-vous changer ?');
+          var e = elGet(cur, i, d[0], r), on = e.st === 'mod', sid = elSupId(cur, i, d[0]), what = d[0] === 'autre' ? v('Par exemple : mettre cette section avant la section 3, ou autre chose à demander', 'Par exemple : mettre cette section avant la section 3, ou autre chose à demander') : d[0] === 'boutons' ? v('Que veux-tu changer : texte, destination ou aspect ?', 'Que voulez-vous changer : texte, destination ou aspect ?') : v('Que veux-tu changer ?', 'Que voulez-vous changer ?');
           return '<div><div class="chkrow"><label class="chk"><input type="checkbox" data-hc="' + i + '|' + d[0] + '"' + (on ? ' checked' : '') + '>' + d[1] + '</label>' + (on ? supPill(sid) : '') + '</div>' +
             (on ? '<div class="cmt"><label class="sr" for="hin-' + i + d[0] + '">' + esc(what) + '</label><textarea id="hin-' + i + d[0] + '" data-hin="' + i + '|' + d[0] + '" rows="2" placeholder="' + esc(what) + '">' + esc(e.c) + '</textarea>' + supUi(sid) + '</div>' : '') + '</div>';
         }).join('');
@@ -915,7 +923,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
         sub = '<div class="hs-sub"><div class="chkrow"><span class="small">Section à supprimer</span>' + supPill('sec|' + k) + '</div>' + supUi('sec|' + k) + '</div>';
       }
       var nt = C.notes && C.notes[cur.id] && C.notes[cur.id][i]; if (nt) sub = '<div class="hs-sub"><p class="muted small hs-consigne" style="margin:0">' + esc(v(nt[0], nt[1])) + '</p></div>' + sub;
-      var arrows = '<div class="arrows"><button class="arrow" data-move="' + idx + '" data-dir="-1" aria-label="Monter la section" ' + (idx === 0 ? 'disabled' : '') + '>' + ICON.up + '</button><button class="arrow" data-move="' + idx + '" data-dir="1" aria-label="Descendre la section" ' + (idx === list.length - 1 ? 'disabled' : '') + '>' + ICON.down + '</button></div>';
+      var arrows = ''; /* Plus de flèches pour déplacer les sections (décision du 15/12) : une demande de déplacement se note dans les remarques de la page. */
       var isSel = S.sel === i;
       return '<div class="hs' + (isSel ? ' sel' : '') + (removed ? ' off' : '') + '"' + (isSel ? ' aria-current="true"' : '') + ' data-selsec="' + i + '"><div class="hs-head">' + mk(i + 1) + '<span class="hs-name" role="button" tabindex="0">' + nb(esc(cur.sections[i])) + '</span>' +
         segBtns('hm', i, mode, OPT_PHO, 'Section ' + (i + 1) + ' : garder, modifier ou supprimer') + arrows + '</div>' + sub + '</div>';
@@ -1011,6 +1019,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   function bandOverlap(r) { var e = bandEl(); if (!e) return 0; var b = e.getBoundingClientRect(); return (b.left < r.right && b.right > r.left) ? b.height : 0; }
   var bandRO = window.ResizeObserver ? new ResizeObserver(bandSync) : null;
   window.addEventListener('resize', bandSync);
+  function offTop(el, root) { var y = 0; while (el && el !== root) { y += el.offsetTop; el = el.offsetParent; } return y; }
   function scrollFrameToHot(smooth) {
     var fr = document.getElementById('frame'), tg = fr && fr.querySelectorAll('.hot')[0];
     if (fr && !tg && fr.querySelector('iframe')) {
@@ -1027,12 +1036,12 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     if (!fr || !tg) return;
     var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, beh = 'instant', M = 16;
     var fb = fr.getBoundingClientRect(), tb = tg.getBoundingClientRect(), ch = fr.clientHeight, max = Math.max(0, fr.scrollHeight - ch);
-    var zz = fr.offsetHeight ? fb.height / fr.offsetHeight : 1, zt = fr.scrollTop + (tb.top - fb.top) / zz, zh = tb.height / zz, top; /* zz : réduction (zoom) du téléphone, les rectangles de la page sont réduits, pas le défilement */
+    var zz = fr.offsetHeight ? fb.height / fr.offsetHeight : 1, zt = fr.scrollTop + (tb.top - fb.top) / zz, zh = tb.height / zz, top; /* zz : échelle de l'aperçu (transform: scale, rectangle affiché / taille de mise en page), identique sur tous les navigateurs, iPhone compris */ /* zz : réduction (zoom) du téléphone, les rectangles de la page sont réduits, pas le défilement */
     if (zt <= 2) top = 0;
     else if (zt + zh >= fr.scrollHeight - 2) top = max;
     else top = zt;
     top = Math.max(0, Math.min(max, top));
-    fr.scrollTo({ top: top, behavior: 'instant' });
+    fr.scrollTo({ top: top, behavior: (smooth && !rm) ? 'smooth' : 'instant' }); /* glissement doux vers la section : on voit où elle se situe par rapport aux autres */
     var dy = 0, vb = window.innerHeight - bandOverlap(fb);
     /* La page ne défile que si l'aperçu sort de l'écran : sinon les boutons de pages restent visibles en haut, sans saut. */
     var vbq = fr.closest('.stick') && fr.closest('.stick').querySelector('.viewbar'), refQ = vbq ? vbq.getBoundingClientRect().top : fb.top;
@@ -1042,7 +1051,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   }
   function render(focusTop) {
     var old = document.getElementById('frame'), top = old ? old.scrollTop : 0;
-    var pOld = app.querySelector('.panel'), pTop = pOld ? pOld.scrollTop : 0, pbOld = document.getElementById('pbody'), pbTop = pbOld ? pbOld.scrollTop : 0;
+    var pOld = app.querySelector('.panel'), pTop = pOld ? pOld.scrollTop : 0, pAtBottom = !!pOld && pTop > 0 && pTop >= pOld.scrollHeight - pOld.clientHeight - 2, pbOld = document.getElementById('pbody'), pbTop = pbOld ? pbOld.scrollTop : 0;
     var yPrev = window.scrollY;
     if (typeof S.screen === 'number' && S.screen > (S.maxScreen || 0)) { S.maxScreen = S.screen; save(); }
     app.innerHTML = screens[S.screen]();
@@ -1056,8 +1065,9 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     var pbN = document.getElementById('pbody'); if (pbN && !focusTop && pbTop) pbN.scrollTop = pbTop;
     if (fitOn) { markSlides(); }
     var fr = document.getElementById('frame');
-    if (fr) { fr.style.scrollBehavior = 'auto'; if (focusTop) scrollFrameToHot(false); else fr.scrollTop = top; fr.style.scrollBehavior = ''; }
-    alignPanel(); if (stageRO) { stageRO.disconnect(); var stg = document.getElementById('stage'); if (stg) stageRO.observe(stg); }
+    if (fr) { var sameFr = !!old && old.className === fr.className && old.getAttribute('aria-label') === fr.getAttribute('aria-label'); fr.style.scrollBehavior = 'auto'; if (focusTop && sameFr) fr.scrollTop = top; if (focusTop) scrollFrameToHot(sameFr); else { fr.scrollTop = top; if (top > 2 && fr.scrollTop < top - 2) { var rt = 0; (function rest() { fr.scrollTop = top; if (fr.scrollTop < top - 2 && rt++ < 25) setTimeout(rest, 60); })(); } } if (!(focusTop && sameFr)) fr.style.scrollBehavior = ''; else setTimeout(function () { fr.style.scrollBehavior = ''; }, 700); }
+    alignPanel(); if (pNew && !focusTop && pTop) pNew.scrollTop = pAtBottom ? pNew.scrollHeight : pTop; /* après la mise en page : le menu garde sa position, ou reste calé en bas s'il l'était */
+    if (stageRO) { stageRO.disconnect(); var stg = document.getElementById('stage'); if (stg) stageRO.observe(stg); }
     bandSync(); if (bandRO) { bandRO.disconnect(); var be = bandEl(); if (be) bandRO.observe(be); }
     /* Changement de page : la page revient en douceur à sa position de départ (boutons de pages en haut) au lieu de sauter. */
     if (focusTop) { window.scrollTo({ top: yPrev, behavior: 'instant' }); window.scrollTo({ top: snapY, behavior: (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'instant' : 'smooth' }); }
@@ -1070,8 +1080,11 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   function fitStage() {
     var dv = document.getElementById('dv'), stage = document.getElementById('stage'); if (!dv || !stage) return;
     var W = stage.clientWidth, H = stage.clientHeight, lf = document.getElementById('frame'), narrow = window.innerWidth < 900;
-    if (dv.classList.contains('phone-wrap')) { var z = Math.min(window.innerWidth >= 1400 ? 1.3 : 1, H / 832, W / 395); dv.style.cssText = 'width:395px;height:832px;zoom:' + z; }
-    else if (narrow) { var VW = 1280, tw = Math.max(200, Math.min(W - 10, (H - 38) * 1.6)); dv.style.cssText = 'width:' + VW + 'px;zoom:' + (tw / VW); lf.style.height = (VW / 1.6 - 34) + 'px'; }
+    var dw = dv.parentNode; dw.style.cssText = '';
+    /* Réduction par transform (et non zoom) : les positions de défilement restent exactes sur tous les navigateurs. */
+    function scaled(bw, bh, z) { dw.style.cssText = 'position:relative;flex:none;width:' + Math.round(bw * z) + 'px;height:' + Math.round(bh * z) + 'px'; dv.style.cssText = 'position:absolute;left:0;top:0;transform-origin:0 0;transform:scale(' + z + ');width:' + bw + 'px;height:' + bh + 'px'; }
+    if (dv.classList.contains('phone-wrap')) { var z = Math.min(window.innerWidth >= 1400 ? 1.3 : 1, H / 832, W / 395); scaled(395, 832, z); }
+    else if (narrow) { var VW = 1280, tw = Math.max(200, Math.min(W - 10, (H - 38) * 1.6)), z2 = tw / VW; lf.style.height = (VW / 1.6 - 34) + 'px'; scaled(VW, VW / 1.6 + 14, z2); }
     else { var w = Math.max(280, Math.min(W - 20, (H - 38) * 1.6)); dv.style.cssText = 'width:' + w + 'px'; lf.style.height = Math.max(120, w / 1.6 - 34) + 'px'; }
   }
   /* Ordinateur : le haut du menu de droite s'aligne sur le haut de l'aperçu (sous la ligne « Aperçu : »). */
@@ -1094,30 +1107,42 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     if (window.innerWidth < 900 && S.sel !== null && S.sel !== undefined) { for (var k = 0; k < sl.length; k++) if (cardKey(sl[k]) === S.sel) { a = k; break; } }
     SL[id] = a;
     sl.forEach(function (c, k) { c.classList.add('sl'); c.classList.toggle('act', k === a); });
-    var nd = sl[a], gt = document.getElementById('grip-t'), L = sl.filter(function (c) { return c.classList.contains('hs'); }), lab;
-    if (nd && nd.classList.contains('hs')) { var m = nd.querySelector('.hs-head .seg .on-mod') ? 'à modifier' : (nd.querySelector('.hs-head .seg .on-remove') ? 'à supprimer' : 'à garder'); lab = (curPage().general ? 'Élément ' : 'Section ') + (L.indexOf(nd) + 1) + ' sur ' + L.length + ' : ' + m; }
-    else lab = nd && nd.classList.contains('rendu') ? (curPage().general && nd === sl[0] ? 'Mode clair ou sombre' : 'Autres remarques') : 'Cette page';
-    if (gt) gt.textContent = lab;
-    var sp = document.getElementById('sp'), sn = document.getElementById('sn'); if (sp) sp.disabled = a === 0; if (sn) sn.disabled = a >= sl.length - 1;
+    var nd = sl[a], gt = document.getElementById('grip-t');
+    /* Titre de l'encart : pour une section, son rond numéroté et son nom (la carte ne les répète pas) ; sinon la page ou la question en cours. */
+    if (gt && nd && nd.classList.contains('hs')) { var mkE = nd.querySelector('.hs-head .mk'), nmE = nd.querySelector('.hs-name'); gt.innerHTML = '<span class="mk">' + esc(mkE ? mkE.textContent : '') + '</span><span class="pt-n">' + nb(esc(nmE ? nmE.textContent : '')) + '</span>'; }
+    else if (gt) gt.textContent = nd && nd.classList.contains('rendu') ? (curPage().general && nd === sl[0] ? 'Mode clair ou sombre' : 'Autres remarques') : 'Cette page';
+    var sp = document.getElementById('sp'), sn = document.getElementById('sn'); if (sp) sp.disabled = a === 0 && S.pg === 0; if (sn) sn.disabled = false;
   }
   function layoutPanel() {
     var pn = app.querySelector('.panel'), sp = app.querySelector('.split'); if (!pn || !sp) return;
     var mob = window.innerWidth < 900, nd = app.querySelector('#pbody .sl.act');
     var big = mob && nd && nd.classList.contains('hs') && !!nd.querySelector('.hs-head .seg .on-mod, .hs-head .seg .on-remove');
     pn.classList.toggle('fold', big && folded); var fb = document.getElementById('fold');
-    if (fb) { fb.setAttribute('aria-expanded', String(!(big && folded))); fb.textContent = (big && folded) ? 'Rouvrir' : 'Voir le rendu'; }
+    var gt = document.getElementById('grip-t'); if (gt) gt.setAttribute('aria-expanded', String(!(big && folded)));
     if (!big) { pn.classList.remove('big'); sp.classList.remove('hold', 'dim'); if (mob) resH = pn.offsetHeight; return; }
     sp.style.setProperty('--res', (resH || 140) + 'px'); pn.classList.add('big'); sp.classList.add('hold'); sp.classList.toggle('dim', !folded);
   }
   function stepSlide(d) {
-    var sl = slideNodes(), id = curPage().id, a = Math.max(0, Math.min((SL[id] || 0) + d, sl.length - 1)); SL[id] = a; folded = false;
+    var sl = slideNodes(), id = curPage().id, c0 = SL[id] || 0;
+    /* Au bout de la page, › passe à la page suivante (ou signale ce qui manque, comme « Suivant ») ; au début, ‹ revient à la fin de la page précédente. */
+    if (d > 0 && c0 >= sl.length - 1) { var nb = app.querySelector('.nav-sticky .btn-primary'); if (nb) nb.click(); return; }
+    if (d < 0 && c0 <= 0) { if (S.pg > 0) { SL[PAGES[S.pg - 1].id] = 1e9; var pb = app.querySelector('.nav-sticky .btn-outline'); if (pb) pb.click(); } return; }
+    var a = Math.max(0, Math.min(c0 + d, sl.length - 1)); SL[id] = a; folded = false;
     var k = cardKey(sl[a]); S.sel = k === null ? null : k; if (typeof k === 'number') S.si = k; save(); render(true);
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest('#sp,#sn,#fold'); if (!b) return;
-    if (b.id === 'fold') { folded = !folded; layoutPanel(); return; }
+    var b = e.target.closest('#sp,#sn,#grip-t'); if (!b) return;
+    if (b.id === 'grip-t') { if (app.querySelector('.panel.big')) { folded = !folded; layoutPanel(); } return; }
     stepSlide(b.id === 'sp' ? -1 : 1);
   });
+  /* Glisser le titre de la section vers le bas replie l'encart (on voit le rendu), vers le haut le rouvre. */
+  var gy = null;
+  document.addEventListener('touchstart', function (e) { gy = e.target.closest('#grip-t') ? e.touches[0].clientY : null; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (gy === null || !app.querySelector('.panel.big')) { gy = null; return; }
+    var dy = e.changedTouches[0].clientY - gy; gy = null;
+    if (Math.abs(dy) > 24) { folded = dy > 0; layoutPanel(); }
+  }, { passive: true });
   window.addEventListener('resize', alignPanel);
   window.addEventListener('resize', fitPanel);
   /* Molette sur l'aperçu : la page de retour défile d'abord (jusqu'en bas de page), puis seulement le site dans l'aperçu ; en remontant, le site remonte d'abord jusqu'à son haut, puis la page. Un grand coup de molette qui amène le site tout en haut s'arrête là (l'élan restant est absorbé) : il faut une nouvelle impulsion pour remonter la page. */
@@ -1214,8 +1239,8 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     if (t.hasAttribute('data-zsec') || t.hasAttribute('data-zsite')) {
       /* Clic sur une section de l'aperçu : même effet qu'un clic sur sa carte dans le menu de droite (elle est entourée), sans faire défiler l'aperçu. */
       if (t.hasAttribute('data-zsec')) { S.si = Number(t.getAttribute('data-zsec')); S.sel = S.si; } else { S.sel = t.getAttribute('data-zsite'); }
-      S.focus = ''; save(); render();
-      var cz = app.querySelector('.hs.sel, .hs[aria-current="true"]'); if (cz && cz.scrollIntoView) cz.scrollIntoView({ block: 'nearest' });
+      S.focus = ''; save(); if (window.innerWidth >= 900 && t.hasAttribute('data-zsec')) applySel(); else render();
+      var cz = app.querySelector('.hs.sel, .hs[aria-current="true"]'); if (cz && cz.scrollIntoView) cz.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       return;
     }
     if (t.hasAttribute('data-themehot')) { S.themeSel = themeNow() === 'sombre' ? 'clair' : 'sombre'; save(); render(); return; }
@@ -1253,7 +1278,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     if (t.hasAttribute('data-hsite')) { var sk = t.getAttribute('data-hsite'); if (t.getAttribute('data-val') === 'mod') { siteSet(sk, { st: 'mod' }); if (sk !== 'burger') supEnsure('site|' + sk); } else { siteSet(sk, { st: 'keep', c: '' }); supDrop('site|' + sk); } save(); render(); return; }
     if ((t.hasAttribute('data-selsite') || t.hasAttribute('data-selsec')) && e.target.closest('button,input,textarea,select,label,a,.hs-sub')) return;
     if (t.hasAttribute('data-selsite')) { S.sel = t.getAttribute('data-selsite'); if (S.sel === 'burger') S.view = 'mob'; S.focus = ''; save(); render(); scrollFrameToHot(true); return; }
-    if (t.hasAttribute('data-selsec')) { S.si = Number(t.getAttribute('data-selsec')); S.sel = S.si; S.focus = ''; save(); render(); scrollFrameToHot(true); return; }
+    if (t.hasAttribute('data-selsec')) { S.si = Number(t.getAttribute('data-selsec')); S.sel = S.si; S.focus = ''; save(); if (window.innerWidth >= 900) applySel(); else render(); scrollFrameToHot(true); return; }
     if (t.hasAttribute('data-pho')) { var pk2 = t.getAttribute('data-pho'); S.pho[pk2] = phoNorm(t.getAttribute('data-val')); supEnsure('pho|' + pk2); save(); render(); return; }
     if (t.hasAttribute('data-look')) { S.focus = t.getAttribute('data-look'); render(); scrollFrameToHot(true); return; }
     /* Envoi : pas encore branché au mail (parseur à écrire à la réception du premier retour), le texte du mail reste disponible par window.__rapport(). */
