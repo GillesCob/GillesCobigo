@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page de retour V2 de Philippe André</title>
+<title>Retour V2 de Philippe</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <style>
@@ -539,7 +539,14 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 <link rel="stylesheet" href="../../theme-charte.css">
 <script src="../../theme-charte.js"></script>
 <script>/* Page de retour : mode clair uniquement, pas de bouton clair / sombre. */document.documentElement.setAttribute("data-theme","light");document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-toggle");if(b)b.remove();document.documentElement.setAttribute("data-theme","light")});</script>
-<style>#theme-toggle,.top .theme-toggle{display:none!important}</style>
+<style>#theme-toggle,.top .theme-toggle{display:none!important}
+.fige .saved,.fige .arrows,.fige .filebtn{display:none}
+.fige .seg button:disabled,.fige .rate button:disabled{cursor:default}
+.fige .seg button:disabled:not(.on-keep):not(.on-mod):not(.on-remove):not(.on){opacity:.5}
+.fige .seg button:disabled:hover{background:var(--bg)}
+.fige .chk{cursor:default}
+.fige textarea[readonly],.fige input[readonly]{cursor:default;background:var(--surface-2)}
+.fige .hs-name{cursor:pointer}</style>
 </head>
 <body>
 <div class="page">
@@ -610,10 +617,11 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 })();
 
 </script>
-<script src="retour-guide-v2.client.js"></script>
+<script src="retour-v2-philippe.client.js"></script>
+<script src="retour-v2-philippe.etat.js"></script>
 <script>
 (function () {
-  /* STRUCTURE FIXE : les données viennent de window.CLIENT (retour-guide-v2.client.js). L'envoi du retour passe par Formspree (doSend). */
+  /* STRUCTURE FIXE : les données viennent de window.CLIENT (retour-v2-philippe.client.js). Page figée : l'état vient du mail reçu, rien n'est envoyé. */
   var C = window.CLIENT;
   var PAGES = [{ id: 'general', name: 'Général', general: true, sections: [], photos: [], types: [], contents: {} }].concat(C.pages);
   var ACC = C.pages[0];
@@ -635,7 +643,10 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   var KEY = 'retour-guide-' + String(C.round.v).toLowerCase() + '-mockup-' + C.slug;
   function freshState() { return { screen: 1, pg: 0, si: 0, sel: null, focus: '', view: 'ordi', maxPage: 0, maxScreen: 0, sec: {}, pho: {}, phoc: {}, phof: {}, el: {}, ed: {}, site: {}, pageOff: {}, extra: {}, supp: {}, rem: {}, pages: '', mot: '', mode: '', modeDef: '', themeSel: '' }; }
   var S = freshState();
-  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && typeof saved === 'object') { for (var k in saved) S[k] = saved[k]; } } catch (e) {}
+  /* PAGE FIGÉE : l'état vient du mail reçu (retour-v2-philippe.etat.js), jamais du navigateur ; rien n'est enregistré ni envoyé. */
+  document.documentElement.classList.add('fige');
+  for (var k in window.RETOUR_FIGE.etat) S[k] = window.RETOUR_FIGE.etat[k];
+  S.maxPage = PAGES.length;
   ['sec', 'pho', 'phoc', 'phof', 'el', 'ed', 'site', 'pageOff', 'extra', 'supp', 'rem'].forEach(function (f) { if (!S[f] || typeof S[f] !== 'object' || Array.isArray(S[f])) S[f] = {}; });
   if (S.screen !== 1 && S.screen !== 2) S.screen = 1;
   if (S.view !== 'mob') S.view = 'ordi';
@@ -648,7 +659,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   /* Mode déjà donné au retour V0 (C.modeV0 : bouton, clair ou sombre ; C.modeDefV0 : mode d'arrivée) : repris tel quel, la question n'est pas reposée. */
   if (['bouton', 'clair', 'sombre'].indexOf(C.modeV0) >= 0) { S.mode = C.modeV0; if (C.modeV0 === 'bouton') S.modeDef = C.modeDefV0 === 'sombre' ? 'sombre' : 'clair'; }
   if (typeof S.pages !== 'string') S.pages = '';
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function save() { /* page figée : aucun enregistrement */ }
   /* Espaces insécables dans « … » : le guillemet fermant ne passe jamais seul à la ligne, il emmène le dernier mot avec lui. */
   function nb(t) { return t.replace(/ »/g, '\u00a0»').replace(/« /g, '«\u00a0'); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -1081,6 +1092,8 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     var yPrev = window.scrollY;
     if (typeof S.screen === 'number' && S.screen > (S.maxScreen || 0)) { S.maxScreen = S.screen; save(); }
     app.innerHTML = screens[S.screen]();
+    app.querySelectorAll('textarea,input').forEach(function (x) { x.readOnly = true; x.tabIndex = -1; if (x.type === 'checkbox' || x.type === 'file') x.disabled = true; });
+    app.querySelectorAll('[data-hm],[data-hsite],[data-keeppg],[data-rem],[data-pho],[data-sup],[data-mode],[data-modedef],[data-move]').forEach(function (x) { x.disabled = true; });
     var inner = document.getElementById('inner'), mw = document.getElementById('main-wrap');
     inner.classList.toggle('compact', S.screen === 1 && S.pg > 0);
     mw.classList.toggle('compact-wrap', S.screen === 1); /* même marge haute sur toutes les pages, y compris Général : les boutons de pages ne sautent plus */
