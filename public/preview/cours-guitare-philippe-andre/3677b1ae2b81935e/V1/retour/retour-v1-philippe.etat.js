@@ -208,6 +208,10 @@ window.RETOUR_FIGE = {
   "phoc": {},
   "phof": {},
   "el": {
+   "accueil|0|boutons": {
+    "st": "mod",
+    "c": "Détail d'homogénéisation des boutons oublié : page Accueil, bouton « Découvrir le coaching » sans majuscule à « coaching »."
+   },
    "coaching|0|titres": {
     "st": "mod",
     "c": "Ici comme partout sur le site, remplacer le \"&\" de la police Bitter par \"et\". J'aime beaucoup cette police en contrepoint avec l'autre, mais je trouve leur \"&\" peu élégant et lisible...\n--\nLes deux points \":\" à la ligne c'est pas terrible... (le genre de détail qui me gêne toujours). J'imagine qu'on n'y peut rien... Auquel cas, reformuler : \"Coaching musical sur l’Agglo nantaise pour Artistes solo et Groupes amateurs\""
@@ -268,6 +272,7 @@ window.RETOUR_FIGE = {
    "site|menu": "m",
    "site|pied": "b",
    "extra|general": "b",
+   "el|accueil|0|boutons": "b",
    "extra|cours": "m",
    "el|coaching|0|titres": "b",
    "el|coaching|2|textes": "b",
