@@ -19,8 +19,11 @@
 @property --bord-haut{syntax:"<color>";inherits:true;initial-value:#0b1413}
 @property --bord-bas{syntax:"<color>";inherits:true;initial-value:#0b1413}
 .faux{position:absolute;top:.9rem;left:50%;translate:-50% 0;z-index:6;margin:0;max-width:88%;padding:.55rem .9rem;border-radius:.6rem;background:#E07B5F;color:#16181A;font:700 .8rem/1.25 Inter,sans-serif;text-align:center;box-shadow:0 6px 18px #0006}
+#avis .temoin.ouvert[data-cle=mylene]~.temoin .faux{display:none}/* avis de Mylène ouvert en entier : pas d'encart de faux commentaire (15/12, Gilles) */
+/* retour en arrière : aucune transition ni bulle, le changement est immédiat (15/12, Gilles) */
+html.retour .p,html.retour .p *,html.retour .p *::before,html.retour .p *::after,html.retour{transition:none!important;animation-duration:.001s!important;animation-delay:0s!important}
 .bande{display:none}
-@media(max-width:700px){.bande{display:block;position:fixed;left:0;right:0;top:0;height:4px;z-index:2147483000;pointer-events:none;background:#fff;transition:none}.bande.bas{top:auto;bottom:0}}
+@media(max-width:700px){.bande{display:block;position:fixed;left:0;right:0;top:0;height:4px;z-index:2147483000;background:#fff;transition:none}/* sans pointer-events:none : Safari lit la couleur de ses bandeaux sur l'élément touché au bord de l'écran, un élément transparent aux touches est ignoré (capture de l'iPhone de Gilles, 15/12) */.bande.bas{top:auto;bottom:0}}
 :root{--bg:#F4F1EA;--ink:#16181A;--green:#2B4A4A;--coral:#E07B5F;--e:cubic-bezier(.76,0,.18,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:1.05rem/1.55 Inter,system-ui,sans-serif}
@@ -191,6 +194,8 @@ em{color:var(--coral)}
 #deroule.fly3 .step:nth-child(2) .rg2{background:transparent;box-shadow:none;border-color:transparent;transition:background-color .6s var(--e),box-shadow .6s var(--e)}
 #deroule.fly3 .step:nth-child(2) .rg2{overflow:visible}
 #deroule.fly3 .step:nth-child(3){position:relative;z-index:2}
+/* le vol arrive à la place finale : l'étape d'arrivée ne glisse pas de 40 px en même temps, sinon l'aperçu « saute » en arrivant (15/12, Gilles) */
+#deroule.fly3 .step:nth-child(3),#deroule.fly4 .step:nth-child(4),#deroule.fly5 .step:nth-child(5){transform:none!important;transition:none!important}
 #deroule.fly3:not(.fly3b) .step:nth-child(3) .viz{opacity:0}
 /* « On publie » : le texte apparaît en fondu en même temps que l'ordinateur (classe fly3b, à 60 % du vol), plus après la fin du vol (15/12, Gilles) */
 #deroule .step:nth-child(3) .txt{transition:opacity .6s var(--e)}
@@ -225,6 +230,7 @@ em{color:var(--coral)}
 .big{position:absolute;top:50%;left:50%;translate:-50% -60%;font:italic 350 22vw/1 Fraunces,serif;opacity:.13;white-space:nowrap}
 .duo{position:relative;margin-right:4vw}
 .scr{box-sizing:content-box;overflow:hidden;background:#0d0e10;box-shadow:0 30px 60px #0007}
+.scr .snap{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}.scr .snap[hidden]{display:none}
 .scr iframe{position:absolute;top:0;left:0;width:100%;border:0;transform-origin:0 0;pointer-events:none;height:800px}
 .scr.pc{position:relative;width:min(58vw,86svh);aspect-ratio:1280/800;border:8px solid #0d0e10;border-radius:14px}
 .scr.tel{position:absolute;right:-6vw;bottom:.6rem;width:min(13vw,19svh);aspect-ratio:390/800;border:6px solid #0d0e10;border-radius:24px}
@@ -523,11 +529,11 @@ em{color:var(--coral)}
   <h2 class="r">Un site <em>à votre image.</em></h2>
   <div class="vp r" style="--i:2"><div class="rail">
     <div class="slide" data-c="#1B1E22"><b class="big" aria-hidden="true">Artisan</b>
-      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/artisan.html?apercu=accueil,a-propos" title="Larrieu Plomberie Chauffage, version ordinateur" tabindex="-1" loading="lazy"></iframe></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/artisan.html?apercu=accueil,a-propos" title="Larrieu Plomberie Chauffage, version téléphone" tabindex="-1" loading="lazy"></iframe></div></div></div>
+      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/artisan.html?apercu=accueil,a-propos" title="Larrieu Plomberie Chauffage, version ordinateur" tabindex="-1" loading="lazy"></iframe><img class="snap" src="landing-v2/img/ambiances/artisan-pc.jpg" alt="" hidden></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/artisan.html?apercu=accueil,a-propos" title="Larrieu Plomberie Chauffage, version téléphone" tabindex="-1" loading="lazy"></iframe><img class="snap" src="landing-v2/img/ambiances/artisan-tel.jpg" alt="" hidden></div></div></div>
     <div class="slide" data-c="#5A1F2A"><b class="big" aria-hidden="true">Commerce</b>
-      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/commerce.html?apercu=accueil,a-propos" title="La Cave Voûtée, version ordinateur" tabindex="-1" loading="lazy"></iframe></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/commerce.html?apercu=accueil,a-propos" title="La Cave Voûtée, version téléphone" tabindex="-1" loading="lazy"></iframe></div></div></div>
+      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/commerce.html?apercu=accueil,a-propos" title="La Cave Voûtée, version ordinateur" tabindex="-1" loading="lazy"></iframe><img class="snap" src="landing-v2/img/ambiances/commerce-pc.jpg" alt="" hidden></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/commerce.html?apercu=accueil,a-propos" title="La Cave Voûtée, version téléphone" tabindex="-1" loading="lazy"></iframe><img class="snap" src="landing-v2/img/ambiances/commerce-tel.jpg" alt="" hidden></div></div></div>
     <div class="slide" data-c="#143A5E"><b class="big" aria-hidden="true">Association</b>
-      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/cours-loisirs.html?apercu=accueil,a-propos" title="Boxing Club de l'Adour, version ordinateur" tabindex="-1" loading="lazy"></iframe></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/cours-loisirs.html?apercu=accueil,a-propos" title="Boxing Club de l'Adour, version téléphone" tabindex="-1" loading="lazy"></iframe></div></div></div>
+      <div class="duo"><div class="scr pc" data-w="1280"><iframe src="designs-maitres/vivants/cours-loisirs.html?apercu=accueil,a-propos" title="Boxing Club de l'Adour, version ordinateur" tabindex="-1" loading="lazy"></iframe><img class="snap" src="landing-v2/img/ambiances/cours-pc.jpg" alt="" hidden></div><div class="scr tel" data-w="390"><iframe src="designs-maitres/vivants/cours-loisirs.html?apercu=accueil,a-propos" title="Boxing Club de l'Adour, version téléphone" tabindex="-1" loading="lazy"></iframe><img class="snap" src="landing-v2/img/ambiances/cours-tel.jpg" alt="" hidden></div></div></div>
   </div></div>
 </section>
 
@@ -628,27 +634,12 @@ function proximite(){
   nx.querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}));
   nx.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge&&!file.includes(f))file.push(f);});
   const pv=P[i-1];if(pv)pv.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge&&!file.includes(f))file.push(f);});
-  pump();liberer();
+  pump();
 }
 /* mémoire (15/12, Gilles : la page se rechargeait d'un coup sur téléphone) : les sites des écrans à 2 écrans ou plus de l'écran affiché sont déchargés, ils se rechargent à l'approche */
-function dech(f){
-  if(!f.dataset.charge)return;
-  delete f.dataset.charge;delete f.dataset.t;
-  if(f.tagName==="VIDEO"){f.removeAttribute("src");f.load();}else f.src="about:blank";
-  const j=file.indexOf(f);if(j>=0)file.splice(j,1);
-}
-function liberer(){
-  P.forEach((p,k)=>{if(Math.abs(k-i)<2)return;p.querySelectorAll("iframe,video").forEach(dech);});
-  /* téléphone, ambiances : seule la diapositive affichée garde ses sites chargés, la suivante arrive 0,9 s plus tard (mémoire de l'iPhone) */
-  if(P[i].id==="amb"&&innerWidth<701){
-    const sl=[...P[i].querySelector(".rail").children];
-    sl.forEach((d,k)=>{if(k!==s)d.querySelectorAll("iframe").forEach(dech);});
-    clearTimeout(tSuite);tSuite=setTimeout(()=>{if(P[i].id==="amb"&&sl[s+1])sl[s+1].querySelectorAll("iframe").forEach(lancer);},900);
-  }
-}
-let tSuite=0;
+/* un site chargé reste chargé (15/12, Gilles : plus de rechargement ni d'animation d'ouverture au retour) */
 var introFond=document.documentElement.classList.contains("intro"); /* arrivée : les bandeaux du navigateur restent blancs avec la page tant que la bulle n'a pas atteint les bords */
-let ecranAffiche=-1,i=0,s=0,busy=false,dev,rejoue=-1,precedent=-1;
+let retour=false,ecranAffiche=-1,i=0,s=0,busy=false,dev,rejoue=-1,precedent=-1;
 /* téléphone : le titre du déroulé descend juste au-dessus de l'encadré, avec le même écart à chaque étape */
 let avantTitre=null;
 function placerTitre(){
@@ -661,6 +652,16 @@ function placerTitre(){
   avantTitre=d;
 }
 addEventListener("resize",()=>placerTitre());addEventListener("load",()=>placerTitre());
+let tFige=0;
+function figerAmb(){
+  const amb=document.getElementById("amb"),rail=amb.querySelector(".rail"),courante=P[i]===amb?rail.children[s]:null;
+  [...rail.children].forEach(sl=>{
+    if(!sl.dataset.vu||sl===courante||sl.dataset.fige)return;
+    sl.dataset.fige="1";
+    sl.querySelectorAll(".scr").forEach(c=>{const f=c.querySelector("iframe"),im=c.querySelector(".snap");if(!f||!im)return;
+      f.dataset.charge="1";f.hidden=true;im.hidden=false;f.src="about:blank";});
+  });
+}
 function show(){
   if(finVol5&&!(P[i].id==="deroule"&&s===4))finVol5();
   if(finVol4&&!(P[i].id==="deroule"&&s===3))finVol4();
@@ -676,7 +677,7 @@ function show(){
     if(k<=i&&p._sortie){p._sortie.cancel();p._sortie=null;clearTimeout(p._tSortie);}
     /* retour en arrière (15/12, Gilles) : l'écran quitté garde son contenu et se referme en cercle vers le bas, au lieu de se vider avant la fin */
     /* retour de plusieurs écrans d'un coup (clic sur le nom, ancre) : seul l'écran quitté se referme, les écrans intermédiaires sont masqués sans animation, sinon on les voit défiler tous ensemble (15/12, Gilles) */
-    else if(k>i&&k!==precedent&&p.classList.contains("seen")&&!p._sortie){p.style.transition="none";p.classList.remove("seen","on");requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition="";}));}
+    else if(k>i&&(retour||k!==precedent)&&p.classList.contains("seen")&&!p._sortie){p.style.transition="none";p.classList.remove("seen","on");requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition="";}));}
     else if(k>i&&p.classList.contains("seen")&&!p._sortie&&!REDUIT.matches){
       p._sortie=p.animate([{clipPath:"circle(150% at 50% 100%)"},{clipPath:"circle(0% at 50% 100%)"}],{duration:500,easing:"cubic-bezier(.76,0,.18,1)",fill:"both"});
       /* fin de la fermeture : sans transition, sinon l'écran quitté se rouvre en cercle (Safari repart de 150 %) puis se referme une 2e fois, le « saut » de retour (15/12, Gilles) */
@@ -695,6 +696,8 @@ function show(){
   const st=p.querySelector(".steps");if(st)p.style.backgroundColor=st.children[s].dataset.c;
   /* ambiances : la page chargée en arrière-plan a déjà joué son animation d'apparition hors de vue ; on la rejoue une seule fois, à la première arrivée sur la diapositive */
   if(rail&&p.id==="amb"){const sl=rail.children[s];if(!sl.dataset.vu){sl.dataset.vu="1";sl.querySelectorAll("iframe").forEach(f=>{if(s===0&&precedent!==i)demoRetenir(f,1000);else if(performance.now()-(+f.dataset.t||0)>3500)setTimeout(()=>demoRejouer(f),300);});}}
+  /* à partir du premier passage, une diapositive est remplacée par sa capture : plus de rechargement, plus d'animation d'ouverture, mémoire libérée (15/12, Gilles) */
+  if(p.id==="amb"||P[i].id!=="amb")clearTimeout(tFige),tFige=setTimeout(figerAmb,3500);
   precedent=i;
   /* étape 1 de « Comment ça se passe » : l'animation d'entrée de la page de droite se rejoue (pas celle du Boxing Club, déjà affiché à l'écran par la transition) à l'affichage, avant le clic */
   if(p.id!=="deroule")rejoue=-1;
@@ -948,6 +951,7 @@ function go(dir){
   };
   if(!(s+dir>=0&&s+dir<n)&&!P[i+dir])return false;
   busy=true;tGo=performance.now();
+  if(dir<0){retour=true;document.documentElement.classList.add("retour");}
   if(fl){fl.amb.classList.add("sortie");setTimeout(()=>{flyPre(fl);setTimeout(()=>{appliquer();flyGo(fl);},150);},300);volEntree=true;setTimeout(()=>{busy=false;volEntree=false;},1000);return true;}
   if(fl5){
     setTimeout(()=>busy=false,700);calme=performance.now()+700;appliquer();fly5Go(fl5);return true;
@@ -958,13 +962,14 @@ function go(dir){
   if(fl3){
     setTimeout(()=>busy=false,700);calme=performance.now()+700;appliquer();fly3Go(fl3);return true;
   }
-  setTimeout(()=>busy=false,fl2?700:500);if(fl2)calme=performance.now()+700;appliquer();
+  setTimeout(()=>busy=false,dir<0?120:fl2?700:500);if(fl2)calme=performance.now()+700;appliquer();
+  if(dir<0)requestAnimationFrame(()=>requestAnimationFrame(()=>{retour=false;document.documentElement.classList.remove("retour");}));
   if(fl2)fly2Go(fl2);
   return true;
 }
 /* un geste = un écran. Le geste est « consommé » seulement si l'écran change (une molette en butée ou pendant la transition ne bloque plus le suivant).
    Un nouveau geste est reconnu : après 120 ms de silence, ou quand la force remonte nettement (nouvelle poussée pendant l'inertie, même en pleine transition, mais pas dans les 350 ms qui suivent un changement), ou après 1,2 s de défilement continu */
-let armed=true,lastMag=0,acc=0,pic=0,descendu=false,dernierT=0,dirGo=0;
+let verrou=false,lastMag=0,acc=0,pic=0,retombe=false,dernierT=0,sens=0;
 const typing=e=>e.target.closest&&e.target.closest("input,textarea,.dit.defile,.long.defile");
 /* molette sur un champ du formulaire (15/12, Gilles) : elle fait changer d'écran, sauf si le champ peut lui-même défiler dans ce sens (zone de message plus longue que sa hauteur) */
 const roueSurChamp=e=>{const c=e.target.closest&&e.target.closest("input,textarea");if(!c||e.target.closest(".dit.defile,.long.defile"))return false;
@@ -974,26 +979,25 @@ const roueSurChamp=e=>{const c=e.target.closest&&e.target.closest("input,textare
 addEventListener("wheel",e=>{
   if(typing(e)&&!roueSurChamp(e))return;
   const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,mag=Math.abs(d),now=performance.now();
-  /* un geste = un écran, garanti (15/12, Gilles : « il faut que ça n'arrive plus ») : (1) un nouveau geste n'existe qu'après un vrai silence de 200 ms entre deux événements, mesuré sur l'horodatage de l'événement (e.timeStamp), jamais sur un minuteur que les ralentissements du navigateur pendant une transition décalent ; (2) verrou dur de 0,8 s après tout changement d'écran ; (3) ensuite, la fin d'élan (force qui décroît) ne compte jamais, seule une poussée franche après décroissance ré-arme */
+  /* un geste = un écran (15/12, Gilles). Après un changement d'écran la molette est verrouillée. Elle se déverrouille seulement quand un NOUVEAU geste commence, jamais sur l'élan qui continue ou reprend : (a) pause d'au moins 0,1 s puis reprise douce (un élan qui reprend est fort d'emblée), ou silence de 0,6 s (cran de molette de souris) ; (b) geste en sens inverse ; (c) poussée franche après que l'élan est retombé */
   const ecart=e.timeStamp-dernierT;dernierT=e.timeStamp;
-  /* verrou de 0,8 s après un changement : aucune pause ne ré-arme pendant ce verrou, car l'élan d'un trackpad peut reprendre après une pause de plus de 200 ms, avec une force élevée, et passerait pour un nouveau geste (écran sauté en prod, 15/12) */
-  /* retour franc en sens inverse : un élan ne change jamais de sens, donc dès 0,3 s un geste inverse est un vrai geste, pas la fin du précédent (réactivité, 15/12) */
-  const inverse=dirGo&&Math.sign(d)!==dirGo&&mag>=20&&now-tGo>=300&&now-tGo<800;
-  if(inverse){armed=true;acc=0;lastMag=0;pic=0;descendu=false;}
-  else if(now-tGo<800){armed=false;acc=0;lastMag=mag;pic=0;descendu=false;return;}
-  if(ecart>=200){armed=true;acc=0;lastMag=0;pic=0;descendu=false;}
-  if(acc&&Math.sign(acc)!==Math.sign(d))acc=0;
-  if(!armed){pic=Math.max(pic,mag);if(mag<pic*.35)descendu=true;
-    if(descendu&&mag>=40&&mag>lastMag*1.6+8){armed=true;acc=0;}}
-  const decroit=mag<lastMag*.9&&mag<30;
+  if(verrou){
+    pic=Math.max(pic,mag);if(mag<pic*.35)retombe=true;
+    if(now-tGo>250&&(ecart>=600||(ecart>=100&&mag<25)||(Math.sign(d)!==sens&&mag>=15)||(retombe&&mag>=30&&mag>lastMag*1.5+10))){verrou=false;acc=0;}
+  }
   lastMag=mag;
-  if(!armed||decroit)return;
+  if(verrou)return;
+  if(acc&&Math.sign(acc)!==Math.sign(d))acc=0;
   acc+=d;
   if(Math.abs(acc)<20)return;
-  if(go(Math.sign(acc))){dirGo=Math.sign(acc);armed=false;acc=0;pic=0;descendu=false;}
+  const dir=Math.sign(acc);acc=0;
+  if(go(dir)){verrou=true;sens=dir;pic=0;retombe=false;}
 },{passive:true});
 let y,x;
-addEventListener("touchstart",e=>{if(typing(e)){y=null;return;}y=e.touches[0].clientY;x=e.touches[0].clientX;},{passive:true});
+/* toucher sur un champ du formulaire (15/12, Gilles) : un glissement qui démarre sur un champ change d'écran, comme la molette ; seule exception, une zone qui peut elle-même défiler (message long, avis long) */
+addEventListener("touchstart",e=>{const t=e.target.closest&&e.target.closest("input,textarea,.dit.defile,.long.defile");
+  if(t&&(t.tagName==="TEXTAREA"?t.scrollHeight>t.clientHeight+1:!/^(INPUT)$/.test(t.tagName))){y=null;return;}
+  y=e.touches[0].clientY;x=e.touches[0].clientX;},{passive:true});
 addEventListener("touchend",e=>{if(y==null||performance.now()-tGo<500)return; /* verrou de 500 ms après un changement d'écran, comme la molette */const dy=y-e.changedTouches[0].clientY,dx=x-e.changedTouches[0].clientX,d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>30)go(Math.sign(d));},{passive:true});
 addEventListener("keydown",e=>{if(typing(e)||e.repeat)return;if(["ArrowDown","ArrowRight","PageDown"].includes(e.key))go(1);if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key))go(-1);});
 /* maquette : l'envoi est simulé, rien ne part */
