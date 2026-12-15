@@ -47,6 +47,9 @@
   // Textes propres au site, posés avant l'insertion (aucun saut visible)
   function personnaliser(frag) {
     var I = (contenu() || {}).identite;
+    // Plus aucun bouton d'appel dans la navbar, pour tous les designs et toutes les pages (décision de Gilles du 14/12 : remplace l'attribut data-sans-telephone, devenu inutile)
+    var sansTel = true;
+    Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
     if (I) {
       if (typeof I.nom === "string") { poserTexte(frag, "nom", I.nom); }
       if (typeof I.initiales === "string") { poserTexte(frag, "logo", I.initiales); }
@@ -54,7 +57,7 @@
       // Téléphone : null = le site n'en a pas, le bouton d'appel est retiré (décision de Gilles du 28/11) ; { texte, lien } = numéro affiché et adresse tel:
       if (I.telephone === null) {
         Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.remove(); });
-      } else if (I.telephone && typeof I.telephone === "object") {
+      } else if (!sansTel && I.telephone && typeof I.telephone === "object") {
         poserTexte(frag, "telephone", I.telephone.texte);
         Array.prototype.forEach.call(frag.querySelectorAll('[data-slot="telephone-lien"]'), function (a) { a.setAttribute("href", I.telephone.lien); });
       }
