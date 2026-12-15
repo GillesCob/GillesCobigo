@@ -18,6 +18,9 @@
 @property --edge-bas{syntax:"<color>";inherits:true;initial-value:#0b1413}
 @property --bord-haut{syntax:"<color>";inherits:true;initial-value:#0b1413}
 @property --bord-bas{syntax:"<color>";inherits:true;initial-value:#0b1413}
+.faux{position:absolute;top:.9rem;left:50%;translate:-50% 0;z-index:6;margin:0;max-width:88%;padding:.55rem .9rem;border-radius:.6rem;background:#E07B5F;color:#16181A;font:700 .8rem/1.25 Inter,sans-serif;text-align:center;box-shadow:0 6px 18px #0006}
+.bande{display:none}
+@media(max-width:700px){.bande{display:block;position:fixed;left:0;right:0;top:0;height:4px;z-index:2147483000;pointer-events:none;background:#fff;transition:none}.bande.bas{top:auto;bottom:0}}
 :root{--bg:#F4F1EA;--ink:#16181A;--green:#2B4A4A;--coral:#E07B5F;--e:cubic-bezier(.76,0,.18,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:1.05rem/1.55 Inter,system-ui,sans-serif}
@@ -143,7 +146,9 @@ em{color:var(--coral)}
 @media(max-width:700px){
   #avis .temoins:not(.seul){top:0}
   /* les deux couleurs de bord sont le fond de l'écran dès le début de la transition (haut : Mylène, bas : Philippe) ; les cartes, qui apparaissent avec un décalage, se fondent par-dessus : les bandeaux arrivent en même temps que les fonds (15/12, Gilles) */
-  #avis{background:linear-gradient(#3a1726 50%,#0d262e 50%)}
+  #avis:has(.temoins:not(.seul)){background:linear-gradient(#3a1726 50%,#0d262e 50%)}
+  /* un seul avis (page en ligne) : tout l'écran est de la couleur de la carte, jamais rose et bleu (15/12, Gilles) */
+  #avis:has(.temoins.seul){background:#3a1726;--edge-haut:#3a1726;--edge-bas:#3a1726}
   #avis .temoins:not(.seul) .temoin:nth-child(1):not(.ouvert){padding-top:6.4rem;padding-bottom:.8rem}
   #avis .temoins:not(.seul) .temoin.ouvert:nth-child(n){padding-top:8rem;background:radial-gradient(110% 36% at 50% 62%,var(--c1),var(--c2) 90%)}
   #avis .temoins:not(.seul) .fermer{top:7.6rem}
@@ -568,6 +573,17 @@ em{color:var(--coral)}
         <button type="button" class="lire" aria-expanded="false">Lire son avis</button>
       </div>
     </article>
+    <!-- AVIS FICTIF : en ligne, le script le transforme en faux commentaire annoncé comme tel ; à remplacer par le vrai avis de Philippe -->
+    <article class="temoin r" data-cle="philippe" data-fictif style="--i:4">
+      <button type="button" class="fermer" aria-label="Fermer l'avis complet" hidden>✕</button>
+      <svg class="motif" viewBox="0 0 120 240" aria-hidden="true"><path pathLength="1" d="M60 106c-19 0-30 11-30 27 0 9 5 13 5 20s-17 14-17 40c0 25 19 39 42 39s42-14 42-39c0-26-17-33-17-40s5-11 5-20c0-16-11-27-30-27z"/><path pathLength="1" d="M54 106V34h12v72M50 34V10c0-4 4-6 10-6s10 2 10 6v24z"/><path pathLength="1" d="M73 168a13 13 0 1 1-26 0 13 13 0 1 1 26 0M45 202h30M60 34v168"/></svg>
+      <div class="dit">
+        <p class="phrase"><span class="mot" style="--n:0">«</span> <span class="mot" style="--n:1">Il</span> <span class="mot" style="--n:2">a</span> <span class="mot" style="--n:3">compris</span> <mark><span class="mot" style="--n:4">ce</span> <span class="mot" style="--n:5">que</span> <span class="mot" style="--n:6">je</span> <span class="mot" style="--n:7">voulais</span> <span class="mot" style="--n:8">montrer</span></mark> <span class="mot" style="--n:9">»</span></p>
+        <div class="long" hidden><p>Gilles a compris tout de suite ce que je voulais montrer : ma façon d'enseigner la guitare, sans pression et à l'écoute de chacun.</p><p>Les propositions de départ étaient vraiment différentes, j'ai pu choisir sans hésiter. Ensuite, chaque retouche demandée a été faite, avec des explications claires quand il avait un meilleur conseil à me donner.</p><p>Le site me ressemble, il est simple à parcourir et mes élèves y trouvent ce qu'ils cherchent. Je recommande son travail.</p></div>
+        <div class="sig"><i aria-hidden="true">P</i><b>Philippe</b><span>Professeur de guitare et musicien, Rezé</span></div>
+        <button type="button" class="lire" aria-expanded="false">Lire son avis</button>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -593,6 +609,7 @@ em{color:var(--coral)}
   <a class="legal" href="mentions-legales.html">Mentions légales</a>
 </section>
 
+<div class="bande" id="bandeHaut" aria-hidden="true"></div><div class="bande bas" id="bandeBas" aria-hidden="true"></div>
 <script src="demo-barre.js"></script>
 
 <script>
@@ -603,7 +620,7 @@ P.forEach(p=>{if(!p.classList.contains("acc")&&!p.classList.contains("ecrire"))p
 document.querySelectorAll(".p iframe,.p video").forEach(f=>{f.dataset.src=f.getAttribute("src");f.removeAttribute("src");});
 const file=[];let pompe,calme=0; /* calme : instant avant lequel on ne charge rien, pour ne pas saccader un mouvement en cours */
 function lancer(f){if(f.dataset.charge)return;f.dataset.charge="1";f.loading="eager";f.addEventListener("load",()=>{f.dataset.t=performance.now();},{once:true});f.src=f.dataset.src;}
-function pump(){if(pompe||!file.length)return;pompe=setTimeout(()=>{pompe=null;if(performance.now()<calme){pump();return;}lancer(file.shift());pump();},450);}
+function pump(){if(pompe||!file.length)return;pompe=setTimeout(()=>{pompe=null;if(performance.now()<calme){pump();return;}const f=file.shift();if(f)lancer(f);pump();},450);}
 function proximite(){
   P[i].querySelectorAll("iframe,video").forEach(lancer);
   const nx=P[i+1];if(!nx)return;
@@ -614,13 +631,22 @@ function proximite(){
   pump();liberer();
 }
 /* mémoire (15/12, Gilles : la page se rechargeait d'un coup sur téléphone) : les sites des écrans à 2 écrans ou plus de l'écran affiché sont déchargés, ils se rechargent à l'approche */
-function liberer(){
-  P.forEach((p,k)=>{if(Math.abs(k-i)<2)return;
-    p.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge)return;
-      delete f.dataset.charge;delete f.dataset.t;
-      if(f.tagName==="VIDEO"){f.removeAttribute("src");f.load();}else f.src="about:blank";
-      const j=file.indexOf(f);if(j>=0)file.splice(j,1);});});
+function dech(f){
+  if(!f.dataset.charge)return;
+  delete f.dataset.charge;delete f.dataset.t;
+  if(f.tagName==="VIDEO"){f.removeAttribute("src");f.load();}else f.src="about:blank";
+  const j=file.indexOf(f);if(j>=0)file.splice(j,1);
 }
+function liberer(){
+  P.forEach((p,k)=>{if(Math.abs(k-i)<2)return;p.querySelectorAll("iframe,video").forEach(dech);});
+  /* téléphone, ambiances : seule la diapositive affichée garde ses sites chargés, la suivante arrive 0,9 s plus tard (mémoire de l'iPhone) */
+  if(P[i].id==="amb"&&innerWidth<701){
+    const sl=[...P[i].querySelector(".rail").children];
+    sl.forEach((d,k)=>{if(k!==s)d.querySelectorAll("iframe").forEach(dech);});
+    clearTimeout(tSuite);tSuite=setTimeout(()=>{if(P[i].id==="amb"&&sl[s+1])sl[s+1].querySelectorAll("iframe").forEach(lancer);},900);
+  }
+}
+let tSuite=0;
 var introFond=document.documentElement.classList.contains("intro"); /* arrivée : les bandeaux du navigateur restent blancs avec la page tant que la bulle n'a pas atteint les bords */
 let ecranAffiche=-1,i=0,s=0,busy=false,dev,rejoue=-1,precedent=-1;
 /* téléphone : le titre du déroulé descend juste au-dessus de l'encadré, avec le même écart à chaque étape */
@@ -656,7 +682,10 @@ function show(){
       /* fin de la fermeture : sans transition, sinon l'écran quitté se rouvre en cercle (Safari repart de 150 %) puis se referme une 2e fois, le « saut » de retour (15/12, Gilles) */
       p._tSortie=setTimeout(()=>{p.style.transition="none";p._sortie.cancel();p._sortie=null;p.classList.remove("seen","on");requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition="";}));},550);
     }
-    p.classList.toggle("seen",k<=i||!!p._sortie);p.classList.toggle("on",k===i||!!p._sortie);p.inert=k!==i;p.style.zIndex=k;
+    const quitte=k<i&&k===precedent&&p.classList.contains("on");
+    p.classList.toggle("seen",k<=i||!!p._sortie);p.classList.toggle("on",k===i||!!p._sortie||quitte);p.inert=k!==i;p.style.zIndex=k;
+    /* écran quitté vers le bas : il garde son contenu jusqu'à ce que la bulle du suivant le recouvre (0,5 s), sinon le texte disparaît avant (15/12, Gilles) */
+    if(quitte){clearTimeout(p._tQuitte);p._tQuitte=setTimeout(()=>{if(i!==k)p.classList.remove("on");},560);}else clearTimeout(p._tQuitte);
   });
   const p=P[i],n=+p.dataset.steps||1,rail=p.querySelector(".rail"),bar=p.querySelector(".bar");
   if(rail){
@@ -949,9 +978,9 @@ addEventListener("wheel",e=>{
   const ecart=e.timeStamp-dernierT;dernierT=e.timeStamp;
   /* verrou de 1,2 s après un changement (la transition dure 1,1 s) : aucune pause ne ré-arme pendant ce verrou, car l'élan d'un trackpad peut reprendre après une pause de plus de 200 ms, avec une force élevée, et passerait pour un nouveau geste (écran sauté en prod, 15/12) */
   /* retour franc en sens inverse : un élan ne change jamais de sens, donc dès 0,35 s un geste inverse est un vrai geste, pas la fin du précédent (réactivité, 15/12) */
-  const inverse=dirGo&&Math.sign(d)!==dirGo&&mag>=20&&now-tGo>=350&&now-tGo<1200;
+  const inverse=dirGo&&Math.sign(d)!==dirGo&&mag>=20&&now-tGo>=300&&now-tGo<800;
   if(inverse){armed=true;acc=0;lastMag=0;pic=0;descendu=false;}
-  else if(now-tGo<1200){armed=false;acc=0;lastMag=mag;pic=0;descendu=false;return;}
+  else if(now-tGo<800){armed=false;acc=0;lastMag=mag;pic=0;descendu=false;return;}
   if(ecart>=200){armed=true;acc=0;lastMag=0;pic=0;descendu=false;}
   if(acc&&Math.sign(acc)!==Math.sign(d))acc=0;
   if(!armed){pic=Math.max(pic,mag);if(mag<pic*.35)descendu=true;
@@ -965,7 +994,7 @@ addEventListener("wheel",e=>{
 },{passive:true});
 let y,x;
 addEventListener("touchstart",e=>{if(typing(e)){y=null;return;}y=e.touches[0].clientY;x=e.touches[0].clientX;},{passive:true});
-addEventListener("touchend",e=>{if(y==null||performance.now()-tGo<700)return; /* verrou de 700 ms après un changement d'écran, comme la molette */const dy=y-e.changedTouches[0].clientY,dx=x-e.changedTouches[0].clientX,d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>30)go(Math.sign(d));},{passive:true});
+addEventListener("touchend",e=>{if(y==null||performance.now()-tGo<500)return; /* verrou de 500 ms après un changement d'écran, comme la molette */const dy=y-e.changedTouches[0].clientY,dx=x-e.changedTouches[0].clientX,d=Math.abs(dx)>Math.abs(dy)?dx:dy;if(Math.abs(d)>30)go(Math.sign(d));},{passive:true});
 addEventListener("keydown",e=>{if(typing(e)||e.repeat)return;if(["ArrowDown","ArrowRight","PageDown"].includes(e.key))go(1);if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key))go(-1);});
 /* maquette : l'envoi est simulé, rien ne part */
 /* envoi par le formulaire Formspree déjà utilisé par le Portfolio */
@@ -991,7 +1020,14 @@ document.querySelectorAll(".bar button").forEach((b,k)=>b.onclick=()=>{s=k;show(
 /* ancres : l'adresse retient l'écran affiché (#accueil, #qui…), l'actualisation y revient */
 const ANCHORS=["accueil","qui","ambiances","deroule","avis","contact","ecrire"];
 /* retours clients : un seul avis ouvert à la fois, refermé dès qu'on quitte l'écran */
-if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.querySelectorAll("#avis [data-fictif]").forEach(c=>c.remove()); /* jamais d'avis d'exemple en ligne */
+/* en ligne, l'avis d'exemple devient un faux commentaire clairement annoncé, jamais présenté comme un vrai avis (15/12, Gilles : voir le vrai design à deux sections) */
+if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.querySelectorAll("#avis [data-fictif]").forEach(c=>{
+  const mots="Faux commentaire pour voir la mise en page".split(" ");
+  c.querySelectorAll(".phrase .mot").forEach((m,k)=>{m.textContent=mots[k]||"";});
+  c.querySelectorAll(".long p").forEach((p,k)=>{if(k)p.remove();else p.textContent="Faux commentaire, écrit uniquement pour montrer la mise en page. Ce n'est pas l'avis d'un vrai client.";});
+  const sig=c.querySelector(".sig");sig.querySelector("b").textContent="Exemple";sig.querySelector("span").textContent="Faux commentaire, pas un vrai client";sig.querySelector("i").textContent="?";
+  c.insertAdjacentHTML("afterbegin",'<p class="faux">Faux commentaire : exemple de mise en page, pas un vrai client</p>');
+});
 const temoins=[...document.querySelectorAll("#avis .temoin")],avisOuvert=()=>document.querySelector("#avis .temoin.ouvert");
 /* partie de l'écran occupée par un client avant ouverture (gauche ou droite ; haut ou bas sur téléphone) */
 const moitie=t=>{const un=temoins.indexOf(t)===0;return matchMedia("(max-width:700px)").matches?(un?"inset(0% 0% 50% 0%)":"inset(50% 0% 0% 0%)"):(un?"inset(0% 50% 0% 0%)":"inset(0% 0% 0% 50%)");};
@@ -999,6 +1035,7 @@ const VOLET={easing:"cubic-bezier(.76,0,.18,1)",fill:"both"},plein="inset(0% 0% 
 let enFermeture=null;
 function etatAvis(t,o){const l=t.querySelector(".lire");t.classList.toggle("ouvert",o);t.querySelector(".long").hidden=!o;t.querySelector(".fermer").hidden=!o;l.setAttribute("aria-expanded",o);l.textContent=o?"Réduire":"Lire son avis";document.getElementById("avis").classList.toggle("lecture",o);
   const g=t.querySelector(".long");g.scrollTop=0;g.classList.toggle("defile",o&&g.scrollHeight>g.clientHeight+1);const d=t.querySelector(".dit");d.classList.toggle("defile",o&&d.scrollHeight>d.clientHeight+1);}
+  teinte();
 /* un seul avis publié : il reste déplié, pour ne laisser aucune moitié d'écran vide */
 const seul=temoins.length===1;
 if(seul)document.querySelector(".temoins").classList.add("seul");
@@ -1027,12 +1064,16 @@ function teinte(){
   const r=document.documentElement;
   if(introFond)return;
   if(!matchMedia("(max-width:700px)").matches){r.style.backgroundColor=document.body.style.backgroundColor="";r.style.removeProperty("--bord-haut");r.style.removeProperty("--bord-bas");return;}
-  const p=P[i],c=p.id==="amb"?p.querySelector(".rail").children[s].dataset.c:p.id==="avis"&&seul?getComputedStyle(temoins[0]).getPropertyValue("--c2").trim():"#0b1413";
+  const p=P[i],c=p.id==="amb"?((p.querySelector(".rail").children[s]||p.querySelector(".rail").lastElementChild).dataset.c):p.id==="avis"&&seul?getComputedStyle(temoins[0]).getPropertyValue("--c2").trim():"#0b1413";
   r.style.backgroundColor=document.body.style.backgroundColor=c;
   /* témoignages en liste : le haut de la page est le bord de la première carte, le bas celui de la dernière */
   const bord=k=>getComputedStyle(temoins[k]).getPropertyValue("--c2").trim();
   const liste=p.id==="avis"&&!seul;
   r.style.setProperty("--bord-haut",liste?bord(0):c);r.style.setProperty("--bord-bas",liste?bord(temoins.length-1):c);
+  /* bandes fixes de 4 px en haut et en bas, sans transition : Safari colore ses bandeaux d'après les éléments fixes du bord, il ignorait la couleur changeante des écrans (15/12, capture de l'iPhone de Gilles : bandeau bas resté vert) */
+  const ouv=p.id==="avis"?avisOuvert():null,cb=ouv?getComputedStyle(ouv).getPropertyValue("--c2").trim():null;
+  document.getElementById("bandeHaut").style.backgroundColor=cb||(liste?bord(0):c);
+  document.getElementById("bandeBas").style.backgroundColor=cb||(liste?bord(temoins.length-1):c);
   /* pas de balise theme-color (15/12, mesure sur l'iPhone de Gilles) : avec elle, Safari teinte les bandeaux d'une couleur éclaircie et coupe la page net ; sans elle, il prolonge la couleur du bord de la page sous les bandeaux, donc le fond semble passer derrière */
 }
 addEventListener("resize",teinte);
