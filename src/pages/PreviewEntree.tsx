@@ -77,7 +77,7 @@ function Apercu({ url, numero, largeurPc, avecLogo, images, site }: { url: strin
     };
   }, [largeurPc, images, url]);
 
-  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}${site ? `&site=${encodeURIComponent(site)}` : ""}`;
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}&l=390${site ? `&site=${encodeURIComponent(site)}` : ""}`;
   return (
     <div ref={bloc} className="duo-apercu">
       <a className="apercu" href={url} target="_blank" rel="noopener" tabIndex={-1} aria-hidden="true">
