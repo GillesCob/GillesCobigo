@@ -574,7 +574,7 @@ em{color:var(--coral)}
       </div>
     </article>
     <!-- AVIS FICTIF : en ligne, le script le transforme en faux commentaire annoncé comme tel ; à remplacer par le vrai avis de Philippe -->
-    <article class="temoin r" data-cle="philippe" data-fictif style="--i:4">
+    <article class="temoin r" data-cle="philippe" data-fictif data-nosnippet style="--i:4">
       <button type="button" class="fermer" aria-label="Fermer l'avis complet" hidden>✕</button>
       <svg class="motif" viewBox="0 0 120 240" aria-hidden="true"><path pathLength="1" d="M60 106c-19 0-30 11-30 27 0 9 5 13 5 20s-17 14-17 40c0 25 19 39 42 39s42-14 42-39c0-26-17-33-17-40s5-11 5-20c0-16-11-27-30-27z"/><path pathLength="1" d="M54 106V34h12v72M50 34V10c0-4 4-6 10-6s10 2 10 6v24z"/><path pathLength="1" d="M73 168a13 13 0 1 1-26 0 13 13 0 1 1 26 0M45 202h30M60 34v168"/></svg>
       <div class="dit">
@@ -974,10 +974,10 @@ const roueSurChamp=e=>{const c=e.target.closest&&e.target.closest("input,textare
 addEventListener("wheel",e=>{
   if(typing(e)&&!roueSurChamp(e))return;
   const d=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX,mag=Math.abs(d),now=performance.now();
-  /* un geste = un écran, garanti (15/12, Gilles : « il faut que ça n'arrive plus ») : (1) un nouveau geste n'existe qu'après un vrai silence de 200 ms entre deux événements, mesuré sur l'horodatage de l'événement (e.timeStamp), jamais sur un minuteur que les ralentissements du navigateur pendant une transition décalent ; (2) verrou dur de 1,2 s après tout changement d'écran ; (3) ensuite, la fin d'élan (force qui décroît) ne compte jamais, seule une poussée franche après décroissance ré-arme */
+  /* un geste = un écran, garanti (15/12, Gilles : « il faut que ça n'arrive plus ») : (1) un nouveau geste n'existe qu'après un vrai silence de 200 ms entre deux événements, mesuré sur l'horodatage de l'événement (e.timeStamp), jamais sur un minuteur que les ralentissements du navigateur pendant une transition décalent ; (2) verrou dur de 0,8 s après tout changement d'écran ; (3) ensuite, la fin d'élan (force qui décroît) ne compte jamais, seule une poussée franche après décroissance ré-arme */
   const ecart=e.timeStamp-dernierT;dernierT=e.timeStamp;
-  /* verrou de 1,2 s après un changement (la transition dure 1,1 s) : aucune pause ne ré-arme pendant ce verrou, car l'élan d'un trackpad peut reprendre après une pause de plus de 200 ms, avec une force élevée, et passerait pour un nouveau geste (écran sauté en prod, 15/12) */
-  /* retour franc en sens inverse : un élan ne change jamais de sens, donc dès 0,35 s un geste inverse est un vrai geste, pas la fin du précédent (réactivité, 15/12) */
+  /* verrou de 0,8 s après un changement : aucune pause ne ré-arme pendant ce verrou, car l'élan d'un trackpad peut reprendre après une pause de plus de 200 ms, avec une force élevée, et passerait pour un nouveau geste (écran sauté en prod, 15/12) */
+  /* retour franc en sens inverse : un élan ne change jamais de sens, donc dès 0,3 s un geste inverse est un vrai geste, pas la fin du précédent (réactivité, 15/12) */
   const inverse=dirGo&&Math.sign(d)!==dirGo&&mag>=20&&now-tGo>=300&&now-tGo<800;
   if(inverse){armed=true;acc=0;lastMag=0;pic=0;descendu=false;}
   else if(now-tGo<800){armed=false;acc=0;lastMag=mag;pic=0;descendu=false;return;}
@@ -1034,8 +1034,7 @@ const moitie=t=>{const un=temoins.indexOf(t)===0;return matchMedia("(max-width:7
 const VOLET={easing:"cubic-bezier(.76,0,.18,1)",fill:"both"},plein="inset(0% 0% 0% 0%)";
 let enFermeture=null;
 function etatAvis(t,o){const l=t.querySelector(".lire");t.classList.toggle("ouvert",o);t.querySelector(".long").hidden=!o;t.querySelector(".fermer").hidden=!o;l.setAttribute("aria-expanded",o);l.textContent=o?"Réduire":"Lire son avis";document.getElementById("avis").classList.toggle("lecture",o);
-  const g=t.querySelector(".long");g.scrollTop=0;g.classList.toggle("defile",o&&g.scrollHeight>g.clientHeight+1);const d=t.querySelector(".dit");d.classList.toggle("defile",o&&d.scrollHeight>d.clientHeight+1);}
-  teinte();
+  const g=t.querySelector(".long");g.scrollTop=0;g.classList.toggle("defile",o&&g.scrollHeight>g.clientHeight+1);const d=t.querySelector(".dit");d.classList.toggle("defile",o&&d.scrollHeight>d.clientHeight+1);;teinte();}
 /* un seul avis publié : il reste déplié, pour ne laisser aucune moitié d'écran vide */
 const seul=temoins.length===1;
 if(seul)document.querySelector(".temoins").classList.add("seul");
