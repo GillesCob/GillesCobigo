@@ -61,11 +61,11 @@ describe("PreviewEntreeTrois (racine /preview/<slug>/<secret>, entree: trois)", 
     espion.mockRestore();
   });
 
-  it("cadre telephone : 390 px par defaut, 375 px (parametre l=375) pour un prospect qui porte largeurTelephone", () => {
+  it("cadre telephone : 390 px par defaut (l=390 explicite, le cadre unique est a 375 sans parametre), 375 px (parametre l=375) pour un prospect qui porte largeurTelephone", () => {
     const { unmount } = renderAt(OK);
     const defaut = Array.from(document.querySelectorAll<HTMLAnchorElement>(".apercu-tel")).map((a) => a.getAttribute("href") ?? "");
     expect(defaut.length).toBeGreaterThan(0);
-    expect(defaut.every((h) => !h.includes("l=375"))).toBe(true);
+    expect(defaut.every((h) => h.endsWith("&l=390"))).toBe(true);
     unmount();
     renderAt("/preview/club-375/bbbbbbbbbbbbbbbb");
     const etroit = Array.from(document.querySelectorAll<HTMLAnchorElement>(".apercu-tel")).map((a) => a.getAttribute("href") ?? "");

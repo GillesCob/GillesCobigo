@@ -94,7 +94,7 @@ function Apercu({ url, titre, decoratif, numero, largeurTel, largeurPc }: IAperc
   }, [url, numero, largeurTel, hauteurTel, largeurPc]);
 
   const marque = numero === undefined ? {} : { "data-prop": numero };
-  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}${largeurTel === 375 ? "&l=375" : ""}`;
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(new URL(url, window.location.href).href)}&l=${largeurTel}`;
   const iframeTel = <iframe src={url} title={`${titre}, version téléphone`} tabIndex={-1} loading="lazy" aria-hidden="true" {...(decoratif ? { inert: "" } : {})} />;
   return (
     <div ref={bloc} className="duo-apercu">

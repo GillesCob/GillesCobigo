@@ -2,29 +2,34 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <title>Cadre téléphone</title>
+<link rel="icon" type="image/png" href="../Portfolio/mockups/favicon.png">
+<link rel="apple-touch-icon" href="../Portfolio/mockups/favicon.png">
 <style>
   body { margin: 0; min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; background: #2b2b2b; font-family: system-ui, sans-serif; }
   .tel { margin: 16px 0; width: 390px; height: calc(100vh - 32px); max-height: 844px; border: 10px solid #111; border-radius: 36px; overflow: hidden; background: #fff; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
   iframe { width: 390px; height: 100%; border: 0; display: block; }
   /* Barre d'état avec encoche, site dessous, indicateur d'accueil : même rendu que le cadre des pages de retour (S-1103). */
   .tel { display: flex; flex-direction: column; }
-  .sbar { position: relative; flex: none; height: 46px; box-sizing: border-box; background: #fff; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 24px 7px 28px; font: 600 15px/1 -apple-system, system-ui, sans-serif; color: #000; }
+  /* Cotes et couleurs mesurées sur la capture de l'iPhone 12 mini de Gilles (15/12, mode sombre, 1125 x 2436 px = 375 x 812) : bandeau haut 110 px (état 50 + adresse 60, pastille 44 px à 50 px du haut, marges 15), page 610 px, bandeau bas 92 px (pastille 48 px à 16 px du haut, marges 28), bords nets, fond plein sans dégradé. Couleurs fixes, identiques sur deux écrans de la landing (hero vert sombre et écran 2 bordeaux, captures du 15/12) : les bandeaux de Safari ne suivent pas la couleur de la page. */
+  .tel { --haut: #1e2326; --pil-haut: #323639; --trait-haut: #050608; --lueur-haut: #737a7f; --bas: #324949; --pil-bas: #3b5151; --trait-bas: #0c1414; --lueur-bas: #759697; --encre: #fff; }
+  .sbar { position: relative; flex: none; height: 50px; box-sizing: border-box; background: var(--haut); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 16px 13px 24px; font: 600 17px/1 -apple-system, system-ui, sans-serif; color: var(--encre); }
   .sb-isl { position: absolute; left: 50%; top: 0; width: 150px; height: 28px; margin-left: -75px; background: #000; border-radius: 0 0 18px 18px; }
-  .ubar { flex: none; height: 56px; box-sizing: border-box; background: #fff; padding: 6px 14px 8px; }
-  .ubar > div { height: 42px; border-radius: 21px; background: #ededed; border: 1px solid #dcdcdc; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font: 500 16px/1 -apple-system, system-ui, sans-serif; color: #111; }
-  .ubar i { display: block; width: 16px; height: 11px; background: linear-gradient(#111 0 0) 0 0/100% 2px no-repeat, linear-gradient(#111 0 0) 0 50%/70% 2px no-repeat, linear-gradient(#111 0 0) 0 100%/100% 2px no-repeat; }
+  .ubar { flex: none; height: 60px; box-sizing: border-box; background: var(--haut); padding: 0 15px 16px; }
+  .ubar > div { height: 44px; box-sizing: border-box; border-radius: 22px; background: var(--pil-haut); box-shadow: 0 0 0 1px var(--trait-haut), inset 0 1px 0 var(--lueur-haut), inset 0 -1px 0 var(--lueur-haut); display: flex; align-items: center; justify-content: space-between; padding: 0 15px; font: 400 17px/1 -apple-system, system-ui, sans-serif; color: var(--encre); }
+  .ubar i { display: block; width: 16px; height: 11px; background: linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat, linear-gradient(currentColor 0 0) 0 50%/70% 2px no-repeat, linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat; }
   .ubar em { font-style: normal; font-size: 19px; }
   .tel { position: relative; }
-  .tbar { position: absolute; left: 22px; right: 22px; bottom: 30px; z-index: 5; height: 54px; border-radius: 27px; background: rgba(236,236,236,.94); border: 1px solid #d8d8d8; box-shadow: 0 4px 14px rgba(0,0,0,.18); display: flex; align-items: center; justify-content: space-around; color: #111; }
-  .sb-ico { display: flex; align-items: center; gap: 7px; }
-  .sb-sig { display: block; width: 3px; height: 4px; margin-right: 14px; background: #000; box-shadow: 5px -2px 0 #000, 10px -4px 0 #000, 15px -6px 0 #000; }
-  .sb-bat { display: block; position: relative; width: 24px; height: 12px; border: 1.5px solid #000; border-radius: 4px; opacity: .9; }
-  .sb-bat::before { content: ""; position: absolute; inset: 1.5px; border-radius: 2px; background: #000; }
-  .sb-bat::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; border-radius: 0 2px 2px 0; background: #000; }
-  .hbar { flex: none; height: 24px; box-sizing: border-box; background: transparent; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 7px; }
-  .hbar i { display: block; width: 128px; height: 5px; border-radius: 3px; background: #000; }
+  /* Barre d'outils dans le flux, sous la page (elle ne la recouvre plus) : la page de l'iPhone 12 mini fait 375 x 610 px (812 - 46 - 56 - 100), mesuré sur le téléphone de Gilles le 15/12. */
+  .pied { position: relative; flex: none; height: 92px; box-sizing: border-box; background: var(--bas); padding-top: 16px; }
+  .tbar { height: 48px; margin: 0 28px; box-sizing: border-box; border-radius: 24px; background: var(--pil-bas); box-shadow: 0 0 0 1px var(--trait-bas), inset 0 1px 0 var(--lueur-bas), inset 0 -1px 0 var(--lueur-bas); display: flex; align-items: center; justify-content: space-around; color: var(--encre); }
+  .sb-ico { display: flex; align-items: center; gap: 7px; color: var(--encre); }
+  .sb-sig { display: block; width: 3px; height: 4px; margin-right: 14px; background: currentColor; box-shadow: 5px -2px 0 currentColor, 10px -4px 0 currentColor, 15px -6px 0 currentColor; }
+  .sb-bat { display: block; position: relative; width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .9; }
+  .sb-bat::before { content: ""; position: absolute; inset: 1.5px; border-radius: 2px; background: currentColor; }
+  .sb-bat::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; border-radius: 0 2px 2px 0; background: currentColor; }
+  .hbar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; box-sizing: border-box; background: transparent; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 7px; }
+  .hbar i { display: block; width: 128px; height: 5px; border-radius: 3px; background: var(--encre); }
   .tel iframe { flex: 1; min-height: 0; }
   /* Boutons latéraux : action et volumes à gauche, verrouillage à droite. */
   .boitier { position: relative; flex: none; margin: 16px 0; transform-origin: 50% 0; scale: var(--zoom, 1); }
@@ -36,30 +41,49 @@
 </head>
 <body>
 <script>
-  /* Largeur du cadre : 390 px par défaut, 375 px (iPhone 12 mini) avec ?l=375. */
-  const largeur = new URLSearchParams(location.search).get("l") === "375" ? 375 : 390;
+  /* Largeur du cadre : 375 px par défaut (iPhone 12 mini, la version la plus contrainte, décision de Gilles du 15/12), 390 px seulement avec ?l=390. */
+  const largeur = new URLSearchParams(location.search).get("l") === "390" ? 390 : 375;
   const style = document.createElement("style");
   const hauteur = largeur === 375 ? 812 : 844;
   /* l'écran garde ses vraies dimensions ; si la fenêtre est trop basse, le téléphone est seulement réduit à l'affichage */
   style.textContent = `.tel { flex: none; width: ${largeur}px; height: ${hauteur}px; max-height: none; } iframe { width: ${largeur}px; } body { height: 100vh; overflow: hidden; }`;
   const ajuster = () => document.body.style.setProperty("--zoom", Math.min(1, (innerHeight - 32) / (hauteur + 20)));
   addEventListener("resize", ajuster); ajuster();
+  /* Mode aperçu réduit (?embed=1) : le même cadre (encoche, boutons, barre d'adresse) sans fond ni ombre ni interaction, à placer en iframe de 422 x 876 px (assez grand pour les deux largeurs) et à réduire par le parent (fiches prospects, S-1176). Un seul design pour tous. */
+  const embed = new URLSearchParams(location.search).get("embed") === "1";
+  if (embed) { style.textContent += " html, body { background: transparent; min-height: 0; } * { pointer-events: none; } .boitier { margin: 6px !important; scale: 1 !important; } .boitier .tel { box-shadow: none; }"; }
+  /* page seule : téléphone centré à la verticale (15/12, Gilles) ; réduit depuis son centre pour rester centré dans une fenêtre trop basse. Le mode réduit (?embed=1) garde son placement en haut. */
+  if (!embed) { style.textContent += " body { align-items: center; } .boitier { transform-origin: 50% 50%; }"; }
   document.head.append(style);
   const url = new URLSearchParams(location.search).get("url");
   if (url && /^(https:\/\/www\.gillescobigo\.com|http:\/\/localhost:8420)\//.test(url)) {
     const tel = document.createElement("div"); tel.className = "tel";
-    const f = document.createElement("iframe"); f.src = url; f.title = "Aperçu téléphone";
+    /* ancre de la page affichée reportée dans l'adresse du cadre (et inversement au chargement) : un rechargement revient à l'écran en cours (15/12, Gilles) */
+    const f = document.createElement("iframe"); f.src = location.hash && !url.includes("#") ? url + location.hash : url; f.title = "Aperçu téléphone";
+    if (!embed) { setInterval(() => { try { const w = f.contentWindow; if (w.location.href === "about:blank") { return; } const h = w.location.hash; if (h !== location.hash) { history.replaceState(null, "", location.pathname + location.search + h); } } catch (e) { /* autre origine : rien à reporter */ } }, 400); }
     /* titre de l'onglet = titre de la page affichée (« P1 mobile 012 · Accueil… »), repris à chaque chargement du cadre */
     const titre = () => { try { const t = f.contentDocument && f.contentDocument.title; if (t) { document.title = t; } } catch (e) { /* autre origine : titre inchangé */ } };
     f.addEventListener("load", () => { titre(); try { const t = f.contentDocument.querySelector("title"); if (t) { new MutationObserver(titre).observe(t, { childList: true }); } } catch (e) { /* idem */ } });
     const haut = document.createElement("div"); haut.className = "sbar"; haut.setAttribute("aria-hidden", "true");
-    haut.innerHTML = '<span>9:41</span><span class="sb-isl"></span><span class="sb-ico"><i class="sb-sig"></i><svg viewBox="0 0 20 14" width="17" height="12" fill="#000"><path d="M10 11.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM3.8 7.4l1.4 1.5a6.3 6.3 0 0 1 9.6 0l1.4-1.5a8.4 8.4 0 0 0-12.4 0zM.5 4l1.4 1.5a11 11 0 0 1 16.2 0L19.5 4A13.100 13.100 0 0 0 .5 4z"/></svg><i class="sb-bat"></i></span>';
+    haut.innerHTML = '<span>9:41</span><span class="sb-isl"></span><span class="sb-ico"><i class="sb-sig"></i><svg viewBox="0 0 20 14" width="17" height="12" fill="currentColor"><path d="M10 11.2a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zM3.8 7.4l1.4 1.5a6.3 6.3 0 0 1 9.6 0l1.4-1.5a8.4 8.4 0 0 0-12.4 0zM.5 4l1.4 1.5a11 11 0 0 1 16.2 0L19.5 4A13.100 13.100 0 0 0 .5 4z"/></svg><i class="sb-bat"></i></span>';
     const barreUrl = document.createElement("div"); barreUrl.className = "ubar"; barreUrl.setAttribute("aria-hidden", "true"); barreUrl.innerHTML = '<div><i></i><span></span><em>↻</em></div>';
     /* adresse affichée = site actuel du prospect (paramètre « site », nom de domaine seulement), sinon gillescobigo.com (14/12, Gilles) */
-    { const site = (new URLSearchParams(location.search).get("site") || "").toLowerCase(); barreUrl.querySelector("span").textContent = /^[a-z0-9][a-z0-9.-]{0,80}\.[a-z]{2,}$/.test(site) ? site : "gillescobigo.com"; }
+    { const site = (new URLSearchParams(location.search).get("site") || "").toLowerCase(); barreUrl.querySelector("span").textContent = /^[a-z0-9][a-z0-9.-]{0,80}\.[a-z]{2,}$/.test(site) ? site : "sites.gillescobigo.com"; }
     const outils = document.createElement("div"); outils.className = "tbar"; outils.setAttribute("aria-hidden", "true"); outils.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-9-1.5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5v-14C17 4 14 4.5 12 6zM12 6v14"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3H18.5A2.5 2.5 0 0 1 21 5.5V13.5A2.5 2.5 0 0 1 18.5 16H16"/></svg>';
     const bas = document.createElement("div"); bas.className = "hbar"; bas.setAttribute("aria-hidden", "true"); bas.innerHTML = "<i></i>";
-    tel.append(haut, barreUrl, f, bas, outils);
+    const pied = document.createElement("div"); pied.className = "pied"; pied.append(outils, bas);
+    /* bandeaux : sans balise theme-color dans la page, Safari prolonge la couleur du bord de la page sous les bandeaux (mesuré sur l'iPhone de Gilles le 15/12 : bandeau haut et bas = couleur du bord, page verte et jaune) ; la pastille est plus claire (+19 en haut, +9 en bas) sur fond sombre et plus foncée (x0,82 en haut, x0,69 en bas) sur fond clair. Avec une balise theme-color (landing en ligne actuelle), couleurs fixes mesurées (haut #1e2326, bas #324949). Fond lu dans la page si même origine, relu toutes les 400 ms. */
+    const hex = ([r, g, b]) => "#" + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
+    const teinter = () => { try { const d = f.contentDocument; if (!d || !d.documentElement) { return; } const v = (n, x) => x ? tel.style.setProperty(n, x) : tel.style.removeProperty(n);
+      const lire = (e) => { const c = d.defaultView.getComputedStyle(e).backgroundColor; return /^rgb/.test(c) && c !== "rgba(0, 0, 0, 0)" ? c.match(/[\d.]+/g).slice(0, 3).map(Number) : null; };
+      const rgb = d.querySelector('meta[name="theme-color"]') ? null : (lire(d.documentElement) || lire(d.body));
+      if (!rgb) { ["--haut", "--pil-haut", "--bas", "--pil-bas"].forEach((n) => v(n, "")); return; }
+      const clair = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2] > 128, c = hex(rgb);
+      v("--haut", c); v("--bas", c);
+      v("--pil-haut", hex(rgb.map((x) => clair ? x * 0.82 : x + 19))); v("--pil-bas", hex(rgb.map((x) => clair ? x * 0.69 : x + 9)));
+    } catch (e) { /* autre origine : couleurs mesurées par défaut */ } };
+    f.addEventListener("load", teinter); if (!embed) { setInterval(teinter, 400); }
+    tel.append(haut, barreUrl, f, pied);
     const boitier = document.createElement("div"); boitier.className = "boitier";
     boitier.innerHTML = '<i class="pb pb-act"></i><i class="pb pb-vup"></i><i class="pb pb-vdn"></i><i class="pb pb-pwr"></i>';
     boitier.append(tel); document.body.append(boitier);

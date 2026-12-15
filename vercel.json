@@ -1,6 +1,10 @@
 {
   "headers": [
     {
+      "source": "/cadre-telephone.html",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/gilles-cobigo.vcf",
       "headers": [
         { "key": "Content-Type", "value": "text/vcard; charset=utf-8" },

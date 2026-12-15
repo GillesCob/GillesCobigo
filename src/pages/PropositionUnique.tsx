@@ -80,7 +80,7 @@ function Apercu({ pret, niche }: { pret: boolean; niche: INicheProposition }) {
     };
   }, [pret, lt, imagePc, imageTel]);
 
-  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(`${window.location.origin}${urlExemple}`)}${lt === 375 ? "&l=375" : ""}`;
+  const hrefTelephone = `${URL_CADRE_TELEPHONE}?url=${encodeURIComponent(`${window.location.origin}${urlExemple}`)}&l=${lt}`;
   return (
     <div ref={bloc} className="duo-apercu">
       <a className="apercu" href={urlExemple} target="_blank" rel="noopener" aria-label="Ouvrir l'exemple de site dans un nouvel onglet">
