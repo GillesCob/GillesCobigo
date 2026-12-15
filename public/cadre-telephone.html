@@ -13,6 +13,19 @@
   .tel { display: flex; flex-direction: column; }
   /* Cotes et couleurs mesurées sur la capture de l'iPhone 12 mini de Gilles (15/12, mode sombre, 1125 x 2436 px = 375 x 812) : bandeau haut 110 px (état 50 + adresse 60, pastille 44 px à 50 px du haut, marges 15), page 610 px, bandeau bas 92 px (pastille 48 px à 16 px du haut, marges 28), bords nets, fond plein sans dégradé. Couleurs fixes, identiques sur deux écrans de la landing (hero vert sombre et écran 2 bordeaux, captures du 15/12) : les bandeaux de Safari ne suivent pas la couleur de la page. */
   .tel { --haut: #1e2326; --pil-haut: #323639; --trait-haut: #050608; --lueur-haut: #737a7f; --bas: #324949; --pil-bas: #3b5151; --trait-bas: #0c1414; --lueur-bas: #759697; --encre: #fff; }
+  /* fond du cadre = couleurs des bandeaux (haut puis bas), jamais blanc : à la jonction bandeau / page, un filet clair apparaissait là où deux blocs se touchent à un pixel près (téléphone réduit, 15/12, Gilles) */
+  .tel { background: linear-gradient(var(--haut) 50%, var(--bas) 50%); }
+  /* chevauchement de 2 px des bandeaux sur la page (sans changer sa hauteur) : quand le téléphone est réduit, les bords tombent sur des fractions de pixel et laissaient voir un filet entre le bandeau et la page (15/12, Gilles) */
+  /* changement d'écran de la landing, arrivée comprise (15/12, Gilles) : pendant qu'un écran grandit (ou se referme) en cercle, le fond du téléphone est la couleur de l'écran du dessous (--base-haut, --base-bas), bandeaux transparents, et un calque reprend le cercle de la page (même centre, même rayon en pixels) avec la couleur de l'écran qui bouge : la bulle traverse donc aussi la barre d'adresse et la barre d'outils, un seul fond sans coupure */
+  .tel { isolation: isolate; }
+  .bulle { position: absolute; inset: 0; z-index: -1; display: none; pointer-events: none; clip-path: circle(0px at 50% 50%); }
+  .tel.trans .bulle { display: block; }
+  .tel.trans { background: linear-gradient(var(--base-haut, #fff) 50%, var(--base-bas, #fff) 50%); }
+  .tel.trans .sbar, .tel.trans .ubar, .tel.trans .pied { background: transparent; }
+  .tel.trans .ubar::after { display: none; }
+  .tel.trans .pied { box-shadow: none; }
+  .ubar::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 2px; background: var(--haut); }
+  .pied { box-shadow: 0 -2px 0 var(--bas); }
   .sbar { position: relative; flex: none; height: 50px; box-sizing: border-box; background: var(--haut); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 16px 13px 24px; font: 600 17px/1 -apple-system, system-ui, sans-serif; color: var(--encre); }
   .sb-isl { position: absolute; left: 50%; top: 0; width: 150px; height: 28px; margin-left: -75px; background: #000; border-radius: 0 0 18px 18px; }
   .ubar { flex: none; height: 60px; box-sizing: border-box; background: var(--haut); padding: 0 15px 16px; }
@@ -21,15 +34,27 @@
   .ubar em { font-style: normal; font-size: 19px; }
   .tel { position: relative; }
   /* Barre d'outils dans le flux, sous la page (elle ne la recouvre plus) : la page de l'iPhone 12 mini fait 375 x 610 px (812 - 46 - 56 - 100), mesuré sur le téléphone de Gilles le 15/12. */
-  .pied { position: relative; flex: none; height: 92px; box-sizing: border-box; background: var(--bas); padding-top: 16px; }
-  .tbar { height: 48px; margin: 0 28px; box-sizing: border-box; border-radius: 24px; background: var(--pil-bas); box-shadow: 0 0 0 1px var(--trait-bas), inset 0 1px 0 var(--lueur-bas), inset 0 -1px 0 var(--lueur-bas); display: flex; align-items: center; justify-content: space-around; color: var(--encre); }
+  .pied { position: relative; flex: none; height: 92px; box-sizing: border-box; background: var(--bas); padding-top: 16px; overflow: hidden; transition: height .25s ease, padding-top .25s ease; }
+  /* barre du bas repliée au défilement vers le bas (comme Safari sur iPhone) : la page occupe tout l'écran jusqu'en bas, l'indicateur d'accueil (hors de la barre) reste affiché par-dessus */
+  .tel.replie .pied { height: 0; padding-top: 0; }
+  .pied .tbar { transition: opacity .2s ease; }
+  .tel.replie .tbar { opacity: 0; }
+  /* barre d'adresse rétractée (mesuré sur la capture de l'iPhone de Gilles, 15/12) : bloc de 94 px au lieu de 110 (état 50 + adresse 44), pastille de 31 px de haut, 135 px de large au minimum (elle s'élargit si le domaine est plus long), texte réduit à 13 px */
+  /* la barre d'état est en position: relative et se peignait par-dessus le contour de 1 px de la pastille (rognée en haut) : la barre d'adresse passe au-dessus */
+  .ubar { position: relative; z-index: 1; transition: height .25s ease, padding .25s ease; }
+  .ubar > div { width: 100%; transition: width .25s ease, height .25s ease, border-radius .25s ease, font-size .25s ease; }
+  .ubar i, .ubar em { transition: opacity .2s ease; }
+  .tel.replie .ubar { height: 44px; padding: 1px 15px 12px; }
+  .tel.replie .ubar > div { width: max-content; min-width: 135px; max-width: 100%; height: 31px; margin: 0 auto; border-radius: 16px; justify-content: center; font-size: 13px; padding: 0 14px; }
+  .tel.replie .ubar i, .tel.replie .ubar em { display: none; }
+  .tbar { height: 48px; margin: 0 28px; box-sizing: border-box; border-radius: 24px; background: var(--pil-bas); box-shadow: 0 0 0 1px var(--trait-bas), inset 0 1px 0 var(--lueur-bas), inset 0 -1px 0 var(--lueur-bas); display: flex; align-items: center; justify-content: space-around; color: var(--encre-bas, var(--encre)); }
   .sb-ico { display: flex; align-items: center; gap: 7px; color: var(--encre); }
   .sb-sig { display: block; width: 3px; height: 4px; margin-right: 14px; background: currentColor; box-shadow: 5px -2px 0 currentColor, 10px -4px 0 currentColor, 15px -6px 0 currentColor; }
   .sb-bat { display: block; position: relative; width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 4px; opacity: .9; }
   .sb-bat::before { content: ""; position: absolute; inset: 1.5px; border-radius: 2px; background: currentColor; }
   .sb-bat::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; border-radius: 0 2px 2px 0; background: currentColor; }
-  .hbar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; box-sizing: border-box; background: transparent; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 7px; }
-  .hbar i { display: block; width: 128px; height: 5px; border-radius: 3px; background: var(--encre); }
+  .hbar { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; pointer-events: none; box-sizing: border-box; background: transparent; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 7px; }
+  .hbar i { display: block; width: 128px; height: 5px; border-radius: 3px; background: var(--encre-bas, var(--encre)); }
   .tel iframe { flex: 1; min-height: 0; }
   /* Boutons latéraux : action et volumes à gauche, verrouillage à droite. */
   .boitier { position: relative; flex: none; margin: 16px 0; transform-origin: 50% 0; scale: var(--zoom, 1); }
@@ -58,6 +83,8 @@
   const url = new URLSearchParams(location.search).get("url");
   if (url && /^(https:\/\/www\.gillescobigo\.com|http:\/\/localhost:8420)\//.test(url)) {
     const tel = document.createElement("div"); tel.className = "tel";
+    /* landing : tant que la page n'est pas chargée et détectée, bandeaux blancs comme la page (sinon des bandeaux sombres encadraient une page blanche au rechargement, 15/12, Gilles) */
+    let attente = /landing-mix|sites\.gillescobigo\.com/.test(url); if (attente) { tel.classList.add("trans"); }
     /* ancre de la page affichée reportée dans l'adresse du cadre (et inversement au chargement) : un rechargement revient à l'écran en cours (15/12, Gilles) */
     const f = document.createElement("iframe"); f.src = location.hash && !url.includes("#") ? url + location.hash : url; f.title = "Aperçu téléphone";
     if (!embed) { setInterval(() => { try { const w = f.contentWindow; if (w.location.href === "about:blank") { return; } const h = w.location.hash; if (h !== location.hash) { history.replaceState(null, "", location.pathname + location.search + h); } } catch (e) { /* autre origine : rien à reporter */ } }, 400); }
@@ -71,19 +98,67 @@
     { const site = (new URLSearchParams(location.search).get("site") || "").toLowerCase(); barreUrl.querySelector("span").textContent = /^[a-z0-9][a-z0-9.-]{0,80}\.[a-z]{2,}$/.test(site) ? site : "sites.gillescobigo.com"; }
     const outils = document.createElement("div"); outils.className = "tbar"; outils.setAttribute("aria-hidden", "true"); outils.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity=".35"><path d="M9 5l7 7-7 7"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-2-1.5-5-2-9-1.5v14c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5v-14C17 4 14 4.5 12 6zM12 6v14"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3H18.5A2.5 2.5 0 0 1 21 5.5V13.5A2.5 2.5 0 0 1 18.5 16H16"/></svg>';
     const bas = document.createElement("div"); bas.className = "hbar"; bas.setAttribute("aria-hidden", "true"); bas.innerHTML = "<i></i>";
-    const pied = document.createElement("div"); pied.className = "pied"; pied.append(outils, bas);
-    /* bandeaux : sans balise theme-color dans la page, Safari prolonge la couleur du bord de la page sous les bandeaux (mesuré sur l'iPhone de Gilles le 15/12 : bandeau haut et bas = couleur du bord, page verte et jaune) ; la pastille est plus claire (+19 en haut, +9 en bas) sur fond sombre et plus foncée (x0,82 en haut, x0,69 en bas) sur fond clair. Avec une balise theme-color (landing en ligne actuelle), couleurs fixes mesurées (haut #1e2326, bas #324949). Fond lu dans la page si même origine, relu toutes les 400 ms. */
+    const pied = document.createElement("div"); pied.className = "pied"; pied.append(outils);
+    /* bandeaux : sans balise theme-color dans la page, Safari prolonge la couleur du bord de la page sous les bandeaux (mesuré sur l'iPhone de Gilles le 15/12 : bandeau haut et bas = couleur du bord, page verte et jaune) ; la pastille est plus claire (+19 en haut, +9 en bas) sur fond sombre et plus foncée (x0,82 en haut, x0,69 en bas) sur fond clair. Avec une balise theme-color (landing en ligne actuelle), couleurs fixes mesurées (haut #1e2326, bas #324949). Fond lu dans la page si même origine, relu à chaque image (15/12, Gilles : les bandeaux suivent le fond de la page en même temps que lui pendant les changements d'écran, comme un seul fond). */
     const hex = ([r, g, b]) => "#" + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
-    const teinter = () => { try { const d = f.contentDocument; if (!d || !d.documentElement) { return; } const v = (n, x) => x ? tel.style.setProperty(n, x) : tel.style.removeProperty(n);
+    let derniere = ""; const teinter = () => { try { const d = f.contentDocument; if (!d || !d.documentElement) { return; } const v = (n, x) => x ? tel.style.setProperty(n, x) : tel.style.removeProperty(n);
       const lire = (e) => { const c = d.defaultView.getComputedStyle(e).backgroundColor; return /^rgb/.test(c) && c !== "rgba(0, 0, 0, 0)" ? c.match(/[\d.]+/g).slice(0, 3).map(Number) : null; };
       const rgb = d.querySelector('meta[name="theme-color"]') ? null : (lire(d.documentElement) || lire(d.body));
-      if (!rgb) { ["--haut", "--pil-haut", "--bas", "--pil-bas"].forEach((n) => v(n, "")); return; }
-      const clair = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2] > 128, c = hex(rgb);
-      v("--haut", c); v("--bas", c);
-      v("--pil-haut", hex(rgb.map((x) => clair ? x * 0.82 : x + 19))); v("--pil-bas", hex(rgb.map((x) => clair ? x * 0.69 : x + 9)));
+      if (!rgb) { derniere = ""; ["--haut", "--pil-haut", "--bas", "--pil-bas"].forEach((n) => v(n, "")); return; }
+      /* bord haut et bord bas publiés par la page (--bord-haut, --bord-bas), sinon la couleur de fond : chaque bandeau reprend la couleur du bord de la page qu'il prolonge */
+      const bord = (n) => { const x = d.defaultView.getComputedStyle(d.documentElement).getPropertyValue(n).trim(); return /^rgb/.test(x) ? x.match(/[\d.]+/g).slice(0, 3).map(Number) : rgb; };
+      const rh = bord("--bord-haut"), rb = bord("--bord-bas"), clair = (q) => 0.299 * q[0] + 0.587 * q[1] + 0.114 * q[2] > 128, ch = hex(rh), cb = hex(rb);
+      if (ch + cb === derniere) { return; } derniere = ch + cb;
+      v("--haut", ch); v("--bas", cb);
+      v("--pil-haut", hex(rh.map((x) => clair(rh) ? x * 0.82 : x + 19))); v("--pil-bas", hex(rb.map((x) => clair(rb) ? x * 0.69 : x + 9)));
     } catch (e) { /* autre origine : couleurs mesurées par défaut */ } };
-    f.addEventListener("load", teinter); if (!embed) { setInterval(teinter, 400); }
-    tel.append(haut, barreUrl, f, pied);
+    const bulle = document.createElement("div"); bulle.className = "bulle"; bulle.setAttribute("aria-hidden", "true");
+    /* landing : couleur de bord (haut, bas) de chaque écran = --edge-haut / --edge-bas de la page, sinon son fond ; écrans empilés par z-index, celui du dessus peut être en cours d'ouverture ou de fermeture (cercle partiel) */
+    const COUL = (s, plein) => { s = (s || "").trim(); let m;
+      if ((m = s.match(/^#([0-9a-f]{6})$/i))) { return [0, 2, 4].map((k) => parseInt(m[1].slice(k, k + 2), 16)); }
+      if (/^rgba\(.*,\s*0\)$/.test(s)) { return null; }
+      if (/^rgb/.test(s)) { return s.match(/[\d.]+/g).slice(0, 3).map(Number); } return null; };
+    const CERCLE = /circle\(([\d.]+)%\s+at\s+([\d.]+)%\s+([\d.]+)%\)/;
+    let cle = "";
+    const suivreLanding = () => { try { const d = f.contentDocument; if (!d || !d.querySelector) { return false; }
+      const W = d.defaultView, ecrans = [...d.querySelectorAll(".p")]; if (!ecrans.length) { return false; }
+      const bord = (p) => { const cs = W.getComputedStyle(p), bg = COUL(cs.backgroundColor), h = COUL(cs.getPropertyValue("--edge-haut")) || bg, b = COUL(cs.getPropertyValue("--edge-bas")) || bg; return h && b ? { h, b } : null; };
+      const vus = ecrans.map((p) => { const cs = W.getComputedStyle(p); if (cs.visibility === "hidden") { return null; } const m = cs.clipPath.match(CERCLE), r = m ? +m[1] : 150; return r < 0.05 ? null : { p, m, r, z: +p.style.zIndex || 0 }; }).filter(Boolean).sort((a, b) => a.z - b.z);
+      const dessus = vus[vus.length - 1]; if (!dessus) { return false; }
+      const intro = d.documentElement.classList.contains("intro"), blanc = COUL(W.getComputedStyle(d.documentElement).backgroundColor) || [255, 255, 255];
+      /* écran sans fond propre (ex. étape 1 en vol, fond transparent) : couleur de l'écran du dessous */
+      const couleur = (depuis) => { for (let n = depuis; n >= 0; n--) { const e = bord(vus[n].p); if (e) { return e; } } return null; };
+      const E = couleur(vus.length - 1); if (!E) { return false; }
+      const trans = dessus.r < 149;
+      let base = { h: blanc, b: blanc };
+      if (trans) { base = couleur(vus.length - 2) || base; }
+      const w = f.clientWidth, h = f.clientHeight, ref = Math.sqrt((w * w + h * h) / 2);
+      const cx = f.offsetLeft + (trans ? dessus.m[2] : 50) * w / 100, cy = f.offsetTop + (trans ? dessus.m[3] : 50) * h / 100, R = trans ? dessus.m[1] * ref / 100 : 0;
+      const dedans = (x, y) => trans && Math.hypot(x - cx, y - cy) < R;
+      const px = f.offsetLeft + w / 2, yh = barreUrl.offsetTop + barreUrl.offsetHeight / 2, yb = pied.offsetTop + 40;
+      const ch = trans ? (dedans(px, yh) ? E.h : base.h) : E.h, cb = trans ? (dedans(px, yb) ? E.b : base.b) : E.b;
+      const clair = (q) => 0.299 * q[0] + 0.587 * q[1] + 0.114 * q[2] > 128, encre = (q) => intro && clair(q) ? "#111" : "";
+      const k = [trans, hex(E.h), hex(E.b), hex(base.h), hex(base.b), hex(ch), hex(cb)].join();
+      tel.classList.toggle("trans", trans);
+      if (trans) { bulle.style.background = `linear-gradient(${hex(E.h)} 50%, ${hex(E.b)} 50%)`; bulle.style.clipPath = `circle(${R.toFixed(1)}px at ${cx.toFixed(1)}px ${cy.toFixed(1)}px)`; tel.style.setProperty("--base-haut", hex(base.h)); tel.style.setProperty("--base-bas", hex(base.b)); }
+      if (k !== cle) { cle = k;
+        tel.style.setProperty("--haut", hex(ch)); tel.style.setProperty("--bas", hex(cb));
+        tel.style.setProperty("--pil-haut", hex(ch.map((x) => clair(ch) ? x * 0.82 : x + 19))); tel.style.setProperty("--pil-bas", hex(cb.map((x) => clair(cb) ? x * 0.69 : x + 9)));
+        tel.style.setProperty("--encre", encre(ch)); tel.style.setProperty("--encre-bas", encre(cb)); }
+      return true;
+    } catch (e) { return false; } };
+    f.addEventListener("load", teinter); if (!embed) { const suivre = () => { if (suivreLanding()) { attente = false; } else if (!attente) { teinter(); } requestAnimationFrame(suivre); }; f.addEventListener("load", () => { attente = false; }); requestAnimationFrame(suivre); }
+    /* barres du haut et du bas : la barre d'adresse se rétracte et la barre du bas se masque au défilement vers le bas, elles réapparaissent au défilement vers le haut, comme Safari sur iPhone (15/12, Gilles) ; lecture du défilement possible seulement pour une page de même origine (localhost:8420), sans effet sur gillescobigo.com (barre fixe) */
+    if (!embed) { f.addEventListener("load", () => { try {
+      const w = f.contentWindow; let dernier = w.scrollY, cumul = 0, gel = 0;
+      tel.classList.remove("replie");
+      const regler = (replie) => { if (tel.classList.contains("replie") === replie) { return; } tel.classList.toggle("replie", replie); gel = Date.now() + 400; };
+      w.addEventListener("scroll", () => { const y = w.scrollY, delta = y - dernier; dernier = y;
+        if (Date.now() < gel) { cumul = 0; return; }
+        cumul = delta * cumul < 0 ? delta : cumul + delta;
+        if (y <= 0 || cumul < -12) { regler(false); } else if (cumul > 12 && y > 48) { regler(true); } }, { passive: true });
+    } catch (e) { /* autre origine : barre du bas fixe */ } }); }
+    tel.append(bulle, haut, barreUrl, f, pied, bas);
     const boitier = document.createElement("div"); boitier.className = "boitier";
     boitier.innerHTML = '<i class="pb pb-act"></i><i class="pb pb-vup"></i><i class="pb pb-vdn"></i><i class="pb pb-pwr"></i>';
     boitier.append(tel); document.body.append(boitier);
