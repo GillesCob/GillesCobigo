@@ -484,7 +484,7 @@ html.fit .hs-head>.seg button{flex:1;height:2.25rem}
 html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
 @media(max-width:899px){
   html.fit header.top .wrap{gap:.4rem;padding:.35rem .5rem}
-  html.fit .brand{display:none}
+  html.fit .brand,html.fit .brand-home{display:none}
   html.fit #main-wrap{padding:.4rem .5rem 0}
   html.fit .split{display:flex;flex-direction:column;gap:.4rem}
   html.fit .stick{flex:1 1 0;min-height:0;box-sizing:border-box}
@@ -493,37 +493,51 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   html.fit .split.dim .stage{opacity:.3;pointer-events:none}
   html.fit .viewbar .t:first-child{display:inline}
   html.fit .lap-lid{padding:10px 6px 6px}html.fit .lbar{height:24px}html.fit .lbar .lurl{font-size:10px;height:16px;line-height:16px}html.fit .lbar .ld i{width:7px;height:7px}
-  html.fit .panel{flex:none;height:auto;max-height:50dvh;overflow:hidden;border-radius:16px 16px 0 0;background:var(--bg);border-top:1px solid var(--border);box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:0 .6rem;gap:0}
+  html.fit .panel{flex:none;height:auto;max-height:50dvh;overflow:hidden;display:grid;grid-template-rows:auto 1fr;transition:grid-template-rows .32s cubic-bezier(.3,.7,.2,1);border-radius:16px 16px 0 0;background:var(--bg);border-top:1px solid var(--border);box-shadow:0 -8px 24px rgba(0,0,0,.18);padding:0 .6rem;gap:0}
   html.fit .panel.big{position:absolute;left:0;right:0;bottom:0;max-height:66dvh;z-index:5}
   html.fit .pnav{display:flex;flex:none;align-items:center;gap:.4rem;padding:.5rem 0 .4rem}
   html.fit .pnav .pt{flex:1;min-width:0;text-align:center;font-weight:600;font-size:.85rem;line-height:1.2;color:var(--text)}
   html.fit .pnav .pt{cursor:pointer;touch-action:none;user-select:none}
-  html.fit .panel.big .pt::after{content:' ▾';color:var(--accent)}
-  html.fit .panel.big.fold .pt::after{content:' ▴'}
   html.fit .pnav .pn{flex:none;width:2.25rem;height:2.25rem;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--text);font-size:1.2rem;line-height:1;cursor:pointer}
   html.fit .pnav .pn:disabled{opacity:.35;cursor:default}
   html.fit .pnav .pf{display:none;flex:none;border:2px solid var(--accent);border-radius:10px;background:var(--accent);color:var(--on-accent);padding:.45rem .75rem;font-size:.8rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
   html.fit .panel.big .pf{display:block}
   html.fit .panel.big.fold .pf{background:var(--bg);color:var(--accent);box-shadow:none}
-  html.fit #pbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding-bottom:10px}
+  html.fit #pbody{flex:1 1 auto;min-height:0;overflow-y:auto;padding:8px 8px 10px} /* marge pour que le contour rouge des éléments manquants ne soit pas rogné */
   html.fit #pbody .sl:not(.act){display:none!important}
   html.fit #pbody .pg-zone>.sub{display:none}
-  html.fit .panel.fold #pbody{display:none}
+  /* Replié : le numéro, le titre et les boutons Garder / Modifier / Supprimer restent affichés, seul le détail de la modification se range. */
+  html.fit .panel .hs-sub{max-height:60dvh;overflow:hidden;transition:max-height .32s cubic-bezier(.3,.7,.2,1),margin .32s,padding .32s,opacity .25s,border-width .32s}
+  html.fit .panel.fold .hs-sub{max-height:0;margin-top:0;padding-top:0;opacity:0;border-top-width:0}
+  html.fit .stick{transition:padding-bottom .32s cubic-bezier(.3,.7,.2,1)}
+  html.fit .stage,html.fit .dev-wrap{align-items:center}
+  html.fit .panel.anim-in{animation:sheetIn .28s cubic-bezier(.3,.7,.2,1)}
+  @keyframes sheetIn{from{opacity:.4;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @media(prefers-reduced-motion:reduce){html.fit .panel,html.fit #pbody,html.fit .stick{transition:none}html.fit .panel.anim-in{animation:none}}
   html.fit .nav-row .btn{flex:1;height:2.5rem}
   html.fit .hs-head .arrows{display:none}
   html.fit .hs-head>.mk,html.fit .hs-head>.hs-name{display:none}
   html.fit .hs-head>.seg{grid-row:1}
-  html.fit .pnav .pt{display:flex;align-items:center;justify-content:center;gap:.5rem;text-align:left}
-  html.fit .pnav .pt .mk{flex:none}
+  html.fit .pnav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.25rem .4rem}
+  html.fit .pnav .pt{display:contents}
+  html.fit .pnav #sp{grid-column:1;grid-row:1}
+  html.fit .pnav #sn{grid-column:3;grid-row:1}
+  html.fit .pnav .pt .mk{grid-column:2;grid-row:1;justify-self:center}
+  html.fit .pnav .pt-n{grid-column:1/-1;grid-row:2;text-align:center;font-weight:600;font-size:.9rem;line-height:1.25;cursor:pointer}
+  html.fit .pnav .pt-n.solo{grid-column:2;grid-row:1}
   html.fit .nav-row .credit-inline{display:none}
   html.in-cadre.fit .nav-row{padding-bottom:70px}
 }
 @media(min-width:900px){
   html.fit .frame.phone{width:100%}
 }
+/* iPhone : un champ de saisie sous 16 px fait zoomer la page à l'ouverture du clavier et elle reste zoomée ensuite ; à 16 px, elle ne bouge pas. */
+@media(max-width:899px){textarea,input,select{font-size:16px!important}}
 </style>
 <link rel="stylesheet" href="../../theme-charte.css">
 <script src="../../theme-charte.js"></script>
+<script>/* Page de retour : mode clair uniquement, pas de bouton clair / sombre. */document.documentElement.setAttribute("data-theme","light");document.addEventListener("DOMContentLoaded",function(){var b=document.getElementById("theme-toggle");if(b)b.remove();document.documentElement.setAttribute("data-theme","light")});</script>
+<style>#theme-toggle,.top .theme-toggle{display:none!important}</style>
 </head>
 <body>
 <div class="page">
@@ -745,7 +759,9 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   function captureView(page, list) {
     var cp = capOf(page), H = cp.h;
     var zones = list.map(function (r) {
-      var z = cp.zones[r.i];
+      var z = cp.zones[r.i].slice();
+      /* Une bande entre deux sections (ex. la rosace) fait partie de la section qui la précède : sa zone la couvre, on peut donc y faire un retour. */
+      page.photos.forEach(function (ph, pi) { if (ph.after === r.i + 1 && cp.photoZones[pi]) { var pz = cp.photoZones[pi]; z[1] = Math.max(z[1], pz[0] + pz[1] - z[0]); } });
       return '<div data-zsec="' + r.i + '" class="zone' + (r.keep !== false ? '' : ' off') + (hotS(r.i) ? ' hot' : '') + '" style="top:' + pc(z[0], H) + ';height:' + pc(z[1], H) + '">' + mk(r.i + 1) + '</div>';
     }).join('');
     var bTop = Math.min.apply(null, cp.zones.map(function (z) { return z[0]; })), bBot = Math.max.apply(null, cp.zones.map(function (z) { return z[0] + z[1]; }));
@@ -913,6 +929,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
           var st = phoState(cur, pi), pk = phoKey(cur, pi), fn = S.phof[pk] || '', on = st !== 'keep', det = '', sid = 'pho|' + pk, hid = !cp.photoZones[pi];
           if (on) {
             det = segBtns('pho', pk, st, [['mod', 'Remplacer', 'on-mod'], ['remove', 'Supprimer', 'on-remove']], 'Photo ' + (pi + 1) + ' : remplacer ou supprimer');
+            if (st === 'mod') { var phq = v('Que veux-tu changer : l\'image, sa taille, son cadrage ?', 'Que voulez-vous changer : l\'image, sa taille, son cadrage ?'); det += '<div class="cmt"><label class="sr" for="phc-' + pi + '">' + esc(phq) + '</label><textarea id="phc-' + pi + '" data-pc="' + esc(pk) + '" rows="2" placeholder="' + esc(phq) + '">' + esc(S.phoc[pk] || '') + '</textarea></div>'; }
             if (st === 'mod') det += '<div class="filerow"><button type="button" class="btn btn-outline btn-sm filebtn is-soon" data-soon="1" aria-disabled="true" title="Fonctionnalité pas encore développée">Choisir une photo sur mon ordinateur</button><span class="fname" role="status">Fonctionnalité pas encore développée</span></div>';
             det += supUi(sid);
           }
@@ -1099,7 +1116,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
   }
   var stageRO = window.ResizeObserver ? new ResizeObserver(function () { var st = document.getElementById('stage'); if (st) { fitStage(); } }) : null;
   /* ----- Téléphone : une section à la fois dans l'encart du bas (flèches ‹ ›) ----- */
-  var SL = {}, folded = false, resH = 0;
+  var SL = {}, folded = false, resH = 0, lastSig = null;
   function slideNodes() { return Array.prototype.slice.call(app.querySelectorAll('#pbody .pg-keep, #pbody .rendu, #pbody .stack > .hs')); }
   function cardKey(nd) { return nd.hasAttribute('data-selsec') ? Number(nd.getAttribute('data-selsec')) : (nd.hasAttribute('data-selsite') ? nd.getAttribute('data-selsite') : null); }
   function markSlides() {
@@ -1110,7 +1127,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     var nd = sl[a], gt = document.getElementById('grip-t');
     /* Titre de l'encart : pour une section, son rond numéroté et son nom (la carte ne les répète pas) ; sinon la page ou la question en cours. */
     if (gt && nd && nd.classList.contains('hs')) { var mkE = nd.querySelector('.hs-head .mk'), nmE = nd.querySelector('.hs-name'); gt.innerHTML = '<span class="mk">' + esc(mkE ? mkE.textContent : '') + '</span><span class="pt-n">' + nb(esc(nmE ? nmE.textContent : '')) + '</span>'; }
-    else if (gt) gt.textContent = nd && nd.classList.contains('rendu') ? (curPage().general && nd === sl[0] ? 'Mode clair ou sombre' : 'Autres remarques') : 'Cette page';
+    else if (gt) gt.innerHTML = '<span class="pt-n solo">' + ((nd && nd.classList.contains('rendu')) ? (curPage().general && nd === sl[0] ? 'Mode clair ou sombre' : 'Autres remarques') : 'Cette page') + '</span>';
     var sp = document.getElementById('sp'), sn = document.getElementById('sn'); if (sp) sp.disabled = a === 0 && S.pg === 0; if (sn) sn.disabled = false;
   }
   function layoutPanel() {
@@ -1119,8 +1136,12 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     var big = mob && nd && nd.classList.contains('hs') && !!nd.querySelector('.hs-head .seg .on-mod, .hs-head .seg .on-remove');
     pn.classList.toggle('fold', big && folded); var fb = document.getElementById('fold');
     var gt = document.getElementById('grip-t'); if (gt) gt.setAttribute('aria-expanded', String(!(big && folded)));
+    var sig = (nd ? slideNodes().indexOf(nd) : -1) + '|' + big + '|' + curPage().id;
+    if (mob && sig !== lastSig && lastSig !== null) { pn.classList.add('anim-in'); setTimeout(function () { pn.classList.remove('anim-in'); }, 350); }
+    lastSig = sig;
     if (!big) { pn.classList.remove('big'); sp.classList.remove('hold', 'dim'); if (mob) resH = pn.offsetHeight; return; }
-    sp.style.setProperty('--res', (resH || 140) + 'px'); pn.classList.add('big'); sp.classList.add('hold'); sp.classList.toggle('dim', !folded);
+    var foldH = 0; if (folded) { var hd = nd.querySelector('.hs-head'), pv = pn.querySelector('.pnav'); foldH = (pv ? pv.offsetHeight : 0) + (hd ? hd.offsetHeight : 0) + 34; }
+    sp.style.setProperty('--res', (folded && foldH ? foldH : (resH || 140)) + 'px'); pn.classList.add('big'); sp.classList.add('hold'); sp.classList.toggle('dim', !folded);
   }
   function stepSlide(d) {
     var sl = slideNodes(), id = curPage().id, c0 = SL[id] || 0;
@@ -1214,7 +1235,7 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     if (S.focus && !e.target.closest('.look,.zone,.pz,.mk,[data-view]')) { S.focus = ''; render(); }
     var t = e.target.closest('[data-go],[data-goto],[data-move],[data-pho],[data-look],[data-send],[data-hm],[data-keeppg],[data-selsec],[data-hsite],[data-selsite],[data-sup],[data-view],[data-rem],[data-mode],[data-modedef],[data-nextgen],[data-themehot],[data-open],[data-zsec],[data-zsite],[data-soon]');
     if (!t) return;
-    if (t.closest('.panel')) folded = false;
+    var wasFolded = folded; if (t.closest('.panel')) folded = false;
     /* « Suivant » grisé : pas de navigation, les éléments non renseignés sont entourés en rouge. */
     if (t.hasAttribute('data-next') && t.getAttribute('aria-disabled') === 'true') { if (window.innerWidth < 900) { var mn0 = missingNodes()[0], sl0 = slideNodes(), nd0 = mn0 && (mn0.closest('.sl') || mn0), ix0 = sl0.indexOf(nd0); if (ix0 >= 0) { SL[curPage().id] = ix0; var k0 = cardKey(sl0[ix0]); S.sel = k0 === null ? null : k0; folded = false; render(true); } } RG.showMissing(app, missingNodes()); return; }
     if (t.hasAttribute('data-go')) { goStep(t.getAttribute('data-go')); return; }
@@ -1237,10 +1258,11 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
     }
     if (t.hasAttribute('data-soon')) { var fnm = t.parentNode.querySelector('.fname'); if (fnm) fnm.textContent = 'Fonctionnalité pas encore développée'; return; }
     if (t.hasAttribute('data-zsec') || t.hasAttribute('data-zsite')) {
-      /* Clic sur une section de l'aperçu : même effet qu'un clic sur sa carte dans le menu de droite (elle est entourée), sans faire défiler l'aperçu. */
+      /* Clic sur une section de l'aperçu : même effet qu'un clic sur sa carte dans le menu de droite (elle est entourée), l'aperçu se cale sur le haut de la section. */
       if (t.hasAttribute('data-zsec')) { S.si = Number(t.getAttribute('data-zsec')); S.sel = S.si; } else { S.sel = t.getAttribute('data-zsite'); }
       S.focus = ''; save(); if (window.innerWidth >= 900 && t.hasAttribute('data-zsec')) applySel(); else render();
       var cz = app.querySelector('.hs.sel, .hs[aria-current="true"]'); if (cz && cz.scrollIntoView) cz.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      scrollFrameToHot(true); /* la section cliquée vient se caler en haut de l'aperçu */
       return;
     }
     if (t.hasAttribute('data-themehot')) { S.themeSel = themeNow() === 'sombre' ? 'clair' : 'sombre'; save(); render(); return; }
@@ -1264,6 +1286,8 @@ html.fit .hs.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
       return;
     }
     if (t.hasAttribute('data-hm')) {
+      /* Téléphone : retoucher « Modifier » (ou « Supprimer ») déjà choisi ouvre ou range le détail, comme le clic sur le titre. */
+      if (window.innerWidth < 900 && t.classList.contains(t.getAttribute('data-val') === 'mod' ? 'on-mod' : 'on-remove')) { folded = !wasFolded; layoutPanel(); return; }
       var oh = curRow(), hi = Number(t.getAttribute('data-hm')), hv = t.getAttribute('data-val'), hr = oh.list[posOf(oh.list, hi)], hk = oh.pg.id + '|' + hi;
       if (hv === 'remove') { hr.keep = false; S.ed[hk] = false; supEnsure('sec|' + hk); }
       else {
