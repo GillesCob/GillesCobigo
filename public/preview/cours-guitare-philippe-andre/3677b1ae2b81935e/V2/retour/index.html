@@ -422,6 +422,8 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
 /* ===== Ajouts V1 : support Ordinateur / Mobile, rendu par page ===== */
 .viewbar{margin-bottom:.75rem}
 .viewbar .seg button{min-height:2.25rem;height:2.25rem;padding:.375rem 1rem;font-size:.8125rem}
+/* Téléphone : Aperçu et Ouvrir tiennent sur une seule ligne. */
+@media(max-width:899px){.viewbar{flex-wrap:nowrap;gap:.375rem}.viewbar .seg button{padding:.375rem .55rem;font-size:.75rem;white-space:nowrap}.viewbar .t{white-space:nowrap}}
 .sup-pill{display:inline-flex;align-items:center;flex-shrink:0;border:1px solid var(--ink);border-radius:999px;padding:.0625rem .5rem;font-size:.6875rem;font-weight:700;line-height:1.4;background:var(--bg);color:var(--ink);white-space:nowrap}
 .sup-pill.sup-m{background:var(--ink);color:var(--bg)}
 .sup-pill.sup-b{border-style:dashed}
@@ -715,10 +717,13 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
       return '<div class="pz' + (z[2] === 'tr' ? ' tr' : '') + (z[1] < 200 ? ' mid' : '') + (ch ? ' change' : '') + (st === 'remove' ? ' remove' : '') + (S.focus === 'p' + i ? ' hot' : '') + '" style="' + sty + '">' + mk(i + 1, { photo: true, st: st }) + '</div>';
     }).join('');
   }
+  /* Sur téléphone (fenêtre étroite) : un seul bouton « Ouvrir », Mobile, qui ouvre la vraie page telle qu'on la voit sur son téléphone (pas le cadre téléphone, qui sert à la voir depuis un ordinateur). */
+  var NARROW = window.matchMedia('(max-width: 899px)');
+  NARROW.addEventListener('change', function () { render(); });
   function viewBar() {
     return '<div class="viewbar" role="group" aria-label="Rendu affiché"><span class="t">Aperçu :</span><div class="seg">' + [['ordi', 'Ordinateur'], ['mob', 'Mobile']].map(function (o) {
       return '<button type="button" data-view="' + o[0] + '" class="' + (S.view === o[0] ? 'on' : '') + '" aria-pressed="' + (S.view === o[0]) + '">' + o[1] + '</button>';
-    }).join('') + '</div><span class="t">Ouvrir :</span><div class="seg">' + [['ordi', 'Ordinateur ↗', 'dans un nouvel onglet'], ['mob', 'Mobile ↗', 'en version mobile (iPhone 12 mini), dans un nouvel onglet']].map(function (o) {
+    }).join('') + '</div><span class="t">Ouvrir :</span><div class="seg">' + [['ordi', 'Ordinateur ↗', 'dans un nouvel onglet'], ['mob', 'Mobile ↗', 'en version mobile (iPhone 12 mini), dans un nouvel onglet']].filter(function (o) { return !(NARROW.matches && o[0] === 'ordi'); }).map(function (o) {
       return '<button type="button" data-open="' + o[0] + '" aria-label="Ouvrir la page ' + o[2] + '">' + o[1] + '</button>';
     }).join('') + '</div></div>';
   }
@@ -1104,7 +1109,7 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
     if (t.hasAttribute('data-open')) {
       /* Ouvrir la vraie page du site V1 : ordinateur = nouvel onglet ; mobile = cadre téléphone de 375 px (iPhone 12 mini), comme sur les pages d'arrivée. */
       var pgO = curPage(), fileO = pgO.general ? ACC.file : pgO.file, absO = new URL(C.url.replace(/[^/]*$/, '') + fileO, location.origin).href;
-      if (t.getAttribute('data-open') === 'mob') { window.open(new URL(C.cadre || '../../cadre-telephone.html', location.href).href + '?l=375&url=' + encodeURIComponent(absO), '_blank', 'noopener'); } else { window.open(absO, '_blank', 'noopener'); }
+      if (t.getAttribute('data-open') === 'mob' && !NARROW.matches) { window.open(new URL(C.cadre || '../../cadre-telephone.html', location.href).href + '?l=375&url=' + encodeURIComponent(absO), '_blank', 'noopener'); } else { window.open(absO, '_blank', 'noopener'); }
       return;
     }
     if (t.hasAttribute('data-themehot')) { S.themeSel = themeNow() === 'sombre' ? 'clair' : 'sombre'; save(); render(); return; }
