@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page de retour V1 de Philippe André</title>
+<title>Retour V1 de Philippe</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
 <style>
@@ -389,6 +389,14 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
 .hs-sub .concern{margin-top:.5rem}
 
 .mini{width:2.5rem;height:1.75rem;object-fit:cover;border-radius:4px;vertical-align:middle;margin-right:.375rem;border:1px solid var(--border)}
+/* Page figée : réponses consultables, rien n'est modifiable. Le choix du client reste pleinement visible, le reste est atténué. */
+.fige .saved,.fige .arrows,.fige .filebtn{display:none}
+.fige .seg button:disabled,.fige .rate button:disabled{cursor:default}
+.fige .seg button:disabled:not(.on-keep):not(.on-mod):not(.on-remove):not(.on){opacity:.5}
+.fige .seg button:disabled:hover{background:var(--bg)}
+.fige .chk{cursor:default}
+.fige textarea[readonly],.fige input[readonly]{cursor:default;background:var(--surface-2)}
+.fige .hs-name{cursor:pointer}
 </style>
 <link rel="stylesheet" href="../../theme-charte.css">
 <script src="../../theme-charte.js"></script>
@@ -414,10 +422,11 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
   </footer>
 </div>
 
-<script src="retour-guide-v1.client.js"></script>
+<script src="retour-v1-philippe.client.js"></script>
+<script src="retour-v1-philippe.etat.js"></script>
 <script>
 (function () {
-  /* STRUCTURE FIXE : les données viennent de window.CLIENT (retour-guide-v1.client.js). L'envoi du retour passe par Formspree (doSend). */
+  /* STRUCTURE FIXE : les données viennent de window.CLIENT (retour-guide-v1.client.js). Page figée : l'état vient du mail reçu, rien n'est envoyé. */
   var C = window.CLIENT;
   var PAGES = [{ id: 'general', name: 'Général', general: true, sections: [], photos: [], types: [], contents: {} }].concat(C.pages);
   var ACC = C.pages[0];
@@ -436,11 +445,12 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
   ];
   var TOTAL = STEPS.length;
 
-  var KEY = 'retour-guide-v1-mockup-' + C.slug;
   function freshState() { return { screen: 1, pg: 0, si: 0, sel: 'menu', focus: '', view: 'ordi', maxPage: 0, maxScreen: 0, sec: {}, pho: {}, phoc: {}, phof: {}, el: {}, ed: {}, site: {}, pageOff: {}, extra: {}, supp: {}, rem: {}, pages: '', mot: '', mode: '', modeDef: '', themeSel: '' }; }
   var S = freshState();
-  try { var saved = JSON.parse(localStorage.getItem(KEY) || 'null'); if (saved && typeof saved === 'object') { for (var k in saved) S[k] = saved[k]; } } catch (e) {}
-  ['sec', 'pho', 'phoc', 'phof', 'el', 'ed', 'site', 'pageOff', 'extra', 'supp', 'rem'].forEach(function (f) { if (!S[f] || typeof S[f] !== 'object' || Array.isArray(S[f])) S[f] = {}; });
+  /* PAGE FIGÉE : l'état vient du mail reçu (retour-v1-philippe.etat.js), jamais du navigateur ; rien n'est enregistré ni envoyé. */
+  document.documentElement.classList.add('fige');
+  for (var k in window.RETOUR_FIGE.etat) S[k] = window.RETOUR_FIGE.etat[k];
+  S.maxPage = PAGES.length;
   if (S.screen !== 1 && S.screen !== 2) S.screen = 1;
   if (S.view !== 'mob') S.view = 'ordi';
   S.pg = Math.max(0, Math.min(Number(S.pg) || 0, PAGES.length - 1)); S.si = Number(S.si) || 0;
@@ -449,10 +459,8 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
   if (['', 'bouton', 'clair', 'sombre'].indexOf(S.mode) < 0) S.mode = '';
   if (['', 'clair', 'sombre'].indexOf(S.modeDef) < 0) S.modeDef = '';
   if (['', 'clair', 'sombre'].indexOf(S.themeSel) < 0) S.themeSel = '';
-  /* Mode déjà donné au retour V0 (C.modeV0 : bouton, clair ou sombre ; C.modeDefV0 : mode d'arrivée) : repris tel quel, la question n'est pas reposée. */
-  if (['bouton', 'clair', 'sombre'].indexOf(C.modeV0) >= 0) { S.mode = C.modeV0; if (C.modeV0 === 'bouton') S.modeDef = C.modeDefV0 === 'sombre' ? 'sombre' : 'clair'; }
   if (typeof S.pages !== 'string') S.pages = '';
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function save() { /* page figée : aucun enregistrement */ }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
   document.getElementById('round-v').textContent = C.round.v;
@@ -712,18 +720,16 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
       '<div class="nav-row nav-sticky">' + (pg > 0 ? '<button class="btn btn-outline" data-goto="' + (pg - 1) + ',0">Précédent</button>' : '') + '<span class="spacer"></span>' + next + '</div>';
   }
 
-  var sent = !!S.sent, sending = false, sendErr = '';
   var screens = {
     1: function () { return homeView(curPage()); },
     2: function () {
       var pq = v('Aurais-tu besoin d\'autres pages pour mettre du contenu ?', 'Auriez-vous besoin d\'autres pages pour mettre du contenu ?'), pph = v('Si oui, décris-moi ce que tu veux y mettre', 'Si oui, décrivez-moi ce que vous voulez y mettre');
       var mq = v('Un dernier mot, une idée ou une envie qui n\'est pas venue plus tôt. Tu peux aussi laisser vide.', 'Un dernier mot, une idée ou une envie qui n\'est pas venue plus tôt. Vous pouvez aussi laisser vide.');
       var note = '<div class="carte fin-note"><p>' + esc(v('Tu peux me transmettre par mail ou par SwissTransfer tes photos, ton logo et tes documents. Il n\'existe pas encore d\'espace de dépôt sur cette page.', 'Vous pouvez me transmettre par mail ou par SwissTransfer vos photos, votre logo et vos documents. Il n\'existe pas encore d\'espace de dépôt sur cette page.')) + '</p></div>';
-      var send = sent ? '<p class="thanks" role="status">Merci, c\'est bien reçu.</p>' : (sendErr ? '<p class="send-err" role="alert">' + esc(sendErr) + '</p>' : '') + '<button class="btn btn-primary" data-send="1"' + (sending ? ' disabled aria-busy="true"' : '') + '>' + (sending ? 'Envoi en cours…' : 'Envoyer') + '</button>';
       return progress(2) + head(STEPS[1]) + '<h2 class="sub" style="margin-top:0">' + pq + '</h2><label class="sr" for="more-pages">' + esc(pq) + '</label><textarea id="more-pages" data-pages="1" rows="3" placeholder="' + esc(pph) + '">' + esc(S.pages) + '</textarea>' +
         '<h2 class="sub">' + mq + '</h2>' +
         '<label class="sr" for="mot">' + esc(mq) + '</label><textarea id="mot" data-mot="1" rows="6" placeholder="' + esc(v('Écris ici ce que tu veux ajouter', 'Écrivez ici ce que vous voulez ajouter')) + '">' + esc(S.mot) + '</textarea>' + note +
-        '<div class="nav-row"><button class="btn btn-outline" data-go="1">Précédent</button><span class="spacer"></span>' + send + '</div>';
+        '<div class="nav-row"><button class="btn btn-outline" data-go="1">Précédent</button><span class="spacer"></span></div>';
     }
   };
 
@@ -764,18 +770,6 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
     return L.join('\n');
   }
   window.__rapport = buildReport;
-  /* Envoi du retour par Formspree (même formulaire que le retour V0) : le texte du mail est celui de buildReport(). */
-  function doSend() {
-    if (sending || sent) return;
-    sending = true; sendErr = ''; render();
-    var body = { projet: C.projet, contact: C.prenom, version: 'V1', message: buildReport(), _subject: 'Retour V1 ' + C.projet.replace(/^Cours de guitare de /, '') };
-    var fail = function () { sending = false; sendErr = 'L\'envoi n\'a pas fonctionné. Tes réponses sont bien enregistrées sur cet appareil : réessaie dans un instant, ou réponds-moi directement par mail ou message.'; render(); };
-    fetch('https://formspree.io/f/' + C.formId, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) })
-      .then(function (res) { if (!res.ok) { fail(); return; } sending = false; sendErr = ''; sent = true; S.sent = true; save(); render(); })
-      .catch(fail);
-  }
-
-
   /* Bandeau fixe Précédent / Suivant : hauteur mesurée (--band). */
   function bandEl() { return document.querySelector('.nav-sticky'); }
   function bandSync() { var e = bandEl(), h = e ? Math.ceil(e.getBoundingClientRect().height) : 0; document.documentElement.style.setProperty('--band', h + 'px'); }
@@ -809,6 +803,8 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
     mw.classList.toggle('step2-wrap', S.screen === 1);
     var fr = document.getElementById('frame');
     if (fr) { fr.style.scrollBehavior = 'auto'; if (focusTop) scrollFrameToHot(false); else fr.scrollTop = top; fr.style.scrollBehavior = ''; }
+    app.querySelectorAll('textarea,input').forEach(function (x) { x.readOnly = true; x.tabIndex = -1; if (x.type === 'checkbox' || x.type === 'file') x.disabled = true; });
+    app.querySelectorAll('[data-hm],[data-hsite],[data-keeppg],[data-rem],[data-pho],[data-sup],[data-mode],[data-modedef],[data-move]').forEach(function (x) { x.disabled = true; });
     alignPanel();
     bandSync(); if (bandRO) { bandRO.disconnect(); var be = bandEl(); if (be) bandRO.observe(be); }
     if (focusTop) window.scrollTo(0, 0);
@@ -835,7 +831,7 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
   document.addEventListener('click', function (e) {
     if (e.target.closest('textarea,input,label')) return;
     if (S.focus && !e.target.closest('.look,.zone,.pz,.mk,[data-view]')) { S.focus = ''; render(); }
-    var t = e.target.closest('[data-go],[data-goto],[data-move],[data-pho],[data-look],[data-send],[data-hm],[data-keeppg],[data-selsec],[data-hsite],[data-selsite],[data-sup],[data-view],[data-rem],[data-mode],[data-modedef],[data-nextgen],[data-themehot],[data-open]');
+    var t = e.target.closest('[data-go],[data-goto],[data-move],[data-pho],[data-look],[data-hm],[data-keeppg],[data-selsec],[data-hsite],[data-selsite],[data-sup],[data-view],[data-rem],[data-mode],[data-modedef],[data-nextgen],[data-themehot],[data-open]');
     if (!t) return;
     if (t.hasAttribute('data-go')) { goStep(t.getAttribute('data-go')); return; }
     if (t.hasAttribute('data-goto')) { var gp = t.getAttribute('data-goto').split(','); goSection(Number(gp[0]), Number(gp[1])); return; }
@@ -890,8 +886,6 @@ h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
     if (t.hasAttribute('data-selsec')) { S.si = Number(t.getAttribute('data-selsec')); S.sel = S.si; S.focus = ''; save(); render(); scrollFrameToHot(true); return; }
     if (t.hasAttribute('data-pho')) { var pk2 = t.getAttribute('data-pho'); S.pho[pk2] = phoNorm(t.getAttribute('data-val')); supEnsure('pho|' + pk2); save(); render(); return; }
     if (t.hasAttribute('data-look')) { S.focus = t.getAttribute('data-look'); render(); scrollFrameToHot(true); return; }
-    /* Envoi : pas encore branché au mail (parseur à écrire à la réception du premier retour), le texte du mail reste disponible par window.__rapport(). */
-    if (t.hasAttribute('data-send')) { doSend(); return; }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && onHome()) { deselect(); return; }
