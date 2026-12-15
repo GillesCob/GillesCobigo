@@ -197,6 +197,8 @@
     liste.addEventListener("click", function (e) { if (e.target.closest("a[href]")) { det.open = false; } });
     det.addEventListener("keydown", function (e) { if (e.key === "Escape" && det.open) { det.open = false; sum.focus(); } });
     document.addEventListener("click", function (e) { if (det.open && !det.contains(e.target)) { det.open = false; } });
+    // Un clic dans une section (iframe) n'atteint pas ce document : la fenêtre perd le focus au profit de l'iframe, le menu se ferme (même principe que Couleurs et Polices)
+    window.addEventListener("blur", function () { if (det.open && document.activeElement && document.activeElement.tagName === "IFRAME") { det.open = false; } });
     var pb = inner.querySelector(".palette-toggle");
     if (pb) { pb.addEventListener("click", function () { det.open = false; }); }
     // Entrée active : dernière section dont le haut est passé sous la navbar (marge de 35 % de la fenêtre)
@@ -263,6 +265,19 @@
     try { f.contentWindow.postMessage({ t: "vue-theme", v: root.getAttribute("data-theme") }, "*"); f.contentWindow.postMessage({ t: "vue-tokens", v: tokens() }, "*"); } catch (e) { /* iframe pas prête */ }
   }
   function envoyerTous() { frames.forEach(envoyer); }
+
+  // Page affichée dans un cadre (aperçu téléphone, aperçus de la fiche) : un lien de section qui vise _top ouvrirait l'article dans la fenêtre entière, donc en version ordinateur.
+  // Dans un cadre, il vise la page (_parent) : l'article s'ouvre dans le cadre, à la largeur du téléphone. Hors cadre, rien ne change (_parent et _top sont la même fenêtre).
+  var cadree = window.top !== window.self;
+  function garderDansCadre(f) {
+    if (!cadree) { return; }
+    try {
+      f.contentDocument.addEventListener("click", function (e) {
+        var a = e.target.closest && e.target.closest('a[target="_top"]');
+        if (a) { a.setAttribute("target", "_parent"); }
+      }, true);
+    } catch (err) { /* section d'une autre origine : rien à faire */ }
+  }
 
   // Image agrandie d'une section : son iframe passe en plein écran (classe, sans toucher à sa hauteur en ligne) et la page est figée à sa place.
   // body en position fixed : seul blocage qui tient aussi au doigt sur iOS (overflow: hidden n'y suffit pas). La section garde sa hauteur pour que rien ne bouge dessous.
@@ -474,7 +489,7 @@
       f.dataset.sectionId = s.id;
       var hm = hauteurMemorisee(f);
       if (hm) { f.style.minHeight = "0"; f.style.height = hm + "px"; }
-      f.addEventListener("load", function () { envoyer(f); });
+      f.addEventListener("load", function () { envoyer(f); garderDansCadre(f); });
       f.addEventListener("load", finChargement);
       f.addEventListener("error", finChargement);
       sec.appendChild(f);
