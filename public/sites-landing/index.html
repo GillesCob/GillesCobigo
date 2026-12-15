@@ -161,10 +161,6 @@ a{color:inherit}
 .sig b{color:#fff;font-size:1rem}
 .lire{border:1px solid #fff9;background:none;color:#fff;font:600 .85rem Inter,sans-serif;border-radius:99px;padding:.55rem 1.4rem;cursor:pointer}.lire:hover{background:#fff;color:var(--c2)}
 .temoin [hidden]{display:none!important}
-/* en ligne, l'avis d'exemple de Philippe est annoncé comme faux commentaire (voir le script) ; l'encart disparaît quand l'avis de Mylène est ouvert */
-.faux{position:absolute;top:.9rem;left:50%;translate:-50% 0;z-index:6;margin:0;max-width:88%;padding:.55rem .9rem;border-radius:.6rem;background:#E07B5F;color:#16181A;font:700 .8rem/1.25 Inter,sans-serif;text-align:center;box-shadow:0 6px 18px #0006}
-.temoin.ouvert[data-cle=mylene]~.temoin .faux{display:none}
-@media(max-width:700px){.faux{top:.35rem;max-width:96%;padding:.3rem .6rem;font-size:.6rem;white-space:nowrap}}
 .fermer{position:absolute;z-index:3;top:1.2rem;right:1.2rem;width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:#ffffff26;color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}
 @media(min-width:701px){.temoin{justify-content:center;padding-top:8rem;padding-bottom:4rem}.motif{bottom:3%;height:62%}}/* ordinateur : phrase, nom et bouton centrés verticalement sous le titre (15/12, Gilles) */
 /* avis ouvert : la phrase et le nom restent en place, la couleur du client prend tout l'écran et son avis entier s'affiche sur l'autre moitié */
@@ -373,14 +369,13 @@ a{color:inherit}
         <button type="button" class="lire" aria-expanded="false">Lire son avis</button>
       </div>
     </article>
-    <!-- AVIS FICTIF de Philippe (même statut que dans la landing d'origine) : à remplacer par son vrai avis avant toute mise en ligne -->
-    <article class="temoin" data-cle="philippe" data-fictif data-nosnippet>
+    <article class="temoin" data-cle="philippe">
       <button type="button" class="fermer" aria-label="Fermer l'avis complet" hidden>✕</button>
       <svg class="motif" viewBox="0 0 120 240" aria-hidden="true"><path d="M60 106c-19 0-30 11-30 27 0 9 5 13 5 20s-17 14-17 40c0 25 19 39 42 39s42-14 42-39c0-26-17-33-17-40s5-11 5-20c0-16-11-27-30-27z"/><path d="M54 106V34h12v72M50 34V10c0-4 4-6 10-6s10 2 10 6v24z"/><path d="M73 168a13 13 0 1 1-26 0 13 13 0 1 1 26 0M45 202h30M60 34v168"/></svg>
       <div class="dit">
-        <p class="phrase">« Il a compris <mark>ce que je voulais montrer</mark> »</p>
-        <div class="long" hidden><p>Gilles a compris tout de suite ce que je voulais montrer : ma façon d'enseigner la guitare, sans pression et à l'écoute de chacun.</p><p>Les propositions de départ étaient vraiment différentes, j'ai pu choisir sans hésiter. Ensuite, chaque retouche demandée a été faite, avec des explications claires quand il avait un meilleur conseil à me donner.</p><p>Le site me ressemble, il est simple à parcourir et mes élèves y trouvent ce qu'ils cherchent. Je recommande son travail.</p></div>
-        <div class="sig"><i aria-hidden="true">P</i><b>Philippe</b><span>Professeur de guitare et musicien, Rezé</span></div>
+        <p class="phrase">« Des outils <mark>clairs et pratiques</mark> »</p>
+        <div class="long" hidden><p>Un immense merci à Gilles pour son professionnalisme et la qualité de son travail. Développeur web de grand talent, il a imaginé et réalisé l'intégralité de la refonte de mon site dédié à mes propositions pédagogiques autour de la pratique musicale.</p><p>Les outils qu'il a mis à ma disposition tout au long du projet sont extrêmement clairs et pratiques : une interface dédiée pour lui transmettre facilement tous mes contenus (textes, photos, idées et envies de mise en page), ainsi qu'une page de suivi étape par étape conservant l'historique de nos échanges, accessible à tout moment.</p><p>Si vous avez un projet web ou besoin d'une application sur mesure, je recommande vivement son expertise et son écoute.</p></div>
+        <div class="sig"><i aria-hidden="true">P</i><b>Philippe André</b><span>Professeur indépendant de musique</span></div>
         <button type="button" class="lire" aria-expanded="false">Lire son avis</button>
       </div>
     </article>
@@ -511,13 +506,6 @@ addEventListener("keydown",e=>{
 addEventListener("hashchange",()=>{const k=P.findIndex(p=>"#"+p.id===location.hash);if(k>=0)aller(k);});
 aller(Math.max(0,P.findIndex(p=>"#"+p.id===location.hash)));
 
-/* en ligne (hors machine locale), l'avis fictif de Philippe devient un faux commentaire clairement annoncé, jamais présenté comme un vrai avis (décision du 15/12) */
-if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))document.querySelectorAll("#avis [data-fictif]").forEach(c=>{
-  c.querySelector(".phrase").textContent="« Faux commentaire pour voir la mise en page »";
-  c.querySelectorAll(".long p").forEach((p,k)=>{if(k)p.remove();else p.textContent="Faux commentaire, écrit uniquement pour montrer la mise en page. Ce n'est pas l'avis d'un vrai client.";});
-  const sig=c.querySelector(".sig");sig.querySelector("b").textContent="Exemple";sig.querySelector("span").textContent="Faux commentaire, pas un vrai client";sig.querySelector("i").textContent="?";
-  c.insertAdjacentHTML("afterbegin",'<p class="faux">Faux commentaire : exemple de mise en page, pas un vrai client</p>');
-});
 /* envoi par le formulaire Formspree déjà utilisé par le Portfolio */
 document.querySelector(".ecrire form").addEventListener("submit",async e=>{
   e.preventDefault();
