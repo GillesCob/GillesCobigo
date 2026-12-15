@@ -30,15 +30,15 @@ em{color:var(--coral)}
 .brand img{width:2.5rem;height:2.5rem;object-fit:contain}
 .logo{width:clamp(5rem,12vw,8rem);height:auto}
 /* chaque écran recouvre le précédent par un cercle qui s'ouvre */
-.p{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:4rem 1.5rem;text-align:center;overflow:hidden;background:var(--bg);clip-path:circle(0% at 50% 100%);visibility:hidden;transition:clip-path 1.1s var(--e),visibility 0s 1.1s}
-.p.seen{clip-path:circle(150% at 50% 100%);visibility:visible;transition:clip-path 1.1s var(--e)}
+.p{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:4rem 1.5rem;text-align:center;overflow:hidden;background:var(--bg);clip-path:circle(0% at 50% 100%);visibility:hidden;transition:clip-path .5s var(--e),visibility 0s .5s}
+.p.seen{clip-path:circle(150% at 50% 100%);visibility:visible;transition:clip-path .5s var(--e)}
 /* arrivée sur la page (15/12, Gilles) : page toute blanche, puis une bulle part du centre et grandit sur l'ensemble de la page ; la classe « intro » est retirée ensuite, la bulle couvre alors déjà tout */
 :root.intro{--bg:#fff}
 :root.intro,:root.intro body{transition:none!important} /* pendant l'arrivée, le fond passe au sombre d'un coup quand la bulle couvre toute la page : un fondu laissait un filet plus clair au bord, sous les bandeaux (15/12, Gilles) */
 /* couleur de bord (haut, bas) de chaque écran, lue par le cadre téléphone pour que les bandeaux du navigateur suivent la bulle de la page */
 .p.acc,.p.qui,.p.nuit{--edge-haut:#0b1413;--edge-bas:#0b1413}
-#avis{--edge-haut:#3a1726;--edge-bas:#0d262e;transition:clip-path 1.1s var(--e),visibility 0s 1.1s,--edge-haut .8s var(--e),--edge-bas .8s var(--e)}
-#avis.seen{transition:clip-path 1.1s var(--e),--edge-haut .8s var(--e),--edge-bas .8s var(--e)}
+#avis{--edge-haut:#3a1726;--edge-bas:#0d262e;transition:clip-path .5s var(--e),visibility 0s .5s,--edge-haut .5s var(--e),--edge-bas .5s var(--e)}
+#avis.seen{transition:clip-path .5s var(--e),--edge-haut .5s var(--e),--edge-bas .5s var(--e)}
 /* avis ouvert : le haut et le bas de l'écran ont la couleur du bord de la carte ouverte */
 #avis:has(.temoin.ouvert[data-cle=mylene]){--edge-haut:#3a1726;--edge-bas:#3a1726}
 #avis:has(.temoin.ouvert[data-cle=philippe]){--edge-haut:#0d262e;--edge-bas:#0d262e}
@@ -72,7 +72,7 @@ em{color:var(--coral)}
 /* bande réservée à la barre : les vignettes s'effacent en fondu en passant dessous */
 .p:has(>.float)::before{content:"";position:absolute;inset:0 0 auto;height:8rem;z-index:2;background:linear-gradient(var(--bg) 55%,transparent);pointer-events:none}
 /* en quittant l'écran, chaque colonne reprend sa course et sort */
-.p.seen:not(.on) .float{opacity:1;transform:translateY(calc(var(--from) * -2));transition:transform 1.1s var(--e)}
+.p.seen:not(.on) .float{opacity:1;transform:translateY(calc(var(--from) * -2));transition:transform .5s var(--e)}
 /* défilement horizontal */
 .green{background:var(--green);color:var(--bg)}
 /* les deux derniers écrans : le même vert nuit que le début, l'histoire se referme */
@@ -158,8 +158,8 @@ em{color:var(--coral)}
 .avis figcaption{display:grid;font:400 .85rem Inter,sans-serif;color:#16181a99}.avis figcaption b{color:var(--ink);font-size:1rem}
 .lire{border:1px solid currentColor;background:none;color:inherit;font:600 .85rem Inter,sans-serif;border-radius:99px;padding:.5rem 1.2rem;cursor:pointer}
 /* une diapositive par design : fond à sa couleur, métier en très gros, page en grand et téléphone devant */
-#amb{transition:clip-path 1.1s var(--e),background-color 1s var(--e),visibility 0s 1.1s}
-#amb.seen{transition:clip-path 1.1s var(--e),background-color 1s var(--e)}
+#amb{transition:clip-path .5s var(--e),background-color .5s var(--e),visibility 0s .5s}
+#amb.seen{transition:clip-path .5s var(--e),background-color .5s var(--e)}
 /* sortie des ambiances : le Boxing Club se réduit et vole jusqu'à la Proposition 1 de l'écran suivant, tout le reste s'efface (voir flyStart/flyGo) */
 #amb.fly .vp.r{opacity:1!important;transform:none!important}
 /* d'abord tout s'efface petit à petit, l'écran ordinateur reste seul ; ensuite seulement il part */
@@ -215,7 +215,7 @@ em{color:var(--coral)}
 .vp{width:100vw;overflow:hidden;padding:6rem 0;margin:-6rem 0;pointer-events:none}.vp .scr{pointer-events:auto}
 /* les designs défilent de bas en haut (comme la page), plus de gauche à droite : les 3 diapositives sont empilées dans la même cellule, chacune décalée verticalement de son rang moins le rang affiché (--rs) */
 .rail{display:grid;width:100vw}
-.slide{grid-area:1/1;position:relative;width:100vw;display:flex;flex-direction:column;align-items:center;gap:1.2rem;transform:translateY(calc((var(--k,0) - var(--rs,0))*(100% + 12rem)));transition:transform 1.1s var(--e)}
+.slide{grid-area:1/1;position:relative;width:100vw;display:flex;flex-direction:column;align-items:center;gap:1.2rem;transform:translateY(calc((var(--k,0) - var(--rs,0))*(100% + 12rem)));transition:transform .5s var(--e)}
 .slide:nth-child(2){--k:1}.slide:nth-child(3){--k:2}
 .big{position:absolute;top:50%;left:50%;translate:-50% -60%;font:italic 350 22vw/1 Fraunces,serif;opacity:.13;white-space:nowrap}
 .duo{position:relative;margin-right:4vw}
@@ -257,8 +257,8 @@ em{color:var(--coral)}
   linear-gradient(currentColor,currentColor) 0 100%/9px 9px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/9px 9px no-repeat}
 .txt p{margin-top:.8rem;opacity:.85}
 /* chaque étape change la couleur de fond de l'écran, et montre à droite ce qui s'y passe vraiment */
-#deroule{color:var(--bg);clip-path:none;opacity:0;transition:opacity .9s var(--e),background-color 1s var(--e),visibility 0s .9s}
-#deroule.seen{opacity:1;transition:opacity .9s var(--e),background-color 1s var(--e)}
+#deroule{color:var(--bg);clip-path:none;opacity:0;transition:opacity .5s var(--e),background-color .5s var(--e),visibility 0s .5s}
+#deroule.seen{opacity:1;transition:opacity .5s var(--e),background-color .5s var(--e)}
 /* même vert nuit que les deux premiers écrans : c'est de nouveau ma proposition qui parle ; la lueur revient en douceur après le vol depuis les Ambiances */
 #deroule::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 85% at 50% 115%,#245a50,#0000 72%);transition:opacity 1.2s var(--e)}
 #deroule.fly::before{opacity:0;transition:none}
@@ -304,11 +304,11 @@ em{color:var(--coral)}
 .rg2-cmt{border:1px solid #E6E4DF;border-radius:6px;background:#FAFAF8;padding:.35rem .5rem;min-height:1.9rem}
 .url{margin-left:.6rem;flex:1;display:flex;justify-content:space-between;align-items:center;padding:.15rem .7rem;border-radius:99px;background:#fff;font-size:.78rem}
 .url em{color:#1d8a4d;font-style:normal;font-weight:600}
-/* étape 3, à l'arrivée : la barre d'adresse entière s'illumine et un reflet la traverse, pour montrer que le site est en ligne */
+/* étape 3, à la première arrivée seulement (15/12, Gilles : pas rejouée au retour) : la barre d'adresse entière s'illumine et un reflet la traverse, pour montrer que le site est en ligne */
 @media (prefers-reduced-motion:no-preference){
   .laptop .url{position:relative;overflow:hidden}
-  #deroule.on:not(.fly3):not(.fly4) .step.on .laptop .url{animation:enligne 1.1s var(--e) .1s both}
-  #deroule.on:not(.fly3):not(.fly4) .step.on .laptop .url::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,#5fe39ab3,transparent);animation:reflet 1.1s ease-in-out .1s both}
+  #deroule.on:not(.fly3):not(.fly4):not(.etapeVue) .step.on .laptop .url{animation:enligne 1.1s var(--e) .1s both}
+  #deroule.on:not(.fly3):not(.fly4):not(.etapeVue) .step.on .laptop .url::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(100deg,transparent,#5fe39ab3,transparent);animation:reflet 1.1s ease-in-out .1s both}
 }
 @keyframes enligne{0%,100%{box-shadow:0 0 0 0 #2fbf6b00;scale:1}45%{box-shadow:0 0 0 2px #2fbf6b,0 0 14px 4px #2fbf6b77;scale:1.015}}
 @keyframes reflet{from{translate:-110% 0}to{translate:340% 0}}
@@ -464,7 +464,7 @@ em{color:var(--coral)}
 /* téléphone : fonds sans coupure avec les barres du navigateur (haut et bas de chaque écran dans la couleur de la page) */
 @media(max-width:700px){
   /* le fond derrière les bandeaux se fond en même temps que le fond de l'écran (même durée et même courbe que #amb et #deroule) : plus de bordure qui change avant le centre (15/12, Gilles) */
-  html{transition:background-color 1s var(--e),--bord-haut 1s var(--e),--bord-bas 1s var(--e)}body{transition:background-color 1s var(--e)}
+  html{transition:background-color .5s var(--e),--bord-haut 1s var(--e),--bord-bas 1s var(--e)}body{transition:background-color .5s var(--e)}
   /* témoignages en liste (deux cartes) : bords haut et bas de chaque carte en aplat, dégradé au centre seulement, comme les autres écrans, pour que les bandeaux du navigateur se raccordent sans coupure */
   #avis .temoins:not(.seul) .temoin:not(.ouvert){background:radial-gradient(110% 40% at 50% 55%,var(--c1),var(--c2) 90%)}
   .p.acc,.p.qui,.p.nuit,.p.nuit.haut{background:radial-gradient(110% 30% at 50% 72%,#245a50,#0b1413 90%)}
@@ -568,6 +568,17 @@ em{color:var(--coral)}
         <button type="button" class="lire" aria-expanded="false">Lire son avis</button>
       </div>
     </article>
+    <!-- AVIS FICTIF (maquette seulement, retiré par le script hors localhost) : à remplacer par le vrai avis de Philippe avant toute mise en ligne -->
+    <article class="temoin r" data-cle="philippe" data-fictif style="--i:4">
+      <button type="button" class="fermer" aria-label="Fermer l'avis complet" hidden>✕</button>
+      <svg class="motif" viewBox="0 0 120 240" aria-hidden="true"><path pathLength="1" d="M60 106c-19 0-30 11-30 27 0 9 5 13 5 20s-17 14-17 40c0 25 19 39 42 39s42-14 42-39c0-26-17-33-17-40s5-11 5-20c0-16-11-27-30-27z"/><path pathLength="1" d="M54 106V34h12v72M50 34V10c0-4 4-6 10-6s10 2 10 6v24z"/><path pathLength="1" d="M73 168a13 13 0 1 1-26 0 13 13 0 1 1 26 0M45 202h30M60 34v168"/></svg>
+      <div class="dit">
+        <p class="phrase"><span class="mot" style="--n:0">«</span> <span class="mot" style="--n:1">Il</span> <span class="mot" style="--n:2">a</span> <span class="mot" style="--n:3">compris</span> <mark><span class="mot" style="--n:4">ce</span> <span class="mot" style="--n:5">que</span> <span class="mot" style="--n:6">je</span> <span class="mot" style="--n:7">voulais</span> <span class="mot" style="--n:8">montrer</span></mark> <span class="mot" style="--n:9">»</span></p>
+        <div class="long" hidden><p>Gilles a compris tout de suite ce que je voulais montrer : ma façon d'enseigner la guitare, sans pression et à l'écoute de chacun.</p><p>Les propositions de départ étaient vraiment différentes, j'ai pu choisir sans hésiter. Ensuite, chaque retouche demandée a été faite, avec des explications claires quand il avait un meilleur conseil à me donner.</p><p>Le site me ressemble, il est simple à parcourir et mes élèves y trouvent ce qu'ils cherchent. Je recommande son travail.</p></div>
+        <div class="sig"><i aria-hidden="true">P</i><b>Philippe</b><span>Professeur de guitare et musicien, Rezé</span></div>
+        <button type="button" class="lire" aria-expanded="false">Lire son avis</button>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -609,7 +620,17 @@ function proximite(){
   const nx=P[i+1];if(!nx)return;
   nx.querySelectorAll(".step:first-child iframe").forEach(lancer);
   nx.querySelectorAll("img").forEach(m=>m.decode&&m.decode().catch(()=>{}));
-  nx.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge&&!file.includes(f))file.push(f);});pump();
+  nx.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge&&!file.includes(f))file.push(f);});
+  const pv=P[i-1];if(pv)pv.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge&&!file.includes(f))file.push(f);});
+  pump();liberer();
+}
+/* mémoire (15/12, Gilles : la page se rechargeait d'un coup sur téléphone) : les sites des écrans à 2 écrans ou plus de l'écran affiché sont déchargés, ils se rechargent à l'approche */
+function liberer(){
+  P.forEach((p,k)=>{if(Math.abs(k-i)<2)return;
+    p.querySelectorAll("iframe,video").forEach(f=>{if(!f.dataset.charge)return;
+      delete f.dataset.charge;delete f.dataset.t;
+      if(f.tagName==="VIDEO"){f.removeAttribute("src");f.load();}else f.src="about:blank";
+      const j=file.indexOf(f);if(j>=0)file.splice(j,1);});});
 }
 var introFond=document.documentElement.classList.contains("intro"); /* arrivée : les bandeaux du navigateur restent blancs avec la page tant que la bulle n'a pas atteint les bords */
 let ecranAffiche=-1,i=0,s=0,busy=false,dev,rejoue=-1,precedent=-1;
@@ -642,8 +663,9 @@ function show(){
     /* retour de plusieurs écrans d'un coup (clic sur le nom, ancre) : seul l'écran quitté se referme, les écrans intermédiaires sont masqués sans animation, sinon on les voit défiler tous ensemble (15/12, Gilles) */
     else if(k>i&&k!==precedent&&p.classList.contains("seen")&&!p._sortie){p.style.transition="none";p.classList.remove("seen","on");requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition="";}));}
     else if(k>i&&p.classList.contains("seen")&&!p._sortie&&!REDUIT.matches){
-      p._sortie=p.animate([{clipPath:"circle(150% at 50% 100%)"},{clipPath:"circle(0% at 50% 100%)"}],{duration:1100,easing:"cubic-bezier(.76,0,.18,1)",fill:"both"});
-      p._tSortie=setTimeout(()=>{p._sortie.cancel();p._sortie=null;p.classList.remove("seen","on");},1150);
+      p._sortie=p.animate([{clipPath:"circle(150% at 50% 100%)"},{clipPath:"circle(0% at 50% 100%)"}],{duration:500,easing:"cubic-bezier(.76,0,.18,1)",fill:"both"});
+      /* fin de la fermeture : sans transition, sinon l'écran quitté se rouvre en cercle (Safari repart de 150 %) puis se referme une 2e fois, le « saut » de retour (15/12, Gilles) */
+      p._tSortie=setTimeout(()=>{p.style.transition="none";p._sortie.cancel();p._sortie=null;p.classList.remove("seen","on");requestAnimationFrame(()=>requestAnimationFrame(()=>{p.style.transition="";}));},550);
     }
     p.classList.toggle("seen",k<=i||!!p._sortie);p.classList.toggle("on",k===i||!!p._sortie);p.inert=k!==i;p.style.zIndex=k;
   });
@@ -697,8 +719,8 @@ function flyStart(){
 /* avant le vol : la fenêtre prend la place et l'aspect du Boxing Club (encadré noir compris), puis l'encadré s'estompe vite ; le vol ne commence qu'ensuite */
 function flyPre(f){
   f.der.classList.add("fly","fly0");f.amb.classList.add("flyS");
-  f.pre=f.a.animate([{boxShadow:`0 0 0 ${f.ring}px #0d0e10,0 30px 60px #0007`,borderRadius:f.rin+"px"},{boxShadow:"0 0 0 0 rgba(13,14,16,0),0 30px 60px #0006",borderRadius:"14px"}],{duration:300,easing:"ease-out",fill:"both"});
-  f.fl=f.a.animate([{transform:f.S0,rotate:"0deg"},{transform:"none",rotate:"-3deg"}],{duration:900,delay:300,easing:"cubic-bezier(.65,0,.3,1)",fill:"both"});
+  f.pre=f.a.animate([{boxShadow:`0 0 0 ${f.ring}px #0d0e10,0 30px 60px #0007`,borderRadius:f.rin+"px"},{boxShadow:"0 0 0 0 rgba(13,14,16,0),0 30px 60px #0006",borderRadius:"14px"}],{duration:150,easing:"ease-out",fill:"both"});
+  f.fl=f.a.animate([{transform:f.S0,rotate:"0deg"},{transform:"none",rotate:"-3deg"}],{duration:500,delay:150,easing:"cubic-bezier(.65,0,.3,1)",fill:"both"});
 }
 /* fin du vol : jouée une seule fois, et garantie (promesse de fin, délai de secours, ou changement d'écran). L'événement « onfinish » seul pouvait être manqué
    quand le navigateur était chargé : l'étape 1 restait alors transparente, par-dessus tous les écrans */
@@ -710,9 +732,9 @@ function flyGo(f){
   const fin=()=>{
     if(finVol!==fin)return;finVol=null;f.fl.cancel();f.pre.cancel();f.der.classList.remove("fly","fly0");f.der.classList.add("apres");
     /* l'écran d'Ambiances reste masqué le temps que le fond de l'étape 1 devienne opaque, sinon le Boxing Club d'Ambiances réapparaît en grand dessous */
-    tAmb=setTimeout(()=>f.amb.classList.remove("fly","flyS","sortie"),1400);
+    tAmb=setTimeout(()=>f.amb.classList.remove("fly","flyS","sortie"),800);
   };
-  finVol=fin;f.fl.finished.then(fin,()=>{});setTimeout(fin,1500);
+  finVol=fin;f.fl.finished.then(fin,()=>{});setTimeout(fin,900);
 }
 /* étape 1 vers étape 2 : les trois vignettes de l'étape 2 (déjà chargées) partent de la page de la Cave Voûtée, qui s'agrandit pour montrer ses trois sections, puis rejoignent leur place */
 function fly2Start(){
@@ -733,7 +755,7 @@ function fly2Start(){
 let finVol2=null;
 function fly2Go(f){
   f.der.classList.add("fly2");
-  const D=1800,E="cubic-bezier(.65,0,.35,1)",R=f.angle*Math.PI/180;
+  const D=500,E="cubic-bezier(.65,0,.35,1)",R=f.angle*Math.PI/180;
   const H=Math.min(f.hB,3*f.H0); /* hauteur de page visible au départ : celle de la fenêtre choisie */
   const anims=[];
   f.it.forEach((e,n)=>{
@@ -766,7 +788,7 @@ function fly3Start(){
 let finVol3=null;
 function fly3Go(f){
   f.der.classList.add("fly3");
-  const D=1800,N=60,y00=f.it[0].cy-(f.it[0].h/2-1);
+  const D=500,N=60,y00=f.it[0].cy-(f.it[0].h/2-1);
   const doux=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,mix=(a,b,k)=>a+(b-a)*k;
   const anims=f.it.map((e,n)=>{
     e.c.style.transformOrigin="50% 50%";e.c.style.zIndex=3-n;
@@ -808,7 +830,7 @@ function fly4Start(){
 }
 function fly4Go(f){
   f.der.classList.add("fly4");
-  const D=1800,E="cubic-bezier(.65,0,.3,1)",e=f.ecran,anims=[],A=(el,k)=>anims.push(el.animate(k,{duration:D,fill:"both"}));
+  const D=500,E="cubic-bezier(.65,0,.3,1)",e=f.ecran,anims=[],A=(el,k)=>anims.push(el.animate(k,{duration:D,fill:"both"}));
   const feuilles=[...f.doss.querySelectorAll(".fe")];
   const lap=f.trois.querySelector(".laptop");
   const px=o=>({left:o.l+"px",top:o.t+"px",width:o.w+"px",height:o.h+"px"});
@@ -847,7 +869,7 @@ function fly5Start(){
 }
 function fly5Go(f){
   f.der.classList.add("fly5");
-  const tel=innerWidth<701,D=tel?1800:3400,E="cubic-bezier(.65,0,.3,1)",b=f.but,anims=[],A=(el,k)=>anims.push(el.animate(k,{duration:D,fill:"both"}));
+  const tel=innerWidth<701,D=500,E="cubic-bezier(.65,0,.3,1)",b=f.but,anims=[],A=(el,k)=>anims.push(el.animate(k,{duration:D,fill:"both"}));
   const px=o=>({left:o.l+"px",top:o.t+"px",width:o.w+"px",height:o.h+"px"});
   const carte=f.doss.querySelector(".fe"),r=getComputedStyle(carte).getPropertyValue("--r").trim();
   const d={l:carte.offsetLeft,t:carte.offsetTop,w:carte.offsetWidth,h:carte.offsetHeight};
@@ -869,7 +891,7 @@ function fly5Go(f){
   /* le curseur ajoute une actualité, puis un évènement à l'agenda, sur un rythme plus posé que le reste (D2) ; supprimé sur téléphone (15/12, Gilles) */
   let fini=anims[0],dureeFin=D;
   if(!tel){
-  const D2=4600,lent=(el,k)=>{const a=el.animate(k,{duration:D2,fill:"both"});anims.push(a);return a;};
+  const D2=500,lent=(el,k)=>{const a=el.animate(k,{duration:D2,fill:"both"});anims.push(a);return a;};
   const zone=q(".espw"),Z=zone.getBoundingClientRect(),T=(x,y)=>`translate(${x}px,${y}px)`;
   const [b1,b2]=[...f.cinq.querySelectorAll(".ajout")],centre=el=>{const K=el.getBoundingClientRect();return T(K.left-Z.left+K.width/2,K.top-Z.top+K.height/2);},dep=T(Z.width*.6,Z.height*.95);
   const curseur=lent(q(".souris5"),[{opacity:0,transform:dep,offset:0},{opacity:0,transform:dep,offset:.5},{opacity:1,transform:dep,offset:.533,easing:E},{opacity:1,transform:centre(b1),offset:.63},{opacity:1,transform:centre(b1),offset:.74,easing:E},{opacity:1,transform:centre(b2),offset:.87},{opacity:1,transform:centre(b2),offset:.955},{opacity:0,transform:centre(b2),offset:.99},{opacity:0,transform:centre(b2),offset:1}]);
@@ -908,23 +930,23 @@ function go(dir){
   };
   if(!(s+dir>=0&&s+dir<n)&&!P[i+dir])return false;
   busy=true;tGo=performance.now();
-  if(fl){fl.amb.classList.add("sortie");setTimeout(()=>{flyPre(fl);setTimeout(()=>{appliquer();flyGo(fl);},300);},650);volEntree=true;setTimeout(()=>{busy=false;volEntree=false;},2100);return true;}
+  if(fl){fl.amb.classList.add("sortie");setTimeout(()=>{flyPre(fl);setTimeout(()=>{appliquer();flyGo(fl);},150);},300);volEntree=true;setTimeout(()=>{busy=false;volEntree=false;},1000);return true;}
   if(fl5){
-    setTimeout(()=>busy=false,4700);calme=performance.now()+4700;appliquer();fly5Go(fl5);return true;
+    setTimeout(()=>busy=false,700);calme=performance.now()+700;appliquer();fly5Go(fl5);return true;
   }
   if(fl4){
-    setTimeout(()=>busy=false,2900);calme=performance.now()+2900;appliquer();fly4Go(fl4);return true;
+    setTimeout(()=>busy=false,700);calme=performance.now()+700;appliquer();fly4Go(fl4);return true;
   }
   if(fl3){
-    setTimeout(()=>busy=false,2500);calme=performance.now()+2500;appliquer();fly3Go(fl3);return true;
+    setTimeout(()=>busy=false,700);calme=performance.now()+700;appliquer();fly3Go(fl3);return true;
   }
-  setTimeout(()=>busy=false,fl2?2100:1100);if(fl2)calme=performance.now()+2100;appliquer();
+  setTimeout(()=>busy=false,fl2?700:500);if(fl2)calme=performance.now()+700;appliquer();
   if(fl2)fly2Go(fl2);
   return true;
 }
 /* un geste = un écran. Le geste est « consommé » seulement si l'écran change (une molette en butée ou pendant la transition ne bloque plus le suivant).
    Un nouveau geste est reconnu : après 120 ms de silence, ou quand la force remonte nettement (nouvelle poussée pendant l'inertie, même en pleine transition, mais pas dans les 350 ms qui suivent un changement), ou après 1,2 s de défilement continu */
-let armed=true,lastMag=0,acc=0,pic=0,descendu=false,dernierT=0;
+let armed=true,lastMag=0,acc=0,pic=0,descendu=false,dernierT=0,dirGo=0;
 const typing=e=>e.target.closest&&e.target.closest("input,textarea,.dit.defile,.long.defile");
 /* molette sur un champ du formulaire (15/12, Gilles) : elle fait changer d'écran, sauf si le champ peut lui-même défiler dans ce sens (zone de message plus longue que sa hauteur) */
 const roueSurChamp=e=>{const c=e.target.closest&&e.target.closest("input,textarea");if(!c||e.target.closest(".dit.defile,.long.defile"))return false;
@@ -937,7 +959,10 @@ addEventListener("wheel",e=>{
   /* un geste = un écran, garanti (15/12, Gilles : « il faut que ça n'arrive plus ») : (1) un nouveau geste n'existe qu'après un vrai silence de 200 ms entre deux événements, mesuré sur l'horodatage de l'événement (e.timeStamp), jamais sur un minuteur que les ralentissements du navigateur pendant une transition décalent ; (2) verrou dur de 1,2 s après tout changement d'écran ; (3) ensuite, la fin d'élan (force qui décroît) ne compte jamais, seule une poussée franche après décroissance ré-arme */
   const ecart=e.timeStamp-dernierT;dernierT=e.timeStamp;
   /* verrou de 1,2 s après un changement (la transition dure 1,1 s) : aucune pause ne ré-arme pendant ce verrou, car l'élan d'un trackpad peut reprendre après une pause de plus de 200 ms, avec une force élevée, et passerait pour un nouveau geste (écran sauté en prod, 15/12) */
-  if(now-tGo<1200){armed=false;acc=0;lastMag=mag;pic=0;descendu=false;return;}
+  /* retour franc en sens inverse : un élan ne change jamais de sens, donc dès 0,35 s un geste inverse est un vrai geste, pas la fin du précédent (réactivité, 15/12) */
+  const inverse=dirGo&&Math.sign(d)!==dirGo&&mag>=20&&now-tGo>=350&&now-tGo<1200;
+  if(inverse){armed=true;acc=0;lastMag=0;pic=0;descendu=false;}
+  else if(now-tGo<1200){armed=false;acc=0;lastMag=mag;pic=0;descendu=false;return;}
   if(ecart>=200){armed=true;acc=0;lastMag=0;pic=0;descendu=false;}
   if(acc&&Math.sign(acc)!==Math.sign(d))acc=0;
   if(!armed){pic=Math.max(pic,mag);if(mag<pic*.35)descendu=true;
@@ -947,7 +972,7 @@ addEventListener("wheel",e=>{
   if(!armed||decroit)return;
   acc+=d;
   if(Math.abs(acc)<20)return;
-  if(go(Math.sign(acc))){armed=false;acc=0;pic=0;descendu=false;}
+  if(go(Math.sign(acc))){dirGo=Math.sign(acc);armed=false;acc=0;pic=0;descendu=false;}
 },{passive:true});
 let y,x;
 addEventListener("touchstart",e=>{if(typing(e)){y=null;return;}y=e.touches[0].clientY;x=e.touches[0].clientX;},{passive:true});
