@@ -27,7 +27,7 @@ a{color:inherit}
 .defil{position:fixed;inset:0;overflow:hidden;outline:none}
 .p{position:absolute;inset:0;isolation:isolate;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:4rem 1.5rem;text-align:center;overflow:hidden}
 .p.cur{display:flex}
-.brand{position:fixed;top:1.25rem;left:1.5rem;z-index:20;font:600 1.05rem Inter,sans-serif;color:#fff;display:flex;align-items:center;gap:.6rem;border:0;background:none;cursor:pointer}
+.brand{position:absolute;top:1.25rem;left:1.5rem;font:600 1.05rem Inter,sans-serif;color:#fff;display:flex;align-items:center;gap:.6rem;border:0;background:none;cursor:pointer}
 .brand:focus,.brand:focus-visible{outline:none}
 .brand img{width:2.5rem;height:2.5rem;object-fit:contain}
 .logo{width:clamp(5rem,12vw,8rem);height:auto}
@@ -182,6 +182,8 @@ a{color:inherit}
 .temoin.ouvert:nth-child(1) .long{left:calc(50% + 2.5vw);right:5vw}.temoin.ouvert:nth-child(2) .long{right:calc(50% + 2.5vw);left:5vw}
 .temoin.ouvert .lire{background:#fff;color:var(--c2)}
 @media(max-height:760px){.avis>h2{top:3.4rem;font-size:2.2rem}.temoin{padding-top:7rem;padding-bottom:1.5rem}.dit{gap:1.1rem}.dit .phrase{font-size:clamp(1.8rem,3vw,2.8rem)}.temoin.ouvert .long{top:3rem;bottom:1rem;max-height:calc(100% - 4rem);padding-top:2.8rem;font-size:.94rem;line-height:1.46;gap:.55rem}.temoin.ouvert .long::after{font-size:5.6rem}}
+/* ordinateur : le titre est à mi-distance entre la barre du haut et le premier texte des clients (15/12, Gilles) */
+@media(min-width:701px){.avis>h2{top:max(4.2rem,21svh)}}
 
 /* 12 et 13. contact puis formulaire */
 .nuit .mail,.nuit .ok{color:#8fc9b8}
@@ -197,12 +199,14 @@ a{color:inherit}
 .ecrire .ok{display:none;font-weight:600}.ecrire form.sent .ok{display:block}.ecrire form.sent button{display:none}.ecrire .err{margin:0;font-weight:600;color:var(--coral)}.ecrire .err:empty{display:none}.ecrire button:disabled{opacity:.6}
 
 /* bandes fixes de 4 px en haut et en bas, colorées comme le bord de la page affichée : Safari colore ses barres d'après les éléments fixes du bord (téléphone seulement) */
-.bande{display:none}
+/* le bandeau du haut porte « Gilles Cobigo » : un seul élément fixe au bord haut (sans élément transparent concurrent), de la couleur de la page, que Safari prend pour teinter sa barre ; sur ordinateur il est vide et invisible */
+#bandeHaut{position:fixed;top:0;left:0;right:0;height:0;z-index:2147483000}
+.bande.bas{display:none}
 
 /* téléphone */
 @media(max-width:700px){
-  .bande{display:block;position:fixed;left:0;right:0;top:0;height:4px;z-index:2147483000;background:var(--nuit)}/* sans pointer-events:none : Safari lit la couleur de ses barres sur l'élément touché au bord de l'écran */
-  .bande.bas{top:auto;bottom:0}
+  #bandeHaut{height:3.9rem;background:var(--nuit)}.brand{top:1rem}/* sans pointer-events:none : Safari lit la couleur de ses barres sur l'élément touché au bord de l'écran */
+  .bande.bas{display:block;position:fixed;left:0;right:0;bottom:0;height:4px;z-index:2147483000;background:var(--nuit)}
   .acc,.qui,.nuit,.nuit.haut{background:radial-gradient(110% 30% at 50% 72%,#245a50,#0b1413 90%)}
   .etape::before{background:radial-gradient(110% 30% at 50% 72%,#245a50,#0000 90%)}
   .amb{background-image:radial-gradient(110% 30% at 50% 72%,#ffffff26,#fff0 90%)}
@@ -245,7 +249,7 @@ a{color:inherit}
   .temoin.ouvert .lire{align-self:center}
   .fermer{top:7.6rem;right:.6rem}
   /* contact et formulaire */
-  .ecrire{flex-direction:column;gap:1rem;padding:3.5rem 1.2rem 1rem;overflow-y:auto}.ecrire .mail{margin-top:.6rem}.ecrire form{gap:.55rem}.ecrire textarea{min-height:4.5rem}.ecrire label{font-size:.78rem}.ecrire input,.ecrire textarea{padding:.55rem .75rem;font-size:16px}
+  .ecrire{flex-direction:column;gap:1rem;padding:4rem 1.2rem 1rem;overflow-y:auto}.ecrire .mail{margin-top:.6rem}.ecrire form{gap:.55rem}.ecrire textarea{min-height:4.5rem}.ecrire label{font-size:.78rem}.ecrire input,.ecrire textarea{padding:.55rem .75rem;font-size:16px}
 }
 @media(max-width:700px) and (max-height:760px){
   .temoin.ouvert:nth-child(n){padding-top:7rem}.fermer{top:6.6rem}
@@ -266,7 +270,6 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<button class="brand" type="button" aria-label="Revenir au début"><img src="landing-statique/img/logo-gc-white.png" alt="">Gilles Cobigo</button>
 
 <main class="defil" id="defil" tabindex="-1">
 
@@ -408,7 +411,7 @@ a{color:inherit}
 
 </main>
 
-<div class="bande" id="bandeHaut" aria-hidden="true"></div><div class="bande bas" id="bandeBas" aria-hidden="true"></div>
+<div class="bande" id="bandeHaut"><button class="brand" type="button" aria-label="Revenir au début"><img src="landing-statique/img/logo-gc-white.png" alt="">Gilles Cobigo</button></div><div class="bande bas" id="bandeBas" aria-hidden="true"></div>
 
 <script>
 const D=document.getElementById("defil"),P=[...D.querySelectorAll(".p")],NUIT="#0b1413";
@@ -428,9 +431,13 @@ function teinte(){
 /* Safari ne relit la couleur des bords que si un élément fixe du bord change réellement : à chaque changement, la bande est remplacée par un élément neuf, de hauteur différente d'un pixel */
 let parite=0;
 function poserBande(id,couleur){
-  const ancienne=document.getElementById(id),neuve=ancienne.cloneNode();
-  neuve.style.backgroundColor=couleur;neuve.style.height=(4+parite)+"px";
-  ancienne.replaceWith(neuve);parite=1-parite;
+  const ancienne=document.getElementById(id),neuve=ancienne.cloneNode(false);
+  while(ancienne.firstChild)neuve.appendChild(ancienne.firstChild);/* « Gilles Cobigo » suit le bandeau du haut */
+  if(matchMedia("(max-width:700px)").matches){
+    neuve.style.backgroundColor=couleur;
+    neuve.style.height=id==="bandeHaut"?"calc(3.9rem + "+parite+"px)":(4+parite)+"px";
+  }
+  ancienne.after(neuve);ancienne.remove();parite=1-parite;/* la nouvelle bande est posée avant que l'ancienne disparaisse : jamais de bord sans bande */
 }
 /* retours clients : un seul avis ouvert à la fois, refermé dès qu'on quitte la page */
 function ouvrirAvis(carte){
