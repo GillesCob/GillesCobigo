@@ -10,7 +10,7 @@ window.CLIENT = {
  "vouvoiement": false,
  "round": {
   "v": "V1",
-  "date": ""
+  "date": "12 décembre 2026"
  },
  "formId": "xgoggnej",
  "url": "/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V1/index.html"
