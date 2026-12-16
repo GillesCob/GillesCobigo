@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <style>
-/* S-2219 : landing repartie de zéro (15/12, Gilles). Les designs de chaque page sont gardés, aucune transition ni animation :
+/* S-2219 : landing repartie de zéro (15/12, Gilles). Les designs de chaque page sont gardés, aucune transition, animations ajoutées une à une (16/12) :
    chaque page est un écran indépendant, figé, et remplace la précédente d'un coup (molette, toucher, clavier, chevron), dans un sens ou dans l'autre. */
 @font-face{font-family:Fraunces;src:url(landing-statique/fonts/fraunces.woff2) format("woff2");font-weight:300 900}
 @font-face{font-family:Fraunces;src:url(landing-statique/fonts/fraunces-italic.woff2) format("woff2");font-weight:300 900;font-style:italic}
@@ -532,7 +532,6 @@ function ouvrirAvis(carte){
   const texte=avant.querySelector(matchMedia("(max-width:700px)").matches?".dit":".long");
   const anims=[texte.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}),
     avant.animate([{clipPath:PLEIN},{clipPath:moitie(avant)}],{duration:650,delay:160,easing:VOLET,fill:"both"})];
-  avis.classList.remove("lecture");
   enFermeture=anims;const finir=()=>{if(enFermeture===anims)finirFermeture();};anims[1].finished.then(finir,()=>{});setTimeout(finir,1100);
 }
 /* affiche la page k, seule : les autres disparaissent. L'adresse retient la page (#avis, #etape-3…), l'actualisation y revient */
@@ -558,7 +557,10 @@ document.querySelector(".down").onclick=()=>aller(pas(1));
 document.querySelectorAll(".chev").forEach(b=>b.onclick=()=>aller(pas(1)));
 document.querySelector(".brand").onclick=()=>aller(0);
 avis.addEventListener("click",e=>{
-  const t=e.target.closest(".temoin"),o=avis.querySelector(".temoin.ouvert");
+  const t=e.target.closest(".temoin");
+  /* clic pendant la fermeture : elle se termine tout de suite et le clic sur l'autre client compte */
+  if(enFermeture){const f=avis.querySelector(".temoin.ouvert");finirFermeture();if(t===f)return;}
+  const o=avis.querySelector(".temoin.ouvert");
   if(o){if(e.target.closest(".fermer,.lire")||!t)ouvrirAvis(null);}
   else if(t)ouvrirAvis(t);
 });
