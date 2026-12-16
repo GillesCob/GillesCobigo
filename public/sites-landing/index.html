@@ -519,16 +519,42 @@ function poserAvis(carte){
   if(auClavier)carte.querySelector(".fermer").focus({preventScroll:true});/* le bouton masqué ne garde pas le focus clavier */
   teinte();
 }
-/* avis, ordinateur seulement : la couleur du client glisse de sa moitié vers tout l'écran, puis se retire à la fermeture, reprise de S-1071 ; aucune animation sur téléphone (16/12, Gilles) */
+/* avis, ordinateur : la couleur du client glisse de sa moitié vers tout l'écran, puis se retire à la fermeture, reprise de S-1071 ; téléphone : animation du contenu seulement, voir plus bas (16/12, Gilles) */
 const REDUIT=matchMedia("(prefers-reduced-motion:reduce)"),VOLET="cubic-bezier(.76,0,.18,1)",PLEIN="inset(0% 0% 0% 0%)";
 const moitie=c=>cartes.indexOf(c)===0?"inset(0% 50% 0% 0%)":"inset(0% 0% 0% 50%)";
 const immobile=()=>REDUIT.matches||matchMedia("(max-width:700px)").matches;
 let enFermeture=null;
+/* avis, téléphone seulement (16/12, Gilles, proposition validée le jour même) : aucune couleur ne bouge, la couleur du client et les bords de la page changent d'un coup comme à chaque changement de page ; seul le contenu s'anime. Ouverture : le dessin se trace, la signature monte, le trait et le guillemet apparaissent, puis chaque paragraphe monte en cascade, « Voir son site » et la croix en dernier. Fermeture : le contenu s'efface, puis retour aux deux cartes. */
+const telephone=()=>!REDUIT.matches&&matchMedia("(max-width:700px)").matches;
+const DOUX="cubic-bezier(.2,.7,.2,1)";
+const monte=(el,delai,duree=520,dy=16)=>el.animate([{opacity:0,transform:"translateY("+dy+"px)"},{opacity:1,transform:"none"}],{duration:duree,delay:delai,easing:DOUX,fill:"backwards"});
+let avisOccupe=false;
+function cascadeAvis(carte){
+  const long=carte.querySelector(".long"),paragraphes=[...long.children];
+  carte.querySelectorAll(".motif path").forEach(p=>{p.setAttribute("pathLength","1");p.animate([{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],{duration:1100,easing:"ease-in-out",fill:"backwards"});});
+  carte.querySelector(".fermer").animate([{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"none"}],{duration:380,delay:200,easing:DOUX,fill:"backwards"});
+  monte(carte.querySelector(".sig"),120);
+  try{
+    long.animate([{transform:"scaleY(0)",transformOrigin:"top"},{transform:"scaleY(1)",transformOrigin:"top"}],{pseudoElement:"::before",duration:700,delay:200,easing:DOUX,fill:"backwards"});
+    long.animate([{opacity:0,transform:"scale(.4)",transformOrigin:"left center"},{opacity:1,transform:"none",transformOrigin:"left center"}],{pseudoElement:"::after",duration:520,delay:280,easing:DOUX,fill:"backwards"});
+  }catch(e){}
+  paragraphes.forEach((p,i)=>monte(p,300+i*130));
+  monte(carte.querySelector(".actions"),300+paragraphes.length*130);
+}
+async function fondreAvis(carte){
+  avisOccupe=true;
+  const contenu=[...carte.querySelectorAll(".sig,.long,.actions,.fermer,.motif")].map(e=>e.animate([{opacity:0}],{duration:200,easing:"ease-in",fill:"forwards"}));
+  await Promise.all(contenu.map(a=>a.finished.catch(()=>{})));
+  poserAvis(null);contenu.forEach(a=>a.cancel());/* même instant : aucun clignotement */
+  avisOccupe=false;
+}
 function finirFermeture(){const f=enFermeture;if(!f)return;enFermeture=null;poserAvis(null);f.forEach(a=>a.cancel());}
 function ouvrirAvis(carte){
+  if(avisOccupe)return;
   finirFermeture();
   const avant=avis.querySelector(".temoin.ouvert");
-  if(carte||!avant||immobile()){poserAvis(carte);if(carte&&!immobile())carte.animate([{clipPath:moitie(carte)},{clipPath:PLEIN}],{duration:800,easing:VOLET});return;}
+  if(!carte&&avant&&telephone()){fondreAvis(avant);return;}
+  if(carte||!avant||immobile()){poserAvis(carte);if(carte&&!immobile())carte.animate([{clipPath:moitie(carte)},{clipPath:PLEIN}],{duration:800,easing:VOLET});if(carte&&telephone())cascadeAvis(carte);return;}
   /* fermeture : le texte s'efface, puis la couleur se retire et découvre l'autre avis */
   const texte=avant.querySelector(".long");
   const anims=[texte.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}),
