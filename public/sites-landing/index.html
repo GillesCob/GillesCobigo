@@ -288,6 +288,9 @@ a{color:inherit}
 }
 .cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem}.cta-alt{border:1px solid #fff9;color:#fff;text-decoration:none;border-radius:99px;padding:calc(.9rem - 1px) calc(2rem - 1px);font-weight:600}.cta-alt:hover,.cta-alt:focus-visible{background:#fff;color:var(--ink)}/* « Tarif » : même gabarit que « Me contacter », contour comme « Lire son avis » (16/12, Gilles) */
 #tarif .tar-d .notes{justify-items:center;text-align:center}/* lien des conditions générales sous le bouton, en fin de lecture (16/12, Gilles) */
+@media (max-width:700px){#tarif .tar-zone{scrollbar-width:none}#tarif .tar-zone::-webkit-scrollbar{display:none}}/* mobile : pas de barre de défilement visible sur la page tarif (16/12, Gilles) */
+#tarif .tar-d.txt{border:0;background:none}/* plus d'encadré ni de carrés aux angles autour des options (16/12, Gilles) */
+#tarif .opt b em::before{content:", ";color:var(--creme,#f4f1ea)}/* la virgule garde la couleur du titre, seul le prix est en corail (16/12, Gilles) */
 </style>
 </head>
 <body>
@@ -619,8 +622,8 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
     $("totalAnnuel").textContent = annuel ? eur(annuel) : "";
     $("blocAnnuel").classList.toggle("on", annuel > 0);
     $("blocAnnuel").setAttribute("aria-hidden", annuel > 0 ? "false" : "true");
-    $("titreAbo").textContent = ", " + eur(ABO) + " par an";
-    $("titreDomaine").textContent = ", " + (aboOn ? "inclus dans l'abonnement" : "+" + eur(DOM) + " par an");
+    $("titreAbo").textContent = eur(ABO) + " par an";
+    $("titreDomaine").textContent = (aboOn ? "inclus dans l'abonnement" : "+" + eur(DOM) + " par an");
     $("prixLigne").textContent = eur(BASE);
     $("ligneOpt").classList.toggle("on", annuel > 0);
     $("nomOpt").textContent = aboOn ? "Abonnement annuel" : "Hébergement et gestion du nom de domaine";
