@@ -519,17 +519,18 @@ function poserAvis(carte){
   if(auClavier)carte.querySelector(".fermer").focus({preventScroll:true});/* le bouton masqué ne garde pas le focus clavier */
   teinte();
 }
-/* avis : la couleur du client glisse de sa moitié vers tout l'écran, puis se retire à la fermeture (gauche ou droite ; haut ou bas sur téléphone), reprise de S-1071 (16/12, Gilles) */
+/* avis, ordinateur seulement : la couleur du client glisse de sa moitié vers tout l'écran, puis se retire à la fermeture, reprise de S-1071 ; aucune animation sur téléphone (16/12, Gilles) */
 const REDUIT=matchMedia("(prefers-reduced-motion:reduce)"),VOLET="cubic-bezier(.76,0,.18,1)",PLEIN="inset(0% 0% 0% 0%)";
-const moitie=c=>{const un=cartes.indexOf(c)===0;return matchMedia("(max-width:700px)").matches?(un?"inset(0% 0% 50% 0%)":"inset(50% 0% 0% 0%)"):(un?"inset(0% 50% 0% 0%)":"inset(0% 0% 0% 50%)");};
+const moitie=c=>cartes.indexOf(c)===0?"inset(0% 50% 0% 0%)":"inset(0% 0% 0% 50%)";
+const immobile=()=>REDUIT.matches||matchMedia("(max-width:700px)").matches;
 let enFermeture=null;
 function finirFermeture(){const f=enFermeture;if(!f)return;enFermeture=null;poserAvis(null);f.forEach(a=>a.cancel());}
 function ouvrirAvis(carte){
   finirFermeture();
   const avant=avis.querySelector(".temoin.ouvert");
-  if(carte||!avant||REDUIT.matches){poserAvis(carte);if(carte&&!REDUIT.matches)carte.animate([{clipPath:moitie(carte)},{clipPath:PLEIN}],{duration:800,easing:VOLET});return;}
+  if(carte||!avant||immobile()){poserAvis(carte);if(carte&&!immobile())carte.animate([{clipPath:moitie(carte)},{clipPath:PLEIN}],{duration:800,easing:VOLET});return;}
   /* fermeture : le texte s'efface, puis la couleur se retire et découvre l'autre avis */
-  const texte=avant.querySelector(matchMedia("(max-width:700px)").matches?".dit":".long");
+  const texte=avant.querySelector(".long");
   const anims=[texte.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}),
     avant.animate([{clipPath:PLEIN},{clipPath:moitie(avant)}],{duration:650,delay:160,easing:VOLET,fill:"both"})];
   enFermeture=anims;const finir=()=>{if(enFermeture===anims)finirFermeture();};anims[1].finished.then(finir,()=>{});setTimeout(finir,1100);
