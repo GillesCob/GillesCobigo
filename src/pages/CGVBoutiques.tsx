@@ -11,14 +11,17 @@ import { DOMAIN_PRICE_YEAR, SUBSCRIPTION_PRICE_YEAR, START_PRICE, eur } from "@/
 // cf App.tsx isBareLayout. Theme force clair (themeStore.ts, isProspectFacing), aucun bouton de
 // bascule sur cette page (20/08, alignee sur le mockup).
 
-// Tarif (decision du 25/11/2026) : 2 allers-retours (V1 et V2, V0 = version gratuite envoyee) a 90€
-// chacun + mise en ligne 50€ (deploiement technique, pas un round de conception) = a partir de 230€.
-// Les 2 allers-retours sont inclus dans la creation (30/11) : plus de scenario d'arret avant la V2.
-// Aller-retour supplementaire ou modification apres la mise en ligne : 90€, sans plafond ni palier.
+// Tarif (decision du 16/12/2026, remplace celle du 25/11) : 5 allers-retours inclus (V1 a V5, V0 = version
+// gratuite envoyee) et la mise en ligne, a partir de 230€ (prix de depart global, START_PRICE). Les 5
+// allers-retours sont valables jusqu'a la mise en ligne : ceux non utilises sont perdus, sans report ni
+// remboursement, et plus de scenario d'arret en cours de projet.
+// Aller-retour supplementaire (au-dela de 5) ou modification apres la mise en ligne : 90€, sans plafond ni palier.
+// Nombre d'allers-retours propre a cette page : lib/tarifPricing (AR_INCLUDED, 2) reste celui des pages deja envoyees aux prospects.
 // Niveaux 2 (domaine, 20€/an) et 3 (abonnement, 120€/an) : montants lus dans lib/tarifPricing (chiffres-source.json),
 // non cumulables, memes valeurs que la page de prix S-203. Contenu de l'abonnement repris du modele eco du 29/11
 // (point M) et de la clause d'usage raisonnable du brouillon de CGV (article 8 du brouillon).
 const BASE_TOTAL = START_PRICE;
+const AR_INCLUS = 5;
 
 export default function CGVBoutiques() {
   // Scroll vers l'ancre au chargement (20/08, lien depuis la checklist "Appel" de
@@ -92,7 +95,7 @@ export default function CGVBoutiques() {
               <ul className="list-disc list-outside pl-5 space-y-1 mt-2">
                 <li>la création du site</li>
                 <li>la V0 (deux propositions réalisées gratuitement avant tout engagement)</li>
-                <li>2 allers-retours*, de la V1 à la V2, pour aller jusqu'au site que vous souhaitez</li>
+                <li>{AR_INCLUS} allers-retours*, de la V1 à la V5, pour aller jusqu'au site que vous souhaitez</li>
                 <li>la mise en ligne</li>
                 <li>un site qui vous appartient, avec l'export complet de son code pour le faire reprendre par la personne de votre choix</li>
                 <li>une notice (README) qui accompagne le code</li>
@@ -101,7 +104,7 @@ export default function CGVBoutiques() {
               <p className="text-xs text-muted-foreground mt-3">
                 * Un aller-retour consiste à lister par écrit les modifications souhaitées sur la version
                 en cours. Elles sont appliquées dans la version suivante (V1 après le premier
-                aller-retour, V2 après le deuxième). Une version peut proposer plusieurs variations à
+                aller-retour, V2 après le deuxième, et ainsi de suite jusqu'à la V5). Une version peut proposer plusieurs variations à
                 comparer (couleurs, polices). Cela reste un seul aller-retour.{" "}
                 <Link to="/cas-client/v1" target="_blank" rel="noopener" className="underline hover:text-foreground">
                   Voir un exemple d'allers-retours
@@ -112,7 +115,7 @@ export default function CGVBoutiques() {
             <section>
               <h2 className="text-base font-semibold text-foreground mb-2">2. Tarifs</h2>
               <ul className="list-disc list-outside pl-5 space-y-1">
-                <li>À partir de 230€ : 2 allers-retours à 90€ et la mise en ligne à 50€.</li>
+                <li>{`À partir de ${eur(BASE_TOTAL)} : la création du site, ${AR_INCLUS} allers-retours et la mise en ligne.`}</li>
                 <li>Aller-retour supplémentaire, ou modification du site après la mise en ligne : 90€, sans plafond, sauf les modifications de contenu comprises dans l'abonnement annuel (article 5).</li>
                 <li>{`Hébergement et gestion de votre nom de domaine par le prestataire : ${eur(DOMAIN_PRICE_YEAR)}/an, renouvellement et gestion technique compris.`}</li>
                 <li>{`Abonnement annuel, optionnel : ${eur(SUBSCRIPTION_PRICE_YEAR)}/an (article 5).`}</li>
@@ -211,10 +214,10 @@ export default function CGVBoutiques() {
             <section id="remboursement">
               <h2 className="text-base font-semibold text-foreground mb-2">6. Durée et résiliation</h2>
               <p>
-                {`Le forfait de création (${eur(BASE_TOTAL)}) est réglé à la signature. Il comprend la création du site, les 2 allers-retours (V1 et V2) et la mise en ligne : les 2 allers-retours sont inclus dans la création et ne se dissocient pas du forfait.`}
+                {`Le forfait de création (${eur(BASE_TOTAL)}) est réglé à la signature. Il comprend la création du site, les ${AR_INCLUS} allers-retours (V1 à V5) et la mise en ligne : les ${AR_INCLUS} allers-retours sont inclus dans la création et ne se dissocient pas du forfait. Ils sont valables jusqu'à la mise en ligne : ceux qui n'ont pas été utilisés avant sont perdus, sans report ni remboursement.`}
               </p>
               <p className="mt-2">
-                Chaque nouvel aller-retour demandé au-delà des 2 inclus, ou chaque modification du site après la
+                Chaque nouvel aller-retour demandé au-delà des 5 inclus, ou chaque modification du site après la
                 mise en ligne, est facturé 90€, sauf les modifications de contenu comprises dans l'abonnement
                 annuel (article 5).
               </p>
@@ -242,7 +245,7 @@ export default function CGVBoutiques() {
               <details className="text-xs text-muted-foreground">
                 <summary className="cursor-pointer list-none text-foreground hover:underline">+ d'infos sur ce tableau</summary>
                 <p className="mt-2">
-                  {`Les 50€ de mise en ligne correspondent au déploiement technique, pas à une version de conception. Les ${eur(DOMAIN_PRICE_YEAR)} d'hébergement et de nom de domaine sont acquis dès la signature, indépendamment de la suite. La colonne « Ensuite, chaque année » vaut si l'option est reconduite (article 5).`}
+                  {`La mise en ligne, comprise dans le forfait, correspond au déploiement technique, pas à une version de conception. Les ${eur(DOMAIN_PRICE_YEAR)} d'hébergement et de nom de domaine sont acquis dès la signature, indépendamment de la suite. La colonne « Ensuite, chaque année » vaut si l'option est reconduite (article 5).`}
                 </p>
               </details>
             </section>
