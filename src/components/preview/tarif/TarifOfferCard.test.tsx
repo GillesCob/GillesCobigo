@@ -4,7 +4,7 @@ import TarifOfferCard from "./TarifOfferCard";
 import { computeTarifTotals } from "@/lib/tarifPricing";
 import type { ITarifOptions } from "@/hooks/useTarifOptions";
 
-function renderWith(withSubscription: boolean, withDomain: boolean): string[] {
+function renderWith(withSubscription: boolean, withDomain: boolean, arIncluded?: number): string[] {
   const options: ITarifOptions = {
     withSubscription,
     withDomain,
@@ -12,7 +12,7 @@ function renderWith(withSubscription: boolean, withDomain: boolean): string[] {
     toggleDomain: () => {},
     toggleSubscription: () => {},
   };
-  const { container } = render(<TarifOfferCard options={options} onInterested={() => {}} />);
+  const { container } = render(<TarifOfferCard options={options} onInterested={() => {}} arIncluded={arIncluded} />);
   return Array.from(container.querySelectorAll(".detail .n")).map((el) => el.textContent ?? "");
 }
 
@@ -30,5 +30,23 @@ describe("TarifOfferCard, détail du total", () => {
 
   it("jamais les deux lignes : l'abonnement l'emporte si les deux arrivent cochées", () => {
     expect(renderWith(true, true)).toEqual([SITE, "Abonnement annuel (hébergement, nom de domaine et modifications du contenu)"]);
+  });
+
+  it("sans arIncluded : 2 allers-retours (prospects déjà contactés)", () => {
+    expect(renderWith(false, false)).toEqual(["Site, 2 allers-retours et mise en ligne"]);
+  });
+
+  it("arIncluded = 5 (nouveaux prospects) : 5 allers-retours dans le détail et dans la liste, même prix de départ", () => {
+    const { container } = render(
+      <TarifOfferCard
+        options={{ withSubscription: false, withDomain: false, ...computeTarifTotals({ withSubscription: false, withDomain: false }), toggleDomain: () => {}, toggleSubscription: () => {} }}
+        onInterested={() => {}}
+        arIncluded={5}
+      />,
+    );
+    expect(container.textContent).toContain("5 allers-retours pour faire évoluer votre site");
+    expect(container.textContent).not.toContain("2 allers-retours");
+    expect(Array.from(container.querySelectorAll(".detail .n")).map((el) => el.textContent)).toEqual(["Site, 5 allers-retours et mise en ligne"]);
+    expect(container.querySelector(".detail .p")?.textContent).toBe("230€");
   });
 });

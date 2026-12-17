@@ -79,6 +79,8 @@ export interface IPreviewProject {
   largeurApercu?: 1440;
   /** Rendu des pages d'entree (S-121, S-1055) : « nouveau » = bloc « La suite », pied sans LinkedIn, pied en bas de fenetre, paliers grand ecran (T-200, 09/12/2026). Absent = ancien rendu, inchange pour tous les prospects deja contactes. Ecrit automatiquement par l'outil de mise en ligne pour tout nouveau prospect. */
   rendu?: "nouveau";
+  /** Allers-retours inclus affiches sur la page de prix (decision du 16/12/2026, T-250) : 5 (V1 a V5) pour les prospects publies depuis le 17/12/2026 ; absent = 2 (AR_INCLUDED), prospects deja contactes, inchanges. Ecrit automatiquement par l'outil de mise en ligne pour tout nouveau prospect. */
+  arInclus?: 5;
   /** Aperçus de la page d'entrée à deux propositions rendus par des images (V1/P1 et V1/P2 : apercu-pc.webp, apercu-tel.webp) au lieu d'iframes, bien plus rapide (14/12/2026). Absent = iframes. */
   imagesApercu?: true;
   /** Nom de domaine du site actuel du prospect, affiché dans la barre d'adresse du cadre téléphone de l'aperçu (14/12/2026). Absent = gillescobigo.com. */
@@ -3723,6 +3725,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
     imagesApercu: true,
     siteActuel: "cavaliersdesmimosas.com",
     rendu: "nouveau",
+    arInclus: 5,
     rounds: [
       {
         round: "V1",
@@ -3763,6 +3766,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
     imagesApercu: true,
     siteActuel: "albaequitation.com",
     rendu: "nouveau",
+    arInclus: 5,
     rounds: [
       {
         round: "V1",
@@ -3803,6 +3807,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
     imagesApercu: true,
     siteActuel: "emilieguillon.e-monsite.com",
     rendu: "nouveau",
+    arInclus: 5,
     rounds: [
       {
         round: "V1",
@@ -3843,6 +3848,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
     imagesApercu: true,
     siteActuel: "cejablines.wixsite.com",
     rendu: "nouveau",
+    arInclus: 5,
     rounds: [
       {
         round: "V1",
@@ -3883,6 +3889,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
     imagesApercu: true,
     siteActuel: "centre-equestre-carpe-diem.fr",
     rendu: "nouveau",
+    arInclus: 5,
     rounds: [
       {
         round: "V1",
@@ -3923,6 +3930,7 @@ export const previewProjects: Record<string, IPreviewProject> = {
     imagesApercu: true,
     siteActuel: "cavaleenherbes.com",
     rendu: "nouveau",
+    arInclus: 5,
     rounds: [
       {
         round: "V1",
