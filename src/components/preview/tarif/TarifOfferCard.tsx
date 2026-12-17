@@ -9,6 +9,7 @@ import {
   eur,
 } from "@/lib/tarifPricing";
 import type { ITarifOptions } from "@/hooks/useTarifOptions";
+import type { StatutParrainage } from "@/hooks/useParrainage";
 
 type Bulle = "AR" | "Domaine" | "Abo";
 
@@ -26,6 +27,14 @@ const ABO_COMPREND = [
   "Modifications du contenu à votre demande (texte, événement, article)",
 ];
 
+const MESSAGES_PARRAINAGE: Record<StatutParrainage, (remisePct: number) => string> = {
+  repos: () => "",
+  verification: () => "Vérification du code…",
+  valide: (pct) => `Code appliqué : -${pct} % sur la création de votre site.`,
+  invalide: () => "Ce code n'est pas valide. Vérifiez-le ou laissez le champ vide.",
+  injoignable: () => "Impossible de vérifier le code pour le moment : le prix affiché est le prix normal. Réessayez dans un instant.",
+};
+
 function ListeBulle({ items }: { items: string[] }) {
   return (
     <span className="b-lst" role="list">
@@ -41,7 +50,8 @@ function ListeBulle({ items }: { items: string[] }) {
 
 /** Carte du forfait : contenu, options, totaux et bouton « Ça m'intéresse » (maquette S-203 du 29/11, montants de lib/tarifPricing). */
 export default function TarifOfferCard({ options, onInterested, arIncluded = AR_INCLUDED }: { options: ITarifOptions; onInterested: () => void; arIncluded?: number }) {
-  const { withSubscription, subscriptionActive, domainActive, today, yearly, toggleDomain, toggleSubscription } = options;
+  const { withSubscription, subscriptionActive, domainActive, today, yearly, toggleDomain, toggleSubscription, parrainage, creationDiscount, creationPrice } = options;
+  const remise = creationDiscount > 0 && parrainage.code !== null;
   // Une seule bulle ouverte a la fois, fermee par un clic n'importe ou ailleurs ou par Echap (le focus revient sur son bouton).
   const [open, setOpen] = useState<Bulle | null>(null);
   const buttons = useRef<Partial<Record<Bulle, HTMLButtonElement | null>>>({});
@@ -76,7 +86,17 @@ export default function TarifOfferCard({ options, onInterested, arIncluded = AR_
   return (
     <div className="carte">
       <p className="lib">Forfait de base de création d'un site web</p>
-      <p className="prix">{`à partir de ${eur(START_PRICE)}`}</p>
+      <p className="prix">
+        {remise ? (
+          <>
+            {"à partir de "}
+            <del aria-label={`prix normal ${eur(START_PRICE)}`}>{eur(START_PRICE)}</del>{" "}
+            <span data-testid="prix-remise">{eur(creationPrice)}</span>
+          </>
+        ) : (
+          `à partir de ${eur(START_PRICE)}`
+        )}
+      </p>
 
       <p className="lib">Comprend :</p>
       <ul className="compris">
@@ -180,6 +200,43 @@ export default function TarifOfferCard({ options, onInterested, arIncluded = AR_
         </button>
       </div>
 
+      <div className="parrain">
+        <label className="parrain-l" htmlFor="tarif-parrainage">
+          Code de parrainage <span className="fac">(facultatif)</span>
+        </label>
+        <div className="parrain-ligne">
+          <input
+            id="tarif-parrainage"
+            className="parrain-champ"
+            type="text"
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            maxLength={40}
+            aria-describedby="tarif-parrainage-msg"
+            aria-invalid={parrainage.statut === "invalide"}
+            value={parrainage.input}
+            onChange={(e) => parrainage.setInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter") return;
+              e.preventDefault();
+              parrainage.appliquer();
+            }}
+          />
+          <button
+            type="button"
+            className="btn btn-sec parrain-btn"
+            disabled={parrainage.statut === "verification" || parrainage.input.trim() === ""}
+            onClick={parrainage.appliquer}
+          >
+            Appliquer
+          </button>
+        </div>
+        <p id="tarif-parrainage-msg" className="parrain-msg" data-statut={parrainage.statut} role="status">
+          {MESSAGES_PARRAINAGE[parrainage.statut](parrainage.remisePct)}
+        </p>
+      </div>
+
       <div className="totaux" aria-live="polite">
         <div className="total">
           <span className="l">À payer aujourd'hui</span>
@@ -197,8 +254,22 @@ export default function TarifOfferCard({ options, onInterested, arIncluded = AR_
         <li>
           <span className="puce" />
           <span className="n">{`Site, ${arIncluded} allers-retours et mise en ligne`}</span>
-          <span className="p">{eur(START_PRICE)}</span>
+          <span className="p">
+            {remise ? (
+              <>
+                <del aria-label={`prix normal ${eur(START_PRICE)}`}>{eur(START_PRICE)}</del> {eur(creationPrice)}
+              </>
+            ) : (
+              eur(START_PRICE)
+            )}
+          </span>
         </li>
+        {remise && (
+          <li>
+            <span className="puce" />
+            <span className="n">{`Code ${parrainage.code} : -${parrainage.remisePct} % sur la création`}</span>
+          </li>
+        )}
         {domainActive && (
           <li>
             <span className="puce" />

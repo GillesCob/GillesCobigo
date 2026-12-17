@@ -38,6 +38,7 @@ export default function TarifContactDialog({ projectName, options, openSignal, c
       withSubscription: options.withSubscription,
       withDomain: options.withDomain,
       contact: value,
+      parrainage: options.parrainage.code !== null ? { code: options.parrainage.code, remisePct: options.parrainage.remisePct } : undefined,
     });
     setSending(false);
     if (ok) setDone(true);

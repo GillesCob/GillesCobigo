@@ -25,6 +25,8 @@ export function eur(n: number): string {
 export interface ITarifSelection {
   withDomain: boolean;
   withSubscription: boolean;
+  /** Remise de parrainage du filleul en pourcentage, sur le forfait de création seulement (jamais sur les options). Absente ou 0 : aucune remise. Le pourcentage vient de l'API /api/parrainage, jamais ressaisi ici. */
+  remisePct?: number;
 }
 
 export interface ITarifTotals {
@@ -33,21 +35,29 @@ export interface ITarifTotals {
   subscriptionActive: boolean;
   /** Montant annuel recurrent (0 sans option). */
   yearly: number;
-  /** Premiere facture : prix de depart plus la premiere annee de l'option. */
+  /** Remise de parrainage en euros sur la creation (0 sans code valide). */
+  creationDiscount: number;
+  /** Prix de la creation apres remise (egal au prix de depart sans code valide). */
+  creationPrice: number;
+  /** Premiere facture : prix de creation (remise deduite) plus la premiere annee de l'option. */
   today: number;
 }
 
-export function computeTarifTotals({ withDomain, withSubscription }: ITarifSelection): ITarifTotals {
+export function computeTarifTotals({ withDomain, withSubscription, remisePct = 0 }: ITarifSelection): ITarifTotals {
   const subscriptionActive = withSubscription;
   const domainActive = withDomain && !subscriptionActive;
   const yearly = subscriptionActive ? SUBSCRIPTION_PRICE_YEAR : domainActive ? DOMAIN_PRICE_YEAR : 0;
-  return { domainActive, subscriptionActive, yearly, today: START_PRICE + yearly };
+  const creationDiscount = remisePct > 0 ? Math.round((START_PRICE * remisePct) / 100) : 0;
+  const creationPrice = START_PRICE - creationDiscount;
+  return { domainActive, subscriptionActive, yearly, creationDiscount, creationPrice, today: creationPrice + yearly };
 }
 
 export interface ITarifContactRequest extends ITarifSelection {
   projectName: string;
   /** Canal de rappel saisi, ou texte de repli ("Préfère être contacté par mail"). */
   contact: string;
+  /** Code de parrainage valide (verifie par l'API) : ajoute au message envoye, la remise est deja dans le total. */
+  parrainage?: { code: string; remisePct: number };
 }
 
 function describeOffer(t: ITarifTotals): string {
@@ -58,9 +68,10 @@ function describeOffer(t: ITarifTotals): string {
 
 /** Envoie la demande de rappel (meme endpoint Formspree que le reste du funnel). Renvoie true si Formspree a accepte. */
 export async function sendTarifContactRequest(req: ITarifContactRequest): Promise<boolean> {
-  const totals = computeTarifTotals(req);
+  const totals = computeTarifTotals({ ...req, remisePct: req.parrainage?.remisePct });
   const offer = describeOffer(totals);
   const contact = req.contact || "canal non précisé";
+  const codeTexte = req.parrainage ? ` Code de parrainage ${req.parrainage.code} : -${req.parrainage.remisePct} % sur la création.` : "";
   try {
     const res = await fetch(FORMSPREE_ENDPOINT, {
       method: "POST",
@@ -70,7 +81,8 @@ export async function sendTarifContactRequest(req: ITarifContactRequest): Promis
         projet: req.projectName,
         formule: `${eur(totals.today)} (${offer})`,
         contact: req.contact || "Non précisé",
-        message: `${req.projectName} est intéressé(e) par son site, première facture à ${eur(totals.today)} (${offer}). Rappel : ${contact}.`,
+        ...(req.parrainage ? { parrainage: req.parrainage.code } : {}),
+        message: `${req.projectName} est intéressé(e) par son site, première facture à ${eur(totals.today)} (${offer}).${codeTexte} Rappel : ${contact}.`,
       }),
     });
     return res.ok;
