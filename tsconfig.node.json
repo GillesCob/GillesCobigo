@@ -5,6 +5,8 @@
     "module": "ESNext",
     "skipLibCheck": true,
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "types": ["node"],
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "moduleDetection": "force",
@@ -14,5 +16,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "middleware.ts", "vite-plugins/apercuPartage.ts", "src/types/remark-heading-id.d.ts"]
+  "include": ["vite.config.ts", "middleware.ts", "api/parrainage.ts", "vite-plugins/apercuPartage.ts", "src/types/remark-heading-id.d.ts"]
 }

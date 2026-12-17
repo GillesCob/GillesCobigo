@@ -20,6 +20,8 @@ describe("computeTarifTotals", () => {
       domainActive: false,
       subscriptionActive: false,
       yearly: 0,
+      creationDiscount: 0,
+      creationPrice: 230,
       today: 230,
     });
   });
@@ -34,8 +36,20 @@ describe("computeTarifTotals", () => {
       domainActive: false,
       subscriptionActive: true,
       yearly: 120,
+      creationDiscount: 0,
+      creationPrice: 230,
       today: 350,
     });
+  });
+  it("code de parrainage à 10 % : -23 sur la création, 207 aujourd'hui", () => {
+    expect(computeTarifTotals({ withDomain: false, withSubscription: false, remisePct: 10 })).toMatchObject({ creationDiscount: 23, creationPrice: 207, today: 207 });
+  });
+  it("la remise ne touche jamais les options : domaine 207 + 20, abonnement 207 + 120", () => {
+    expect(computeTarifTotals({ withDomain: true, withSubscription: false, remisePct: 10 })).toMatchObject({ yearly: 20, today: 227 });
+    expect(computeTarifTotals({ withDomain: false, withSubscription: true, remisePct: 10 })).toMatchObject({ yearly: 120, today: 327 });
+  });
+  it("remise absente ou nulle : prix normal", () => {
+    expect(computeTarifTotals({ withDomain: false, withSubscription: false, remisePct: 0 })).toMatchObject({ creationDiscount: 0, today: 230 });
   });
 });
 
@@ -69,5 +83,23 @@ describe("sendTarifContactRequest", () => {
     expect(await sendTarifContactRequest({ projectName: "P", withDomain: true, withSubscription: false, contact: "x" })).toBe(false);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("réseau")));
     expect(await sendTarifContactRequest({ projectName: "P", withDomain: false, withSubscription: false, contact: "x" })).toBe(false);
+  });
+
+  it("code de parrainage valide : total remisé, code ajouté au message et au champ parrainage", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    await sendTarifContactRequest({ projectName: "Atelier Fictif", withDomain: false, withSubscription: false, contact: "06", parrainage: { code: "PHILIPPE-73769", remisePct: 10 } });
+    const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
+    expect(body.formule).toBe("207€ (sans option)");
+    expect(body.parrainage).toBe("PHILIPPE-73769");
+    expect(body.message).toBe("Atelier Fictif est intéressé(e) par son site, première facture à 207€ (sans option). Code de parrainage PHILIPPE-73769 : -10 % sur la création. Rappel : 06.");
+  });
+
+  it("sans code : aucun champ parrainage envoyé", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchMock);
+    await sendTarifContactRequest({ projectName: "P", withDomain: false, withSubscription: false, contact: "x" });
+    const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
+    expect(body).not.toHaveProperty("parrainage");
   });
 });

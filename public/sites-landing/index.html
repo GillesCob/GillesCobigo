@@ -339,7 +339,10 @@ a{color:inherit}
 /* croix de la page tarif, téléphone (17/12, Gilles) : elle est portée par la barre du haut (à mi-hauteur entre l'ancienne place et le haut de l'écran) (une croix posée dans la page ne peut pas passer au-dessus de la barre) ; sur ordinateur, la croix reste dans la page */
 .fermer-bande{display:none}
 @media(max-width:700px){body.sur-tarif .fermer-bande{display:block;position:absolute;right:.6rem;top:2.7rem;width:2.5rem;height:2.5rem;border:0;border-radius:50%;background:#ffffff26;color:#fff;font:600 1rem Inter,sans-serif;cursor:pointer}#tarif .fermer{display:none}}
-#tarif .opt b em::before{content:", ";color:var(--creme,#f4f1ea)}/* la virgule garde la couleur du titre, seul le prix est en corail (16/12, Gilles) */
+#tarif .opt b em::before{content:", ";color:var(--creme,#f4f1ea)}
+/* code de parrainage de la page tarif (18/12, Gilles) : champ facultatif, « Appliquer », message d'état ; code valide = forfait barré puis prix remisé ; le fond de la page est sombre, le champ reste lisible (16 px : pas de zoom sur téléphone) */
+#tarif .tar-parrain{margin-top:.9rem}#tarif .tar-parrain label{display:block;font:600 .85rem Inter,sans-serif;margin-bottom:.35rem}#tarif .tar-parrain label span{font-weight:400;opacity:.75}#tarif .tp-ligne{display:flex;gap:.5rem}#tarif .tp-ligne input{flex:1 1 auto;min-width:0;min-height:2.75rem;border-radius:10px;border:1px solid #f4f1ea80;background:#ffffff14;color:inherit;padding:.4rem .8rem;font:500 16px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em}#tarif .tp-ligne input:focus-visible,#tarif .tp-ligne button:focus-visible{outline:2px solid currentColor;outline-offset:2px}#tarif .tp-ligne button{flex:0 0 auto;min-height:2.75rem;border-radius:10px;border:1px solid var(--coral);background:transparent;color:inherit;padding:0 1rem;font:600 .9rem Inter,sans-serif;cursor:pointer}#tarif .tp-ligne button:hover:not(:disabled){background:var(--coral);color:var(--ink)}#tarif .tp-ligne button:disabled{opacity:.5;cursor:not-allowed}#tarif .tp-ligne input[aria-invalid=true]{border-color:var(--coral);border-width:2px}#tarif .tp-msg{min-height:1.25rem;margin-top:.35rem;font:400 .8rem/1.35 Inter,sans-serif;opacity:.85}#tarif .tp-msg.ok{font-weight:600;opacity:1;color:var(--coral)}#tarif del{opacity:.6;font-weight:400}.tar .prix del{font-size:.6em;margin-right:.35rem}
+@media(max-width:700px){#tarif .tar-parrain{margin-top:.5rem}#tarif .tar-parrain label{font-size:.78rem;margin-bottom:.25rem}#tarif .tp-ligne input,#tarif .tp-ligne button{min-height:2.4rem}#tarif .tp-msg{margin-top:.25rem;font-size:.72rem;min-height:0}#tarif .tp-msg:empty{display:none}}/* téléphone : le message n'occupe de place que lorsqu'il y a quelque chose à dire (la zone ne défile pas sur un iPhone 12 mini) *//* la virgule garde la couleur du titre, seul le prix est en corail (16/12, Gilles) */
 </style>
 </head>
 <body>
@@ -466,7 +469,7 @@ a{color:inherit}
     <div class="tar-g">
       <h2 id="tarif-titre">Le <em>tarif.</em></h2>
       <div class="forfait"><p class="lib lib-forfait">Forfait de base de création d'un site web</p>
-      <p class="prix"><small>à partir de</small><span>230 €</span></p></div>
+      <p class="prix"><small>à partir de</small><span id="prixDepart">230 €</span></p></div>
       <ul class="compris">
         <li><span>Votre site</span></li>
         <li><span>5 allers-retours pour faire évoluer votre site à partir de vos remarques</span></li>
@@ -481,12 +484,18 @@ a{color:inherit}
         <label class="opt"><input type="checkbox" id="chkDomaine"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Hébergement et gestion de votre nom de domaine<em id="titreDomaine"></em></b><small>Hébergement sur mon serveur, achat ou transfert de votre adresse web<span class="plus">, renouvellement chaque année et mises à jour techniques. Vous restez propriétaire de votre adresse web</span>.</small></span></label>
         <label class="opt"><input type="checkbox" id="chkAbo"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Abonnement annuel<em id="titreAbo"></em></b><small>Inclut l'hébergement et la gestion du nom de domaine, et les modifications du contenu à votre demande<span class="plus"> (texte, événement, article)</span>.</small></span></label>
       </div>
+      <div class="tar-parrain">
+        <label for="codeParrain">Code de parrainage <span>(facultatif)</span></label>
+        <div class="tp-ligne"><input id="codeParrain" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="msgParrain"><button type="button" id="btnParrain">Appliquer</button></div>
+        <p class="tp-msg" id="msgParrain" role="status"></p>
+      </div>
       <div class="totaux" aria-live="polite">
         <div class="tot"><span class="l">À payer aujourd'hui</span><span class="m" id="total"></span></div>
         <div class="tot suite" id="blocAnnuel"><span class="l">Ensuite, chaque année</span><span class="m" id="totalAnnuel"></span></div>
       </div>
       <ul class="det">
         <li><span><span>Site, 5 allers-retours et mise en ligne</span><span class="p2" id="prixLigne"></span></span></li>
+        <li class="opt-l" id="ligneRemise"><span><span id="nomRemise"></span></span></li>
         <li class="opt-l" id="ligneOpt"><span><span id="nomOpt"></span><span class="p2" id="prixOpt"></span></span></li>
       </ul>
       <a class="cta" href="#ecrire">Ça m'intéresse, on en parle</a>
@@ -805,7 +814,7 @@ addEventListener("touchend",e=>{
   aller(pas(Math.sign(dy)));
 },{passive:true});
 addEventListener("keydown",e=>{
-  if(surTarif()&&e.key==="Escape"){fermerTarif();return;}
+  if(surTarif()&&e.key==="Escape"){if(e.target.id==="codeParrain")e.target.blur();else fermerTarif();return;}/* curseur dans le champ du code : Échap quitte le champ, un second Échap ferme la page tarif (18/12, Gilles) */
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable||e.altKey||e.ctrlKey||e.metaKey)return;
   if(surTarif())return;/* page tarif : aucune touche ne change de page */
   if(e.key==="Escape"&&avis.querySelector(".temoin.ouvert")){e.preventDefault();ouvrirAvis(null);return;}/* avis ouvert : Échap le referme, comme la croix (18/12, Gilles) */
@@ -837,29 +846,79 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
     f.classList.add("sent");
   }catch{b.disabled=false;err.textContent="L'envoi a échoué. Écrivez-moi à contact@gillescobigo.com.";}
 });
-/* page tarif : le prix évolue selon l'option. Domaine seul = forfait annuel ; l'abonnement inclut déjà l'hébergement et le domaine, donc les deux options s'excluent. Montants en dur (comme le reste de la landing), à tenir à jour avec data/chiffres-source.json (16/12, Gilles) */
+/* page tarif : le prix évolue selon l'option. Domaine seul = forfait annuel ; l'abonnement inclut déjà l'hébergement et le domaine, donc les deux options s'excluent. Montants en dur (comme le reste de la landing), à tenir à jour avec data/chiffres-source.json (16/12, Gilles).
+   Code de parrainage (18/12, Gilles) : vérifié par la fonction serveur /api/parrainage du Portfolio (même projet Vercel que la landing), jamais à chaque frappe ; la remise (pourcentage renvoyé par l'API) porte sur le forfait de création seulement, pas sur les options. En local (localhost, file) l'API n'existe pas : repli sur l'adresse de production. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var BASE = 230, DOM = 20, ABO = 120;
-  var chkD = $("chkDomaine"), chkA = $("chkAbo");
+  var chkD = $("chkDomaine"), chkA = $("chkAbo"), champ = $("codeParrain"), btn = $("btnParrain"), msg = $("msgParrain");
+  var enLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
+  var API = (enLocal ? "https://sites.gillescobigo.com" : "") + "/api/parrainage";
+  var code = null, remise = 0, numero = 0;
   function eur(n) { return n + " €"; }
+  function barre(el, avant, apres) {
+    el.textContent = "";
+    if (apres === null) { el.textContent = eur(avant); return; }
+    var d = document.createElement("del"); d.textContent = eur(avant);
+    el.appendChild(d); el.appendChild(document.createTextNode(" " + eur(apres)));
+  }
   function maj() {
     var aboOn = chkA.checked, domOn = chkD.checked && !aboOn;
     var annuel = aboOn ? ABO : (domOn ? DOM : 0);
-    $("total").textContent = eur(BASE + annuel);
+    var rabais = code ? Math.round(BASE * remise / 100) : 0, creation = BASE - rabais;
+    $("total").textContent = eur(creation + annuel);
     $("totalAnnuel").textContent = annuel ? eur(annuel) : "";
     $("blocAnnuel").classList.toggle("on", annuel > 0);
     $("blocAnnuel").setAttribute("aria-hidden", annuel > 0 ? "false" : "true");
     $("titreAbo").textContent = eur(ABO) + " par an";
     $("titreDomaine").textContent = (aboOn ? "inclus dans l'abonnement" : "+" + eur(DOM) + " par an");
-    $("prixLigne").textContent = eur(BASE);
+    barre($("prixDepart"), BASE, rabais ? creation : null);
+    barre($("prixLigne"), BASE, rabais ? creation : null);
+    $("ligneRemise").classList.toggle("on", rabais > 0);
+    $("nomRemise").textContent = rabais ? "Code " + code + " : -" + remise + " % sur la création" : "";
     $("ligneOpt").classList.toggle("on", annuel > 0);
     $("nomOpt").textContent = aboOn ? "Abonnement annuel" : "Hébergement et gestion du nom de domaine";
     $("prixOpt").textContent = annuel ? eur(annuel) + " par an" : "";
   }
+  function message(texte, ok) { msg.textContent = texte; msg.classList.toggle("ok", !!ok); }
+  function normaliser(t) { return String(t).trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, 40); }
+  function appliquer() {
+    var saisi = normaliser(champ.value);
+    if (!saisi || btn.disabled) return;
+    var mon = ++numero;
+    btn.disabled = true; code = null; remise = 0; champ.removeAttribute("aria-invalid"); message("Vérification du code…"); maj();
+    fetch(API + "?code=" + encodeURIComponent(saisi), { headers: { Accept: "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        if (mon !== numero) return;
+        if (d && d.valide === true && typeof d.remise === "number" && d.remise > 0 && d.remise < 100) {
+          code = saisi; remise = d.remise; champ.value = saisi;
+          message("Code appliqué : -" + remise + " % sur la création de votre site.", true);
+        } else if (d && d.valide === false) {
+          champ.setAttribute("aria-invalid", "true");
+          message("Ce code n'est pas valide. Vérifiez-le ou laissez le champ vide.");
+        } else throw new Error("réponse inattendue");
+      })
+      .catch(function () { if (mon === numero) message("Impossible de vérifier le code pour le moment : le prix affiché est le prix normal. Réessayez dans un instant."); })
+      .then(function () { if (mon === numero) { btn.disabled = champ.value.trim() === ""; maj(); } });
+  }
+  champ.addEventListener("input", function () {
+    /* modifier le champ retire la remise : elle ne vaut que pour le code vérifié */
+    numero++; code = null; remise = 0; champ.removeAttribute("aria-invalid"); message(""); btn.disabled = champ.value.trim() === ""; maj();
+  });
+  champ.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); appliquer(); } });
+  btn.addEventListener("click", appliquer);
+  btn.disabled = true;
+  /* « Ça m'intéresse, on en parle » : un code valide arrive prérempli dans le formulaire de contact */
+  document.querySelector("#tarif .cta").addEventListener("click", function () {
+    if (code) document.querySelector('input[name="parrainage"]').value = code;
+  });
   chkA.addEventListener("change", function () { if (chkA.checked) { chkD.checked = false; } maj(); });
   chkD.addEventListener("change", function () { if (chkD.checked) { chkA.checked = false; } maj(); });
   maj();
+  /* lien ?parrainage=CODE : le code est aussi vérifié et appliqué sur la page tarif, sans y emmener le visiteur */
+  var depart = normaliser(new URLSearchParams(location.search).get("parrainage") || "");
+  if (depart) { champ.value = depart; btn.disabled = false; appliquer(); }
 })();
 </script>
 </body>

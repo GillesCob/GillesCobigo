@@ -190,3 +190,20 @@
 .pt .dlg-erreur[hidden] { display: none; }
 /* Le preflight Tailwind du Portfolio colore les placeholders en gris-400 ; la maquette garde le gris par defaut du navigateur. */
 .pt .dlg-champ::placeholder { color: #757575; opacity: 1; }
+
+/* Code de parrainage (facultatif) : champ, bouton « Appliquer » et message d'etat, sur la carte du forfait */
+.pt .parrain{ margin-top: 6px; margin-bottom: 18px; }
+.pt .parrain-l{ display: block; font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+.pt .parrain-l .fac{ font-weight: 400; color: var(--muted); }
+.pt .parrain-ligne{ display: flex; gap: 8px; align-items: stretch; }
+.pt .parrain-champ{ flex: 1 1 auto; min-width: 0; min-height: 48px; border-radius: 8px; border: 1px solid var(--muted); background: #fff; color: var(--text); padding: 8px 12px; font: inherit; font-size: 16px; text-transform: uppercase; }
+.pt .parrain-champ::placeholder{ color: #757575; opacity: 1; }
+.pt .parrain-champ:focus-visible{ outline: 3px solid var(--ink); outline-offset: 3px; }
+.pt .parrain-champ[aria-invalid="true"]{ border-color: var(--ink); border-width: 2px; }
+.pt .parrain-btn{ flex: 0 0 auto; min-height: 48px; }
+.pt .parrain-btn:disabled{ opacity: .55; cursor: not-allowed; }
+.pt .parrain-btn:focus-visible{ outline: 3px solid var(--ink); outline-offset: 3px; }
+.pt .parrain-msg{ margin-top: 6px; font-size: 14px; line-height: 22px; color: var(--text); min-height: 22px; }
+.pt .parrain-msg[data-statut="valide"]{ font-weight: 700; color: var(--ink); }
+.pt[data-theme="dark"] .parrain-champ{ background: var(--surface-2); }
+.pt .prix del, .pt .detail del{ opacity: .65; font-weight: 400; }
