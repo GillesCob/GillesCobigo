@@ -1,0 +1,15 @@
+/* Jetons propres au design maître « sante-bien-etre », partagés par le design maître et le mockup échecs correspondant. */
+:root {
+  --bg: #f3f7f6; --surface: #ffffff; --surface-2: #e3eeeb; --text: #1d2f2c; --muted: #4b625d; --border: #c7dad5; --field-border: #5f7f78;
+  --accent: #1f6b5e; --on-accent: #f6fbfa;
+  --ink: #1d3b36; --ink-deep: #12282b; --on-ink: #e6f2ef; --on-ink-muted: #b5cdc7; --accent-on-ink: #8fd9c8; --on-accent-ink: #10221f;
+  --shadow: 0 1rem 2.5rem rgba(29, 59, 54, 0.1);
+  --font-title: Optima, Candara, "Noto Sans", "Segoe UI", sans-serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --radius: 1.5rem; --radius-btn: 999px; --radius-field: 0.9rem;
+  --gutter: clamp(1rem, 5vw, 2.5rem);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0f1716; --surface: #162220; --surface-2: #1f2f2c; --text: #e4efec; --muted: #a3bab4; --border: #33463f; --field-border: #6d958b; --accent: #8fd9c8; --on-accent: #0f1d1a; --shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45); }
+}
+:root[data-theme="dark"] { --bg: #0f1716; --surface: #162220; --surface-2: #1f2f2c; --text: #e4efec; --muted: #a3bab4; --border: #33463f; --field-border: #6d958b; --accent: #8fd9c8; --on-accent: #0f1d1a; --shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45); }
