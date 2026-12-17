@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="canonical" href="https://sites.gillescobigo.com/">
-<meta name="description" content="Votre histoire, vos mots, vos couleurs. Je vous envoie deux propositions, l'aventure ne continue que si elles vous plaisent.">
+<meta name="description" content="Votre histoire, vos mots, vos couleurs. Je vous envoie deux propositions, l'aventure ne commence que si elles vous plaisent.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Gilles Cobigo">
 <meta property="og:title" content="Gilles Cobigo, création de sites web">
-<meta property="og:description" content="Votre histoire, vos mots, vos couleurs. Je vous envoie deux propositions, l'aventure ne continue que si elles vous plaisent.">
+<meta property="og:description" content="Votre histoire, vos mots, vos couleurs. Je vous envoie deux propositions, l'aventure ne commence que si elles vous plaisent.">
 <meta property="og:url" content="https://sites.gillescobigo.com/">
 <meta property="og:image" content="https://sites.gillescobigo.com/landing-statique/img/partage.jpg">
 <meta property="og:image:width" content="1200">
@@ -68,9 +68,18 @@ a{color:inherit}
 .p.acc::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 54% 70% at 50% 50%,var(--h1) 0,#3f9e8af0 14%,#3f9e8ac0 28%,#3f9e8a70 42%,#3f9e8a28 58%,#3f9e8a0c 76%,transparent 100%);filter:blur(30px);pointer-events:none}
 .pastille{border:1px solid #ffffff40;background:#ffffff14;border-radius:99px;padding:.7rem 1.6rem;font-size:1.02rem;margin-bottom:2.2rem;backdrop-filter:blur(6px)}
 .p.acc h1{font:500 clamp(2.5rem,5.6vw,5rem)/1.04 Inter,system-ui,sans-serif;letter-spacing:-.035em;text-wrap:balance;max-width:15ch}
-.p.acc h1 em{font-style:normal;color:inherit}
+.p.acc h1 em{font-style:normal;color:var(--coral);position:relative;display:inline-block}
+.pinceau{position:absolute;left:0;bottom:-.16em;width:100%;height:.24em;overflow:visible;fill:none;stroke:var(--coral);stroke-linecap:round;stroke-width:5}
+.pinceau path{stroke-dasharray:1 2;stroke-dashoffset:1}.pinceau path+path{stroke-width:2;opacity:.6}
+.p.acc.cur .pinceau path{animation:pinceau .8s cubic-bezier(.22,1,.36,1) .35s both}.p.acc.cur .pinceau path+path{animation-delay:.6s}
+@keyframes pinceau{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.pinceau path{stroke-dashoffset:0}.p.acc.cur .pinceau path{animation:none}}/* deux coups de pinceau sous « ressemble », repris de la S-1071 (17/12, Gilles) *//* touche de couleur sur « ressemble », reprise (17/12, Gilles) */
 .p.acc>p{max-width:34rem;font-size:1.02rem;line-height:1.55;color:#cfe0da;margin:1.7rem 0 2.4rem}
-.p.acc>.down{background:#fff;color:#0b1413;border-color:#fff;font-weight:500;padding:.8rem 1.9rem}
+@media(hover:hover) and (min-width:701px){/* ordinateur : le bouton « Découvrir » se soulève, s'éclaire (17/12, Gilles) ; « translate » et non « transform », que l'animation d'arrivée garde */
+  .p.acc>.down{transition:translate .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,filter .25s}
+  .p.acc>.down:hover,.p.acc>.down:focus-visible{translate:0 -3px;box-shadow:0 10px 26px #e07b5f66;filter:brightness(1.08)}
+}
+.p.acc>.down{background:var(--coral);color:#0b1413;border-color:var(--coral);font-weight:500;padding:.8rem 1.9rem}
 .p.acc.cur .st{animation:acc-monte .55s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--d)*.1s)}
 @keyframes acc-monte{from{opacity:0;transform:translateY(1.8rem)}to{opacity:1;transform:none}}
 @media(max-width:700px){
@@ -217,6 +226,7 @@ a{color:inherit}
 .temoin.ouvert:nth-child(1){padding-right:calc(50% + 3.5vw);background:radial-gradient(60% 90% at 25% 100%,var(--c1),var(--c2))}
 .temoin.ouvert:nth-child(2){padding-left:calc(50% + 3.5vw);background:radial-gradient(60% 90% at 75% 100%,var(--c1),var(--c2))}
 .temoin.ouvert:nth-child(1) .motif{left:25%;max-width:43%}.temoin.ouvert:nth-child(2) .motif{left:75%;max-width:43%}
+@media(min-width:701px){.temoin.ouvert:nth-child(1) .motif,.temoin.ouvert:nth-child(2) .motif{height:86%;max-width:49%;bottom:0}}/* ordinateur : le dessin garde la taille qu'il a sur les deux cartes, aucun saut à l'ouverture (18/12, Gilles) */
 .temoin.ouvert .phrase mark{text-decoration:underline;text-decoration-thickness:.055em;text-underline-offset:.12em}
 .temoin.ouvert .dit{position:static}
 .temoin.ouvert .long{position:absolute;top:4rem;bottom:2rem;margin-block:auto;height:fit-content;max-height:calc(100% - 6rem);display:flex;flex-direction:column;gap:.9rem;padding:4rem 0 .3rem 2.4rem;overflow:auto;overscroll-behavior:contain;text-align:left;font:400 clamp(.98rem,1.1vw,1.15rem)/1.6 Inter,sans-serif;color:#ffffffd6}
@@ -339,9 +349,9 @@ a{color:inherit}
 <section class="p acc" id="accueil" data-haut="#0b1413" data-bas="#0b1413">
   <div class="fond" aria-hidden="true"><img src="landing-statique/img/hero-carnet.webp" alt=""></div>
   <span class="pastille st" style="--d:0">Création de sites web</span>
-  <h1 class="st" style="--d:1">Un site qui vous ressemble.</h1>
-  <p class="st" style="--d:2">Votre histoire, vos mots, vos couleurs.<br>Confiez-les-moi, je vous envoie alors deux propositions et l'aventure ne continue que si elles vous plaisent.</p>
-  <button class="down st" type="button" style="--d:3">Découvrir ↓</button>
+  <h1 class="st" style="--d:1">Un site qui vous <em>ressemble<svg class="pinceau" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 21C58 8 170 4 296 12"/><path pathLength="1" d="M30 27C96 17 190 15 270 20"/></svg></em>.</h1>
+  <p class="st" style="--d:2">Votre histoire, vos mots, vos couleurs.<br>Confiez-les-moi, je vous envoie alors deux propositions et l'aventure ne commence que si elles vous plaisent.</p>
+  <button class="down st" type="button" style="--d:3">Découvrir <span class="fl">↓</span></button>
 </section>
 
 <section class="p qui" id="qui">
@@ -443,7 +453,7 @@ a{color:inherit}
       <div class="dit">
         <p class="phrase">« Des outils <span class="sautm"></span><mark>clairs et pratiques</mark> »</p>
         <div class="long" hidden><p>Un immense merci à Gilles pour son professionnalisme et la qualité de son travail. Développeur web de grand talent, il a imaginé et réalisé l'intégralité de la refonte de mon site dédié à mes propositions pédagogiques autour de la pratique musicale.</p><p>Les outils qu'il a mis à ma disposition tout au long du projet sont extrêmement clairs et pratiques : une interface dédiée pour lui transmettre facilement tous mes contenus (textes, photos, idées et envies de mise en page), ainsi qu'une page de suivi étape par étape conservant l'historique de nos échanges, accessible à tout moment.</p><p>Si vous avez un projet web ou besoin d'une application sur mesure, je recommande vivement son expertise et son écoute.</p></div>
-        <div class="sig"><i aria-hidden="true">P</i><b>Philippe André</b><span>Professeur indépendant de musique</span></div>
+        <div class="sig"><i aria-hidden="true">P</i><b>Philippe</b><span>Professeur indépendant de musique</span></div>
         <div class="actions"><button type="button" class="lire" aria-expanded="false">Lire son avis</button><a class="voir" href="https://philippeandre-musique.fr" target="_blank" rel="noopener noreferrer">Voir son site</a></div>
       </div>
     </article>
@@ -553,7 +563,7 @@ function poserAvis(carte){
     c.querySelector(".lire").setAttribute("aria-expanded",ouvre);
   });
   avis.classList.toggle("lecture",!!carte);
-  if(auClavier)carte.querySelector(".fermer").focus({preventScroll:true});/* le bouton masqué ne garde pas le focus clavier */
+  if(auClavier)document.activeElement.blur();/* le bouton masqué ne garde pas le focus ; la croix n'est pas mise en surbrillance, on ferme par Échap ou par la croix (18/12, Gilles) */
   teinte();
 }
 /* avis, ordinateur : la couleur du client glisse de sa moitié vers tout l'écran, puis se retire à la fermeture, reprise de S-1071 ; téléphone : animation du contenu seulement, voir plus bas (16/12, Gilles) */
@@ -566,23 +576,53 @@ const telephone=()=>!REDUIT.matches&&matchMedia("(max-width:700px)").matches;
 const DOUX="cubic-bezier(.2,.7,.2,1)";
 const monte=(el,delai,duree=520,dy=16)=>el.animate([{opacity:0,transform:"translateY("+dy+"px)"},{opacity:1,transform:"none"}],{duration:duree,delay:delai,easing:DOUX,fill:"backwards"});
 let avisOccupe=false;
-function cascadeAvis(carte){
+function cascadeAvis(carte,d=0){
   const long=carte.querySelector(".long"),paragraphes=[...long.children];
-  carte.querySelectorAll(".motif path").forEach(p=>{p.setAttribute("pathLength","1");p.animate([{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],{duration:1100,easing:"ease-in-out",fill:"backwards"});});
-  carte.querySelector(".fermer").animate([{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"none"}],{duration:380,delay:200,easing:DOUX,fill:"backwards"});
-  monte(carte.querySelector(".sig"),120);
+  carte.querySelectorAll(".motif path").forEach(p=>{p.setAttribute("pathLength","1");p.animate([{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],{duration:1100,delay:d,easing:"ease-in-out",fill:"backwards"});});
+  carte.querySelector(".fermer").animate([{opacity:0,transform:"scale(.5)"},{opacity:1,transform:"none"}],{duration:380,delay:200+d,easing:DOUX,fill:"backwards"});
+  monte(carte.querySelector(".sig"),120+d);
   try{
-    long.animate([{transform:"scaleY(0)",transformOrigin:"top"},{transform:"scaleY(1)",transformOrigin:"top"}],{pseudoElement:"::before",duration:700,delay:200,easing:DOUX,fill:"backwards"});
-    long.animate([{opacity:0,transform:"scale(.4)",transformOrigin:"left center"},{opacity:1,transform:"none",transformOrigin:"left center"}],{pseudoElement:"::after",duration:520,delay:280,easing:DOUX,fill:"backwards"});
+    long.animate([{transform:"scaleY(0)",transformOrigin:"top"},{transform:"scaleY(1)",transformOrigin:"top"}],{pseudoElement:"::before",duration:700,delay:200+d,easing:DOUX,fill:"backwards"});
+    long.animate([{opacity:0,transform:"scale(.4)",transformOrigin:"left center"},{opacity:1,transform:"none",transformOrigin:"left center"}],{pseudoElement:"::after",duration:520,delay:280+d,easing:DOUX,fill:"backwards"});
   }catch(e){}
-  paragraphes.forEach((p,i)=>monte(p,300+i*130));
-  monte(carte.querySelector(".actions"),300+paragraphes.length*130);
+  paragraphes.forEach((p,i)=>monte(p,300+i*130+d));
+  monte(carte.querySelector(".actions"),300+paragraphes.length*130+d);
+}
+/* distance (px) dont la couleur est encore retirée du côté « bas » (Mylène) ou « haut » (Philippe), lue sur le clip-path en cours */
+function retrait(carte,haut){
+  const v=(getComputedStyle(carte).clipPath.match(/inset\(([^)]*)\)/)||[,""])[1].trim().split(/\s+/).filter(x=>x&&!x.startsWith("round"));
+  if(!v.length)return 0;
+  const t=v[0],b=v[2]||v[0],x=haut?b:t;
+  return x.endsWith("%")?parseFloat(x)/100*carte.offsetHeight:parseFloat(x);
+}
+/* bande du navigateur du côté opposé à l'origine de la couleur (bas pour Mylène, haut pour Philippe) et couleurs de bord lues par le cadre téléphone */
+function bordLoin(carte,c){
+  const haut=cartes.indexOf(carte)===0,cote=haut?"bas":"haut",rgb=x=>"rgb("+[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)).join(",")+")";
+  poserBande(haut?"bandeBas":"bandeHaut",c);document.documentElement.style.setProperty("--bord-"+cote,rgb(c));avis.style.setProperty("--edge-"+cote,c);
+}
+/* fermeture, téléphone (17/12, Gilles) : l'animation d'ouverture à l'envers ; le message s'efface, puis la couleur se retire vers sa moitié (Mylène : vers le haut ; Philippe : vers le bas) ; la bande lointaine reprend sa couleur dès que la couleur la libère */
+function entreeCarte(c,d=0){/* même apparition qu'à l'arrivée sur la page des avis : le dessin se trace, puis la phrase, la signature et le bouton montent */
+  c.querySelectorAll(".motif path").forEach(t=>{t.setAttribute("pathLength","1");t.animate([{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],{duration:1700,delay:250+d,easing:"ease-in-out",fill:"backwards"});});
+  c.querySelector(".motif").animate([{opacity:0},{}],{duration:600,delay:250+d,fill:"backwards"});/* de 0 vers l'opacité du dessin ; avec le seul cran {opacity:0}, il s'estompait puis revenait d'un coup (le saut vu le 18/12) */
+  monte(c.querySelector(".phrase"),480+d,650,22);monte(c.querySelector(".sig"),680+d,600,18);monte(c.querySelector(".actions"),820+d,600,16);
 }
 async function fondreAvis(carte){
   avisOccupe=true;
+  const haut=cartes.indexOf(carte)===0,fin=haut?"inset(0% 0% 50% 0%)":"inset(50% 0% 0% 0%)";
   const contenu=[...carte.querySelectorAll(".sig,.long,.actions,.fermer,.motif")].map(e=>e.animate([{opacity:0}],{duration:200,easing:"ease-in",fill:"forwards"}));
   await Promise.all(contenu.map(a=>a.finished.catch(()=>{})));
-  poserAvis(null);contenu.forEach(a=>a.cancel());/* même instant : aucun clignotement */
+  /* la couleur ouverte devient un voile qui se retire seul ; la carte reprend aussitôt sa place de moitié, au-dessus du voile, et son contenu apparaît comme à l'arrivée sur la page, dès que la couleur a commencé à se retirer (18/12, Gilles) */
+  const voile=document.createElement("div"),cs=getComputedStyle(carte),ancien=haut?avis.dataset.bas:avis.dataset.haut,c2=cs.getPropertyValue("--c2").trim();
+  voile.style.cssText="position:absolute;inset:0;z-index:2;pointer-events:none;background-color:"+cs.backgroundColor+";background-image:"+cs.backgroundImage;
+  carte.parentElement.appendChild(voile);
+  poserAvis(null);contenu.forEach(x=>x.cancel());
+  carte.style.zIndex=3;carte.style.background="transparent";/* la couleur du voile passe derrière sa moitié : aucune barre à la jonction */
+  bordLoin(carte,c2);/* poserAvis a remis les bandes du client fermé : la bande lointaine garde la couleur ouverte jusqu'au retrait */
+  entreeCarte(carte);
+  const a=voile.animate([{clipPath:PLEIN},{clipPath:fin}],{duration:650,easing:VOLET,fill:"both"});
+  const suivre=()=>{if(a.playState==="finished"||a.playState==="idle")return;if(retrait(voile,haut)>(haut?6:document.getElementById("bandeHaut").offsetHeight))bordLoin(carte,ancien);else requestAnimationFrame(suivre);};requestAnimationFrame(suivre);
+  try{await a.finished;}catch(e){}
+  carte.style.background="";carte.style.zIndex="";voile.remove();/* le voile reste sous le contenu jusqu'au bout : le dessin en cours de tracé n'est jamais recouvert (18/12, Gilles) */
   avisOccupe=false;
 }
 function finirFermeture(){const f=enFermeture;if(!f)return;enFermeture=null;poserAvis(null);f.forEach(a=>a.cancel());}
@@ -591,7 +631,16 @@ function ouvrirAvis(carte){
   finirFermeture();
   const avant=avis.querySelector(".temoin.ouvert");
   if(!carte&&avant&&telephone()){fondreAvis(avant);return;}
-  if(carte||!avant||immobile()){poserAvis(carte);if(carte&&!immobile())carte.animate([{clipPath:moitie(carte)},{clipPath:PLEIN}],{duration:800,easing:VOLET});if(carte&&telephone())cascadeAvis(carte);return;}
+  if(carte||!avant||immobile()){poserAvis(carte);if(carte&&!immobile())carte.animate([{clipPath:moitie(carte)},{clipPath:PLEIN}],{duration:800,easing:VOLET});if(carte&&telephone()){
+    /* téléphone (17/12, Gilles) : Mylène, le rose grandit du haut vers le bas ; Philippe, le bleu monte du bas vers le haut ; puis le message s'affiche. La bande du navigateur du côté d'où vient la couleur change tout de suite, l'autre une fois l'ouverture terminée. */
+    const haut=cartes.indexOf(carte)===0,depart=haut?"inset(0% 0% 50% 0%)":"inset(50% 0% 0% 0%)";
+    const a=carte.animate([{clipPath:depart},{clipPath:PLEIN}],{duration:800,easing:VOLET});
+    const ancien=haut?avis.dataset.bas:avis.dataset.haut,neuve=getComputedStyle(carte).getPropertyValue("--c2").trim();
+    bordLoin(carte,ancien);
+    const suivre=()=>{if(!carte.classList.contains("ouvert"))return;if(retrait(carte,haut)<=(haut?6:document.getElementById("bandeHaut").offsetHeight+30))bordLoin(carte,neuve);else requestAnimationFrame(suivre);};requestAnimationFrame(suivre);/* Philippe : 30 px d'avance, la bande changeait avec un temps de retard */ /* dès que la couleur atteint la bande lointaine (Mylène : le bas ; Philippe : le dessous de « Gilles Cobigo ») */
+    cascadeAvis(carte,500);
+  }
+  return;}
   /* fermeture : le texte s'efface, puis la couleur se retire et découvre l'autre avis */
   const texte=avant.querySelector(".long");
   const anims=[texte.animate([{opacity:1},{opacity:0}],{duration:220,fill:"forwards"}),
@@ -680,7 +729,7 @@ function voleter(vieux,neuf,avant){
   }
 }
 /* affiche la page k, seule : les autres disparaissent. L'adresse retient la page (#avis, #etape-3…), l'actualisation y revient */
-const avisOuvert=()=>!!avis.querySelector(".temoin.ouvert");
+const avisOuvert=()=>avisOccupe||!!avis.querySelector(".temoin.ouvert");
 function aller(k){
   k=Math.max(0,Math.min(P.length-1,k));
   if(k===cur||avisOuvert())return;/* avis développé : seul ✕ permet d'en sortir */
@@ -739,7 +788,7 @@ addEventListener("wheel",e=>{
   if(avisOuvert()||champActif()||surTarif())return;/* avis développé : aucun défilement, on en sort uniquement par ✕ ; curseur dans un champ du formulaire : la molette ne change pas de page */
   const now=performance.now(),a=Math.abs(e.deltaY);
   const debut=now-wT>120||s!==wS;/* premier événement d'un geste : pause, ou changement de sens */
-  if(debut||(a>=8&&a>wA*1.3&&now-tChange>300))verrou=false;/* nouveau geste : pause, changement de sens ou accélération d'au moins 30 % */
+  if(debut||(a>=20&&a>wA*2.5&&now-tChange>450))verrou=false;/* nouveau geste : pause de plus de 0,12 s, changement de sens, ou vrai coup de molette (au moins 2,5 fois le précédent) ; la traîne d'inertie d'un pavé tactile, qui oscille, ne relance plus (18/12 : sauts de plusieurs pages) */
   wT=now;wA=a;wS=s;
   /* temps mort après un changement de page (0,7 s, 0,3 s entre étapes) : un grand lancer (traîne d'inertie) ne fait passer qu'une page (17/12, Gilles) */
   if(!verrou&&a>=3){if(now-tChange>tMort){verrou=true;aller(pas(s));}else if(!debut)verrou=true;/* suite d'un geste pendant le temps mort : c'est la traîne, elle ne changera rien */}
@@ -759,6 +808,7 @@ addEventListener("keydown",e=>{
   if(surTarif()&&e.key==="Escape"){fermerTarif();return;}
   if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable||e.altKey||e.ctrlKey||e.metaKey)return;
   if(surTarif())return;/* page tarif : aucune touche ne change de page */
+  if(e.key==="Escape"&&avis.querySelector(".temoin.ouvert")){e.preventDefault();ouvrirAvis(null);return;}/* avis ouvert : Échap le referme, comme la croix (18/12, Gilles) */
   if(avisOuvert()){if(["ArrowDown","ArrowUp","ArrowLeft","ArrowRight","PageDown","PageUp","Home","End"].includes(e.key))e.preventDefault();return;}
   if(["ArrowDown","ArrowRight","PageDown"].includes(e.key)||(e.key===" "&&!/^(BUTTON|A)$/.test(e.target.tagName))){e.preventDefault();aller(pas(1));}
   else if(["ArrowUp","ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();aller(pas(-1));}
