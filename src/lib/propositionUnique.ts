@@ -45,9 +45,36 @@ export function lireParametres(search: string, nomRepli: string = NOM_REPLI): IP
   };
 }
 
-/** Rendu T-200 de /proposition : active par ?v=2, ajoute par l'outil de mise en ligne aux nouveaux liens ; les liens deja envoyes (sans v) gardent l'ancien rendu. */
+/**
+ * Versions du lien /proposition (?v=N), table unique : « nouveauRendu » = rendu T-200 (bloc « La suite »), « arInclus » = allers-retours
+ * affiches sur la page de prix. v=2 : liens envoyes du 10 au 16/12/2026 (2 allers-retours) ; v=3 : liens envoyes depuis le 17/12/2026
+ * (5 allers-retours, decision T-250 du 16/12). Sans v : liens deja envoyes avant le 10/12, ancien rendu et 2 allers-retours.
+ * Pour revenir a une version unifiee : donner la meme valeur a toutes les lignes (puis retirer les anciennes), rien d'autre a changer.
+ */
+/** Allers-retours des liens deja envoyes (ancien rendu et v=2) : valeur figee, indépendante de chiffres-source.json. */
+const AR_LIENS_ENVOYES = 2;
+
+export const VERSIONS_LIEN: Record<string, { nouveauRendu: boolean; arInclus: number }> = {
+  "2": { nouveauRendu: true, arInclus: AR_LIENS_ENVOYES },
+  "3": { nouveauRendu: true, arInclus: 5 },
+};
+
+/** Version du lien (« 2 », « 3 ») si elle figure dans VERSIONS_LIEN, sinon null (lien sans v ou valeur inconnue : ancien rendu). */
+export function lireVersionLien(search: string): string | null {
+  const v = new URLSearchParams(search).get("v");
+  return v !== null && Object.prototype.hasOwnProperty.call(VERSIONS_LIEN, v) ? v : null;
+}
+
+/** Rendu T-200 de /proposition : actif pour toute version de VERSIONS_LIEN ; les liens deja envoyes (sans v) gardent l'ancien rendu. */
 export function lireNouveauRendu(search: string): boolean {
-  return new URLSearchParams(search).get("v") === "2";
+  const v = lireVersionLien(search);
+  return v !== null && VERSIONS_LIEN[v].nouveauRendu;
+}
+
+/** Allers-retours inclus affiches sur la page de prix de /proposition, selon la version du lien (2 par defaut). */
+export function lireArInclus(search: string): number {
+  const v = lireVersionLien(search);
+  return v === null ? AR_LIENS_ENVOYES : VERSIONS_LIEN[v].arInclus;
 }
 
 /** Vrai seulement si la page est servie en ligne : ni localhost, ni file://, ni dans une iframe (meme garde que la maquette). */

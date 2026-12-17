@@ -7,7 +7,7 @@ import { usePreviewTarifHead } from "@/hooks/usePreviewTarifHead";
 import { usePreviewTitle } from "@/hooks/usePreviewTitle";
 import { ETAPES_UNE } from "@/lib/entreeEtapes";
 import { NICHES_PROPOSITION, type INicheProposition, type NicheProposition } from "@/lib/propositionNiches";
-import { lireNouveauRendu, MESSAGE_ECHEC, MESSAGE_LIEN_INVALIDE } from "@/lib/propositionUnique";
+import { lireNouveauRendu, lireVersionLien, MESSAGE_ECHEC, MESSAGE_LIEN_INVALIDE } from "@/lib/propositionUnique";
 import "./PropositionUnique.css";
 import "./PropositionNouveau.css";
 
@@ -122,7 +122,8 @@ export default function PropositionUnique({ niche = "echecs" }: { niche?: NicheP
   const lienTarif = new URLSearchParams();
   if (parametres.club !== "") lienTarif.set("club", parametres.club);
   if (parametres.nomFourni) lienTarif.set("nom", parametres.nom);
-  if (nouveau) lienTarif.set("v", "2");
+  const versionLien = lireVersionLien(search);
+  if (versionLien !== null) lienTarif.set("v", versionLien);
   const hrefTarif = lienTarif.size > 0 ? `${config.chemin}/tarif?${lienTarif.toString()}` : `${config.chemin}/tarif`;
   const alerte = lienInvalide ? MESSAGE_LIEN_INVALIDE : etat === "echec" ? MESSAGE_ECHEC : "";
 

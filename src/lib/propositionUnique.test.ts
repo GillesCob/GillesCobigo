@@ -5,7 +5,9 @@ import {
   construirePayload,
   envoiReelAutorise,
   envoyerDemande,
+  lireArInclus,
   lireNouveauRendu,
+  lireVersionLien,
   lireParametres,
 } from "./propositionUnique";
 
@@ -130,11 +132,24 @@ describe("envoyerDemande", () => {
 });
 
 describe("lireNouveauRendu", () => {
-  it("vrai seulement avec v=2 ; les liens deja envoyes (sans v) gardent l'ancien rendu", () => {
+  it("vrai avec v=2 ou v=3 ; les liens deja envoyes (sans v) gardent l'ancien rendu", () => {
     expect(lireNouveauRendu("?club=c&nom=X&v=2")).toBe(true);
+    expect(lireNouveauRendu("?club=c&nom=X&v=3")).toBe(true);
     expect(lireNouveauRendu("?club=c&nom=X")).toBe(false);
     expect(lireNouveauRendu("")).toBe(false);
     expect(lireNouveauRendu("?club=c&v=1")).toBe(false);
     expect(lireNouveauRendu("?club=c&v=22")).toBe(false);
+  });
+});
+
+describe("lireVersionLien et lireArInclus", () => {
+  it("v=3 : 5 allers-retours ; v=2, sans v ou valeur inconnue : 2", () => {
+    expect(lireVersionLien("?club=c&v=3")).toBe("3");
+    expect(lireArInclus("?club=c&v=3")).toBe(5);
+    expect(lireArInclus("?club=c&v=2")).toBe(2);
+    expect(lireArInclus("?club=c")).toBe(2);
+    expect(lireArInclus("")).toBe(2);
+    expect(lireArInclus("?club=c&v=4")).toBe(2);
+    expect(lireVersionLien("?club=c&v=constructor")).toBeNull();
   });
 });

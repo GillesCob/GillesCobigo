@@ -80,6 +80,11 @@ describe("PropositionUnique (/proposition)", () => {
     expect(document.querySelector("a.apercu")).toHaveAttribute("rel", "noopener");
   });
 
+  it("le lien « Voir le tarif » garde ?v=3 quand la page l'a", () => {
+    renderAt("?club=c&nom=X&v=3");
+    expect(screen.getByRole("link", { name: "Voir le tarif" })).toHaveAttribute("href", "/proposition/tarif?club=c&nom=X&v=3");
+  });
+
   it("le lien « Voir le tarif » garde ?v=2 quand la page l'a, et seulement dans ce cas", () => {
     renderAt("?club=c&nom=X&v=2");
     expect(screen.getByRole("link", { name: "Voir le tarif" })).toHaveAttribute("href", "/proposition/tarif?club=c&nom=X&v=2");

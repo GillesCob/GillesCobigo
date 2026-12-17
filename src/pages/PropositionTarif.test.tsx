@@ -101,6 +101,17 @@ describe("PropositionTarif (/proposition/tarif)", () => {
     expect(sans).toBe("/proposition?club=c&nom=X");
   });
 
+  it("v=3 : conserve dans le lien de retour et 5 allers-retours ; v=2 ou sans v : 2", () => {
+    const v3 = rendre("/proposition/tarif?club=c&nom=X&v=3").container;
+    expect(v3.querySelector<HTMLAnchorElement>(".nav-haut a")?.getAttribute("href")).toBe("/proposition?club=c&nom=X&v=3");
+    expect(v3.textContent).toContain("5 allers-retours pour faire évoluer votre site");
+    for (const q of ["&v=2", ""]) {
+      const c = rendre(`/proposition/tarif?club=c&nom=X${q}`).container;
+      expect(c.textContent).toContain("2 allers-retours pour faire évoluer votre site");
+      expect(c.textContent).not.toContain("5 allers-retours pour faire évoluer votre site");
+    }
+  });
+
   it("nom de 500 caracteres : tronque a 80", () => {
     const { container } = rendre(`/proposition/tarif?club=c&nom=${"a".repeat(500)}`);
     expect(container.querySelector(".brand-name")?.textContent).toHaveLength(80);
