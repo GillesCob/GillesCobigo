@@ -11,7 +11,7 @@ import { useCharteTheme } from "@/hooks/useCharteTheme";
 import { useTarifOptions } from "@/hooks/useTarifOptions";
 import { CHARTE_DARK_VARS, resolveTarifTheme } from "@/lib/previewTarif";
 import { NICHES_PROPOSITION, type NicheProposition } from "@/lib/propositionNiches";
-import { lireNouveauRendu, lireParametres, PROPOSITION_TARIF_THEME } from "@/lib/propositionUnique";
+import { lireArInclus, lireVersionLien, lireParametres, PROPOSITION_TARIF_THEME } from "@/lib/propositionUnique";
 import "./PreviewTarif.css";
 
 /**
@@ -37,8 +37,9 @@ export default function PropositionTarif({ niche = "echecs" }: { niche?: NichePr
   const retour = new URLSearchParams();
   if (club !== "") retour.set("club", club);
   if (nomFourni) retour.set("nom", nom);
-  // Le nouveau rendu (?v=2) est conserve au retour : sans lui, la page de depart perdrait son bloc « La suite ».
-  if (lireNouveauRendu(search)) retour.set("v", "2");
+  // La version du lien (?v=) est conservee au retour : sans elle, la page de depart perdrait son bloc « La suite ».
+  const versionLien = lireVersionLien(search);
+  if (versionLien !== null) retour.set("v", versionLien);
 
   function openDialog() {
     setOpenSignal((n) => n + 1);
@@ -80,7 +81,7 @@ export default function PropositionTarif({ niche = "echecs" }: { niche?: NichePr
         <h1>Le tarif</h1>
 
         <div className="grille">
-          <TarifOfferCard options={options} onInterested={openDialog} />
+          <TarifOfferCard options={options} onInterested={openDialog} arIncluded={lireArInclus(search)} />
           <TarifAsideCards />
         </div>
       </main>
