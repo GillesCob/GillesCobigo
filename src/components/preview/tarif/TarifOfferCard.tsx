@@ -40,7 +40,7 @@ function ListeBulle({ items }: { items: string[] }) {
 }
 
 /** Carte du forfait : contenu, options, totaux et bouton « Ça m'intéresse » (maquette S-203 du 29/11, montants de lib/tarifPricing). */
-export default function TarifOfferCard({ options, onInterested }: { options: ITarifOptions; onInterested: () => void }) {
+export default function TarifOfferCard({ options, onInterested, arIncluded = AR_INCLUDED }: { options: ITarifOptions; onInterested: () => void; arIncluded?: number }) {
   const { withSubscription, subscriptionActive, domainActive, today, yearly, toggleDomain, toggleSubscription } = options;
   // Une seule bulle ouverte a la fois, fermee par un clic n'importe ou ailleurs ou par Echap (le focus revient sur son bouton).
   const [open, setOpen] = useState<Bulle | null>(null);
@@ -87,7 +87,7 @@ export default function TarifOfferCard({ options, onInterested }: { options: ITa
         <li>
           <span className="puce" />
           <span className="txt">
-            <span>{`${AR_INCLUDED} allers-retours pour faire évoluer votre site à partir de vos remarques`}</span>
+            <span>{`${arIncluded} allers-retours pour faire évoluer votre site à partir de vos remarques`}</span>
             <button
               type="button"
               className="info"
@@ -196,7 +196,7 @@ export default function TarifOfferCard({ options, onInterested }: { options: ITa
       <ul className="detail">
         <li>
           <span className="puce" />
-          <span className="n">{`Site, ${AR_INCLUDED} allers-retours et mise en ligne`}</span>
+          <span className="n">{`Site, ${arIncluded} allers-retours et mise en ligne`}</span>
           <span className="p">{eur(START_PRICE)}</span>
         </li>
         {domainActive && (

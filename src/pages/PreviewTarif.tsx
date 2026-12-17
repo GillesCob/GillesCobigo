@@ -72,7 +72,7 @@ function TarifPage({ prospect, secret }: { prospect: IPreviewProject; secret: st
         <h1>Le tarif</h1>
 
         <div className="grille">
-          <TarifOfferCard options={options} onInterested={openDialog} />
+          <TarifOfferCard options={options} onInterested={openDialog} arIncluded={prospect.arInclus} />
           <TarifAsideCards />
         </div>
       </main>
