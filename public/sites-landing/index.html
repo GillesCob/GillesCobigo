@@ -388,7 +388,7 @@ a{color:inherit}
 #tarif .det{display:none}
 #tarif .chev-opt.vu{visibility:hidden}
 #tarif.cur .chev-opt path{animation:chev 1.8s ease-in-out infinite both}
-@media(max-width:700px){#tarif .tar-g{min-height:calc(100svh - 8.2rem)}#tarif .lib-forfait{max-width:none}#tarif .tar-zone{scroll-snap-type:y mandatory}#tarif .tar-g,#tarif .tar-d{scroll-snap-align:start}}
+@media(max-width:700px){#tarif .tar-g{min-height:calc(100svh - 8.2rem)}#tarif .lib-forfait{max-width:none}}
 /* page tarif, téléphone : écran d'arrivée du tarif en plus grand */
 @media(max-width:700px){#tarif .tar-g h2{font-size:2.8rem}#tarif .tar-g .lib-forfait{font-size:1.45rem;margin-top:1.8rem}#tarif .tar-g .prix{font-size:5rem}#tarif .tar-g .compris{font-size:1.25rem;gap:.6rem;margin-top:1.4rem}#tarif .tar-g .compris li{grid-template-columns:1.1rem 1fr}}
 /* page tarif, téléphone : l'écran des options tient en entier, code appliqué compris, sans défiler (18/12, Gilles) */
@@ -401,14 +401,11 @@ a{color:inherit}
 #tarif .opt:not(.base){padding-top:.35rem;padding-bottom:.35rem}
 #tarif .tar-parrain{margin-top:.5rem}
 }
-@media(max-width:700px){#tarif .tar-d{scroll-snap-stop:always}}
 /* code appliqué, premier écran : prix barré en petit au-dessus, prix remisé en grand (18/12, Gilles) */
 #tarif .tar-g .prix del{display:block;font-size:.45em;line-height:1;margin:0 0 .15em;opacity:.7;text-align:center}
 #tarif .tar-g .prix span{text-align:center}
-/* les options défilent dans leur propre zone, une poussée qui y commence ne remonte jamais jusqu'au forfait (18/12, Gilles) */
-#tarif .tar-d{height:calc(100svh - 6.5rem);align-content:safe center;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
-#tarif .tar-d::-webkit-scrollbar{display:none}
-@media(max-width:700px){#tarif .tar-d.txt{height:calc(100svh - 8.2rem);min-height:0;align-content:normal}}
+/* forfait puis options : deux écrans distincts, un seul défilement (la zone), aucun défilement imbriqué (18/12, Gilles) */
+#tarif .tar:not(.options)>.tar-d,#tarif .tar.options>.tar-g{display:none}
 </style>
 </head>
 <body>
@@ -585,7 +582,8 @@ function teinte(p=P[cur]){
   const o=avis.querySelector(".temoin.ouvert");
   let h=p.dataset.haut||NUIT,b=p.dataset.bas||h;
   if(p===avis&&o)h=b=getComputedStyle(o).getPropertyValue("--c2").trim();
-  document.documentElement.style.backgroundColor=document.body.style.backgroundColor=h;
+  /* avis fermés sur téléphone : le fond de la page est celui du bas (bleu de Philippe), visible derrière le menu (18/12, Gilles) */
+  document.documentElement.style.backgroundColor=document.body.style.backgroundColor=p===avis&&!o&&matchMedia("(max-width:700px)").matches?b:h;
   poserBande("bandeHaut",h);poserBande("bandeBas",b);
   /* couleurs de bord lues par le cadre téléphone, deux chemins : --bord-haut / --bord-bas sur la page, et --edge-haut / --edge-bas sur la page des avis (fond en dégradé, avis ouvert : couleur du client), retirés dès qu'on la quitte pour que les pages transparentes suivantes ne les reprennent pas (16/12, Gilles) */
   const rgb=c=>"rgb("+[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)).join(",")+")";
@@ -741,11 +739,13 @@ function fondre(vieux,neuf,glisse,avant){
   sorts[0].finished.then(()=>{
     if(fait)return;
     poser();
-    if(vieux.id==='contact'&&neuf.id==='avis'&&matchMedia("(max-width:700px)").matches)fondAvis();/* retour aux avis (téléphone) : le rose et le bleu sont posés derrière la page dès le début de son apparition, la bande bleue du bas ne la précède donc pas (17/12, Gilles). La bande ne change qu'une fois, dans teinte() : la repasser en vert nuit puis en bleu 0,1 s plus tard laissait Safari (iPhone) garder le vert nuit (18/12, Gilles) */
+    const retourAvis=vieux.id==='contact'&&neuf.id==='avis'&&matchMedia("(max-width:700px)").matches;
+    /* retour aux avis (téléphone) : derrière le menu du bas, le bleu de Philippe et non le rose de Mylène ; rose et bleu posés derrière la page dès le début de son apparition, et le fond de la page est celui du bas (18/12, Gilles) */
+    if(retourAvis)fondAvis();
     sorts.forEach(x=>x.cancel());/* l'effacement ne reste pas collé à la page quittée : sans cela elle réapparaît vide */
     const entre=[...(glisse?[]:[neuf.animate([{opacity:0},{opacity:1}],{duration:300,easing:"ease-out"})]),
       ...fils(neuf).map(c=>c.animate([{transform:"translateY("+(3*s)+"rem)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"}))];
-    anims=entre;entre[0].finished.then(()=>{if(!fait){fait=true;terminer=null;sansFond();}},()=>{});
+    anims=entre;entre[0].finished.then(()=>{if(!fait){fait=true;terminer=null;sansFond();if(retourAvis)poserBande("bandeBas",neuf.dataset.bas);/* Safari relit le bord une fois la page entièrement visible */}},()=>{});
   },()=>{});
 }
 /* étape 5 ↔ avis, ordinateur (17/12, Gilles) : en avançant, l'étape 5 reste affichée et le rose arrive de la gauche et le bleu de la droite jusqu'à leur moitié, se refermant dessus ; en reculant, l'étape 5 est déjà affichée entière et chaque couleur repart du côté d'où elle est venue en la découvrant. Téléphone (17/12, Gilles) : même chose à la verticale, le rose arrive du haut et le bleu du bas ; les bords du navigateur (barre d'adresse, barre du bas) gardent la couleur de la page quittée et ne prennent la couleur des volets qu'au moment où ceux-ci les recouvrent (en reculant : dès qu'ils les ont libérés). */
@@ -986,35 +986,42 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
 (function () {
   var page = document.getElementById("tarif"), zone = page.querySelector(".tar-zone"), options = page.querySelector(".tar-d");
   page.insertAdjacentHTML("beforeend", '<button class="chev chev-opt" type="button" aria-label="Voir les options"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5l6 6 6-6"/><path d="M6 12l6 6 6-6"/></svg></button>');
-  var b = page.querySelector(".chev-opt");
-  b.addEventListener("click", function (e) {
-    e.stopPropagation();
-    zone.scrollBy({ top: options.getBoundingClientRect().top - zone.getBoundingClientRect().top - marge(), behavior: "smooth" });
+  var b = page.querySelector(".chev-opt"), tar = page.querySelector(".tar");
+  function ouvertes() { return tar.classList.contains("options"); }
+  function montrer(o) {
+    tar.classList.toggle("options", o); zone.scrollTop = 0; b.classList.toggle("vu", o);
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) tar.animate([{ opacity: 0, transform: "translateY(" + (o ? 3 : -3) + "rem)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: "cubic-bezier(.16,1,.3,1)" });
+  }
+  b.addEventListener("click", function (e) { e.stopPropagation(); montrer(true); });
+  /* page tarif quittée : elle se rouvrira sur le forfait */
+  new MutationObserver(function () { if (!page.classList.contains("cur")) { tar.classList.remove("options"); b.classList.remove("vu"); zone.scrollTop = 0; } }).observe(page, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("keydown", function (e) {
+    if (!page.classList.contains("cur") || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (!ouvertes() && (e.key === "ArrowDown" || e.key === "PageDown") && enBas()) { e.preventDefault(); montrer(true); }
+    else if (ouvertes() && (e.key === "ArrowUp" || e.key === "PageUp") && enHaut()) { e.preventDefault(); montrer(false); }
   });
-  zone.addEventListener("scroll", function () { b.classList.toggle("vu", zone.scrollTop > 40); });
-  /* une petite poussée fait le trajet complet, vers les options ou retour au forfait ; l'élan du pavé tactile est absorbé */
-  var occupe = false, fin;
-  function marge() { return matchMedia("(max-width:700px)").matches ? 0 : 16; }/* téléphone : la butée est celle de l'accroche */
-  /* au doigt : la poussée n'est transmise au forfait que si elle part du haut des options */
-  options.addEventListener("touchstart", function () {
-    options.style.overscrollBehaviorY = options.scrollTop > 0 ? "contain" : "auto";
+  /* un geste ne change d'écran que s'il part du bord : du bas du forfait vers les options, du haut des options vers le forfait */
+  function enHaut() { return zone.scrollTop <= 1; }
+  function enBas() { return zone.scrollTop + zone.clientHeight >= zone.scrollHeight - 1; }
+  var y0 = null, x0 = 0, haut = true, bas = true;
+  page.addEventListener("touchstart", function (e) { y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; haut = enHaut(); bas = enBas(); }, { passive: true });
+  page.addEventListener("touchend", function (e) {
+    if (y0 === null) return;
+    var dy = y0 - e.changedTouches[0].clientY, dx = x0 - e.changedTouches[0].clientX; y0 = null;
+    if (Math.abs(dy) < 40 || Math.abs(dy) < Math.abs(dx)) return;
+    if (!ouvertes() && dy > 0 && bas) montrer(true);
+    else if (ouvertes() && dy < 0 && haut) montrer(false);
   }, { passive: true });
-  var dernier = 0, dedans = false;/* molette : le geste en cours a-t-il commencé au milieu des options ? */
+  /* molette et pavé tactile : l'élan d'un geste qui a changé d'écran est absorbé */
+  var dernier = 0, change = false;
   page.addEventListener("wheel", function (e) {
     if (e.ctrlKey) return;
     var t = performance.now();
-    if (t - dernier > 220) dedans = options.scrollTop > 0;
+    if (t - dernier > 220) { haut = enHaut(); bas = enBas(); change = false; }
     dernier = t;
-    if (options.scrollTop > 0) dedans = true;
-    if (dedans) { if (options.scrollTop <= 0 && e.deltaY < 0) { e.preventDefault(); e.stopPropagation(); } return; }
-    var cible = Math.min(zone.scrollTop + options.getBoundingClientRect().top - zone.getBoundingClientRect().top - marge(), zone.scrollHeight - zone.clientHeight);
-    var vers = null;
-    if (e.deltaY > 0 && zone.scrollTop < cible - 2) vers = cible;
-    else if (e.deltaY < 0 && zone.scrollTop > 0 && zone.scrollTop <= cible + 2) vers = 0;
-    if (vers === null && !occupe) return;
-    e.preventDefault(); e.stopPropagation();
-    if (!occupe) { occupe = true; zone.scrollTo({ top: vers, behavior: "smooth" }); }
-    clearTimeout(fin); fin = setTimeout(function () { occupe = false; }, 220);
+    if (!change && !ouvertes() && e.deltaY > 0 && bas) { change = true; montrer(true); }
+    else if (!change && ouvertes() && e.deltaY < 0 && haut) { change = true; montrer(false); }
+    if (change || (e.deltaY < 0 && enHaut())) { e.preventDefault(); e.stopPropagation(); }
   }, { passive: false });
 })();
 </script>
