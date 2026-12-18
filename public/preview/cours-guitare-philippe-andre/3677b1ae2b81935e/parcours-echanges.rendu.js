@@ -43,6 +43,16 @@
       if (navigator.clipboard) navigator.clipboard.writeText(P.parrainage.code).then(function () { annonce('Code copié'); }, echec); else echec();
     });
     bloc.appendChild(el('h2', null, P.parrainage.titre)); bloc.appendChild(bouton); bloc.appendChild(etat); bloc.appendChild(el('p', null, P.parrainage.texte));
+    /* Lien de parrainage : ouvrir l'offre, ou copier une phrase d'introduction suivie du lien (18/12, Gilles). */
+    var lien = 'https://sites.gillescobigo.com/?parrainage=' + encodeURIComponent(P.parrainage.code);
+    var rangee = el('div', 'liens'), voir = el('a', null, 'Voir l\'offre ↗'), partager = el('button', null, 'Partager mon lien'), retourLien;
+    voir.href = lien; voir.target = '_blank'; voir.rel = 'noopener noreferrer'; partager.type = 'button';
+    partager.addEventListener('click', function () {
+      var dire = function (m) { partager.textContent = etat.textContent = m; clearTimeout(retourLien); retourLien = setTimeout(function () { partager.textContent = 'Partager mon lien'; }, 1500); };
+      var echec = function () { dire('Copie impossible'); };
+      if (navigator.clipboard) navigator.clipboard.writeText('J\'ai fait créer mon site par Gilles : avec mon lien, tu as 10 % de remise. ' + lien).then(function () { dire('Lien copié'); }, echec); else echec();
+    });
+    rangee.appendChild(voir); rangee.appendChild(partager); bloc.appendChild(rangee);
     ol.parentNode.appendChild(bloc);
   }
 
