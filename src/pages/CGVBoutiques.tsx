@@ -90,7 +90,7 @@ export default function CGVBoutiques() {
           <div className="space-y-8 text-sm text-foreground/90 leading-relaxed">
             <section>
               <h2 className="text-base font-semibold text-foreground mb-2">1. Prestation</h2>
-              <p className="mb-2">Le prestataire est Gilles Cobigo, SIRET 940 452 816 00017.</p>
+              <p className="mb-2">Le prestataire est Gilles Cobigo, SIRET 940 452 816 00025.</p>
               <p>La prestation est la création d'un site vitrine one page, en HTML, CSS et JavaScript. Elle comprend :</p>
               <ul className="list-disc list-outside pl-5 space-y-1 mt-2">
                 <li>la création du site</li>
