@@ -103,7 +103,7 @@
     const hex = ([r, g, b]) => "#" + [r, g, b].map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("");
     let derniere = ""; const teinter = () => { try { const d = f.contentDocument; if (!d || !d.documentElement) { return; } const v = (n, x) => x ? tel.style.setProperty(n, x) : tel.style.removeProperty(n);
       const lire = (e) => { const c = d.defaultView.getComputedStyle(e).backgroundColor; return /^rgb/.test(c) && c !== "rgba(0, 0, 0, 0)" ? c.match(/[\d.]+/g).slice(0, 3).map(Number) : null; };
-      const rgb = d.querySelector('meta[name="theme-color"]') ? null : (lire(d.documentElement) || lire(d.body));
+      const rgb = d.querySelector('meta[name="theme-color"]') && !d.querySelector('meta[name="cadre-bords"]') ? null : (lire(d.documentElement) || lire(d.body));
       if (!rgb) { derniere = ""; ["--haut", "--pil-haut", "--bas", "--pil-bas"].forEach((n) => v(n, "")); return; }
       /* bord haut et bord bas publiés par la page (--bord-haut, --bord-bas), sinon la couleur de fond : chaque bandeau reprend la couleur du bord de la page qu'il prolonge */
       const bord = (n) => { const x = d.defaultView.getComputedStyle(d.documentElement).getPropertyValue(n).trim(); return /^rgb/.test(x) ? x.match(/[\d.]+/g).slice(0, 3).map(Number) : rgb; };
@@ -167,6 +167,9 @@
     const boitier = document.createElement("div"); boitier.className = "boitier";
     boitier.innerHTML = '<i class="pb pb-act"></i><i class="pb pb-vup"></i><i class="pb pb-vdn"></i><i class="pb pb-pwr"></i>';
     boitier.append(tel); document.body.append(boitier);
+    /* page qui annonce la couleur de ses bords (meta cadre-bords, 18/12, Gilles) : bandeaux de cette couleur dès le chargement, au lieu des deux couleurs par défaut */
+    if (!embed && !attente) { let chargee = false; f.addEventListener("load", () => { chargee = true; }); tel.style.visibility = "hidden";
+      fetch(url).then((r) => r.text()).then((t) => { const m = t.match(/<meta name="cadre-bords" content="(#[0-9a-f]{6})">/i); if (m && !chargee) { attente = true; ["--haut", "--bas"].forEach((n) => tel.style.setProperty(n, m[1])); ["--pil-haut", "--pil-bas"].forEach((n) => tel.style.setProperty(n, "#2b2b2e")); } }).catch(() => { /* page illisible : couleurs par défaut */ }).finally(() => { tel.style.visibility = ""; }); }
   } else {
     const p = document.createElement("p"); p.className = "vide"; p.textContent = "Aucune adresse à afficher.";
     document.body.append(p);
