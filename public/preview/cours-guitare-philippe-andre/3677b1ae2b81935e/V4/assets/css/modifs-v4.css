@@ -1,7 +1,7 @@
 /* Couche « Modifications de la V4 » : repérage des changements demandés par Philippe.
    Hors site : se retire en supprimant les deux inclusions (modifs-v4.css, modifs-v4.js) et le bloc window.MODS_V4 de chaque page. */
 :root{--mod-cur:#7C3AED;--mod-c:#1d6f8a;--mod-ok:#1f7a4d;--mod-ok-bg:#E3F3EA}
-[data-mod]:not(.site-header){position:relative}
+:where([data-mod]:not(.site-header)){position:relative}
 /* Liseré discret au repos, net sur la modification en cours. */
 body:not(.mods-off) [data-mod]{outline:1px solid #1d6f8a40;outline-offset:-1px;transition:outline-color .2s,box-shadow .2s}
 /* Modification en cours : violet vif, épais, avec halo. */
