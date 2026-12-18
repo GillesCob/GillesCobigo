@@ -735,6 +735,7 @@ function fondre(vieux,neuf,glisse,avant){
   const sorts=[...(glisse?[]:[vieux.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in",fill:"both"})]),
     ...fils(vieux).map(c=>c.animate([{transform:"none",opacity:1},{transform:"translateY("+(-3*s)+"rem)",opacity:0}],{duration:220,easing:"ease-in",fill:"both"}))];
   anims=sorts;
+  if(vieux.id==='contact'&&neuf.id==='avis'&&matchMedia("(max-width:700px)").matches)poserBande("bandeBas",neuf.dataset.bas);/* Safari met un temps à recolorer le dessous du menu : le bleu est demandé dès que la page quittée s'efface (18/12, Gilles) */
   if(vieux.id==='avis'&&neuf.id==='contact'&&matchMedia("(max-width:700px)").matches)fondAvis();/* téléphone : derrière les avis qui s'effacent, le fond garde le rose en haut et le bleu en bas (17/12, Gilles) */
   sorts[0].finished.then(()=>{
     if(fait)return;
