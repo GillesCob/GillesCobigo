@@ -44,5 +44,11 @@ TVA non applicable, article 293 B du CGI</p>
 <h2>Propriété</h2>
 <p>Les textes, le logo et la mise en page de ce site appartiennent à Gilles Cobigo. Les sites présentés en exemple sont des démonstrations.</p>
 </main>
+<script>
+/* « Retour au site » : revient à la page exacte d'où l'on vient (18/12, Gilles) ; accès direct aux mentions : le lien mène au contact */
+document.querySelector(".retour").addEventListener("click",function(e){
+  if(history.length>1&&document.referrer.indexOf(location.origin+"/")===0){e.preventDefault();history.back();}
+});
+</script>
 </body>
 </html>

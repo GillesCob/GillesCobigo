@@ -557,7 +557,7 @@ a{color:inherit}
     <label>Nom<input name="nom" autocomplete="name" required></label>
     <label>E-mail ou téléphone<input name="contact" autocomplete="email" required></label>
     <label>Votre message<textarea name="message" required></textarea></label>
-    <div class="parrain"><label>Code de parrainage (facultatif)<input name="parrainage" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="parrain-info"></label><small id="parrain-info">10 % de remise sur la création de votre site.</small></div>
+    <div class="parrain"><label>Code de parrainage<input name="parrainage" autocomplete="off" spellcheck="false" maxlength="40" aria-describedby="parrain-info"></label><small id="parrain-info">10 % de remise sur la création de votre site.</small></div>
     <button class="cta" type="submit">Envoyer</button>
     <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <p class="ok" role="status">Message envoyé.</p>
@@ -735,6 +735,7 @@ function fondre(vieux,neuf,glisse,avant){
   const sorts=[...(glisse?[]:[vieux.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in",fill:"both"})]),
     ...fils(vieux).map(c=>c.animate([{transform:"none",opacity:1},{transform:"translateY("+(-3*s)+"rem)",opacity:0}],{duration:220,easing:"ease-in",fill:"both"}))];
   anims=sorts;
+  if(vieux.id==='contact'&&neuf.id==='avis'&&matchMedia("(max-width:700px)").matches)poserBande("bandeBas",neuf.dataset.bas);/* Safari met un temps à recolorer le dessous du menu : le bleu est demandé dès que la page quittée s'efface (18/12, Gilles) */
   if(vieux.id==='avis'&&neuf.id==='contact'&&matchMedia("(max-width:700px)").matches)fondAvis();/* téléphone : derrière les avis qui s'effacent, le fond garde le rose en haut et le bleu en bas (17/12, Gilles) */
   sorts[0].finished.then(()=>{
     if(fait)return;
@@ -830,7 +831,7 @@ function defile(el,sens){
   return false;
 }
 /* molette et pavé tactile : un geste = une page, quelle que soit la force du lancer ; la traîne d'inertie d'un geste est ignorée */
-let wT=0,wA=0,wS=0,verrou=false;/* verrou : après une page changée à la molette, le même geste (sa traîne d'inertie) ne change plus rien ; il tombe à la première pause de plus de 0,12 s ou au changement de sens (17/12, Gilles) */
+let wT=0,wA=0,wS=0,wM=0,wB=0,verrou=false;/* verrou : après une page changée à la molette, le même geste (sa traîne d'inertie) ne change plus rien ; il tombe à la première pause de plus de 0,12 s ou au changement de sens (17/12, Gilles) */
 /* curseur dans un champ (formulaire de contact) : aucun geste ne change de page, pour remonter dans le message sans quitter la page (16/12, Gilles) ; on en sort en touchant hors du champ */
 const champActif=()=>{const e=document.activeElement;return !!e&&(e.tagName==="TEXTAREA"||e.tagName==="SELECT"||(e.tagName==="INPUT"&&!/^(checkbox|radio|button|submit)$/.test(e.type)));};
 addEventListener("wheel",e=>{
@@ -840,7 +841,10 @@ addEventListener("wheel",e=>{
   if(avisOuvert()||champActif()||surTarif())return;/* avis développé : aucun défilement, on en sort uniquement par ✕ ; curseur dans un champ du formulaire : la molette ne change pas de page */
   const now=performance.now(),a=Math.abs(e.deltaY);
   const debut=now-wT>120||s!==wS;/* premier événement d'un geste : pause, ou changement de sens */
-  if(debut||(a>=20&&a>wA*2.5&&now-tChange>450))verrou=false;/* nouveau geste : pause de plus de 0,12 s, changement de sens, ou vrai coup de molette (au moins 2,5 fois le précédent) ; la traîne d'inertie d'un pavé tactile, qui oscille, ne relance plus (18/12 : sauts de plusieurs pages) */
+  /* remontée : nombre de hausses d'affilée (wM) depuis le creux (wB) ; un nouveau lancer pendant l'élan monte sur plusieurs événements, une traîne d'inertie non */
+  if(debut)wM=0;else if(a>wA){if(!wM)wB=wA;wM++;}else if(a<wA)wM=0;
+  const relance=(wM>=3&&a>=12&&a>wB*1.8)||(a>=20&&a>wA*2.5);
+  if(debut||(relance&&now-tChange>450))verrou=false;/* nouveau geste : pause de plus de 0,12 s, changement de sens, vrai coup de molette (2,5 fois le précédent) ou remontée franche, souris immobile comprise (18/12, Gilles) ; une oscillation isolée de la traîne ne relance pas (18/12 : sauts de plusieurs pages) */
   wT=now;wA=a;wS=s;
   /* temps mort après un changement de page (0,7 s, 0,3 s entre étapes) : un grand lancer (traîne d'inertie) ne fait passer qu'une page (17/12, Gilles) */
   if(!verrou&&a>=3){if(now-tChange>tMort){verrou=true;aller(pas(s));}else if(!debut)verrou=true;/* suite d'un geste pendant le temps mort : c'est la traîne, elle ne changera rien */}
