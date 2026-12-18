@@ -831,7 +831,15 @@ function defile(el,sens){
   return false;
 }
 /* molette et pavé tactile : un geste = une page, quelle que soit la force du lancer ; la traîne d'inertie d'un geste est ignorée */
-let wT=0,wA=0,wS=0,wM=0,wB=0,verrou=false;/* verrou : après une page changée à la molette, le même geste (sa traîne d'inertie) ne change plus rien ; il tombe à la première pause de plus de 0,12 s ou au changement de sens (17/12, Gilles) */
+/* nouveau lancer pendant l'élan du précédent, souris immobile : hausses d'affilée depuis le creux (une traîne d'inertie n'en fait pas) ou vrai coup de molette ; partagé avec la page tarif (18/12, Gilles) */
+function detecteurRelance(){let prec=0,hausses=0,creux=0;return (a,debut)=>{
+  const coup=a>=20&&a>prec*2.5;
+  if(debut)hausses=0;else if(a>prec){if(!hausses)creux=prec;hausses++;}else if(a<prec)hausses=0;
+  prec=a;
+  return (hausses>=3&&a>=12&&a>creux*1.8)||coup;
+};}
+const relancePages=detecteurRelance();
+let wT=0,wS=0,verrou=false;/* verrou : après une page changée à la molette, le même geste (sa traîne d'inertie) ne change plus rien ; il tombe à la première pause de plus de 0,12 s ou au changement de sens (17/12, Gilles) */
 /* curseur dans un champ (formulaire de contact) : aucun geste ne change de page, pour remonter dans le message sans quitter la page (16/12, Gilles) ; on en sort en touchant hors du champ */
 const champActif=()=>{const e=document.activeElement;return !!e&&(e.tagName==="TEXTAREA"||e.tagName==="SELECT"||(e.tagName==="INPUT"&&!/^(checkbox|radio|button|submit)$/.test(e.type)));};
 addEventListener("wheel",e=>{
@@ -841,11 +849,9 @@ addEventListener("wheel",e=>{
   if(avisOuvert()||champActif()||surTarif())return;/* avis développé : aucun défilement, on en sort uniquement par ✕ ; curseur dans un champ du formulaire : la molette ne change pas de page */
   const now=performance.now(),a=Math.abs(e.deltaY);
   const debut=now-wT>120||s!==wS;/* premier événement d'un geste : pause, ou changement de sens */
-  /* remontée : nombre de hausses d'affilée (wM) depuis le creux (wB) ; un nouveau lancer pendant l'élan monte sur plusieurs événements, une traîne d'inertie non */
-  if(debut)wM=0;else if(a>wA){if(!wM)wB=wA;wM++;}else if(a<wA)wM=0;
-  const relance=(wM>=3&&a>=12&&a>wB*1.8)||(a>=20&&a>wA*2.5);
+  const relance=relancePages(a,debut);
   if(debut||(relance&&now-tChange>450))verrou=false;/* nouveau geste : pause de plus de 0,12 s, changement de sens, vrai coup de molette (2,5 fois le précédent) ou remontée franche, souris immobile comprise (18/12, Gilles) ; une oscillation isolée de la traîne ne relance pas (18/12 : sauts de plusieurs pages) */
-  wT=now;wA=a;wS=s;
+  wT=now;wS=s;
   /* temps mort après un changement de page (0,7 s, 0,3 s entre étapes) : un grand lancer (traîne d'inertie) ne fait passer qu'une page (17/12, Gilles) */
   if(!verrou&&a>=3){if(now-tChange>tMort){verrou=true;aller(pas(s));}else if(!debut)verrou=true;/* suite d'un geste pendant le temps mort : c'est la traîne, elle ne changera rien */}
 },{passive:false});
@@ -1017,14 +1023,17 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
     else if (ouvertes() && dy < 0 && haut) montrer(false);
   }, { passive: true });
   /* molette et pavé tactile : l'élan d'un geste qui a changé d'écran est absorbé */
-  var dernier = 0, change = false;
+  var dernier = 0, change = false, sens = 0, depuis = 0, relance = detecteurRelance();
   page.addEventListener("wheel", function (e) {
     if (e.ctrlKey) return;
     var t = performance.now();
-    if (t - dernier > 220) { haut = enHaut(); bas = enBas(); change = false; }
-    dernier = t;
-    if (!change && !ouvertes() && e.deltaY > 0 && bas) { change = true; montrer(true); }
-    else if (!change && ouvertes() && e.deltaY < 0 && haut) { change = true; montrer(false); }
+    var s = Math.sign(e.deltaY);
+    if (!s) return;
+    var debut = t - dernier > 220 || s !== sens, encore = relance(Math.abs(e.deltaY), debut) && t - depuis > 450;
+    if (debut || encore) { haut = enHaut(); bas = enBas(); change = false; }
+    dernier = t; sens = s;
+    if (!change && !ouvertes() && e.deltaY > 0 && bas) { change = true; depuis = t; montrer(true); }
+    else if (!change && ouvertes() && e.deltaY < 0 && haut) { change = true; depuis = t; montrer(false); }
     if (change || (e.deltaY < 0 && enHaut())) { e.preventDefault(); e.stopPropagation(); }
   }, { passive: false });
 })();
