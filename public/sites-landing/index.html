@@ -1023,13 +1023,15 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
     else if (ouvertes() && dy < 0 && haut) montrer(false);
   }, { passive: true });
   /* molette et pavé tactile : l'élan d'un geste qui a changé d'écran est absorbé */
-  var dernier = 0, change = false, sens = 0, depuis = 0, relance = detecteurRelance();
+  var dernier = 0, change = false, sens = 0, depuis = 0, horsBord = 0, relance = detecteurRelance();
   page.addEventListener("wheel", function (e) {
     if (e.ctrlKey) return;
     var t = performance.now();
     var s = Math.sign(e.deltaY);
     if (!s) return;
-    var debut = t - dernier > 220 || s !== sens, encore = relance(Math.abs(e.deltaY), debut) && t - depuis > 450;
+    /* relance sans pause : seulement après un changement d'écran, ou bord atteint depuis un instant ; un défilement dans les options ne fait jamais changer d'écran dans son élan (18/12, Gilles) */
+    if (!(s < 0 ? enHaut() : enBas())) horsBord = t;
+    var debut = t - dernier > 220 || s !== sens, encore = relance(Math.abs(e.deltaY), debut) && t - depuis > 450 && (change || t - horsBord > 350);
     if (debut || encore) { haut = enHaut(); bas = enBas(); change = false; }
     dernier = t; sens = s;
     if (!change && !ouvertes() && e.deltaY > 0 && bas) { change = true; depuis = t; montrer(true); }
