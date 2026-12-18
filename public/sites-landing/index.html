@@ -106,6 +106,7 @@ a{color:inherit}
 .trace path{fill:#8fc9b8}
 /* Page 2 (17/12, Gilles) : animation du logo reprise de la S-1071 : le contour apparaît d'un coup en fondu, le logo se remplit, puis le texte arrive une fois le logo terminé (1,2 s). Rejouée à chaque arrivée sur la page (la page passe de display:none à display:flex). */
 .qui .trace path{stroke:var(--coral);stroke-width:0;stroke-linejoin:round}
+@media(min-width:701px){/* ordinateur : phrase de la page 2 mise en avant (18/12, Gilles) */.qui .frame p{max-width:none;font-size:clamp(1.2rem,min(1.75vw,3svh),1.75rem)}.qui .amoi{display:block;margin-top:.15em;color:#fff;font-family:Fraunces,serif;font-style:italic;font-weight:350;font-size:1.3em}}
 .qui.cur .trace{animation:logo-nuit 1.7s ease both}
 .qui.cur .trace path{animation:logo-trait 1.1s cubic-bezier(.45,0,.55,1) .05s both}
 .qui.cur .frame>h2,.qui.cur .frame>p{animation:texte-arrive .9s cubic-bezier(.2,.7,.2,1) both}
@@ -154,7 +155,7 @@ a{color:inherit}
 .rg2{width:100%}
 .rg2-prev{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
 .pv{display:flex;flex-direction:column;align-items:stretch;gap:.4rem}
-.num{display:grid;place-items:center;align-self:flex-start;flex:none;width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;border:2px solid #16181A;color:#16181A;font:700 .65rem Inter,sans-serif}
+.num{display:grid;place-items:center;align-self:flex-start;flex:none;height:1.4rem;padding:0 .6rem;border-radius:1rem;white-space:nowrap;background:#fff;border:2px solid #16181A;color:#16181A;font:700 .65rem Inter,sans-serif}
 .crop{position:relative;aspect-ratio:16/10;overflow:hidden;border:1px solid #E6E4DF;border-radius:6px;background:#fff;box-shadow:0 8px 20px #0006}
 /* étape 3 : ordinateur portable à l'adresse du site */
 .url{margin-left:.6rem;flex:1;display:flex;justify-content:space-between;align-items:center;padding:.15rem .7rem;border-radius:99px;background:#fff;font-size:.78rem}
@@ -277,7 +278,7 @@ a{color:inherit}
   .win{width:100%}
   .duo2{width:min(100%,20rem,42svh);aspect-ratio:1/1.03;margin:.4rem auto 0}
   .rg2-prev{grid-template-columns:1fr;gap:.55rem;justify-items:center}
-  .pv{flex-direction:row;align-items:center;gap:.7rem;width:min(100%,14rem,26svh)}.pv .num{align-self:center}
+  .pv{flex-direction:row;align-items:center;gap:.7rem;width:min(100%,17.5rem,calc(26svh + 3.5rem))}.pv .num{align-self:center;width:4.8rem;padding:0}
   .crop{flex:1;aspect-ratio:16/9}
   .laptop .url{white-space:nowrap;font-size:.7rem;margin-left:.35rem;padding:.15rem .55rem;gap:.4rem}.laptop .url .adr,.laptop .url em{white-space:nowrap}
   .dossier{width:min(100%,17rem);margin-inline:auto}.fe figcaption{font-size:.62rem;padding:.2rem .3rem}.devant span{font-size:.72rem}
@@ -343,6 +344,71 @@ a{color:inherit}
 /* code de parrainage de la page tarif (18/12, Gilles) : champ facultatif, « Appliquer », message d'état ; code valide = forfait barré puis prix remisé ; le fond de la page est sombre, le champ reste lisible (16 px : pas de zoom sur téléphone) */
 #tarif .tar-parrain{margin-top:.9rem}#tarif .tar-parrain label{display:block;font:600 .85rem Inter,sans-serif;margin-bottom:.35rem}#tarif .tar-parrain label span{font-weight:400;opacity:.75}#tarif .tp-ligne{display:flex;gap:.5rem}#tarif .tp-ligne input{flex:1 1 auto;min-width:0;min-height:2.75rem;border-radius:10px;border:1px solid #f4f1ea80;background:#ffffff14;color:inherit;padding:.4rem .8rem;font:500 16px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em}#tarif .tp-ligne input:focus-visible,#tarif .tp-ligne button:focus-visible{outline:2px solid currentColor;outline-offset:2px}#tarif .tp-ligne button{flex:0 0 auto;min-height:2.75rem;border-radius:10px;border:1px solid var(--coral);background:transparent;color:inherit;padding:0 1rem;font:600 .9rem Inter,sans-serif;cursor:pointer}#tarif .tp-ligne button:hover:not(:disabled){background:var(--coral);color:var(--ink)}#tarif .tp-ligne button:disabled{opacity:.5;cursor:not-allowed}#tarif .tp-ligne input[aria-invalid=true]{border-color:var(--coral);border-width:2px}#tarif .tp-msg{min-height:1.25rem;margin-top:.35rem;font:400 .8rem/1.35 Inter,sans-serif;opacity:.85}#tarif .tp-msg.ok{font-weight:600;opacity:1;color:var(--coral)}#tarif del{opacity:.6;font-weight:400}.tar .prix del{font-size:.6em;margin-right:.35rem}
 @media(max-width:700px){#tarif .tar{grid-template-columns:minmax(0,1fr)}#tarif .tar>*{min-width:0}#tarif .tar-zone{overflow-x:hidden}/* aucun défilement horizontal sur la page tarif (18/12, Gilles) */#tarif .tar-parrain{margin-top:.5rem}#tarif .tar-parrain label{font-size:.78rem;margin-bottom:.25rem}#tarif .tp-ligne input,#tarif .tp-ligne button{min-height:2.4rem}#tarif .tp-msg{margin-top:.25rem;font-size:.72rem;min-height:0}#tarif .tp-msg:empty{display:none}}/* téléphone : le message n'occupe de place que lorsqu'il y a quelque chose à dire (la zone ne défile pas sur un iPhone 12 mini) *//* la virgule garde la couleur du titre, seul le prix est en corail (16/12, Gilles) */
+/* étape 5 : sur téléphone le bandeau « Avec abonnement » est en haut à droite du cadre de texte (18/12, Gilles) */
+.abo-txt{display:none}
+@media(max-width:700px){#etape-5 .abo{display:none}#etape-5 .txt{position:relative}#etape-5 .abo-txt{display:block;position:absolute;top:.1rem;right:.5rem;z-index:2;padding:.45rem .95rem;border-radius:99px;background:#D4573A;color:#fff;font:700 .82rem Inter,sans-serif;rotate:4deg;box-shadow:0 8px 18px #0006}}
+/* page « Envie d'en parler ? », téléphone : la phrase sous les boutons tient sur 2 lignes (18/12, Gilles) */
+@media(max-width:700px){#contact>p{font-size:min(4.05vw,1rem);max-width:none}}
+/* page tarif : détail des options replié derrière un « i », repris de la page tarif des prospects (18/12, Gilles) */
+#tarif .opt-wrap{position:relative;display:grid}
+#tarif .opt{padding-right:2.6rem}
+#tarif .i-btn{position:absolute;top:.35rem;right:.45rem;display:inline-flex;align-items:center;justify-content:center;width:1.75rem;height:1.75rem;padding:0;border:1px solid #f4f1ea66;border-radius:999px;background:none;color:inherit;font-size:.75rem;cursor:pointer}
+#tarif .i-btn[aria-expanded="true"]{border-color:currentColor}
+#tarif .i-btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#tarif .opt small{display:none}
+#tarif .opt-wrap.ouvert .opt small{display:block;margin-top:.4rem;padding:.5rem .6rem;border:1px solid #f4f1ea33;border-radius:8px;background:#ffffff14;opacity:1}
+#tarif .opt-wrap.ouvert .opt small .plus{display:inline}
+/* page tarif : rond de sélection visible (son contour suivait la couleur transparente de la coche) ; téléphone : prix de l'option sur sa propre ligne, jamais coupé (18/12, Gilles) */
+#tarif .opt .case{border-color:#f4f1ea99}
+#tarif .opt:has(input:checked) .case{border-color:var(--coral)}
+@media(max-width:700px){#tarif .opt b em{display:block;white-space:nowrap}#tarif .opt b em::before{content:none}}
+#tarif .opt small .li{display:block;position:relative;padding-left:.85rem}#tarif .opt small .li+.li{margin-top:.2rem}#tarif .opt small .li::before{content:"";position:absolute;left:0;top:.48em;width:.35rem;height:.35rem;border-radius:50%;background:var(--coral)}#tarif .opt small .fin{display:block;margin-top:.4rem}
+/* page tarif, ordinateur : « Vous restez propriétaire… » tient sur une ligne, colonne des options un peu élargie (18/12, Gilles) */
+@media(min-width:701px){.tar{grid-template-columns:1fr 1.25fr}#tarif .opt small .fin{white-space:nowrap}}
+/* page tarif, téléphone : la bulle « i » prend toute la largeur de l'option, le rond reste en haut quand elle est ouverte (18/12, Gilles) */
+@media(max-width:700px){}
+/* tarif : rond centré sur le texte de l'option, bulle sur sa propre ligne, à toutes les largeurs (18/12, Gilles) */
+#tarif .opt{row-gap:0;align-items:center}#tarif .opt .case{margin-top:0;grid-row:1;grid-column:1}#tarif .opt>span:last-of-type{display:contents}#tarif .opt b{grid-row:1;grid-column:2}#tarif .opt-wrap.ouvert .opt small{grid-row:2;grid-column:1/-1;margin-right:-1.9rem}
+/* tarif : le forfait de base mis en avant (18/12, Gilles) */
+@media(min-width:701px){#tarif .tar-g h2{font-size:clamp(2.8rem,min(6vw,10svh),5.2rem)}#tarif .tar-g .lib-forfait{font-size:1.35rem;opacity:1;margin-top:1.6rem}#tarif .tar-g .prix{font-size:clamp(4rem,min(8vw,15svh),7rem)}#tarif .tar-g .compris{font-size:1.2rem;gap:.55rem;margin-top:1.1rem}}
+@media(max-width:700px){#tarif .tar-g h2{display:block;font-size:1.9rem}#tarif .tar-g .lib-forfait{font-size:1.1rem;opacity:1}#tarif .tar-g .prix{font-size:3rem}#tarif .tar-g .compris{font-size:.95rem}}
+/* tarif : « + prix » sur sa propre ligne dans chaque option, à toutes les largeurs (18/12, Gilles) */
+#tarif .opt:not(.base) b em{display:block;white-space:nowrap}#tarif .opt:not(.base) b em::before{content:none}
+/* page tarif en une colonne, forfait en vedette puis options au défilement (toutes largeurs) */
+#tarif .tar{grid-template-columns:minmax(0,34rem);justify-content:center;gap:1.6rem}
+#tarif .tar-g{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100svh - 5.5rem)}
+#tarif .tar-g .forfait{display:flex;flex-direction:column;align-items:center}
+#tarif .tar-g .prix{align-items:center}
+#tarif .tar-g .compris{display:inline-grid;text-align:left}
+#tarif .opt.base{display:grid;grid-template-columns:auto 1fr;align-items:center;cursor:default;padding:.8rem 1rem;margin-bottom:1.1rem;border:2px solid var(--coral);border-radius:14px;background:#d4573a1f}
+#tarif .opt.base .case{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+#tarif .opt.base b{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:1.05rem}
+#tarif .opt.base b em{color:var(--coral);font:350 2rem/1 Fraunces,serif;letter-spacing:-.025em;white-space:nowrap}
+#tarif .opt.base b em::before{content:none}
+#tarif .det{display:none}
+#tarif .chev-opt.vu{visibility:hidden}
+#tarif.cur .chev-opt path{animation:chev 1.8s ease-in-out infinite both}
+@media(max-width:700px){#tarif .tar-g{min-height:calc(100svh - 8.2rem)}#tarif .lib-forfait{max-width:none}#tarif .tar-zone{scroll-snap-type:y mandatory}#tarif .tar-g,#tarif .tar-d{scroll-snap-align:start}}
+/* page tarif, téléphone : écran d'arrivée du tarif en plus grand */
+@media(max-width:700px){#tarif .tar-g h2{font-size:2.8rem}#tarif .tar-g .lib-forfait{font-size:1.45rem;margin-top:1.8rem}#tarif .tar-g .prix{font-size:5rem}#tarif .tar-g .compris{font-size:1.25rem;gap:.6rem;margin-top:1.4rem}#tarif .tar-g .compris li{grid-template-columns:1.1rem 1fr}}
+/* page tarif, téléphone : l'écran des options tient en entier, code appliqué compris, sans défiler (18/12, Gilles) */
+@media(max-width:700px){
+#tarif .tar-d.txt{padding-top:0;padding-bottom:0;min-height:calc(100svh - 8.2rem)}
+#tarif .opt.base{padding:.45rem .7rem;margin-bottom:.45rem}
+#tarif .opt.base b{font-size:.9rem;white-space:nowrap;gap:.5rem}
+#tarif .opt.base b em{font-size:1.5rem}
+#tarif .opt.base del{font-size:.6em;opacity:.7;margin-right:.2rem}
+#tarif .opt:not(.base){padding-top:.35rem;padding-bottom:.35rem}
+#tarif .tar-parrain{margin-top:.5rem}
+}
+@media(max-width:700px){#tarif .tar-d{scroll-snap-stop:always}}
+/* code appliqué, premier écran : prix barré en petit au-dessus, prix remisé en grand (18/12, Gilles) */
+#tarif .tar-g .prix del{display:block;font-size:.45em;line-height:1;margin:0 0 .15em;opacity:.7;text-align:center}
+#tarif .tar-g .prix span{text-align:center}
+/* les options défilent dans leur propre zone, une poussée qui y commence ne remonte jamais jusqu'au forfait (18/12, Gilles) */
+#tarif .tar-d{height:calc(100svh - 6.5rem);align-content:safe center;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+#tarif .tar-d::-webkit-scrollbar{display:none}
+@media(max-width:700px){#tarif .tar-d.txt{height:calc(100svh - 8.2rem);min-height:0;align-content:normal}}
 </style>
 </head>
 <body>
@@ -353,42 +419,42 @@ a{color:inherit}
   <div class="fond" aria-hidden="true"><img src="landing-statique/img/hero-carnet.webp" alt=""></div>
   <span class="pastille st" style="--d:0">Création de sites web</span>
   <h1 class="st" style="--d:1">Un site qui vous <em>ressemble<svg class="pinceau" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 21C58 8 170 4 296 12"/><path pathLength="1" d="M30 27C96 17 190 15 270 20"/></svg></em>.</h1>
-  <p class="st" style="--d:2">Votre histoire, vos mots, vos couleurs.<br>Confiez-les-moi, je vous envoie alors deux propositions et l'aventure ne commence que si elles vous plaisent.</p>
+  <p class="st" style="--d:2">Votre histoire, vos mots, vos couleurs.<br>Confiez-les-moi et donnons-leur vie aux yeux de tous.</p>
   <button class="down st" type="button" style="--d:3">Découvrir <span class="fl">↓</span></button>
 </section>
 
 <section class="p qui" id="qui">
-  <div class="frame"><svg class="trace" aria-hidden="true" viewBox="0 0 1012 1020" focusable="false"><g transform="translate(0,1020) scale(0.1,-0.1)"><path d="M4790 10049 c-1207 -73 -2341 -590 -3191 -1456 -750 -764 -1230 -1727 -1378 -2763 -34 -238 -41 -357 -41 -725 0 -463 19 -664 97 -1040 251 -1214 991 -2332 2014 -3040 372 -258 825 -485 1247 -624 669 -221 1402 -295 2121 -216 904 100 1760 476 2480 1088 137 116 453 433 560 562 264 318 466 621 649 980 l87 170 3 -1357 2 -1358 260 0 260 0 0 1940 0 1940 -283 0 -282 0 -28 -113 c-41 -161 -145 -469 -216 -635 -453 -1070 -1315 -1933 -2405 -2407 -395 -172 -837 -277 -1320 -316 -192 -15 -645 -7 -826 16 -996 122 -1882 566 -2605 1306 -176 180 -314 344 -440 523 -78 110 -36 72 74 -67 267 -336 545 -592 906 -831 395 -262 774 -433 1205 -541 323 -81 553 -107 970 -107 307 -1 444 10 684 53 968 174 1871 748 2469 1571 311 427 516 893 636 1440 l19 86 -22 6 c-11 3 -111 6 -221 6 l-201 0 -28 -117 c-185 -773 -658 -1475 -1334 -1980 -519 -389 -1114 -615 -1745 -664 -187 -14 -555 -6 -722 16 -613 81 -1185 329 -1690 731 -137 109 -403 374 -518 515 -430 528 -703 1160 -783 1815 -22 184 -29 539 -15 731 104 1352 1008 2555 2278 3034 421 158 883 225 1373 199 747 -39 1445 -324 2035 -833 292 -252 563 -572 744 -881 112 -191 255 -503 307 -669 l18 -58 217 3 c120 2 220 6 224 10 8 8 -90 303 -151 452 -342 836 -1023 1559 -1867 1982 -367 185 -730 300 -1142 364 -348 55 -855 53 -1208 -4 -1463 -236 -2685 -1316 -3120 -2756 -102 -336 -146 -635 -154 -1040 -8 -405 20 -666 111 -1065 19 -82 33 -151 31 -153 -13 -13 -103 345 -139 553 -52 305 -61 416 -61 780 1 364 10 488 61 777 121 693 421 1373 854 1933 197 255 512 578 754 771 137 111 389 284 540 373 122 72 399 210 542 270 347 145 758 250 1149 293 152 17 809 16 940 -1 736 -94 1322 -314 1926 -723 262 -176 543 -416 751 -639 436 -467 722 -934 943 -1539 l53 -145 179 -8 c166 -7 379 -5 389 5 8 9 -98 335 -162 498 -78 196 -244 539 -342 702 -481 803 -1190 1456 -2046 1885 -602 302 -1242 464 -1941 493 -259 11 -342 11 -535 -1z"/></g></svg><h2>Vous savez faire. Je sais <em>le montrer.</em></h2><p>Je vous écoute d'abord, je construis ensuite. Un seul interlocuteur du premier échange à la mise en ligne.</p></div>
+  <div class="frame"><svg class="trace" aria-hidden="true" viewBox="0 0 1012 1020" focusable="false"><g transform="translate(0,1020) scale(0.1,-0.1)"><path d="M4790 10049 c-1207 -73 -2341 -590 -3191 -1456 -750 -764 -1230 -1727 -1378 -2763 -34 -238 -41 -357 -41 -725 0 -463 19 -664 97 -1040 251 -1214 991 -2332 2014 -3040 372 -258 825 -485 1247 -624 669 -221 1402 -295 2121 -216 904 100 1760 476 2480 1088 137 116 453 433 560 562 264 318 466 621 649 980 l87 170 3 -1357 2 -1358 260 0 260 0 0 1940 0 1940 -283 0 -282 0 -28 -113 c-41 -161 -145 -469 -216 -635 -453 -1070 -1315 -1933 -2405 -2407 -395 -172 -837 -277 -1320 -316 -192 -15 -645 -7 -826 16 -996 122 -1882 566 -2605 1306 -176 180 -314 344 -440 523 -78 110 -36 72 74 -67 267 -336 545 -592 906 -831 395 -262 774 -433 1205 -541 323 -81 553 -107 970 -107 307 -1 444 10 684 53 968 174 1871 748 2469 1571 311 427 516 893 636 1440 l19 86 -22 6 c-11 3 -111 6 -221 6 l-201 0 -28 -117 c-185 -773 -658 -1475 -1334 -1980 -519 -389 -1114 -615 -1745 -664 -187 -14 -555 -6 -722 16 -613 81 -1185 329 -1690 731 -137 109 -403 374 -518 515 -430 528 -703 1160 -783 1815 -22 184 -29 539 -15 731 104 1352 1008 2555 2278 3034 421 158 883 225 1373 199 747 -39 1445 -324 2035 -833 292 -252 563 -572 744 -881 112 -191 255 -503 307 -669 l18 -58 217 3 c120 2 220 6 224 10 8 8 -90 303 -151 452 -342 836 -1023 1559 -1867 1982 -367 185 -730 300 -1142 364 -348 55 -855 53 -1208 -4 -1463 -236 -2685 -1316 -3120 -2756 -102 -336 -146 -635 -154 -1040 -8 -405 20 -666 111 -1065 19 -82 33 -151 31 -153 -13 -13 -103 345 -139 553 -52 305 -61 416 -61 780 1 364 10 488 61 777 121 693 421 1373 854 1933 197 255 512 578 754 771 137 111 389 284 540 373 122 72 399 210 542 270 347 145 758 250 1149 293 152 17 809 16 940 -1 736 -94 1322 -314 1926 -723 262 -176 543 -416 751 -639 436 -467 722 -934 943 -1539 l53 -145 179 -8 c166 -7 379 -5 389 5 8 9 -98 335 -162 498 -78 196 -244 539 -342 702 -481 803 -1190 1456 -2046 1885 -602 302 -1242 464 -1941 493 -259 11 -342 11 -535 -1z"/></g></svg><h2>Votre savoir-faire <em>mérite d'être vu.</em></h2><p>Personne ne connaît votre métier mieux que vous. <strong class="amoi">À moi de le mettre en valeur.</strong></p></div>
 </section>
 
 <section class="p etape" id="etape-1">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step"><div class="txt"><small>1</small><h3>Je vous propose</h3><p>Deux versions de votre site, à comparer. C'est gratuit et ne vous engage à rien.</p></div>
+  <div class="step"><div class="txt"><small>1</small><h3>On fait connaissance</h3><p>Après un premier échange, je vous propose deux designs pour vous inspirer et servir de point de départ. C’est gratuit et sans engagement.</p></div>
     <div class="viz"><div class="duo2">
-      <div class="win a"><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="landing-statique/img/apercu-cours-haut-sombre.jpg"><img src="landing-statique/img/apercu-cours-haut.jpg" alt="Boxing Club de l'Adour"></picture></div><em class="cap">Proposition 1</em></div>
+      <div class="win a"><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="landing-statique/img/apercu-cave-affiche-sombre.jpg"><img src="landing-statique/img/apercu-cave-affiche.jpg" alt="La Cave Voûtée"></picture></div><em class="cap">Proposition 1</em></div>
       <div class="win b"><div class="shot"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="La Cave Voûtée"></div><em class="cap">Proposition 2</em></div>
     </div></div></div>
 </section>
 
 <section class="p etape" id="etape-2">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step wide"><div class="txt"><small>2</small><h3>On peaufine</h3><p>On part de la version que vous avez préférée. Une interface vous guide pour me faire vos retours section par section, afin de ne rien oublier.</p></div>
+  <div class="step wide"><div class="txt"><small>2</small><h3>On peaufine</h3><p>Une interface dédiée guide vos retours afin d’améliorer la version que vous avez préférée.<br>Nous progressons ainsi version après version, jusqu’à 5 allers-retours.</p></div>
     <div class="viz"><div class="rg2"><div class="rg2-prev">
-      <div class="pv"><b class="num">1</b><div class="crop"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="Section 1 de la page"></div></div>
-      <div class="pv"><b class="num">2</b><div class="crop"><img src="landing-statique/img/apercu-commerce-a-propos.jpg" alt="Section 2 de la page"></div></div>
-      <div class="pv"><b class="num">3</b><div class="crop"><img src="landing-statique/img/apercu-commerce-galerie.jpg" alt="Section 3 de la page"></div></div>
+      <div class="pv"><b class="num">Accueil</b><div class="crop"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="Section Accueil de la page"></div></div>
+      <div class="pv"><b class="num">À propos</b><div class="crop"><img src="landing-statique/img/apercu-commerce-a-propos.jpg" alt="Section À propos de la page"></div></div>
+      <div class="pv"><b class="num">Galerie</b><div class="crop"><img src="landing-statique/img/apercu-commerce-galerie.jpg" alt="Section Galerie de la page"></div></div>
     </div></div></div></div>
 </section>
 
 <section class="p etape" id="etape-3">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step wide"><div class="txt"><small>3</small><h3>On publie</h3><p>Vous donnez votre feu vert, je m'occupe de la technique jusqu'à ce que votre site soit en ligne.</p></div>
+  <div class="step wide"><div class="txt"><small>3</small><h3>On publie</h3><p>Une fois la dernière version validée, je m’occupe de toute la technique jusqu’à ce que votre site soit en ligne.<br>Du premier échange à la mise en ligne je reste votre seul interlocuteur.</p></div>
     <div class="viz"><div class="laptop"><div class="win"><div class="tb"><i></i><i></i><i></i><span class="url"><span class="adr"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Connexion sécurisée"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>https://votre-site.fr</span><em>● En ligne</em></span></div><div class="shot"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="La Cave Voûtée"></div></div><div class="socle" aria-hidden="true"></div></div></div></div>
 </section>
 
 <section class="p etape" id="etape-4">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step"><div class="txt"><small>4</small><h3>Vous restez libre</h3><p>Votre site et son code sont à vous. Je reste disponible pour le modifier et le tenir à jour. Vous pouvez aussi le confier à quelqu'un d'autre.</p></div>
+  <div class="step"><div class="txt"><small>4</small><h3>Vous restez libre</h3><p>Votre site et son code sont à vous.<br>Je reste disponible pour le modifier et le tenir à jour si besoin.</p></div>
     <div class="viz"><div class="dossier"><div class="dos" aria-hidden="true"></div><div class="feuilles"><figure class="fe"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt=""><figcaption>Votre site</figcaption></figure><figure class="fe code"><pre><b>&lt;h1</b> id=<i>"c-t"</i><b>&gt;</b>
   La Cave Voûtée
 <b>&lt;/h1&gt;</b>
@@ -403,13 +469,13 @@ a{color:inherit}
 
 <section class="p etape" id="etape-5">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step"><div class="txt"><small>5</small><h3>Et après ?</h3><p>Pour faire vivre votre site, un abonnement vous ouvre un espace pour actualiser ses rubriques et suivre son trafic. Les nouvelles fonctionnalités développées seront disponibles sans supplément.</p></div>
+  <div class="step"><div class="txt"><small>5</small><h3>Et après ?</h3><span class="abo-txt">Avec abonnement</span><p>Un espace dédié vous permet de faire vivre votre site et de suivre le nombre de visiteurs.<br>Les fonctionnalités à venir s’y ajouteront sans supplément.</p></div>
     <div class="viz"><div class="espw"><div class="win"><div class="tb"><i></i><i></i><i></i><span class="url">Votre espace<em>● Connecté</em></span></div>
       <div class="esp">
         <div class="mod m-actu"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7 9h7M7 12.5h7M7 16h4"/></svg></b><span>Actualités</span><em class="ajout">＋ Ajouter</em></div>
         <div class="mod m-agenda"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.5v5M9.5 15h5"/></svg></b><span>Agenda</span><em class="ajout">＋ Ajouter</em></div>
         <figure class="monsite"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="Aperçu de votre site"></figure>
-        <div class="mod m-visi"><b>↗</b><span>Trafic</span><svg class="courbe" viewBox="0 0 100 36" aria-hidden="true"><polyline points="2,32 18,27 32,29 48,20 62,22 78,11 98,4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="mod m-visi"><b>↗</b><span>Visiteurs</span><svg class="courbe" viewBox="0 0 100 36" aria-hidden="true"><polyline points="2,32 18,27 32,29 48,20 62,22 78,11 98,4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="mod m-suite"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></b><span>Fonctionnalités à venir</span><small>Incluses dans votre abonnement</small></div>
       </div></div><span class="abo">Avec abonnement</span></div></div></div>
 </section>
@@ -444,24 +510,24 @@ a{color:inherit}
   <div class="tar-zone"><div class="tar">
     <div class="tar-g">
       <h2 id="tarif-titre">Le <em>tarif.</em></h2>
-      <div class="forfait"><p class="lib lib-forfait">Forfait de base de création d'un site web</p>
-      <p class="prix"><small>à partir de</small><span id="prixDepart">230 €</span></p></div>
+      <div class="forfait"><p class="lib lib-forfait">Forfait de base</p>
+      <p class="prix"><span id="prixDepart">230 €</span></p></div>
       <ul class="compris">
         <li><span>Votre site</span></li>
-        <li><span>5 allers-retours pour faire évoluer votre site à partir de vos remarques</span></li>
+        <li><span>5 allers-retours</span></li>
         <li><span>Mise en ligne</span></li>
       </ul>
-      <p class="ar"><span>Aller-retour supplémentaire</span><b>90 €</b></p>
     </div>
 
     <div class="tar-d txt">
+      <div class="opt base"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Forfait de base<em id="prixBase">230 €</em></b></span></div>
       <p class="lib">Options</p>
       <div class="opts">
-        <label class="opt"><input type="checkbox" id="chkDomaine"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Hébergement et gestion de votre nom de domaine<em id="titreDomaine"></em></b><small>Hébergement sur mon serveur, achat ou transfert de votre adresse web<span class="plus">, renouvellement chaque année et mises à jour techniques. Vous restez propriétaire de votre adresse web</span>.</small></span></label>
-        <label class="opt"><input type="checkbox" id="chkAbo"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Abonnement annuel<em id="titreAbo"></em></b><small>Inclut l'hébergement et la gestion du nom de domaine, et les modifications du contenu à votre demande<span class="plus"> (texte, événement, article)</span>.</small></span></label>
+        <div class="opt-wrap"><label class="opt"><input type="checkbox" id="chkDomaine"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Hébergement et gestion de votre nom de domaine<em id="titreDomaine"></em></b><small id="chkDomaine-detail"><span class="li">Hébergement sur mon serveur</span><span class="li">Achat ou transfert de votre nom de domaine</span><span class="li">Renouvellement chaque année et mises à jour techniques</span><span class="fin">Vous restez propriétaire de votre nom de domaine.</span></small></span></label><button type="button" class="i-btn" aria-label="Que comprend l'hébergement et la gestion du nom de domaine ?" aria-expanded="false" aria-controls="chkDomaine-detail">ⓘ</button></div>
+        <div class="opt-wrap"><label class="opt"><input type="checkbox" id="chkAbo"><span class="case" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span><b>Abonnement annuel<em id="titreAbo"></em></b><small id="chkAbo-detail"><span class="li">Hébergement et gestion du nom de domaine</span><span class="li">Accès à votre espace dédié pour faire vivre votre site</span></small></span></label><button type="button" class="i-btn" aria-label="Que comprend l'abonnement annuel ?" aria-expanded="false" aria-controls="chkAbo-detail">ⓘ</button></div>
       </div>
       <div class="tar-parrain">
-        <label for="codeParrain">Code de parrainage <span>(facultatif)</span></label>
+        <label for="codeParrain">Code de parrainage</label>
         <div class="tp-ligne"><input id="codeParrain" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" aria-describedby="msgParrain"><button type="button" id="btnParrain">Appliquer</button></div>
         <p class="tp-msg" id="msgParrain" role="status"></p>
       </div>
@@ -484,12 +550,12 @@ a{color:inherit}
   <img class="logo" src="landing-statique/img/logo-gc-white.png" alt="Logo de Gilles Cobigo">
   <h1>Envie d'en <em>parler ?</em></h1>
   <div class="cta-row"><a class="cta" href="#ecrire">Me contacter</a><a class="cta-alt" href="#tarif">Tarif</a></div>
-  <p>Besoin d'un outil sur mesure ?<br>C'est également possible, sur devis.</p>
+  <p>Besoin d'une application pour votre activité ?<br>Tout est possible, sur devis.</p>
   <a class="legal" href="mentions-legales.html">Mentions légales</a>
 </section>
 
 <section class="p nuit haut ecrire" id="ecrire">
-  <div class="col"><h2>Dites-moi ce dont vous <em>avez besoin.</em></h2><a class="mail" href="mailto:contact@gillescobigo.com">contact@gillescobigo.com</a></div>
+  <div class="col"><h2>Dites-moi <em>tout.</em></h2><a class="mail" href="mailto:contact@gillescobigo.com">contact@gillescobigo.com</a></div>
   <form novalidate>
     <label>Nom<input name="nom" autocomplete="name" required></label>
     <label>E-mail ou téléphone<input name="contact" autocomplete="email" required></label>
@@ -664,21 +730,22 @@ function fondre(vieux,neuf,glisse,avant){
   const s=avant?1:-1,fils=el=>glisse?[...el.children]:[];
   let fait=false,anims=[];
   const poser=()=>{document.documentElement.style.backgroundImage=document.body.style.backgroundImage="";vieux.classList.remove("cur");vieux.style.pointerEvents="";neuf.classList.add("cur");teinte();};
-  const fin=()=>{if(fait)return;fait=true;terminer=null;anims.forEach(x=>x.cancel());if(vieux.classList.contains("cur"))poser();};
+  const fondAvis=()=>{document.documentElement.style.backgroundImage=document.body.style.backgroundImage="linear-gradient(#3a1726 50%,#0d262e 50%)";},sansFond=()=>{document.documentElement.style.backgroundImage=document.body.style.backgroundImage="";};
+  const fin=()=>{if(fait)return;fait=true;terminer=null;anims.forEach(x=>x.cancel());if(vieux.classList.contains("cur"))poser();else sansFond();};
   terminer=fin;
   /* entre étapes : le fond de la page ne bouge pas (aucun passage par le noir), seuls les éléments partent vers le haut puis ceux de la page suivante montent du bas ; ailleurs, la page entière s'efface */
   const sorts=[...(glisse?[]:[vieux.animate([{opacity:1},{opacity:0}],{duration:220,easing:"ease-in",fill:"both"})]),
     ...fils(vieux).map(c=>c.animate([{transform:"none",opacity:1},{transform:"translateY("+(-3*s)+"rem)",opacity:0}],{duration:220,easing:"ease-in",fill:"both"}))];
   anims=sorts;
-  if(vieux.id==='avis'&&neuf.id==='contact'&&matchMedia("(max-width:700px)").matches)document.documentElement.style.backgroundImage=document.body.style.backgroundImage="linear-gradient(#3a1726 50%,#0d262e 50%)";/* téléphone : derrière les avis qui s'effacent, le fond garde le rose en haut et le bleu en bas (17/12, Gilles) */
+  if(vieux.id==='avis'&&neuf.id==='contact'&&matchMedia("(max-width:700px)").matches)fondAvis();/* téléphone : derrière les avis qui s'effacent, le fond garde le rose en haut et le bleu en bas (17/12, Gilles) */
   sorts[0].finished.then(()=>{
     if(fait)return;
     poser();
-    if(vieux.id==='contact'&&neuf.id==='avis'&&matchMedia("(max-width:700px)").matches){poserBande("bandeBas",NUIT);setTimeout(()=>{if(cur===P.indexOf(neuf))poserBande("bandeBas",neuf.dataset.bas);},100);}/* retour aux avis (téléphone) : la bande bleue du bas attend que le bleu de la page soit apparu (17/12, Gilles) */
+    if(vieux.id==='contact'&&neuf.id==='avis'&&matchMedia("(max-width:700px)").matches)fondAvis();/* retour aux avis (téléphone) : le rose et le bleu sont posés derrière la page dès le début de son apparition, la bande bleue du bas ne la précède donc pas (17/12, Gilles). La bande ne change qu'une fois, dans teinte() : la repasser en vert nuit puis en bleu 0,1 s plus tard laissait Safari (iPhone) garder le vert nuit (18/12, Gilles) */
     sorts.forEach(x=>x.cancel());/* l'effacement ne reste pas collé à la page quittée : sans cela elle réapparaît vide */
     const entre=[...(glisse?[]:[neuf.animate([{opacity:0},{opacity:1}],{duration:300,easing:"ease-out"})]),
       ...fils(neuf).map(c=>c.animate([{transform:"translateY("+(3*s)+"rem)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"}))];
-    anims=entre;entre[0].finished.then(()=>{if(!fait){fait=true;terminer=null;}},()=>{});
+    anims=entre;entre[0].finished.then(()=>{if(!fait){fait=true;terminer=null;sansFond();}},()=>{});
   },()=>{});
 }
 /* étape 5 ↔ avis, ordinateur (17/12, Gilles) : en avançant, l'étape 5 reste affichée et le rose arrive de la gauche et le bleu de la droite jusqu'à leur moitié, se refermant dessus ; en reculant, l'étape 5 est déjà affichée entière et chaque couleur repart du côté d'où elle est venue en la découvrant. Téléphone (17/12, Gilles) : même chose à la verticale, le rose arrive du haut et le bleu du bas ; les bords du navigateur (barre d'adresse, barre du bas) gardent la couleur de la page quittée et ne prennent la couleur des volets qu'au moment où ceux-ci les recouvrent (en reculant : dès qu'ils les ont libérés). */
@@ -846,7 +913,7 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
     $("totalAnnuel").textContent = annuel ? eur(annuel) : "";
     $("blocAnnuel").classList.toggle("on", annuel > 0);
     $("blocAnnuel").setAttribute("aria-hidden", annuel > 0 ? "false" : "true");
-    $("titreAbo").textContent = eur(ABO) + " par an";
+    $("titreAbo").textContent = "+" + eur(ABO) + " par an";
     $("titreDomaine").textContent = (aboOn ? "inclus dans l'abonnement" : "+" + eur(DOM) + " par an");
     barre($("prixDepart"), BASE, rabais ? creation : null);
     barre($("prixLigne"), BASE, rabais ? creation : null);
@@ -895,6 +962,67 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
   /* lien ?parrainage=CODE : le code est aussi vérifié et appliqué sur la page tarif, sans y emmener le visiteur */
   var depart = normaliser(new URLSearchParams(location.search).get("parrainage") || "");
   if (depart) { champ.value = depart; btn.disabled = false; appliquer(); }
+})();
+</script>
+<script>
+/* « i » des options du tarif : un seul détail ouvert, fermé au clic ailleurs ou par Échap */
+(function () {
+  var zones = document.querySelectorAll("#tarif .opt-wrap");
+  function fermer(sauf) { zones.forEach(function (z) { if (z !== sauf) { z.classList.remove("ouvert"); z.querySelector(".i-btn").setAttribute("aria-expanded", "false"); } }); }
+  zones.forEach(function (z) {
+    var b = z.querySelector(".i-btn");
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      fermer(z);
+      b.setAttribute("aria-expanded", String(z.classList.toggle("ouvert")));
+    });
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".opt-wrap")) fermer(); });/* cocher une option laisse le détail ouvert */
+  window.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.querySelector("#tarif .opt-wrap.ouvert")) { e.stopImmediatePropagation(); fermer(); } }, true);/* Échap ferme la bulle sans fermer la page tarif */
+})();
+</script>
+<script>
+/* page tarif : chevrons de la page tarif, font défiler jusqu'aux options */
+(function () {
+  var page = document.getElementById("tarif"), zone = page.querySelector(".tar-zone"), options = page.querySelector(".tar-d");
+  page.insertAdjacentHTML("beforeend", '<button class="chev chev-opt" type="button" aria-label="Voir les options"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5l6 6 6-6"/><path d="M6 12l6 6 6-6"/></svg></button>');
+  var b = page.querySelector(".chev-opt");
+  b.addEventListener("click", function (e) {
+    e.stopPropagation();
+    zone.scrollBy({ top: options.getBoundingClientRect().top - zone.getBoundingClientRect().top - marge(), behavior: "smooth" });
+  });
+  zone.addEventListener("scroll", function () { b.classList.toggle("vu", zone.scrollTop > 40); });
+  /* une petite poussée fait le trajet complet, vers les options ou retour au forfait ; l'élan du pavé tactile est absorbé */
+  var occupe = false, fin;
+  function marge() { return matchMedia("(max-width:700px)").matches ? 0 : 16; }/* téléphone : la butée est celle de l'accroche */
+  /* au doigt : la poussée n'est transmise au forfait que si elle part du haut des options */
+  options.addEventListener("touchstart", function () {
+    options.style.overscrollBehaviorY = options.scrollTop > 0 ? "contain" : "auto";
+  }, { passive: true });
+  var dernier = 0, dedans = false;/* molette : le geste en cours a-t-il commencé au milieu des options ? */
+  page.addEventListener("wheel", function (e) {
+    if (e.ctrlKey) return;
+    var t = performance.now();
+    if (t - dernier > 220) dedans = options.scrollTop > 0;
+    dernier = t;
+    if (options.scrollTop > 0) dedans = true;
+    if (dedans) { if (options.scrollTop <= 0 && e.deltaY < 0) { e.preventDefault(); e.stopPropagation(); } return; }
+    var cible = Math.min(zone.scrollTop + options.getBoundingClientRect().top - zone.getBoundingClientRect().top - marge(), zone.scrollHeight - zone.clientHeight);
+    var vers = null;
+    if (e.deltaY > 0 && zone.scrollTop < cible - 2) vers = cible;
+    else if (e.deltaY < 0 && zone.scrollTop > 0 && zone.scrollTop <= cible + 2) vers = 0;
+    if (vers === null && !occupe) return;
+    e.preventDefault(); e.stopPropagation();
+    if (!occupe) { occupe = true; zone.scrollTo({ top: vers, behavior: "smooth" }); }
+    clearTimeout(fin); fin = setTimeout(function () { occupe = false; }, 220);
+  }, { passive: false });
+})();
+</script>
+<script>
+/* page tarif : la ligne du forfait suit le prix affiché en haut (remise de parrainage comprise) */
+(function () {
+  var src = document.getElementById("prixDepart"), dst = document.getElementById("prixBase");
+  new MutationObserver(function () { dst.innerHTML = src.innerHTML; }).observe(src, { childList: true, subtree: true, characterData: true });
 })();
 </script>
 </body>
