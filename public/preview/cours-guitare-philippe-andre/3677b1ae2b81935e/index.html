@@ -85,6 +85,11 @@ h1{font-size:clamp(1.9rem,4.5vw,2.75rem);line-height:1.1;letter-spacing:-.02em}
 .parrain .code{display:block;width:100%;min-height:2.75rem;margin-top:.45rem;border:1.5px dashed var(--accent);border-radius:8px;background:var(--bg);font:700 1.05rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:var(--accent);cursor:pointer}
 .parrain .code:focus-visible{outline:2px solid var(--now);outline-offset:2px}
 .parrain p{margin-top:.4rem;color:var(--muted);font-size:.8rem;line-height:1.4}
+.parrain .liens{display:flex;gap:.5rem;margin-top:.8rem;padding-top:.8rem;border-top:1px solid var(--border)}
+.parrain .liens>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:2.75rem;border-radius:8px;border:1px solid var(--accent);font:inherit;font-size:.85rem;font-weight:600;line-height:1.2;cursor:pointer;text-decoration:none}
+.parrain .liens a{color:var(--accent);background:var(--surface)}
+.parrain .liens button{color:var(--on-accent);background:var(--accent)}
+.parrain .liens>*:focus-visible{outline:2px solid var(--now);outline-offset:2px}
 .parrain .lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .credit{border-top:1px solid var(--border);padding:1.25rem 1.5rem;text-align:center;font-size:.85rem;color:var(--muted)}
 .credit img{width:18px;height:18px;vertical-align:-4px;margin-right:.4rem}

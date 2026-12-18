@@ -404,8 +404,19 @@ a{color:inherit}
 /* code appliqué, premier écran : prix barré en petit au-dessus, prix remisé en grand (18/12, Gilles) */
 #tarif .tar-g .prix del{display:block;font-size:.45em;line-height:1;margin:0 0 .15em;opacity:.7;text-align:center}
 #tarif .tar-g .prix span{text-align:center}
+/* page de retour d'exemple en modale par-dessus la landing : le visiteur ne quitte pas le site (18/12, Gilles) */
+#modaleEx{width:min(96vw,90rem);height:92svh;max-width:none;max-height:none;margin:auto;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;color:#111}
+#modaleEx[open]{display:flex;flex-direction:column}
+#modaleEx::backdrop{background:#000000b8}
+#modaleEx .mx-barre{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.5rem .6rem .5rem 1rem;background:#0b1413;color:#f4f1ea;font:600 .9rem Inter,sans-serif}
+#modaleEx .mx-barre button{width:2.25rem;height:2.25rem;border:0;border-radius:50%;background:#ffffff26;color:inherit;font:600 1rem Inter,sans-serif;cursor:pointer}
+#modaleEx iframe{flex:1 1 auto;width:100%;min-height:0;border:0}
+/* lien vers la page de retour d'exemple : ordinateur seulement tant que la visite guidée mobile n'existe pas (18/12, Gilles) */
+#tarif .voir-ex{margin-left:.6rem;font-size:.75em;color:inherit;opacity:.75;text-underline-offset:3px;white-space:nowrap}#tarif .voir-ex:hover,#tarif .voir-ex:focus-visible{opacity:1}
+@media(max-width:700px){#tarif .voir-ex{display:none}}
 /* forfait puis options : deux écrans distincts, un seul défilement (la zone), aucun défilement imbriqué (18/12, Gilles) */
 #tarif .tar:not(.options)>.tar-d,#tarif .tar.options>.tar-g{display:none}
+@media(min-width:701px){#etape-2 .txt p{margin-right:-1rem}}/* ordinateur : « préférée. » reste sur la ligne de sa phrase (18/12, Gilles) */
 </style>
 </head>
 <body>
@@ -511,7 +522,7 @@ a{color:inherit}
       <p class="prix"><span id="prixDepart">230 €</span></p></div>
       <ul class="compris">
         <li><span>Votre site</span></li>
-        <li><span>5 allers-retours</span></li>
+        <li><span>5 allers-retours<a class="voir-ex" href="retour-guide-exemple/retour-guide-exemple.html" target="_blank" rel="noopener noreferrer">Voir comment ça marche</a></span></li>
         <li><span>Mise en ligne</span></li>
       </ul>
     </div>
@@ -879,9 +890,9 @@ addEventListener("keydown",e=>{
 });
 addEventListener("hashchange",()=>{const k=P.findIndex(p=>"#"+p.id===location.hash);if(k>=0)aller(k);});
 aller(Math.max(0,P.findIndex(p=>"#"+p.id===(location.hash||"#"+(()=>{try{return sessionStorage.getItem("landing-2219-page")}catch(e){return ""}})()))));
-/* lien de parrainage (?parrainage=CODE) : le code est déjà dans le champ et la page du formulaire s'ouvre, sauf si l'adresse vise déjà une autre page (16/12, Gilles) */
+/* lien de parrainage (?parrainage=CODE) : la landing s'ouvre sur la première page, le code est déjà dans le champ du formulaire (18/12, Gilles) */
 {const c=(new URLSearchParams(location.search).get("parrainage")||"").replace(/[^A-Za-z0-9-]/g,"").slice(0,40);
-if(c){document.querySelector('input[name="parrainage"]').value=c;if(!location.hash)aller(P.findIndex(p=>p.id==="ecrire"));}}
+if(c)document.querySelector('input[name="parrainage"]').value=c;}
 
 /* envoi par le formulaire Formspree déjà utilisé par le Portfolio */
 document.querySelector(".ecrire form").addEventListener("submit",async e=>{
@@ -1045,6 +1056,31 @@ document.querySelector(".ecrire form").addEventListener("submit",async e=>{
 (function () {
   var src = document.getElementById("prixDepart"), dst = document.getElementById("prixBase");
   new MutationObserver(function () { dst.innerHTML = src.innerHTML; }).observe(src, { childList: true, subtree: true, characterData: true });
+})();
+</script>
+<dialog id="modaleEx" aria-labelledby="modaleExTitre">
+  <div class="mx-barre"><span id="modaleExTitre">Exemple de page de retour</span><button type="button" aria-label="Fermer l'exemple">✕</button></div>
+  <iframe title="Exemple de page de retour"></iframe>
+</dialog>
+<script>
+(function () {
+  var modale = document.getElementById("modaleEx"), cadre = modale.querySelector("iframe"), lien = document.querySelector("#tarif .voir-ex");
+  lien.removeAttribute("target");
+  lien.addEventListener("click", function (e) {
+    e.preventDefault();
+    cadre.src = lien.getAttribute("href");
+    modale.showModal();
+  });
+  modale.querySelector("button").onclick = function () { modale.close(); };
+  modale.addEventListener("close", function () { cadre.removeAttribute("src"); });
+  /* Échap reste actif quand le focus est dans la page d'exemple */
+  cadre.addEventListener("load", function () {
+    if (cadre.contentWindow && cadre.hasAttribute("src")) cadre.contentWindow.addEventListener("keydown", function (e) { if (e.key === "Escape") modale.close(); });
+  });
+  /* les gestes de la landing (changement de page, fermeture du tarif) ignorent la modale */
+  ["wheel", "touchstart", "touchend", "keydown", "click"].forEach(function (type) {
+    modale.addEventListener(type, function (e) { e.stopPropagation(); }, { passive: true });
+  });
 })();
 </script>
 </body>

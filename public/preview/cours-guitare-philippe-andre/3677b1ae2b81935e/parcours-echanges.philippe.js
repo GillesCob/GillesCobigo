@@ -16,5 +16,5 @@ window.PARCOURS = {
     { iso: '2026-12-16', date: '16 décembre', etat: 'passee', titre: 'Ton retour sur la V3', bilan: ['6 sections à modifier', 'Menu du haut : bordure légère autour du logo'], lien: { href: 'https://www.gillescobigo.com/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V3/retour/', label: 'Relire ton retour sur la V3', externe: true } },
     { iso: '2026-12-16', date: '16 décembre', etat: 'cours', titre: 'La version V4', texte: 'Voici ton site mis à jour. Celui-ci reprend tous tes retours formulés le 16 décembre.', liens: [{ href: 'https://www.gillescobigo.com/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V4/', label: 'Consulter la version en ligne', externe: true }, { href: 'https://www.gillescobigo.com/preview/cours-guitare-philippe-andre/3677b1ae2b81935e/V4/retour/', label: 'Faire ton retour sur la V4', externe: true }] }
   ],
-  parrainage: { titre: 'Ton code de parrainage', code: 'PHILIPPE-73769', texte: 'Partage ton code et gagne 20 € d\'avoir à chaque site créé grâce à toi.' }
+  parrainage: { titre: 'Ton code de parrainage', code: 'PHILIPPE-73769', texte: 'Partage ton code : 10 % de remise pour tes proches, 20 € d\'avoir pour toi à chaque site créé.' }
 };
