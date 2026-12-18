@@ -33,6 +33,19 @@
     li.appendChild(card); ol.appendChild(li);
   });
 
+  /* Encart parrainage sous la frise (S-2381) : un clic sur le code le copie. */
+  if (P.parrainage) {
+    var bloc = el('section', 'parrain'), bouton = el('button', 'code', P.parrainage.code), etat = el('span', 'lu'), retour;
+    bouton.type = 'button'; bouton.title = 'Cliquer pour copier'; etat.setAttribute('role', 'status');
+    bouton.addEventListener('click', function () {
+      var annonce = function (m) { bouton.textContent = etat.textContent = m; clearTimeout(retour); retour = setTimeout(function () { bouton.textContent = P.parrainage.code; }, 1500); };
+      var echec = function () { annonce('Copie impossible'); };
+      if (navigator.clipboard) navigator.clipboard.writeText(P.parrainage.code).then(function () { annonce('Code copié'); }, echec); else echec();
+    });
+    bloc.appendChild(el('h2', null, P.parrainage.titre)); bloc.appendChild(bouton); bloc.appendChild(etat); bloc.appendChild(el('p', null, P.parrainage.texte));
+    ol.parentNode.appendChild(bloc);
+  }
+
   /* Arrivée sur la page : après un court délai, défilement doux vers l'étape en cours (sans animation si le visiteur la réduit, et seulement si l'étape n'est pas déjà à l'écran). */
   var now = ol.querySelector('.station.now');
   /* Pas de défilement quand la page est affichée en aperçu dans un cadre (vignette du Dashboard) : la vignette montre le haut de la page, avec le fond et le début de la frise. */
