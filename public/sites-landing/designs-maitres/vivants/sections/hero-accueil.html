@@ -145,6 +145,7 @@
     .v-sante .accueil { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(2.5rem, 7vw, 5.5rem); text-align: center; background: radial-gradient(ellipse at 50% 0%, var(--surface-2), transparent 70%); }
     .v-sante .hero-bg { position: absolute; inset: -9rem 0 -1rem; z-index: -1; pointer-events: none; opacity: var(--mv-voile); -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); mask-image: linear-gradient(to bottom, #000 35%, transparent 100%); }
     .v-sante .hero-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 28rem 80% at 50% 50%, color-mix(in srgb, var(--bg) 94%, transparent) 65%, color-mix(in srgb, var(--bg) 55%, transparent) 85%, transparent 100%); opacity: 1; }
+    @media (max-width: 40rem) { .v-sante .hero-scrim { opacity: 0.3; } }
     .v-sante .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
     .v-sante .portrait-wrap { position: relative; width: clamp(9rem, 30vw, 13rem); aspect-ratio: 1; margin: 0 auto 2rem; }
     .v-sante .portrait-wrap::before { content: ""; position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 24%, transparent), transparent 68%); z-index: -1; }
