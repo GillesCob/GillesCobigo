@@ -169,7 +169,7 @@
     boitier.append(tel); document.body.append(boitier);
     /* page qui annonce la couleur de ses bords (meta cadre-bords, 18/12, Gilles) : bandeaux de cette couleur dès le chargement, au lieu des deux couleurs par défaut */
     if (!embed && !attente) { let chargee = false; f.addEventListener("load", () => { chargee = true; }); tel.style.visibility = "hidden";
-      fetch(url).then((r) => r.text()).then((t) => { const m = t.match(/<meta name="cadre-bords" content="(#[0-9a-f]{6})">/i); if (m && !chargee) { attente = true; ["--haut", "--bas"].forEach((n) => tel.style.setProperty(n, m[1])); ["--pil-haut", "--pil-bas"].forEach((n) => tel.style.setProperty(n, "#2b2b2e")); } }).catch(() => { /* page illisible : couleurs par défaut */ }).finally(() => { tel.style.visibility = ""; }); }
+      fetch(url).then((r) => r.text()).then((t) => { const m = t.match(/<meta name="cadre-bords" content="(#[0-9a-f]{6})">/i); if (t.includes('<meta name="cadre-logo"')) { document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach((l) => { l.href = "/images/favicon.png"; }); } if (m && !chargee) { attente = true; ["--haut", "--bas"].forEach((n) => tel.style.setProperty(n, m[1])); ["--pil-haut", "--pil-bas"].forEach((n) => tel.style.setProperty(n, "#2b2b2e")); } }).catch(() => { /* page illisible : couleurs par défaut */ }).finally(() => { tel.style.visibility = ""; }); }
   } else {
     const p = document.createElement("p"); p.className = "vide"; p.textContent = "Aucune adresse à afficher.";
     document.body.append(p);
