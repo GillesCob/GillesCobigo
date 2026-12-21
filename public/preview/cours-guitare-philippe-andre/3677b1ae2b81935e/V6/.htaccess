@@ -1,0 +1,25 @@
+# Site de Philippe André : règles Apache (O2switch)
+RewriteEngine On
+
+# 1. Une seule adresse : https, sans www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?philippeandre-musique\.fr$ [NC]
+RewriteRule ^(.*)$ https://philippeandre-musique.fr/$1 [R=301,L]
+
+# 2. Ancien domaine (Wix) : une redirection 301 par ancienne page, jamais tout vers l'accueil
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coursdeguitarephilippeandre\.com$ [NC]
+RewriteRule ^$ https://philippeandre-musique.fr/ [R=301,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coursdeguitarephilippeandre\.com$ [NC]
+RewriteRule ^cours\.html$ https://philippeandre-musique.fr/cours.html [R=301,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coursdeguitarephilippeandre\.com$ [NC]
+RewriteRule ^tarifs\.html$ https://philippeandre-musique.fr/modalites.html [R=301,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coursdeguitarephilippeandre\.com$ [NC]
+RewriteRule ^le-prof\.html$ https://philippeandre-musique.fr/le-prof.html [R=301,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coursdeguitarephilippeandre\.com$ [NC]
+RewriteRule ^temoignages\.html$ https://philippeandre-musique.fr/temoignages.html [R=301,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coursdeguitarephilippeandre\.com$ [NC]
+RewriteRule ^liens\.html$ https://philippeandre-musique.fr/liens.html [R=301,L]
+RewriteCond %{HTTP_HOST} ^(?:www\.)?coursdeguitarephilippeandre\.com$ [NC]
+RewriteRule ^contact\.html$ https://philippeandre-musique.fr/contact.html [R=301,L]
+# Les autres anciennes pages du .com (3 sur les 10 du plan Wix, non relevées) restent à ajouter une par une, jamais vers l'accueil
