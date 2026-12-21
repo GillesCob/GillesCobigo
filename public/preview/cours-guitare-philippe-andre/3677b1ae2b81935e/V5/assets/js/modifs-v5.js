@@ -67,9 +67,10 @@
   var db = dock.querySelector('#dockBody'), cnt = dock.querySelector('#dockCount'), sw = dock.querySelector('#swMods');
   sw.checked = on;
 
-  function aller(i, defiler) {
+  /* sansOuvrir : sélection à l'arrivée sur la page sans défilement ; le menu déroulant qui porte la modification reste fermé, car son ouverture fait défiler la page jusqu'à lui (site.js). */
+  function aller(i, defiler, sansOuvrir) {
     cur = i; var m = items[i], pos = ids.indexOf(i);
-    if (encarts[i] && encarts[i].tagName === 'DETAILS') { encarts[i].open = true; }
+    if (!sansOuvrir && encarts[i] && encarts[i].tagName === 'DETAILS') { encarts[i].open = true; }
     ids.forEach(function (k) {
       zones[k].classList.toggle('actif', k === i);
       if (encarts[k]) { encarts[k].classList.toggle('mod-encart', k === i); }
@@ -175,10 +176,13 @@
   try { arr = sessionStorage.getItem('pa-mods-arrivee'); sessionStorage.removeItem('pa-mods-arrivee'); } catch (er) {}
   /* Arrivée par le bouton « suivant » (ou « précédent ») : la première (ou dernière) modification de la page est sélectionnée. */
   /* Arrivée directe sur la page (lien, menu, rechargement) avec les modifications affichées et sans ancre : la page défile vers la première modification, sauf si la seule modification est le pied de page (cas traité plus bas). */
+  /* Navigation interne (lien, bouton ou menu d'une autre page du même site) : la page s'ouvre toujours en haut, jamais sur une modification (règle de Gilles du 21/12/2026, « Découvrir les cours » ne doit pas mener au milieu de la page Cours). Le défilement automatique ne vaut que pour une arrivée de l'extérieur (frise, lien envoyé) ou par les flèches du bandeau. */
+  var interne = false;
+  try { interne = !!document.referrer && new URL(document.referrer).pathname.replace(/[^\/]*$/, '') === location.pathname.replace(/[^\/]*$/, ''); } catch (er) {}
   var piedSeul = ids.length === 1 && zones[ids[0]].closest('.site-footer');
-  if (ids.length) { aller(arr === 'fin' ? ids[ids.length - 1] : ids[0], !!arr || (on && !location.hash && !piedSeul)); }
+  if (ids.length) { var depl = !!arr || (on && !location.hash && !piedSeul && !interne); aller(arr === 'fin' ? ids[ids.length - 1] : ids[0], depl, !depl); }
   /* Arrivée sur une page dont la seule modification est le pied de page (modifications affichées) : la page s'ouvre directement en bas, sans défilement animé (sur mobile, le bas est remonté juste assez pour garder la pastille visible sous la barre du haut). */
-  if (!arr && on && !location.hash && ids.length === 1 && zones[ids[0]].closest('.site-footer')) {
+  if (!arr && on && !interne && !location.hash && ids.length === 1 && zones[ids[0]].closest('.site-footer')) {
     var bas = function () { var pr = pins[ids[0]].getBoundingClientRect(), cible = Math.min(document.documentElement.scrollHeight, pr.top + window.scrollY - 80); window.scrollTo({ top: cible, behavior: 'instant' }); };
     /* Les images à chargement différé allongent la page : le bas est repris pendant 2 s, sauf geste de l'utilisateur. */
     bas(); window.addEventListener('load', bas);

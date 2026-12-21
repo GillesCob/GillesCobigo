@@ -74,3 +74,5 @@ body{padding-bottom:var(--dock-h,4.6rem)}
 body:not(.mods-off) .mod-surligne{background:#FFE14D;color:inherit;border-radius:3px;padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 body.mods-off .mod-surligne{background:none;padding:0}
 body:not(.mods-off) .mod-encart{outline:3px solid var(--mod-cur);outline-offset:6px;border-radius:6px}
+/* Un lien ou un bouton garde sa couleur : le surlignage jaune ne s'y pose pas (règle de Gilles du 21/12/2026, « Découvrir les cours » doit avoir le même rendu que « Découvrir le coaching »). La modification reste repérée par la pastille et le cadre de l'encart. */
+body:not(.mods-off) a .mod-surligne,body:not(.mods-off) .btn .mod-surligne{background:none;padding:0;border-radius:0}
