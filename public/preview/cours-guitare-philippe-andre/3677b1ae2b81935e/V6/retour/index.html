@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Retour sur la V6 de ton site</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png">
+<script defer src="scroll-depliant.js"></script>
+<style>
+/* Styles communs aux pages de retour guidées S-569 (V0) et S-1103 (V1, V2, V3…). Une règle de style commune se modifie ICI, une seule fois.
+   Les styles propres à chaque page restent dans son <style>, après ce fichier. */
+/* Charte du portfolio de Gilles, mode dev (mêmes jetons que la page d'arrivée et le tarif). Sombre : theme-charte.css. */
+:root{
+  --bg:#FAFAF8;--surface:#ffffff;--surface-2:#F3F4F6;--text:#16181A;--muted:#6E7378;--border:#E6E4DF;
+  --accent:#2B4A4A;--accent-hover:#2B4A4A;--on-accent:#ffffff;--ink:#16181A;--on-danger:#ffffff;
+  --radius:10px;
+  --keep:142 72% 29%;--mod:28 90% 34%;--remove:0 72% 42%;--on-state:0 0% 100%;
+  --font-title:system-ui,-apple-system,"Segoe UI",sans-serif;--font-body:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root{--pal-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%236E7378' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-theme="dark"]{--on-danger:#16181A;--pal-chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%23A9AEB3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;border-color:var(--border)}
+html,body{margin:0}
+body{overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"rlig" 1,"calt" 1;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,textarea{font:inherit;color:inherit}
+.page{min-height:100dvh;display:flex;flex-direction:column;position:relative}
+.wrap{flex:1;padding:2.5rem 1.5rem}
+@media(min-width:768px){.wrap{padding:4rem 3rem}}
+.inner{max-width:72rem;margin:0 auto}
+/* Grands écrans : la page prend toute la largeur (marge de 3rem), l'aperçu (ordinateur ou mobile) reçoit la plus grande part. */
+@media(min-width:1200px){.inner{max-width:none}}
+.round{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:-1.5rem 0 2rem}
+@media(min-width:768px){.round{margin-top:-2.5rem}}
+.round .v{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.125rem;font-weight:600}
+.round .d{font-size:.875rem;color:var(--muted)}
+.card{border:1px solid var(--border);border-radius:10px;padding:1.5rem;background:var(--surface)}
+.card h2{font-size:.875rem;font-weight:600;margin:0 0 .75rem}
+.muted{color:var(--muted)}
+.small{font-size:.875rem}
+.xs{font-size:.75rem}
+/* Progression */
+.progress{margin-bottom:1.5rem}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:.5rem;flex-wrap:wrap}
+.progress-top .n{font-size:.75rem;font-weight:600}
+.saved{font-size:.75rem;color:var(--muted);display:inline-flex;align-items:center;gap:.375rem}
+.saved svg{width:12px;height:12px}
+.bar{height:.375rem;border-radius:999px;background:var(--surface-2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .25s}
+/* Étape */
+.step-title{font-size:1.25rem;font-weight:600;margin:0 0 .5rem;line-height:1.3}
+.step-intro{font-size:.875rem;color:var(--muted);margin:0 0 1.5rem;max-width:42rem}
+/* Boutons (modèle shadcn) */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;white-space:nowrap;border-radius:var(--radius);font-size:.875rem;font-weight:500;height:2.25rem;padding:.5rem 1rem;cursor:pointer;border:1px solid transparent;transition:background-color .15s,color .15s,opacity .15s;text-decoration:none}
+.btn:focus-visible,.seg button:focus-visible,.rate button:focus-visible,.arrow:focus-visible,.pill:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn svg{width:16px;height:16px;flex-shrink:0}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.btn-primary:hover{background:var(--accent)}
+.btn-outline{background:var(--bg);border-color:var(--border);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.btn-outline:hover{background:var(--surface-2);color:var(--text)}
+.btn-sm{height:2rem;padding:0 .75rem;font-size:.75rem}
+.btn-lg{height:2.5rem;padding:0 2rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+.nav-row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.nav-row .spacer{flex:1}
+/* Choix A/B */
+.ab{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:768px){.ab{grid-template-columns:1fr 1fr}}
+.prop{border:1px solid var(--border);border-radius:10px;padding:1rem;background:var(--surface);display:flex;flex-direction:column;min-width:0}
+.prop.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.prop .lab{font-size:.875rem;font-weight:600;margin:0 0 .75rem}
+.shot{display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;border:1px solid var(--border);border-radius:.5rem;overflow:hidden;margin-bottom:.75rem;background:color-mix(in srgb,var(--surface-2) 30%,transparent)}
+.shot img{display:block;width:100%;height:auto}
+.prop .acts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto}
+.btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+/* Sélecteur de proposition affichée */
+.viewbar{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+.viewbar .t{font-size:.75rem;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.seg button{background:var(--bg);border:0;padding:.375rem .75rem;font-size:.75rem;font-weight:500;cursor:pointer;height:2rem}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button:hover{background:var(--surface-2)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.seg button.on-keep{background:hsl(var(--keep));color:hsl(var(--on-state))}
+.seg button.on-mod{background:hsl(var(--mod));color:hsl(var(--on-state))}
+.seg3 button{padding:.375rem .5rem}
+.seg button.on-remove{background:hsl(var(--remove));color:hsl(var(--on-state))}
+/* Pastilles de page */
+.pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem}
+.pill{border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:.25rem .75rem;font-size:.8125rem;cursor:pointer;display:inline-flex;gap:.375rem;align-items:center}
+.pill:hover{background:var(--surface-2)}
+.pill.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.pill em{font-style:normal;font-size:.6875rem;opacity:.75}
+.pills{flex-wrap:nowrap;overflow-x:auto;scroll-behavior:smooth;padding:2px 2px 4px;scrollbar-width:thin}
+.pill{flex:0 0 auto;white-space:nowrap;position:relative}
+.pill svg{width:.875rem;height:.875rem;flex-shrink:0}
+span.pill{cursor:default}
+.pill.done{background:hsl(var(--keep));color:hsl(var(--on-state));border-color:hsl(var(--keep))}
+.pill.done:hover{background:hsl(var(--keep));filter:brightness(1.08)}
+.pill.gone{background:var(--surface-2);color:var(--muted);text-decoration:line-through;border-color:var(--border)}
+.pill.todo{background:var(--surface-2);color:var(--muted);border-style:dashed}
+.nav-sticky{position:sticky;bottom:0;z-index:6;background:var(--bg);margin-top:2rem;padding:.75rem 0;box-shadow:0 -1px 0 var(--border)}
+.nav-sticky .btn{min-height:2.75rem;padding:.5rem 1rem;font-size:.9375rem}
+html{scroll-padding-bottom:calc(var(--band,0px) + 1rem)}
+[data-selsec],.hs,.panel>*{scroll-margin-bottom:calc(var(--band,0px) + 1rem)}
+/* Liste de sections */
+.rows{display:flex;flex-direction:column;gap:.5rem;list-style:none;padding:0;margin:0}
+.row{display:flex;align-items:center;gap:.75rem;border:1px solid var(--border);border-radius:10px;padding:.625rem .75rem;background:var(--surface);min-width:0}
+.row .name{flex:1;min-width:0;font-size:.875rem;overflow-wrap:anywhere}
+.row.off .name{text-decoration:line-through;color:var(--muted)}
+.row.off{opacity:.75}
+.arrows{display:flex;gap:.25rem;flex-shrink:0}
+.arrow{width:2rem;height:2rem;border:1px solid var(--border);background:var(--bg);border-radius:var(--radius);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
+.arrow:hover{background:var(--surface-2)}
+.arrow:disabled{opacity:.4;cursor:not-allowed}
+.arrow svg{width:14px;height:14px}
+.addmore{margin-top:1.25rem}
+/* Notation */
+.rate{display:inline-flex;flex-wrap:wrap;gap:.5rem}
+.rate button{height:2rem;padding:0 .75rem;font-size:.75rem;font-weight:500;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.rate button:hover{background:var(--surface-2)}
+.rate button.on-like{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.rate button.on-change{background:var(--danger);color:var(--on-danger);border-color:var(--danger)}
+.rate button.on-none{background:var(--surface-2);color:var(--text);border-color:var(--ink)}
+.item{border:1px solid var(--border);border-radius:10px;padding:.875rem 1rem;background:var(--surface);min-width:0}
+.item+.item{margin-top:.5rem}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem 1rem;flex-wrap:wrap}
+.item-name{display:flex;align-items:center;gap:.75rem;font-size:.875rem;font-weight:500;min-width:0;overflow-wrap:anywhere}
+.sw{display:inline-flex;flex-shrink:0;border-radius:999px;overflow:hidden;width:2.25rem;height:1.5rem;border:1px solid var(--border)}
+.sw i{flex:1;display:block}
+.cmt{margin-top:.75rem}
+textarea{width:100%;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);padding:.625rem .75rem;font-size:.875rem;resize:vertical;min-height:4.5rem}
+textarea:focus{outline:2px solid var(--ink);outline-offset:0}
+textarea::placeholder{color:var(--muted)}
+/* Photos */
+.phgrid{display:grid;grid-template-columns:1fr;gap:1.25rem;align-items:start}
+@media(min-width:900px){.phgrid.cap{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.capture{position:relative;border:1px solid var(--border);border-radius:.5rem;overflow:hidden;background:color-mix(in srgb,var(--surface-2) 30%,transparent)}
+.capture img{display:block;width:100%;height:auto}
+.thumb{position:relative;width:5rem;height:3.5rem;flex-shrink:0;border-radius:.375rem;overflow:hidden;border:1px solid var(--border)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.ph-row{display:flex;align-items:center;gap:.75rem;border:1px solid var(--border);border-radius:10px;padding:.625rem .75rem;background:var(--surface);min-width:0;flex-wrap:wrap}
+.ph-row+.ph-row{margin-top:.5rem}
+.ph-row .info{flex:1;min-width:10rem}
+.ph-row .info b{display:block;font-size:.875rem;font-weight:500;overflow-wrap:anywhere}
+.ph-row .info span{font-size:.75rem;color:var(--muted)}
+.empty{border:1px dashed var(--border);border-radius:10px;padding:1.5rem;font-size:.875rem;color:var(--muted);text-align:center}
+/* Écran fusionné sections et photos */
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:1.5rem;align-items:start}
+@media(min-width:900px){.split{grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:2rem}}
+.i-wide{display:none}
+@media(min-width:900px){.i-wide{display:inline}.i-stack{display:none}}
+@media(min-width:1200px){.split{grid-template-columns:minmax(0,1.5fr) minmax(24rem,1fr)}}
+@media(min-width:1700px){.split{grid-template-columns:minmax(0,1.7fr) minmax(28rem,1fr);gap:2.5rem}}
+.stick{min-width:0}
+@media(min-width:900px){.stick{position:sticky;top:1rem}}
+.frame{border:1px solid var(--border);border-radius:.5rem;overflow-y:auto;overflow-x:hidden;background:color-mix(in srgb,var(--surface-2) 30%,transparent);max-height:26rem;position:relative;scroll-behavior:smooth}
+@media(min-width:900px){.frame{max-height:calc(100dvh - 2rem)}}
+.cap{position:relative;line-height:0}
+.cap img{display:block;width:100%;height:auto}
+.theme-hot{position:absolute;z-index:3;padding:0;border:0;border-radius:10px;background-repeat:no-repeat;cursor:pointer;outline:2px solid #a855f7;outline-offset:2px}
+.theme-hot:focus-visible{outline-width:3px}
+.zone{position:absolute;left:0;right:0;border:2px solid #fff;background:rgba(255,255,255,.06);pointer-events:none}
+.zone.off{border-style:dashed;border-color:rgba(255,255,255,.8);background:rgba(0,0,0,.55)}
+.zone .mk{position:absolute;left:.5rem;top:.5rem}
+.cap-dim{position:absolute;left:0;right:0;background:rgba(128,128,128,.4);-webkit-backdrop-filter:grayscale(1);backdrop-filter:grayscale(1);pointer-events:none}
+.zone.site.first .mk{top:50%;transform:translateY(-50%)}
+.pz{position:absolute;border:2px dashed var(--ink);pointer-events:none}
+.pz.change{border-color:var(--on-danger)}
+.pz.remove{border-style:solid}
+.pz .mk{position:absolute;right:.5rem;bottom:.5rem}
+.pz.tr .mk{top:.5rem;bottom:auto}
+.pz.mid .mk{top:50%;bottom:auto;transform:translateY(-50%)}
+/* Marqueur : UN SEUL composant, sur la capture et dans la liste. Rond blanc, chiffre noir, couleurs fixes (indépendantes du thème). */
+.mk{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:1.75rem;height:1.75rem;padding:0;border:0;border-radius:999px;background:#fff;color:#000;font:700 .8125rem/1 ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.45)}
+button.mk{cursor:pointer}
+button.mk:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.mk--photo{border-radius:.375rem;background:#111;color:#fff;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.45)}
+.mk--photo.mk--mod{background:hsl(var(--mod))}
+.mk--photo.mk--remove{background:#b91c1c}
+/* Surbrillance au clic sur un numéro : une seule règle, identique pour sections et photos, sur capture et sur plan. */
+:root{--hot:#a855f7;--hot-rgb:168,85,247}
+.zone.hot,.pz.hot,.pl-block.hot,.pl-strip.hot,.pl-ph.hot{border:4px solid var(--hot);border-style:solid;background:rgba(var(--hot-rgb),.14);box-shadow:0 0 0 2px #fff,0 0 14px 4px rgba(var(--hot-rgb),.4);z-index:2}
+/* Plan de page (page sans capture) */
+.plan{display:flex;flex-direction:column;gap:.5rem;padding:.75rem;line-height:1.5}
+.pl-block{position:relative;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;border:2px solid var(--border);border-radius:.5rem;padding:.625rem .75rem;background:var(--surface)}
+.pl-block.off{border-style:dashed;border-color:rgba(255,255,255,.8);opacity:.6}
+.pl-block.off .pl-name{text-decoration:line-through}
+.pl-name{flex:1 1 8rem;min-width:0;font-size:.8125rem;overflow-wrap:anywhere}
+.pl-ph{position:relative;display:block;width:5rem;height:3.5rem;border-radius:.375rem;overflow:hidden;border:2px dashed var(--ink);flex-shrink:0}
+.pl-ph img,.pl-strip img{display:block;width:100%;height:100%;object-fit:cover}
+.pl-ph .mk,.pl-strip .mk{position:absolute;right:.25rem;bottom:.25rem;width:1.375rem;height:1.375rem;font-size:.6875rem}
+.pl-strip{position:relative;height:2.25rem;border:2px dashed var(--ink);border-radius:.375rem;overflow:hidden}
+.sub{font-size:.875rem;font-weight:600;margin:1.5rem 0 .75rem}
+.sub:first-child{margin-top:0}
+.row{flex-wrap:wrap}
+/* Ligne entière cliquable (surbrillance sur la capture) ; les boutons Garder/Retirer et flèches gardent leur propre clic. */
+.look{cursor:pointer}
+.look:hover{border-color:var(--ink)}
+.look.sel{border-color:var(--hot);box-shadow:0 0 0 1px var(--hot)}
+.lookbtn{background:none;border:0;padding:0;margin:0;text-align:left;font:inherit;color:inherit;cursor:pointer;border-radius:.25rem}
+.lookbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ph-row .info.lookbtn{display:block}
+.seg button,.arrow{cursor:pointer}
+.row .name{flex:1 1 11rem}
+.ph-row .seg{flex-shrink:0}
+.ph-row .cmt,.row .cmt{flex-basis:100%;margin-top:.25rem}
+.pager{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.pager .n{font-size:.875rem;font-weight:600}
+.pager .dots{display:flex;gap:.375rem;flex:1;min-width:6rem}
+.pager .dots i{height:.375rem;flex:1;border-radius:999px;background:var(--surface-2)}
+.pager .dots i.on{background:var(--accent)}
+/* Récapitulatif */
+.alert{border:1px solid var(--danger);border-radius:10px;padding:1rem;margin:1.25rem 0 0;font-size:.875rem}
+.alert b{display:block;margin-bottom:.25rem}
+.alert ul{margin:.25rem 0 0;padding-left:1.25rem}
+.alert a{color:inherit;text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit}
+.thanks{font-size:.875rem;color:var(--muted)}
+/* Modale de rappel photos */
+.ovl{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:1rem}
+.dlg{width:100%;max-width:32rem;max-height:calc(100dvh - 2rem);overflow-y:auto;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:1.25rem;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.dlg h2{font-size:1.125rem;font-weight:600;margin:0 0 .75rem}
+.dlg p{font-size:.875rem;margin:0 0 .75rem}
+.dlg ul{margin:0 0 .75rem;padding-left:1.25rem;font-size:.875rem;overflow-wrap:anywhere}
+.dlg .nav-row{margin-top:1rem;flex-wrap:wrap;gap:.5rem}
+/* Étape 2 : une section à la fois (panneau de droite) */
+.panel{min-width:0}
+.pal-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem}
+.pal-q{font-size:.875rem;font-weight:500;flex-basis:100%}
+.pal-sel{flex:1;min-width:0;max-width:28rem;height:2.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit;font-size:.8125rem;padding:0 2.25rem 0 .75rem;appearance:none;-webkit-appearance:none;background-image:var(--pal-chev);background-repeat:no-repeat;background-position:right 14px center;background-size:12px 12px}
+.font-row{margin-top:1rem}
+.hs-name[role=button]{cursor:pointer}
+.hs-name[role=button]:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}
+.fsel{position:relative;flex:1;min-width:0;max-width:28rem}
+.fbtn{display:block;width:100%;max-width:none;height:auto;min-height:2.5rem;padding-top:.5rem;padding-bottom:.5rem;text-align:left;white-space:normal;line-height:1.35;cursor:pointer}
+.flist{position:absolute;top:calc(100% + 2px);left:0;right:0;z-index:5;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.18);overflow:hidden}
+.flist[hidden]{display:none}
+.fopt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--text);border:0;padding:.5rem .75rem;font:inherit;font-size:.8125rem;line-height:1.35;cursor:pointer;white-space:normal}
+.fopt+.fopt{border-top:1px solid var(--border)}
+.fopt:hover,.fopt:focus-visible{background:var(--surface-2)}
+.fopt:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.fopt[aria-selected="true"]{font-weight:700}
+.palbtn,.palopt{display:flex;align-items:center;gap:.5rem}
+.palbtn>span:last-child,.palopt>span:last-child{min-width:0}
+.pal-list{max-height:min(22rem,60vh);overflow-y:auto}
+.pg-keep{margin-top:1.5rem}
+.pg-zone.off{opacity:.7;filter:grayscale(1);cursor:not-allowed}
+.pg-zone.off *{pointer-events:none}
+.font-hint{margin:.25rem 0 0}
+.pal-sel:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pal-chip i{height:1.5rem}
+.pal-opt{display:flex;align-items:center;gap:.5rem;border:1px solid var(--border);border-radius:var(--radius);padding:.375rem .625rem;background:var(--bg);font-size:.75rem;font-weight:500;cursor:pointer;min-width:0}
+.pal-opt:hover{background:var(--surface-2)}
+.pal-opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink);background:var(--surface)}
+.pal-opt:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.zone.site:not(.hot){border:0;background:none;box-shadow:none}
+.col-box{display:grid;gap:.75rem;margin-top:.75rem;max-width:24rem}
+.col-row label{display:block;font-size:.875rem;font-weight:600;margin-bottom:.25rem}
+.col-in{display:flex;gap:.5rem;align-items:center}
+.col-txt{flex:1;min-width:0;height:2.5rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);color:var(--text);font:inherit;font-size:.875rem;padding:0 .75rem}
+.col-txt[aria-invalid="true"]{border-color:var(--text);border-width:2px}
+.col-txt:focus-visible,.col-pick:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.col-pick{width:2.5rem;height:2.5rem;padding:2px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg);flex-shrink:0;cursor:pointer}
+.col-err{margin:.25rem 0 0;font-size:.8125rem;color:var(--text);min-height:0}
+.col-err:not(:empty)::before{content:"Erreur : ";font-weight:700}
+.pal-chip{display:inline-flex;border-radius:4px;overflow:hidden;border:1px solid var(--border);flex-shrink:0}
+.pal-chip i{display:block;width:.875rem;height:1.125rem}
+.pal-name{overflow-wrap:anywhere}
+.hs{border:1px solid var(--border);border-radius:10px;padding:.625rem .75rem;background:var(--surface);min-width:0;cursor:pointer}
+.hs.sel{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.hs.off .hs-name{opacity:.55;text-decoration:line-through}
+.hs-head{display:flex;align-items:center;gap:.5rem .75rem;flex-wrap:wrap}
+.hs-name{flex:1;min-width:8rem;font-size:.875rem;font-weight:600;overflow-wrap:anywhere}
+.hs-sub{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);display:grid;gap:.625rem;cursor:default}
+.hs-sub .chk{display:flex;gap:.5rem;align-items:center;font-size:.875rem;cursor:pointer}
+.hs-sub .cmt,.hs-sub .filerow,.hs-sub .seg{margin-top:.25rem}
+.hs-sub textarea{width:100%}
+.panel .sub{margin:1.5rem 0 .75rem}
+.sec-head{display:flex;align-items:center;gap:.75rem;margin:0 0 1rem}
+.sec-head h2{margin:0;font-size:1.125rem;line-height:1.3;font-weight:800;letter-spacing:-.01em;color:var(--ink);overflow-wrap:anywhere;min-width:0}
+.panel>.lib{margin:0 0 .5rem}
+.panel>.sub:first-child{margin-top:0}
+.stack{display:flex;flex-direction:column;gap:.5rem}
+.stack .item,.stack .ph-row{margin:0}
+.grp{margin:0 0 .75rem}
+.filerow{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;flex-basis:100%}
+.filebtn{position:relative}
+.filebtn:focus-within{outline:3px solid var(--ink);outline-offset:3px}
+.fname{font-size:.8125rem;color:var(--muted);overflow-wrap:anywhere;min-width:0}
+.item-head .btn-sm{flex-shrink:0}
+/* Barre du mockup (hors page de Philippe) */
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Habillage charte : navbar, boutons, cartes, typo (mêmes règles que la page d'arrivée et le tarif) */
+body{font-size:16px;line-height:1.5;overflow-x:hidden}
+header.top{background:transparent;color:var(--text);border-top:4px solid var(--accent)}
+header.top .wrap{display:flex;align-items:center;gap:12px;padding:18px 16px;flex:none;max-width:1120px;margin:0 auto}
+@media(min-width:1200px){header.top .wrap{max-width:none;padding-inline:3rem}}
+@media(min-width:768px){header.top .wrap{padding:18px 32px}}
+.brand-home{border:0;background:none;padding:0;margin:0;cursor:pointer;flex:none;display:block;border-radius:8px;line-height:0}
+.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.brand-mark{width:44px;height:44px;flex:none;display:block}
+.brand{flex:0 1 auto;min-width:0}
+.brand-link{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;display:block;border-radius:8px}
+.brand-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.brand-name{display:block;font-weight:700;font-size:20px;line-height:normal;color:var(--ink)}
+.brand-sub{display:block;font-size:14px;color:var(--muted);line-height:1.3}
+.versions{flex:none;display:flex;align-items:center;gap:8px;list-style:none;margin:0 0 0 auto;padding:0}
+.ver-btn{min-width:44px;height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-weight:600;font-size:13px;display:inline-flex;align-items:center;justify-content:center}
+.ver-btn[aria-current="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.ver-btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,.step-title{color:var(--ink);font-weight:800;letter-spacing:-.01em}
+.step-title{font-size:clamp(22px,3vw,28px);line-height:1.2}
+.card h2,.dlg h2{font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.lib{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);margin:0 0 6px}
+.btn{border-radius:10px;font-weight:700;font-size:13px;transition:transform .2s ease,box-shadow .2s ease,background-color .15s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,18,16,.12)}
+.btn:active{transform:translateY(1px) scale(.97);box-shadow:none}
+.btn:disabled{transform:none}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:none}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-outline{background:none;color:var(--text);border:1px solid var(--text);box-shadow:none}
+.btn-outline:hover{background:none;color:var(--text)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.carte{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;min-width:0}
+.version{display:inline-flex;align-items:baseline;gap:10px;font-size:14px;color:var(--muted)}
+.version b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;color:var(--ink)}
+.credit{margin:32px 0 24px;padding:12px 8px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:20px;font-size:14px;line-height:20px;color:var(--muted)}
+.credit a{display:flex;align-items:center;color:inherit;text-decoration:none;transition:color .15s}
+.credit a:hover{color:var(--text)}
+.credit .credit-gc{gap:10px}
+.credit .credit-gc img{height:32px;width:auto;opacity:.9}
+.credit .credit-gc span{text-decoration:underline}
+.credit .credit-li{gap:6px}
+.credit .credit-li svg{width:18px;height:18px}
+.compact .round{display:none}
+.on-step1 .round{display:none}
+#main-wrap.step2-wrap{padding-bottom:calc(var(--band,0px) + .5rem)}
+#main-wrap.step2-wrap + .credit{margin-top:.5rem}
+#main-wrap.compact-wrap{padding-top:1rem}
+@media(min-width:768px){#main-wrap.compact-wrap{padding-top:1.5rem}}
+@media(prefers-reduced-motion:reduce){.btn,.ver-btn{transition:none}.btn:hover,.btn:focus-visible,.btn:active{transform:none}}
+.nav-hint{font-size:.8125rem;color:var(--muted);margin-right:.75rem;align-self:center;text-align:right}
+
+.btn[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.rv-miss{scroll-margin:5rem 0;outline:2px solid #c62828;outline-offset:2px;border-radius:10px;box-shadow:0 0 0 4px rgba(198,40,40,.18)}
+
+</style>
+<link rel="stylesheet" href="retour-v6.css">
+</head>
+<body data-cle="retour-v6-philippe-2">
+<div class="page">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand-home" href="../../" aria-label="Retour à la frise de ton site"><img class="brand-mark" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""></a>
+      <div class="brand"><span class="brand-name">Philippe André</span><span class="brand-sub">Cours de guitare à Rezé</span></div>
+      <ul class="versions"><li><span class="ver-btn" aria-current="true">V6</span></li></ul>
+    </div>
+  </header>
+  <div class="wrap" id="main-wrap">
+    <div class="inner" id="inner">
+  <h1 class="step-title">Dernière vérification avant la mise en ligne</h1>
+  <h2 id="titre-rapport" hidden>Retour de Philippe André sur la V6</h2>
+  <h2 class="sub">Les tests à faire</h2>
+  <div class="pc-liste">
+
+    <details class="pc-depliant" name="point">
+      <summary><span class="pc-depliant-titre"><b>1. Envoyer un message avec le formulaire</b></span><span class="resume" data-resume></span></summary>
+      <div class="pc-depliant-corps corps">
+        <p>Le formulaire de la page Contact doit t'envoyer un e-mail à chaque message. Voici les étapes pour vérifier.</p>
+        <ol class="etapes"><li>Ouvre la page <a href="../contact.html" target="_blank" rel="noopener">Contact</a>.</li><li>Remplis le formulaire.</li><li>Clique sur « Envoyer ».</li><li>Un message de confirmation doit s'afficher à l'écran.</li><li>Un e-mail doit arriver sur la boîte philippeandre.musique@gmail.com.</li></ol>
+        <div class="choix"><span class="q">Le message de confirmation s'affiche-t-il et l'e-mail est-il bien arrivé ?</span>
+          <div class="reponses" role="group" aria-label="Réponse"><button type="button" aria-pressed="false">Ça marche</button><button type="button" aria-pressed="false" data-texte>Il y a un souci</button></div>
+          <textarea hidden rows="3" aria-label="Décris le souci" placeholder="Décris ce qui ne va pas : sur quelle page, ce que tu vois, ce que tu attendais."></textarea></div>
+      </div>
+    </details>
+
+    <details class="pc-depliant" name="point">
+      <summary><span class="pc-depliant-titre"><b>2. Ce qui s'affiche quand ton site est recherché sur Google</b></span><span class="resume" data-resume></span></summary>
+      <div class="pc-depliant-corps corps">
+        <div class="intro-lignes"><p>Aujourd'hui, quand quelqu'un cherche ton site sur Google, le titre de chaque page sert de titre dans les résultats, avec sa description.</p>
+        <p>Au-delà de 60 caractères, Google coupe ce titre. C'est le cas de six de tes pages.</p>
+        <p>Pour elles, je te propose un titre plus court, qui remplace le titre actuel dans Google (et dans l'onglet du navigateur). Les grands titres affichés dans tes pages ne changent pas.</p>
+        <p>Valide-les page par page.</p></div>
+        <div class="pas-a-pas" data-pas>
+          <div class="puces" role="group" aria-label="Les pages à valider"><button type="button" class="puce" aria-current="step">Exemple</button><button type="button" class="puce">Accueil</button><button type="button" class="puce">Le prof</button><button type="button" class="puce">Cours</button><button type="button" class="puce">Coaching</button><button type="button" class="puce">Interview</button><button type="button" class="puce">Témoignages</button><button type="button" class="puce">Modalités</button><button type="button" class="puce">Liens</button><button type="button" class="puce">Contact</button><button type="button" class="puce">Mentions légales</button></div>
+          <section class="pas" data-pas-nom="Exemple">
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr</span></div></div><div class="gg-titre" data-max="60">Cours de guitare &amp; Coaching musical | Philippe André</div><div class="gg-desc" data-max="160">Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant.</div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Voici, à peu près, ce que verront les personnes qui cherchent ton site sur Google (ici, la page d'accueil). Le résultat se compose de :</p>
+              <ol class="etapes"><li><b>Le nom et l'adresse</b> du site, en haut.</li><li><b>Le titre</b>, en bleu. Au-delà de 60 caractères environ, Google le coupe avec « … ».</li><li><b>La description</b>, en gris dessous. Au-delà de 160 caractères environ, elle est coupée aussi.</li></ol>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Accueil" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr</span></div></div><div class="gg-titre" data-max="60">Cours de guitare &amp; Coaching musical | Philippe André</div><div class="gg-desc" data-max="160">Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant.</div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr</b> sur Google</p>
+              <div class="choix ligne" data-page="Accueil, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre Google : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre Google : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Cours de guitare &amp; Coaching musical | Philippe André" data-cible=".gg-titre">Cours de guitare &amp; Coaching musical | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Accueil, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant." data-cible=".gg-desc">Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Le prof" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><span class="gg-lib">Aujourd'hui : titre de 67 caractères, coupé par Google</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › le-prof</span></div></div><div class="gg-titre" data-max="60">Mon parcours de musicien, guitariste et professeur | Philippe André</div><div class="gg-desc" data-max="160">Mon parcours de musicien, guitariste de scène et professeur depuis 1997. Sweet&#x27;n&#x27;Salt, création solo et albums photo.</div></div><div class="gg-propose"><div class="gg-res"><span class="gg-lib">Avec le titre proposé : 51 caractères, affiché en entier</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › le-prof</span></div></div><div class="gg-titre" data-max="60">Mon parcours de guitariste et prof | Philippe André</div><div class="gg-desc" data-max="160">Mon parcours de musicien, guitariste de scène et professeur depuis 1997. Sweet&#x27;n&#x27;Salt, création solo et albums photo.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/le-prof.html</b> sur Google : le titre actuel est coupé, je te propose un titre plus court (il s'affiche aussi dans l'onglet du navigateur).</p>
+              <div class="choix ligne" data-page="Le prof, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?"><button type="button" aria-pressed="false">Je prends ce titre court</button><button type="button" aria-pressed="false">Je garde le titre coupé</button><button type="button" aria-pressed="false" data-texte>J'en veux un autre</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Mon parcours de guitariste et prof | Philippe André" data-cible=".gg-propose .gg-titre">Mon parcours de guitariste et prof | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Le prof, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Mon parcours de musicien, guitariste de scène et professeur depuis 1997. Sweet&#x27;n&#x27;Salt, création solo et albums photo." data-cible=".gg-desc">Mon parcours de musicien, guitariste de scène et professeur depuis 1997. Sweet&#x27;n&#x27;Salt, création solo et albums photo.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Cours" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><span class="gg-lib">Aujourd'hui : titre de 63 caractères, coupé par Google</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › cours</span></div></div><div class="gg-titre" data-max="60">Cours de guitare sur-mesure, niveaux 1, 2 et 3 | Philippe André</div><div class="gg-desc" data-max="160">Trois niveaux de cours de guitare individuels à Rezé, des débutants aux guitaristes ambitieux, et Les Vendredis Intensifs : masterclass et coaching guitare.</div></div><div class="gg-propose"><div class="gg-res"><span class="gg-lib">Avec le titre proposé : 55 caractères, affiché en entier</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › cours</span></div></div><div class="gg-titre" data-max="60">Cours de guitare sur-mesure, 3 niveaux | Philippe André</div><div class="gg-desc" data-max="160">Trois niveaux de cours de guitare individuels à Rezé, des débutants aux guitaristes ambitieux, et Les Vendredis Intensifs : masterclass et coaching guitare.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/cours.html</b> sur Google : le titre actuel est coupé, je te propose un titre plus court (il s'affiche aussi dans l'onglet du navigateur).</p>
+              <div class="choix ligne" data-page="Cours, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?"><button type="button" aria-pressed="false">Je prends ce titre court</button><button type="button" aria-pressed="false">Je garde le titre coupé</button><button type="button" aria-pressed="false" data-texte>J'en veux un autre</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Cours de guitare sur-mesure, 3 niveaux | Philippe André" data-cible=".gg-propose .gg-titre">Cours de guitare sur-mesure, 3 niveaux | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Cours, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Trois niveaux de cours de guitare individuels à Rezé, des débutants aux guitaristes ambitieux, et Les Vendredis Intensifs : masterclass et coaching guitare." data-cible=".gg-desc">Trois niveaux de cours de guitare individuels à Rezé, des débutants aux guitaristes ambitieux, et Les Vendredis Intensifs : masterclass et coaching guitare.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Coaching" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><span class="gg-lib">Aujourd'hui : titre de 80 caractères, coupé par Google</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › coaching</span></div></div><div class="gg-titre" data-max="60">Coaching musical sur l&#x27;Agglo nantaise, artistes solo et groupes | Philippe André</div><div class="gg-desc" data-max="160">Coaching musical sur l&#x27;Agglo nantaise pour artistes solo et groupes amateurs : arrangements, mise en place rythmique, préparation scénique, gestion du son.</div></div><div class="gg-propose"><div class="gg-res"><span class="gg-lib">Avec le titre proposé : 59 caractères, affiché en entier</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › coaching</span></div></div><div class="gg-titre" data-max="60">Coaching musical à Nantes, solo et groupes | Philippe André</div><div class="gg-desc" data-max="160">Coaching musical sur l&#x27;Agglo nantaise pour artistes solo et groupes amateurs : arrangements, mise en place rythmique, préparation scénique, gestion du son.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/coaching.html</b> sur Google : le titre actuel est coupé, je te propose un titre plus court (il s'affiche aussi dans l'onglet du navigateur).</p>
+              <div class="choix ligne" data-page="Coaching, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?"><button type="button" aria-pressed="false">Je prends ce titre court</button><button type="button" aria-pressed="false">Je garde le titre coupé</button><button type="button" aria-pressed="false" data-texte>J'en veux un autre</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Coaching musical à Nantes, solo et groupes | Philippe André" data-cible=".gg-propose .gg-titre">Coaching musical à Nantes, solo et groupes | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Coaching, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Coaching musical sur l&#x27;Agglo nantaise pour artistes solo et groupes amateurs : arrangements, mise en place rythmique, préparation scénique, gestion du son." data-cible=".gg-desc">Coaching musical sur l&#x27;Agglo nantaise pour artistes solo et groupes amateurs : arrangements, mise en place rythmique, préparation scénique, gestion du son.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Interview" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><span class="gg-lib">Aujourd'hui : titre de 70 caractères, coupé par Google</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › interview</span></div></div><div class="gg-titre" data-max="60">Interview de Philippe André, guitariste et professeur | Philippe André</div><div class="gg-desc" data-max="160">Interview de novembre 2019 : mon parcours, ma pédagogie, la place du solfège, mes guitares et mes conseils aux débutants.</div></div><div class="gg-propose"><div class="gg-res"><span class="gg-lib">Avec le titre proposé : 40 caractères, affiché en entier</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › interview</span></div></div><div class="gg-titre" data-max="60">Interview du guitariste | Philippe André</div><div class="gg-desc" data-max="160">Interview de novembre 2019 : mon parcours, ma pédagogie, la place du solfège, mes guitares et mes conseils aux débutants.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/interview.html</b> sur Google : le titre actuel est coupé, je te propose un titre plus court (il s'affiche aussi dans l'onglet du navigateur).</p>
+              <div class="choix ligne" data-page="Interview, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?"><button type="button" aria-pressed="false">Je prends ce titre court</button><button type="button" aria-pressed="false">Je garde le titre coupé</button><button type="button" aria-pressed="false" data-texte>J'en veux un autre</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Interview du guitariste | Philippe André" data-cible=".gg-propose .gg-titre">Interview du guitariste | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Interview, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Interview de novembre 2019 : mon parcours, ma pédagogie, la place du solfège, mes guitares et mes conseils aux débutants." data-cible=".gg-desc">Interview de novembre 2019 : mon parcours, ma pédagogie, la place du solfège, mes guitares et mes conseils aux débutants.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Témoignages" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><span class="gg-lib">Aujourd'hui : titre de 68 caractères, coupé par Google</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › temoignages</span></div></div><div class="gg-titre" data-max="60">Témoignages d&#x27;élèves, d&#x27;artistes solo et de groupes | Philippe André</div><div class="gg-desc" data-max="160">Les retours d&#x27;élèves ayant suivi mes cours de guitare et ceux d&#x27;artistes solo et de groupes accompagnés en coaching.</div></div><div class="gg-propose"><div class="gg-res"><span class="gg-lib">Avec le titre proposé : 51 caractères, affiché en entier</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › temoignages</span></div></div><div class="gg-titre" data-max="60">Témoignages d'élèves et d'artistes | Philippe André</div><div class="gg-desc" data-max="160">Les retours d&#x27;élèves ayant suivi mes cours de guitare et ceux d&#x27;artistes solo et de groupes accompagnés en coaching.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/temoignages.html</b> sur Google : le titre actuel est coupé, je te propose un titre plus court (il s'affiche aussi dans l'onglet du navigateur).</p>
+              <div class="choix ligne" data-page="Témoignages, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?"><button type="button" aria-pressed="false">Je prends ce titre court</button><button type="button" aria-pressed="false">Je garde le titre coupé</button><button type="button" aria-pressed="false" data-texte>J'en veux un autre</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Témoignages d&#x27;élèves et d&#x27;artistes | Philippe André" data-cible=".gg-propose .gg-titre">Témoignages d&#x27;élèves et d&#x27;artistes | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Témoignages, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Les retours d&#x27;élèves ayant suivi mes cours de guitare et ceux d&#x27;artistes solo et de groupes accompagnés en coaching." data-cible=".gg-desc">Les retours d&#x27;élèves ayant suivi mes cours de guitare et ceux d&#x27;artistes solo et de groupes accompagnés en coaching.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Modalités" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><span class="gg-lib">Aujourd'hui : titre de 67 caractères, coupé par Google</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › modalites</span></div></div><div class="gg-titre" data-max="60">Modalités : tarifs, agenda et conditions des cours | Philippe André</div><div class="gg-desc" data-max="160">Forfaits mensuels modulables à partir de 27 euros de l&#x27;heure, cours isolé à 35 euros, agenda annuel, règlement et conditions d&#x27;annulation.</div></div><div class="gg-propose"><div class="gg-res"><span class="gg-lib">Avec le titre proposé : 55 caractères, affiché en entier</span><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › modalites</span></div></div><div class="gg-titre" data-max="60">Tarifs, agenda et conditions des cours | Philippe André</div><div class="gg-desc" data-max="160">Forfaits mensuels modulables à partir de 27 euros de l&#x27;heure, cours isolé à 35 euros, agenda annuel, règlement et conditions d&#x27;annulation.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/modalites.html</b> sur Google : le titre actuel est coupé, je te propose un titre plus court (il s'affiche aussi dans l'onglet du navigateur).</p>
+              <div class="choix ligne" data-page="Modalités, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : prendre le titre court, garder le titre coupé ou en choisir un autre ?"><button type="button" aria-pressed="false">Je prends ce titre court</button><button type="button" aria-pressed="false">Je garde le titre coupé</button><button type="button" aria-pressed="false" data-texte>J'en veux un autre</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Tarifs, agenda et conditions des cours | Philippe André" data-cible=".gg-propose .gg-titre">Tarifs, agenda et conditions des cours | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Modalités, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Forfaits mensuels modulables à partir de 27 euros de l&#x27;heure, cours isolé à 35 euros, agenda annuel, règlement et conditions d&#x27;annulation." data-cible=".gg-desc">Forfaits mensuels modulables à partir de 27 euros de l&#x27;heure, cours isolé à 35 euros, agenda annuel, règlement et conditions d&#x27;annulation.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Liens" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › liens</span></div></div><div class="gg-titre" data-max="60">Liens utiles pour guitaristes et musiciens | Philippe André</div><div class="gg-desc" data-max="160">Luthier, réparateur d&#x27;amplis, kinésithérapeute des musiciens, studios, partitions, webzine et supports vierges à télécharger en PDF.</div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/liens.html</b> sur Google</p>
+              <div class="choix ligne" data-page="Liens, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre Google : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre Google : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Liens utiles pour guitaristes et musiciens | Philippe André" data-cible=".gg-titre">Liens utiles pour guitaristes et musiciens | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Liens, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Luthier, réparateur d&#x27;amplis, kinésithérapeute des musiciens, studios, partitions, webzine et supports vierges à télécharger en PDF." data-cible=".gg-desc">Luthier, réparateur d&#x27;amplis, kinésithérapeute des musiciens, studios, partitions, webzine et supports vierges à télécharger en PDF.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Contact" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › contact</span></div></div><div class="gg-titre" data-max="60">Me contacter | Philippe André, cours de guitare et coaching</div><div class="gg-desc" data-max="160">Contactez-moi par téléphone ou par e-mail pour vos cours de guitare à Rezé ou votre coaching musical sur l&#x27;Agglo nantaise.</div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/contact.html</b> sur Google</p>
+              <div class="choix ligne" data-page="Contact, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre Google : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre Google : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Me contacter | Philippe André, cours de guitare et coaching" data-cible=".gg-titre">Me contacter | Philippe André, cours de guitare et coaching</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Contact, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Contactez-moi par téléphone ou par e-mail pour vos cours de guitare à Rezé ou votre coaching musical sur l&#x27;Agglo nantaise." data-cible=".gg-desc">Contactez-moi par téléphone ou par e-mail pour vos cours de guitare à Rezé ou votre coaching musical sur l&#x27;Agglo nantaise.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Mentions légales" hidden>
+            <div class="pas-grille">
+              <div class="gg-pile"><div class="gg-res"><div class="gg-site"><img class="gg-fav" src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_logo.jpg" alt=""><div class="gg-site-t"><span class="gg-nom">Philippe André</span><span class="gg-url">philippeandre-musique.fr › mentions-legales</span></div></div><div class="gg-titre" data-max="60">Mentions légales et confidentialité | Philippe André</div><div class="gg-desc" data-max="160">Éditeur, hébergeur, données personnelles du formulaire de contact et droits des visiteurs du site de Philippe André, cours de guitare à Rezé.</div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si quelqu'un cherche <b>philippeandre-musique.fr/mentions-legales.html</b> sur Google</p>
+              <div class="choix ligne" data-page="Mentions légales, titre Google">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre Google : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre Google : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Mentions légales et confidentialité | Philippe André" data-cible=".gg-titre">Mentions légales et confidentialité | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Mentions légales, description Google">
+              <div class="cp-page"><b>Description</b></div>
+              <span class="q sr">La description Google : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="La description Google : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ta description à la place" placeholder="Ta description à la place" data-orig="Éditeur, hébergeur, données personnelles du formulaire de contact et droits des visiteurs du site de Philippe André, cours de guitare à Rezé." data-cible=".gg-desc">Éditeur, hébergeur, données personnelles du formulaire de contact et droits des visiteurs du site de Philippe André, cours de guitare à Rezé.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <div class="pas-nav"><button type="button" class="btn btn-outline" data-prec>← Précédent</button><span class="pas-pos" data-pos aria-live="polite"></span><button type="button" class="btn btn-primary" data-suiv>Suivant →</button></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="pc-depliant" name="point">
+      <summary><span class="pc-depliant-titre"><b>3. Ce qui s'affiche quand ton site est partagé</b></span><span class="resume" data-resume></span></summary>
+      <div class="pc-depliant-corps corps">
+        <div class="intro-lignes"><p>Quand quelqu'un partage le lien de ton site, une carte s'affiche avec une image, l'adresse, un titre et un texte.</p>
+        <p>WhatsApp, Facebook ou LinkedIn peuvent la présenter un peu différemment.</p>
+        <p>Valide-la page par page.</p></div>
+        <div class="pas-a-pas" data-pas>
+          <div class="puces" role="group" aria-label="Les cartes à valider"><button type="button" class="puce" aria-current="step">Exemple</button><button type="button" class="puce">Image et adresse</button><button type="button" class="puce">Accueil</button><button type="button" class="puce">Le prof</button><button type="button" class="puce">Cours</button><button type="button" class="puce">Coaching</button><button type="button" class="puce">Interview</button><button type="button" class="puce">Témoignages</button><button type="button" class="puce">Modalités</button><button type="button" class="puce">Liens</button><button type="button" class="puce">Contact</button><button type="button" class="puce">Mentions légales</button></div>
+          <section class="pas" data-pas-nom="Exemple">
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Cours de guitare &amp; Coaching musical | Philippe André</div><div class="d">Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Voici, à peu près, la carte que verront tes contacts (ici, quand tu partages <b>philippeandre-musique.fr</b>). Elle se compose de quatre éléments :</p>
+              <ol class="etapes"><li><b>L'image</b>, en haut.</li><li><b>L'adresse</b> de ton site, sous l'image.</li><li><b>Le titre</b>, en gras.</li><li><b>Le texte</b>, juste dessous.</li></ol>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Image et adresse" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">L'image et l'adresse sont les mêmes pour toutes les pages.</p>
+              <div class="choix ligne" data-page="Image">
+              <div class="cp-page"><b>Image</b></div>
+              <span class="q sr">L'image : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="L'image : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Quelle image souhaites-tu à la place ?" placeholder="Quelle image souhaites-tu à la place ?"></textarea></div>
+              <div class="choix ligne" data-page="Adresse">
+              <div class="cp-page"><b>Adresse</b></div>
+              <span class="q sr">L'adresse du site : la garder ou la modifier ?</span>
+              <div class="reponses" role="group" aria-label="L'adresse du site : la garder ou la modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Que souhaites-tu changer dans l'adresse ?" placeholder="Que souhaites-tu changer dans l'adresse ?"></textarea></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Accueil" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Cours de guitare &amp; Coaching musical | Philippe André</div><div class="d">Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr</b></p>
+              <div class="choix ligne" data-page="Accueil, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Cours de guitare &amp; Coaching musical | Philippe André" data-cible=".cp-txt .t">Cours de guitare &amp; Coaching musical | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Accueil, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant." data-cible=".cp-txt .d">Cours particuliers de guitare et de musique à Rezé. Accompagnement de projets musicaux. Philippe André, musicien professionnel et professeur indépendant.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Le prof" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Mon parcours de musicien, guitariste et professeur | Philippe André</div><div class="d">Mon parcours de musicien, guitariste de scène et professeur depuis 1997. Sweet&#x27;n&#x27;Salt, création solo et albums photo.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/le-prof.html</b></p>
+              <div class="choix ligne" data-page="Le prof, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Mon parcours de musicien, guitariste et professeur | Philippe André" data-cible=".cp-txt .t">Mon parcours de musicien, guitariste et professeur | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Le prof, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Mon parcours de musicien, guitariste de scène et professeur depuis 1997. Sweet&#x27;n&#x27;Salt, création solo et albums photo." data-cible=".cp-txt .d">Mon parcours de musicien, guitariste de scène et professeur depuis 1997. Sweet&#x27;n&#x27;Salt, création solo et albums photo.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Cours" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Cours de guitare sur-mesure, niveaux 1, 2 et 3 | Philippe André</div><div class="d">Trois niveaux de cours de guitare individuels à Rezé, des débutants aux guitaristes ambitieux, et Les Vendredis Intensifs : masterclass et coaching guitare.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/cours.html</b></p>
+              <div class="choix ligne" data-page="Cours, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Cours de guitare sur-mesure, niveaux 1, 2 et 3 | Philippe André" data-cible=".cp-txt .t">Cours de guitare sur-mesure, niveaux 1, 2 et 3 | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Cours, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Trois niveaux de cours de guitare individuels à Rezé, des débutants aux guitaristes ambitieux, et Les Vendredis Intensifs : masterclass et coaching guitare." data-cible=".cp-txt .d">Trois niveaux de cours de guitare individuels à Rezé, des débutants aux guitaristes ambitieux, et Les Vendredis Intensifs : masterclass et coaching guitare.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Coaching" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Coaching musical sur l&#x27;Agglo nantaise, artistes solo et groupes | Philippe André</div><div class="d">Coaching musical sur l&#x27;Agglo nantaise pour artistes solo et groupes amateurs : arrangements, mise en place rythmique, préparation scénique, gestion du son.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/coaching.html</b></p>
+              <div class="choix ligne" data-page="Coaching, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Coaching musical sur l&#x27;Agglo nantaise, artistes solo et groupes | Philippe André" data-cible=".cp-txt .t">Coaching musical sur l&#x27;Agglo nantaise, artistes solo et groupes | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Coaching, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Coaching musical sur l&#x27;Agglo nantaise pour artistes solo et groupes amateurs : arrangements, mise en place rythmique, préparation scénique, gestion du son." data-cible=".cp-txt .d">Coaching musical sur l&#x27;Agglo nantaise pour artistes solo et groupes amateurs : arrangements, mise en place rythmique, préparation scénique, gestion du son.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Interview" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Interview de Philippe André, guitariste et professeur | Philippe André</div><div class="d">Interview de novembre 2019 : mon parcours, ma pédagogie, la place du solfège, mes guitares et mes conseils aux débutants.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/interview.html</b></p>
+              <div class="choix ligne" data-page="Interview, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Interview de Philippe André, guitariste et professeur | Philippe André" data-cible=".cp-txt .t">Interview de Philippe André, guitariste et professeur | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Interview, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Interview de novembre 2019 : mon parcours, ma pédagogie, la place du solfège, mes guitares et mes conseils aux débutants." data-cible=".cp-txt .d">Interview de novembre 2019 : mon parcours, ma pédagogie, la place du solfège, mes guitares et mes conseils aux débutants.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Témoignages" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Témoignages d&#x27;élèves, d&#x27;artistes solo et de groupes | Philippe André</div><div class="d">Les retours d&#x27;élèves ayant suivi mes cours de guitare et ceux d&#x27;artistes solo et de groupes accompagnés en coaching.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/temoignages.html</b></p>
+              <div class="choix ligne" data-page="Témoignages, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Témoignages d&#x27;élèves, d&#x27;artistes solo et de groupes | Philippe André" data-cible=".cp-txt .t">Témoignages d&#x27;élèves, d&#x27;artistes solo et de groupes | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Témoignages, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Les retours d&#x27;élèves ayant suivi mes cours de guitare et ceux d&#x27;artistes solo et de groupes accompagnés en coaching." data-cible=".cp-txt .d">Les retours d&#x27;élèves ayant suivi mes cours de guitare et ceux d&#x27;artistes solo et de groupes accompagnés en coaching.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Modalités" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Modalités : tarifs, agenda et conditions des cours | Philippe André</div><div class="d">Forfaits mensuels modulables à partir de 27 euros de l&#x27;heure, cours isolé à 35 euros, agenda annuel, règlement et conditions d&#x27;annulation.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/modalites.html</b></p>
+              <div class="choix ligne" data-page="Modalités, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Modalités : tarifs, agenda et conditions des cours | Philippe André" data-cible=".cp-txt .t">Modalités : tarifs, agenda et conditions des cours | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Modalités, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Forfaits mensuels modulables à partir de 27 euros de l&#x27;heure, cours isolé à 35 euros, agenda annuel, règlement et conditions d&#x27;annulation." data-cible=".cp-txt .d">Forfaits mensuels modulables à partir de 27 euros de l&#x27;heure, cours isolé à 35 euros, agenda annuel, règlement et conditions d&#x27;annulation.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Liens" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Liens utiles pour guitaristes et musiciens | Philippe André</div><div class="d">Luthier, réparateur d&#x27;amplis, kinésithérapeute des musiciens, studios, partitions, webzine et supports vierges à télécharger en PDF.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/liens.html</b></p>
+              <div class="choix ligne" data-page="Liens, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Liens utiles pour guitaristes et musiciens | Philippe André" data-cible=".cp-txt .t">Liens utiles pour guitaristes et musiciens | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Liens, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Luthier, réparateur d&#x27;amplis, kinésithérapeute des musiciens, studios, partitions, webzine et supports vierges à télécharger en PDF." data-cible=".cp-txt .d">Luthier, réparateur d&#x27;amplis, kinésithérapeute des musiciens, studios, partitions, webzine et supports vierges à télécharger en PDF.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Contact" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Me contacter | Philippe André, cours de guitare et coaching</div><div class="d">Contactez-moi par téléphone ou par e-mail pour vos cours de guitare à Rezé ou votre coaching musical sur l&#x27;Agglo nantaise.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/contact.html</b></p>
+              <div class="choix ligne" data-page="Contact, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Me contacter | Philippe André, cours de guitare et coaching" data-cible=".cp-txt .t">Me contacter | Philippe André, cours de guitare et coaching</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Contact, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Contactez-moi par téléphone ou par e-mail pour vos cours de guitare à Rezé ou votre coaching musical sur l&#x27;Agglo nantaise." data-cible=".cp-txt .d">Contactez-moi par téléphone ou par e-mail pour vos cours de guitare à Rezé ou votre coaching musical sur l&#x27;Agglo nantaise.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <section class="pas" data-pas-nom="Mentions légales" hidden>
+            <div class="pas-grille">
+              <div class="partage"><div class="carte-partage"><div class="cp-img"><img src="../assets/img/philippeandre-musique_cours-guitare-coaching-musical_reze-nantes_og.jpg" alt="Guitare électrique Telecaster devant un ampli à lampes" loading="lazy"></div><div class="cp-txt"><div class="u">philippeandre-musique.fr</div><div class="t">Mentions légales et confidentialité | Philippe André</div><div class="d">Éditeur, hébergeur, données personnelles du formulaire de contact et droits des visiteurs du site de Philippe André, cours de guitare à Rezé.</div></div></div></div>
+              <div class="lignes">
+              <p class="pas-aide">Si tu partages <b>philippeandre-musique.fr/mentions-legales.html</b></p>
+              <div class="choix ligne" data-page="Mentions légales, titre">
+              <div class="cp-page"><b>Titre</b></div>
+              <span class="q sr">Le titre : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le titre : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="2" aria-label="Ton titre à la place" placeholder="Ton titre à la place" data-orig="Mentions légales et confidentialité | Philippe André" data-cible=".cp-txt .t">Mentions légales et confidentialité | Philippe André</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              <div class="choix ligne" data-page="Mentions légales, texte">
+              <div class="cp-page"><b>Texte</b></div>
+              <span class="q sr">Le texte : le garder ou le modifier ?</span>
+              <div class="reponses" role="group" aria-label="Le texte : le garder ou le modifier ?"><button type="button" aria-pressed="false">Garder</button><button type="button" aria-pressed="false" data-texte>Modifier</button></div>
+              <textarea hidden rows="4" aria-label="Ton texte à la place" placeholder="Ton texte à la place" data-orig="Éditeur, hébergeur, données personnelles du formulaire de contact et droits des visiteurs du site de Philippe André, cours de guitare à Rezé." data-cible=".cp-txt .d">Éditeur, hébergeur, données personnelles du formulaire de contact et droits des visiteurs du site de Philippe André, cours de guitare à Rezé.</textarea><button type="button" class="btn btn-outline reset" hidden>Remettre le texte d'origine</button></div>
+              </div>
+            </div>
+          </section>
+          <div class="pas-nav"><button type="button" class="btn btn-outline" data-prec>← Précédent</button><span class="pas-pos" data-pos aria-live="polite"></span><button type="button" class="btn btn-primary" data-suiv>Suivant →</button></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="pc-depliant" name="point">
+      <summary><span class="pc-depliant-titre"><b>4. Ouvrir le site sur ton téléphone</b></span><span class="resume" data-resume></span></summary>
+      <div class="pc-depliant-corps corps">
+        <p>Ce test se fait sur ton vrai téléphone, de préférence avec la connexion mobile (4G ou 5G) plutôt que le wifi, comme tes visiteurs.</p>
+        <ol class="etapes"><li>Sur ton téléphone, ouvre le lien de la version 6 que je t'ai donné.</li><li>Passe d'une page à l'autre avec le menu. Chaque page doit s'afficher en quelques secondes.</li><li>Regarde les photos : elles doivent être nettes, sans flou ni carrés visibles.</li><li>Fais défiler les pages : rien ne doit se superposer, être coupé ou sortir de l'écran.</li></ol>
+        <div class="choix"><span class="q">Les pages s'affichent-elles vite et les images sont-elles nettes ?</span>
+          <div class="reponses" role="group" aria-label="Réponse"><button type="button" aria-pressed="false">Ça marche</button><button type="button" aria-pressed="false" data-texte>Il y a un souci</button></div>
+          <textarea hidden rows="3" aria-label="Décris le souci" placeholder="Décris ce qui ne va pas : sur quelle page, ce que tu vois, ce que tu attendais."></textarea></div>
+      </div>
+    </details>
+  </div>
+  <h2 class="sub">Les derniers points à valider ensemble</h2>
+  <div class="pc-liste" id="points">
+
+    <details class="pc-depliant" name="point">
+      <summary><span class="pc-depliant-titre"><b>5. Mentions légales</b></span><span class="resume" data-resume></span></summary>
+      <div class="pc-depliant-corps corps">
+        <p>Le formulaire de contact recueille des données personnelles : une page de mentions légales est donc obligatoire. Elle est présente en bas de chaque page, dans ce qu'on appelle le footer (le pied de page).</p>
+        <figure class="capture-footer"><img src="footer-mentions.png" alt="Le pied de page du site : le lien « Mentions légales et confidentialité » est entouré en rouge, tout en bas à gauche, sous la mention du copyright." loading="lazy"></figure>
+        <p><a href="../mentions-legales.html" target="_blank" rel="noopener">Ouvrir la page des mentions légales</a></p>
+      </div>
+    </details>
+
+    <details class="pc-depliant" name="point">
+      <summary><span class="pc-depliant-titre"><b>6. Ta fiche Google Business</b></span><span class="resume" data-resume></span></summary>
+      <div class="pc-depliant-corps corps">
+        <p>Si tu as une fiche Google Business (l'encadré qui s'affiche sur Google et Google Maps quand on cherche ton activité), elle doit renvoyer vers la nouvelle adresse de ton site une fois celui-ci en ligne. Pour cela, j'ai besoin d'un accès administrateur à cette fiche.</p>
+        <p>Pour savoir si tu en as une, cherche le nom de ton activité sur Google : si un encadré avec tes horaires et ton adresse s'affiche, tu en as une. Si tu n'en as pas, il n'y a rien à faire pour la mise en ligne de ton site.</p>
+        <p>Voici comment me le donner :</p>
+        <ol class="etapes"><li>Connecte-toi à Google avec le compte qui gère ta fiche, puis ouvre-la (cherche « my business » sur Google).</li><li>Sélectionne « Plus », puis « Paramètres de la fiche d'établissement », puis « Utilisateurs et accès ».</li><li>En haut à gauche, sélectionne « Ajouter ».</li><li>Saisis l'adresse e-mail que je t'ai communiquée.</li><li>Sous « Accès », choisis « Administrateur ».</li><li>Sélectionne « Inviter ». Je reçois l'invitation et je l'accepte.</li></ol>
+        <p class="adresse">Si tu ne vois pas ces options dans ton navigateur, essaie depuis l'application Google Maps sur ton téléphone. <a href="https://support.google.com/business/answer/3403100?hl=fr" target="_blank" rel="noopener">L'aide officielle de Google</a> détaille la procédure.</p>
+        <div class="choix"><span class="q">As-tu une fiche Google Business ?</span>
+          <div class="reponses" role="group" aria-label="Réponse"><button type="button" aria-pressed="false">Oui, je te donne l'accès</button><button type="button" aria-pressed="false">Non, je n'ai pas de fiche</button></div></div>
+      </div>
+    </details>
+
+  </div>
+  <div class="envoi">
+    <p class="envoi-msg" id="envoi-msg" role="status" aria-live="polite"></p>
+    <button type="button" class="btn btn-primary" id="envoyer" aria-disabled="true" data-form="xgoggnej">Envoyer mes vérifications</button>
+  </div>
+    </div>
+  </div>
+  <footer class="credit">
+    <a class="credit-gc" href="https://www.gillescobigo.com/" target="_blank" rel="noopener noreferrer"><img src="../../assets/logo-gc-black.png" alt=""><span class="credit-txt">Réalisé par <span>Gilles Cobigo</span></span></a>
+  </footer>
+</div>
+<script src="reponses.js"></script>
+</body>
+</html>
