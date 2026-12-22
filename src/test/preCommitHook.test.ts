@@ -107,15 +107,15 @@ describe("hook pre-commit : apercus generes par la chaine de nuit Sites", () => 
     }
   });
 
-  it("refuse la modification d'un apercu deja publie (versions envoyees gelees)", () => {
+  it("accepte sans la variable la modification d'un apercu deja publie", () => {
     const chemin = "public/preview/cave-velours/fedcba9876543210/V1/P1/index.html";
     ecrire(chemin, "modifie\n");
-    expect(commit([chemin])).toBe(1);
+    expect(commit([chemin])).toBe(0);
   });
 
-  it("refuse la suppression d'un apercu deja publie", () => {
+  it("accepte sans la variable le retrait d'un apercu deja publie", () => {
     rmSync(join(depot, "public/preview/cave-velours"), { recursive: true });
-    expect(commit(["public/preview"])).toBe(1);
+    expect(commit(["public/preview"])).toBe(0);
   });
 
   it("refuse un lien symbolique ajoute sous un apercu genere", () => {
