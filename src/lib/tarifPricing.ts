@@ -57,6 +57,8 @@ export interface ITarifContactRequest extends ITarifSelection {
   projectName: string;
   /** Canal de rappel saisi, ou texte de repli ("Préfère être contacté par mail"). */
   contact: string;
+  /** Identifiant du club (slug du lien), pour reconnaitre le mail meme quand le nom manque. */
+  club?: string;
   /** Code de parrainage valide (verifie par l'API) : ajoute au message envoye, la remise est deja dans le total. */
   parrainage?: { code: string; remisePct: number };
 }
@@ -80,7 +82,7 @@ export async function sendTarifContactRequest(req: ITarifContactRequest, relais?
       nom: req.projectName.replace(/\s+/g, " ").slice(0, 100),
       email: ADRESSE_DEMANDE,
       sujet: "Page de prix : demande de rappel",
-      message: `${req.projectName} est intéressé(e) par son site, première facture à ${eur(totals.today)} (${offer}).${codeTexte} Rappel : ${contact}.`,
+      message: `${req.projectName} est intéressé(e) par son site, première facture à ${eur(totals.today)} (${offer}).${codeTexte} Rappel : ${contact}.${req.club ? `\n\nclub : ${req.club}` : ""}`,
     },
     relais,
   );
