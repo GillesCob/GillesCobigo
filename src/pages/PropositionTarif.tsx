@@ -88,7 +88,7 @@ export default function PropositionTarif({ niche = "echecs" }: { niche?: NichePr
 
       <TarifCredit dark={dark} />
 
-      <TarifContactDialog projectName={nom} options={options} openSignal={openSignal} cssVars={cssVars} />
+      <TarifContactDialog projectName={nom} club={club} options={options} openSignal={openSignal} cssVars={cssVars} />
     </div>
   );
 }

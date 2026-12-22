@@ -9,6 +9,8 @@ const MAIL_FALLBACK = "Préfère être contacté par mail";
 
 interface IProps {
   projectName: string;
+  /** Identifiant du club, ajoute au mail quand il est connu. */
+  club?: string;
   options: ITarifOptions;
   /** Ouvre la modale a chaque changement de valeur (compteur incremente par le parent). */
   openSignal: number;
@@ -16,7 +18,7 @@ interface IProps {
 }
 
 /** Modale « Comment vous joindre ? » : dialog natif (piege le focus, se ferme avec Echap), un seul envoi par le relais. */
-export default function TarifContactDialog({ projectName, options, openSignal, cssVars }: IProps) {
+export default function TarifContactDialog({ projectName, club, options, openSignal, cssVars }: IProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [contact, setContact] = useState("");
   const [done, setDone] = useState(false);
@@ -45,6 +47,7 @@ export default function TarifContactDialog({ projectName, options, openSignal, c
     jeton.current = undefined; // usage unique : un nouvel essai en demande un neuf
     const ok = await sendTarifContactRequest({
       projectName,
+      club,
       withSubscription: options.withSubscription,
       withDomain: options.withDomain,
       contact: value,

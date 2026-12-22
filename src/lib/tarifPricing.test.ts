@@ -92,6 +92,16 @@ describe("sendTarifContactRequest", () => {
     expect(corps(fetchMock).nom.startsWith("A Bx")).toBe(true);
   });
 
+  it("identifiant du club : ajouté au message, absent s'il est vide", async () => {
+    const fetchMock = accepter();
+    const demande = { projectName: "votre club", withDomain: false, withSubscription: false, contact: "06" };
+    await sendTarifContactRequest({ ...demande, club: "condom" }, relais());
+    expect(corps(fetchMock).message).toMatch(/Rappel : 06\.\n\nclub : condom$/);
+    fetchMock.mockClear();
+    await sendTarifContactRequest({ ...demande, club: "" }, relais());
+    expect(corps(fetchMock).message).not.toContain("club :");
+  });
+
   it("réponse non ok ou erreur réseau : false", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 429 }));
     expect(await sendTarifContactRequest({ projectName: "P", withDomain: true, withSubscription: false, contact: "x" }, relais())).toBe(false);
