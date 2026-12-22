@@ -16,7 +16,7 @@ export const MESSAGE_ECHEC = "L'envoi n'a pas abouti, réessayez ou écrivez à 
 /** Identifiant de la page dans le relais de formulaires du VPS (sites.json). */
 export const SITE_RELAIS = "proposition";
 /** Le bouton ne demande aucune coordonnee et le relais exige une adresse : la mienne. */
-const ADRESSE_DEMANDE = "contact@gillescobigo.com";
+export const ADRESSE_DEMANDE = "contact@gillescobigo.com";
 export const MESSAGE_LIEN_INVALIDE = "Ce lien est incomplet : ouvrez la page depuis le lien reçu dans mon message.";
 
 export interface IParametresProposition {

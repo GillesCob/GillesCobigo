@@ -37,7 +37,7 @@ function rendre(chemin: string) {
 
 const appelsApi = (m: ReturnType<typeof vi.fn>) => m.mock.calls.filter(([u]) => String(u).startsWith("/api/parrainage"));
 
-/** API de parrainage simulée : PHILIPPE-73769 valide (10 %), tout le reste invalide ; Formspree accepte. */
+/** API de parrainage simulée : PHILIPPE-73769 valide (10 %), tout le reste invalide ; le relais accepte. */
 function simulerReseau(modeApi: "normal" | "panne" = "normal") {
   const fetchMock = vi.fn(async (url: string) => {
     if (url.startsWith("/api/parrainage")) {
@@ -45,7 +45,7 @@ function simulerReseau(modeApi: "normal" | "panne" = "normal") {
       const code = new URL(url, "https://x.test").searchParams.get("code");
       return { ok: true, json: async () => (code === "PHILIPPE-73769" ? { valide: true, remise: 10 } : { valide: false }) };
     }
-    return { ok: true, json: async () => ({}) };
+    return { ok: true, json: async () => ({ token: "jeton" }) };
   });
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
@@ -122,7 +122,7 @@ describe.each(Object.entries(PAGES))("code de parrainage sur la %s", (_nom, chem
     expect(screen.getByTestId("total-aujourdhui").textContent).toBe("230€");
   });
 
-  it("code valide : le message envoyé à Formspree porte le code et le total remisé", async () => {
+  it("code valide : le message envoyé au relais porte le code et le total remisé", async () => {
     const fetchMock = simulerReseau();
     rendre(`${chemin}${chemin.includes("?") ? "&" : "?"}parrainage=PHILIPPE-73769`);
     await waitFor(() => expect(screen.getByTestId("total-aujourdhui").textContent).toBe("207€"));
@@ -130,11 +130,11 @@ describe.each(Object.entries(PAGES))("code de parrainage sur la %s", (_nom, chem
     // le dialogue natif n'est pas ouvert dans jsdom (showModal simulé) : on le cherche parmi les éléments masqués
     await userEvent.type(screen.getByLabelText("Votre numéro de téléphone", { selector: "input" }), "0600000000");
     await userEvent.click(screen.getByRole("button", { name: "Confirmer", hidden: true }));
-    await waitFor(() => expect(fetchMock.mock.calls.some(([u]) => String(u).includes("formspree"))).toBe(true));
-    const appel = fetchMock.mock.calls.find(([u]) => String(u).includes("formspree")) as unknown as [string, { body: string }];
-    const corps = JSON.parse(appel[1].body) as Record<string, string>;
-    expect(corps.parrainage).toBe("PHILIPPE-73769");
-    expect(corps.formule).toBe("207€ (sans option)");
+    // le relais refuse un jeton de moins de 3 s : l'envoi part après ce délai
+    const envoi = () => fetchMock.mock.calls.find(([u]) => String(u).endsWith("/forms/proposition"));
+    await waitFor(() => expect(envoi()).toBeDefined(), { timeout: 6000 });
+    const corps = JSON.parse((envoi() as unknown as [string, { body: string }])[1].body) as Record<string, string>;
+    expect(corps.message).toContain("207€ (sans option)");
     expect(corps.message).toContain("Code de parrainage PHILIPPE-73769 : -10 % sur la création");
-  });
+  }, 10000);
 });

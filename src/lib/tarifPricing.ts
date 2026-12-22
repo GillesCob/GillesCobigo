@@ -1,5 +1,6 @@
 import chiffres from "@/data/chiffres-source.json";
-import { FORMSPREE_ENDPOINT } from "@/lib/boutiquesPricing";
+import { ADRESSE_DEMANDE, SITE_RELAIS } from "@/lib/propositionUnique";
+import { envoyerAuRelais, type IOptionsRelais } from "@/lib/relaisFormulaires";
 
 export { CONTACT_ERROR_MESSAGE } from "@/lib/boutiquesPricing";
 
@@ -66,27 +67,21 @@ function describeOffer(t: ITarifTotals): string {
   return "sans option";
 }
 
-/** Envoie la demande de rappel (meme endpoint Formspree que le reste du funnel). Renvoie true si Formspree a accepte. */
-export async function sendTarifContactRequest(req: ITarifContactRequest): Promise<boolean> {
+/** Envoie la demande de rappel par le relais du VPS (meme site que le « Oui » de /proposition). Renvoie true s'il a accepte. */
+export async function sendTarifContactRequest(req: ITarifContactRequest, relais?: IOptionsRelais): Promise<boolean> {
   const totals = computeTarifTotals({ ...req, remisePct: req.parrainage?.remisePct });
   const offer = describeOffer(totals);
   const contact = req.contact || "canal non précisé";
   const codeTexte = req.parrainage ? ` Code de parrainage ${req.parrainage.code} : -${req.parrainage.remisePct} % sur la création.` : "";
-  try {
-    const res = await fetch(FORMSPREE_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        source: "Boutiques - PricingCard",
-        projet: req.projectName,
-        formule: `${eur(totals.today)} (${offer})`,
-        contact: req.contact || "Non précisé",
-        ...(req.parrainage ? { parrainage: req.parrainage.code } : {}),
-        message: `${req.projectName} est intéressé(e) par son site, première facture à ${eur(totals.today)} (${offer}).${codeTexte} Rappel : ${contact}.`,
-      }),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
+  return envoyerAuRelais(
+    SITE_RELAIS,
+    {
+      // Le relais refuse un nom de plus de 100 caracteres ou sur plusieurs lignes.
+      nom: req.projectName.replace(/\s+/g, " ").slice(0, 100),
+      email: ADRESSE_DEMANDE,
+      sujet: "Page de prix : demande de rappel",
+      message: `${req.projectName} est intéressé(e) par son site, première facture à ${eur(totals.today)} (${offer}).${codeTexte} Rappel : ${contact}.`,
+    },
+    relais,
+  );
 }
