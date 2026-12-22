@@ -12,7 +12,7 @@
   /* Barre d'état avec encoche, site dessous, indicateur d'accueil : même rendu que le cadre des pages de retour (S-1103). */
   .tel { display: flex; flex-direction: column; }
   /* Cotes et couleurs mesurées sur la capture de l'iPhone 12 mini de Gilles (15/12, mode sombre, 1125 x 2436 px = 375 x 812) : bandeau haut 110 px (état 50 + adresse 60, pastille 44 px à 50 px du haut, marges 15), page 610 px, bandeau bas 92 px (pastille 48 px à 16 px du haut, marges 28), bords nets, fond plein sans dégradé. Couleurs fixes, identiques sur deux écrans de la landing (hero vert sombre et écran 2 bordeaux, captures du 15/12) : les bandeaux de Safari ne suivent pas la couleur de la page. */
-  .tel { --haut: #1e2326; --pil-haut: #323639; --trait-haut: #050608; --lueur-haut: #737a7f; --bas: #324949; --pil-bas: #3b5151; --trait-bas: #0c1414; --lueur-bas: #759697; --encre: #fff; }
+  .tel { --haut: #18181b; --pil-haut: #2b2b2e; --trait-haut: #050608; --lueur-haut: #737a7f; --bas: #18181b; --pil-bas: #2b2b2e; --trait-bas: #050608; --lueur-bas: #737a7f; --encre: #fff; }
   /* fond du cadre = couleurs des bandeaux (haut puis bas), jamais blanc : à la jonction bandeau / page, un filet clair apparaissait là où deux blocs se touchent à un pixel près (téléphone réduit, 15/12, Gilles) */
   .tel { background: linear-gradient(var(--haut) 50%, var(--bas) 50%); }
   /* chevauchement de 2 px des bandeaux sur la page (sans changer sa hauteur) : quand le téléphone est réduit, les bords tombent sur des fractions de pixel et laissaient voir un filet entre le bandeau et la page (15/12, Gilles) */
