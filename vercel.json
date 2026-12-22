@@ -1,4 +1,9 @@
 {
+  "git": {
+    "deploymentEnabled": {
+      "previews/*": false
+    }
+  },
   "headers": [
     {
       "source": "/cadre-telephone.html",
