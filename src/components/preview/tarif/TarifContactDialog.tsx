@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { CheckCircle2, X } from "lucide-react";
+import { envoiReelAutorise, SITE_RELAIS } from "@/lib/propositionUnique";
+import { demanderJeton, type IJetonRelais } from "@/lib/relaisFormulaires";
 import { CONTACT_ERROR_MESSAGE, sendTarifContactRequest } from "@/lib/tarifPricing";
 import type { ITarifOptions } from "@/hooks/useTarifOptions";
 
@@ -13,13 +15,19 @@ interface IProps {
   cssVars: CSSProperties;
 }
 
-/** Modale « Comment vous joindre ? » : dialog natif (piege le focus, se ferme avec Echap), un seul envoi Formspree. */
+/** Modale « Comment vous joindre ? » : dialog natif (piege le focus, se ferme avec Echap), un seul envoi par le relais. */
 export default function TarifContactDialog({ projectName, options, openSignal, cssVars }: IProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const [contact, setContact] = useState("");
   const [done, setDone] = useState(false);
   const [failed, setFailed] = useState(false);
   const [sending, setSending] = useState(false);
+  const jeton = useRef<Promise<IJetonRelais | null> | undefined>(undefined);
+
+  // Jeton demande des l'arrivee sur la page : le delai anti-robot est ecoule quand le visiteur confirme.
+  useEffect(() => {
+    if (envoiReelAutorise()) jeton.current = demanderJeton(SITE_RELAIS);
+  }, []);
 
   useEffect(() => {
     if (openSignal === 0) return;
@@ -33,13 +41,15 @@ export default function TarifContactDialog({ projectName, options, openSignal, c
     if (sending) return;
     setSending(true);
     setFailed(false);
+    const relais = { jeton: jeton.current };
+    jeton.current = undefined; // usage unique : un nouvel essai en demande un neuf
     const ok = await sendTarifContactRequest({
       projectName,
       withSubscription: options.withSubscription,
       withDomain: options.withDomain,
       contact: value,
       parrainage: options.parrainage.code !== null ? { code: options.parrainage.code, remisePct: options.parrainage.remisePct } : undefined,
-    });
+    }, relais);
     setSending(false);
     if (ok) setDone(true);
     else setFailed(true);
@@ -93,7 +103,7 @@ export default function TarifContactDialog({ projectName, options, openSignal, c
               {sending ? "Envoi..." : "Confirmer"}
             </button>
           </div>
-          <button type="button" className="dlg-mail" onClick={() => void send(MAIL_FALLBACK)}>
+          <button type="button" className="dlg-mail" disabled={sending} onClick={() => void send(MAIL_FALLBACK)}>
             Je préfère qu'on échange par mail →
           </button>
           {failed && (

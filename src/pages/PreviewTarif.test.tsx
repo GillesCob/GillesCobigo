@@ -35,12 +35,19 @@ function renderAt(path: string) {
 
 const OK = "/preview/atelier-fictif/0123456789abcdef/tarif";
 
+/** Relais simulé : un jeton à la demande, puis la réponse voulue à l'envoi. */
+const relais = (accepte: boolean) => async (url: string) =>
+  url.endsWith("/token") ? { ok: true, json: async () => ({ token: "jeton" }) } : { ok: accepte, status: accepte ? 200 : 429 };
+
+// le relais refuse un jeton de moins de 3 s : l'envoi part après ce délai
+const ATTENTE = { timeout: 6000 };
+
 describe("PreviewTarif", () => {
   const fetchMock = vi.fn();
   const beacon = vi.fn();
 
   beforeEach(() => {
-    fetchMock.mockReset().mockResolvedValue({ ok: true });
+    fetchMock.mockReset().mockImplementation(relais(true));
     beacon.mockReset().mockReturnValue(true);
     vi.stubGlobal("fetch", fetchMock);
     Object.defineProperty(navigator, "sendBeacon", { value: beacon, configurable: true });
@@ -175,21 +182,21 @@ describe("PreviewTarif", () => {
     expect(confirmer).toBeDisabled();
     await user.type(screen.getByLabelText("Votre numéro de téléphone", { exact: true }), "06 00 00 00 00");
     await user.click(confirmer);
-    await waitFor(() => expect(screen.getByText("C'est noté !")).toBeInTheDocument());
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
-    expect(body.formule).toBe("350€ (avec abonnement annuel (120€ par an))");
-    expect(body.projet).toBe('Atelier <b>"Fictif"</b>');
-  });
+    await waitFor(() => expect(screen.getByText("C'est noté !")).toBeInTheDocument(), ATTENTE);
+    expect(fetchMock).toHaveBeenCalledTimes(2); // le jeton, puis un seul envoi
+    const body = JSON.parse((fetchMock.mock.calls[1] as [string, { body: string }])[1].body) as Record<string, string>;
+    expect(body.message).toContain("350€ (avec abonnement annuel (120€ par an))");
+    expect(body.nom).toBe('Atelier <b>"Fictif"</b>');
+  }, 10000);
 
   it("modale : échec réseau signalé dans une alerte, lien « par mail » utilisable sans champ", async () => {
-    fetchMock.mockResolvedValue({ ok: false });
+    fetchMock.mockImplementation(relais(false));
     const user = userEvent.setup();
     renderAt(OK);
     await user.click(screen.getByRole("button", { name: /Ça m'intéresse/ }));
     await user.click(screen.getByRole("button", { name: /Je préfère qu'on échange par mail/ }));
-    expect(await screen.findByRole("alert")).toHaveTextContent("Envoi échoué");
-    const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
-    expect(body.contact).toBe("Préfère être contacté par mail");
-  });
+    expect(await screen.findByRole("alert", {}, ATTENTE)).toHaveTextContent("Envoi échoué");
+    const body = JSON.parse((fetchMock.mock.calls[1] as [string, { body: string }])[1].body) as Record<string, string>;
+    expect(body.message).toContain("Rappel : Préfère être contacté par mail.");
+  }, 10000);
 });

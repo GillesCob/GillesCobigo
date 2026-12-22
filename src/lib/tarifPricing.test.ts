@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import chiffres from "@/data/chiffres-source.json";
-import { FORMSPREE_ENDPOINT } from "@/lib/boutiquesPricing";
+import { URL_RELAIS } from "@/lib/relaisFormulaires";
 import { START_PRICE, computeTarifTotals, eur, sendTarifContactRequest } from "./tarifPricing";
 
 describe("montants lus dans chiffres-source.json", () => {
@@ -56,50 +56,52 @@ describe("computeTarifTotals", () => {
 describe("sendTarifContactRequest", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("envoie la première facture et l'offre choisie à Formspree", async () => {
+  // Jeton deja ancien : aucun delai anti-robot a attendre pendant les tests.
+  const relais = () => ({ jeton: Promise.resolve({ token: "t", recuLe: 0 }) });
+  const corps = (m: ReturnType<typeof vi.fn>) => JSON.parse((m.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
+  const accepter = () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
-    const ok = await sendTarifContactRequest({ projectName: "Atelier Fictif", withDomain: false, withSubscription: true, contact: "06 00 00 00 00" });
+    return fetchMock;
+  };
+
+  it("envoie la première facture et l'offre choisie au relais", async () => {
+    const fetchMock = accepter();
+    const ok = await sendTarifContactRequest({ projectName: "Atelier Fictif", withDomain: false, withSubscription: true, contact: "06 00 00 00 00" }, relais());
     expect(ok).toBe(true);
-    const [url, init] = fetchMock.mock.calls[0] as [string, { body: string }];
-    expect(url).toBe(FORMSPREE_ENDPOINT);
-    const body = JSON.parse(init.body) as Record<string, string>;
-    expect(body.formule).toBe("350€ (avec abonnement annuel (120€ par an))");
-    expect(body.message).toBe("Atelier Fictif est intéressé(e) par son site, première facture à 350€ (avec abonnement annuel (120€ par an)). Rappel : 06 00 00 00 00.");
+    expect(fetchMock.mock.calls[0][0]).toBe(`${URL_RELAIS}/forms/proposition`);
+    expect(corps(fetchMock)).toMatchObject({
+      nom: "Atelier Fictif",
+      email: "contact@gillescobigo.com",
+      sujet: "Page de prix : demande de rappel",
+      message: "Atelier Fictif est intéressé(e) par son site, première facture à 350€ (avec abonnement annuel (120€ par an)). Rappel : 06 00 00 00 00.",
+    });
   });
 
   it("contact vide et aucune option", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
-    vi.stubGlobal("fetch", fetchMock);
-    await sendTarifContactRequest({ projectName: "P", withDomain: false, withSubscription: false, contact: "" });
-    const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
-    expect(body.contact).toBe("Non précisé");
-    expect(body.formule).toBe("230€ (sans option)");
-    expect(body.message).toContain("canal non précisé");
+    const fetchMock = accepter();
+    await sendTarifContactRequest({ projectName: "P", withDomain: false, withSubscription: false, contact: "" }, relais());
+    expect(corps(fetchMock).message).toContain("230€ (sans option)");
+    expect(corps(fetchMock).message).toContain("canal non précisé");
+  });
+
+  it("nom trop long ou sur deux lignes : ramené aux limites du relais", async () => {
+    const fetchMock = accepter();
+    await sendTarifContactRequest({ projectName: `A\nB${"x".repeat(200)}`, withDomain: false, withSubscription: false, contact: "x" }, relais());
+    expect(corps(fetchMock).nom).toHaveLength(100);
+    expect(corps(fetchMock).nom.startsWith("A Bx")).toBe(true);
   });
 
   it("réponse non ok ou erreur réseau : false", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
-    expect(await sendTarifContactRequest({ projectName: "P", withDomain: true, withSubscription: false, contact: "x" })).toBe(false);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 429 }));
+    expect(await sendTarifContactRequest({ projectName: "P", withDomain: true, withSubscription: false, contact: "x" }, relais())).toBe(false);
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("réseau")));
-    expect(await sendTarifContactRequest({ projectName: "P", withDomain: false, withSubscription: false, contact: "x" })).toBe(false);
+    expect(await sendTarifContactRequest({ projectName: "P", withDomain: false, withSubscription: false, contact: "x" }, relais())).toBe(false);
   });
 
-  it("code de parrainage valide : total remisé, code ajouté au message et au champ parrainage", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
-    vi.stubGlobal("fetch", fetchMock);
-    await sendTarifContactRequest({ projectName: "Atelier Fictif", withDomain: false, withSubscription: false, contact: "06", parrainage: { code: "PHILIPPE-73769", remisePct: 10 } });
-    const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
-    expect(body.formule).toBe("207€ (sans option)");
-    expect(body.parrainage).toBe("PHILIPPE-73769");
-    expect(body.message).toBe("Atelier Fictif est intéressé(e) par son site, première facture à 207€ (sans option). Code de parrainage PHILIPPE-73769 : -10 % sur la création. Rappel : 06.");
-  });
-
-  it("sans code : aucun champ parrainage envoyé", async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
-    vi.stubGlobal("fetch", fetchMock);
-    await sendTarifContactRequest({ projectName: "P", withDomain: false, withSubscription: false, contact: "x" });
-    const body = JSON.parse((fetchMock.mock.calls[0] as [string, { body: string }])[1].body) as Record<string, string>;
-    expect(body).not.toHaveProperty("parrainage");
+  it("code de parrainage valide : total remisé et code dans le message", async () => {
+    const fetchMock = accepter();
+    await sendTarifContactRequest({ projectName: "Atelier Fictif", withDomain: false, withSubscription: false, contact: "06", parrainage: { code: "PHILIPPE-73769", remisePct: 10 } }, relais());
+    expect(corps(fetchMock).message).toBe("Atelier Fictif est intéressé(e) par son site, première facture à 207€ (sans option). Code de parrainage PHILIPPE-73769 : -10 % sur la création. Rappel : 06.");
   });
 });
