@@ -14,6 +14,8 @@ export interface IProjectCard {
   // (cas des autres pages qui utilisent IProjectCard sans passer par /new).
   summary?: ReactNode;
   image?: string;
+  // Visuel propre à la modale (fond sombre), quand `image` (filigrane de la liste) n'y est pas lisible.
+  modalImage?: string;
   status?: string;
   stack?: string[];
   links?: {

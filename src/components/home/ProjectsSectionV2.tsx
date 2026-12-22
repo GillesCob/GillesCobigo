@@ -6,8 +6,16 @@ import { btpProjects, type IBTPProject } from "@/data/btpProjects";
 import ProjectModalV2 from "@/components/home/ProjectModalV2";
 import type { Mode } from "@/store/modeStore";
 
-// Projets dev mis en avant dans #projets, affichés dans l'ordre de devProjects.tsx (filtre, pas tri).
-const PREVIEW_IDS = ["cerithe", "dressing-mailys", "nexio", "chouxfleurs", "ouvra"];
+// Projets dev mis en avant dans #projets, affichés dans l'ordre de cette liste.
+const PREVIEW_IDS = [
+  "developpeur-web",
+  "ouvra",
+  "dressing-mailys",
+  "philippe-andre",
+  "cerithe",
+  "nexio",
+  "chouxfleurs",
+];
 
 // Décalage droit du logo en filigrane, par projet : chaque asset a sa propre marge transparente
 // interne (mesurée sur le fichier source, bbox de contenu réel vs canvas), donc une valeur unique
@@ -16,6 +24,8 @@ const PREVIEW_IDS = ["cerithe", "dressing-mailys", "nexio", "chouxfleurs", "ouvr
 // à sa largeur max de 160px) : une valeur négative rapproche sa vraie silhouette du bord, comme
 // les autres logos, sans toucher au fichier source (partagé avec la modale/Home).
 const WORK_LOGO_RIGHT_OFFSET: Record<string, string> = {
+  "developpeur-web": "right-6",
+  "philippe-andre": "right-6",
   cerithe: "right-6", // marge interne ~0
   "dressing-mailys": "right-1", // même asset que le mockup, donc son right:4px tel quel
   nexio: "right-5", // marge interne ~4px à 160px affiché
@@ -76,6 +86,7 @@ function WorkRow({
   description,
   image,
   invertImage,
+  blendImage,
   logoRightClassName,
   onClick,
 }: {
@@ -89,6 +100,8 @@ function WorkRow({
   // que soit le réglage d'opacité (blanc sur quasi-blanc). `invert` le rend visible sans toucher
   // à l'asset lui-même ni aux autres logos, qui sont déjà assez sombres pour ce traitement.
   invertImage?: boolean;
+  // Logo JPEG à fond blanc : fusionné avec le fond clair de la ligne.
+  blendImage?: boolean;
   // cf WORK_LOGO_RIGHT_OFFSET : compense la marge transparente propre à chaque asset.
   logoRightClassName?: string;
   onClick: () => void;
@@ -100,7 +113,7 @@ function WorkRow({
           src={image}
           alt=""
           aria-hidden="true"
-          className={cn("mp-work-logo", logoRightClassName ?? "right-6", invertImage && "invert")}
+          className={cn("mp-work-logo", logoRightClassName ?? "right-6", invertImage && "invert", blendImage && "mix-blend-multiply")}
         />
       )}
       <span className="mp-work-index">{String(index + 1).padStart(2, "0")}</span>
@@ -119,7 +132,7 @@ export default function ProjectsSectionV2({ mode }: IProjectsSectionV2Props) {
   const motionProps = useSectionBlockMotionProps();
 
   if (mode === "dev") {
-    const previewProjects = devProjects.filter((p) => PREVIEW_IDS.includes(p.id));
+    const previewProjects = PREVIEW_IDS.flatMap((id) => devProjects.filter((p) => p.id === id));
     return (
       <>
         <section id="projets" className="scroll-mt-[90px]">
@@ -135,6 +148,7 @@ export default function ProjectsSectionV2({ mode }: IProjectsSectionV2Props) {
                   description={project.summary ?? project.description}
                   image={project.image}
                   invertImage={project.id === "chouxfleurs"}
+                  blendImage={project.id === "philippe-andre"}
                   logoRightClassName={WORK_LOGO_RIGHT_OFFSET[project.id]}
                   onClick={() => setModal({ side: "dev", project })}
                 />

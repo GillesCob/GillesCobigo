@@ -4,6 +4,29 @@ export type IDevProject = IProjectCard;
 
 export const devProjects: IProjectCard[] = [
   {
+    id: "developpeur-web",
+    name: "Développeur web",
+    description:
+      "Développement de sites vitrines et d'applications sur mesure. Du premier échange à la mise en ligne, je reste votre seul interlocuteur.",
+    summary: "Développement de sites vitrines et d'applications sur mesure.",
+    stack: ["JavaScript", "TypeScript", "React", "Node.js", "Express", "Prisma", "PostgreSQL", "Docker", "Nginx"],
+    status: "En production",
+    image: "/images/logo-gc-black.png",
+    modalImage: "/images/logo-gc-white.png",
+    links: { live: "https://sites.gillescobigo.com/" },
+  },
+  {
+    id: "philippe-andre",
+    name: "Cours de guitare Philippe André",
+    description:
+      "Site vitrine sur mesure d'un professeur de guitare et coach musical à Rezé. En ligne depuis décembre 2026.",
+    summary: "Site vitrine d'un professeur de guitare et coach musical à Rezé.",
+    stack: ["HTML", "CSS", "JavaScript"],
+    status: "En production",
+    image: "/images/philippe-andre-logo.jpg",
+    links: { live: "https://philippeandre-musique.fr" },
+  },
+  {
     id: "cerithe",
     name: "Cerithe",
     description:
