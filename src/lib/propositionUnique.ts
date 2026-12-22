@@ -1,7 +1,7 @@
-import { FORMSPREE_ENDPOINT } from "@/lib/boutiquesPricing";
 import { DEFAULT_TARIF_THEME } from "@/lib/previewTarif";
 import type { IPreviewTarifTheme } from "@/data/previewProjects";
 import { NICHES_PROPOSITION, type INicheProposition } from "@/lib/propositionNiches";
+import { envoyerAuRelais, type ICorpsRelais, type IOptionsRelais } from "@/lib/relaisFormulaires";
 
 /** Page /proposition (maquette S-1034 page-entree-une-proposition.html) : lecture des parametres de l'URL et envoi de la demande. */
 
@@ -12,7 +12,11 @@ const CARACTERES_CONTROLE = /[\u0000-\u001f\u007f-\u009f]/g;
 export const NOM_REPLI = "votre club";
 export const SOURCE_DEMANDE = "Test A - page d'entrée une proposition";
 export const CLE_SESSION_ENVOI = "proposition-unique-envoyee";
-export const MESSAGE_ECHEC = "L'envoi n'a pas abouti, réessayez";
+export const MESSAGE_ECHEC = "L'envoi n'a pas abouti, réessayez ou écrivez à contact@gillescobigo.com";
+/** Identifiant de la page dans le relais de formulaires du VPS (sites.json). */
+export const SITE_RELAIS = "proposition";
+/** Le bouton ne demande aucune coordonnee et le relais exige une adresse : la mienne. */
+const ADRESSE_DEMANDE = "contact@gillescobigo.com";
 export const MESSAGE_LIEN_INVALIDE = "Ce lien est incomplet : ouvrez la page depuis le lien reçu dans mon message.";
 
 export interface IParametresProposition {
@@ -101,21 +105,14 @@ function marquerEnvoye(): void {
   }
 }
 
-export interface IPayloadDemande {
-  source: string;
-  club: string;
-  nom: string;
-  message: string;
-}
-
-export function construirePayload(club: string, nom: string, niche: INicheProposition = NICHES_PROPOSITION.echecs): IPayloadDemande {
+export function construirePayload(club: string, nom: string, niche: INicheProposition = NICHES_PROPOSITION.echecs): ICorpsRelais {
   const repli = nom === niche.nomRepli;
   const qui = repli ? club : `${club} (${nom})`;
   return {
-    source: niche.source,
-    club,
-    nom: repli ? "Non précisé" : nom,
-    message: `${qui} est intéressé(e) par une P1 et une P2 adaptées à son site.`,
+    nom: repli ? club : nom,
+    email: ADRESSE_DEMANDE,
+    sujet: niche.source,
+    message: `${qui} est intéressé(e) par une P1 et une P2 adaptées à son site.\n\nclub : ${club}`,
   };
 }
 
@@ -126,12 +123,14 @@ export interface IOptionsEnvoi {
   envoiReel?: () => boolean;
   /** Niche de la page qui envoie ; les echecs par defaut. */
   niche?: INicheProposition;
+  /** Jeton du relais deja demande, et attente injectable pour les tests. */
+  relais?: IOptionsRelais;
 }
 
 /** Resultat : "envoye" (accepte ou simule hors ligne), "ignore" (honeypot ou deja envoye), "echec". */
 export type ResultatEnvoi = "envoye" | "ignore" | "echec";
 
-/** Envoie la demande a Formspree. Un seul envoi par session ; hors ligne (localhost, file://, iframe) rien n'est envoye. */
+/** Envoie la demande par le relais. Un seul envoi par session ; hors ligne (localhost, file://, iframe) rien n'est envoye. */
 export async function envoyerDemande(club: string, nom: string, options: IOptionsEnvoi = {}): Promise<ResultatEnvoi> {
   if ((options.honeypot ?? "") !== "") return "ignore";
   if (dejaEnvoyeCetteSession()) return "ignore";
@@ -141,18 +140,10 @@ export async function envoyerDemande(club: string, nom: string, options: IOption
     marquerEnvoye();
     return "envoye";
   }
-  try {
-    const res = await fetch(FORMSPREE_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(construirePayload(club, nom, options.niche)),
-    });
-    if (!res.ok) return "echec";
-    marquerEnvoye();
-    return "envoye";
-  } catch {
-    return "echec";
-  }
+  const accepte = await envoyerAuRelais(SITE_RELAIS, construirePayload(club, nom, options.niche), options.relais);
+  if (!accepte) return "echec";
+  marquerEnvoye();
+  return "envoye";
 }
 
 /** Accent des boutons de /proposition (--accent de la maquette S-1034, PropositionUnique.css) : couleur dominante de /proposition et /proposition/tarif. */

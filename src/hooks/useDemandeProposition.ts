@@ -1,6 +1,14 @@
-import { useCallback, useMemo, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { NICHES_PROPOSITION, type INicheProposition } from "@/lib/propositionNiches";
-import { dejaEnvoyeCetteSession, envoyerDemande, lireParametres, type IParametresProposition } from "@/lib/propositionUnique";
+import {
+  dejaEnvoyeCetteSession,
+  envoiReelAutorise,
+  envoyerDemande,
+  lireParametres,
+  SITE_RELAIS,
+  type IParametresProposition,
+} from "@/lib/propositionUnique";
+import { demanderJeton, type IJetonRelais } from "@/lib/relaisFormulaires";
 
 export type EtatDemande = "repos" | "envoi" | "envoye" | "echec";
 
@@ -20,13 +28,21 @@ export function useDemandeProposition(search: string, niche: INicheProposition =
   const [etat, setEtat] = useState<EtatDemande>(() => (dejaEnvoyeCetteSession() ? "envoye" : "repos"));
   const [honeypot, setHoneypot] = useState("");
   const lienInvalide = parametres.club === "";
+  const jeton = useRef<Promise<IJetonRelais | null> | undefined>(undefined);
+
+  // Jeton demande des l'arrivee sur la page : le delai anti-robot est ecoule quand le visiteur clique.
+  useEffect(() => {
+    if (envoiReelAutorise()) jeton.current = demanderJeton(SITE_RELAIS);
+  }, []);
 
   const soumettre = useCallback(
     (e: FormEvent) => {
       e.preventDefault();
       if (lienInvalide || etat === "envoi" || etat === "envoye") return;
       setEtat("envoi");
-      void envoyerDemande(parametres.club, parametres.nom, { honeypot, niche }).then((resultat) => {
+      const relais = { jeton: jeton.current };
+      jeton.current = undefined; // usage unique : un nouvel essai en demande un neuf
+      void envoyerDemande(parametres.club, parametres.nom, { honeypot, niche, relais }).then((resultat) => {
         // « ignore » (champ piege rempli ou deja envoye) : meme retour visible qu'un succes, rien n'est envoye.
         setEtat(resultat === "echec" ? "echec" : "envoye");
       });
