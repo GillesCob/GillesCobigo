@@ -807,7 +807,7 @@ function aller(k){
   if(balaye)balayer(vieux,P[k],avant);
   else if(fond)fondre(vieux,P[k],glisse,avant);
   else if(volets)voleter(vieux,P[k],avant);
-  history.replaceState(null,"","#"+P[k].id);try{sessionStorage.setItem("landing-2219-page",P[k].id)}catch(e){}/* actualisation sans adresse (aperçu du Dashboard, cadre) : on revient à la page quittée (16/12, Gilles) */
+  history.replaceState(null,"",k?"#"+P[k].id:location.pathname+location.search);/* accueil : adresse nue, pour le partage (22/12, Gilles) */try{sessionStorage.setItem("landing-2219-page",P[k].id)}catch(e){}/* actualisation sans adresse (aperçu du Dashboard, cadre) : on revient à la page quittée (16/12, Gilles) */
   if(!fond&&!volets)teinte();/* fondu : les bords prennent la couleur de la nouvelle page quand l'ancienne a disparu */
 }
 /* page tarif : hors du déroulé, ouverte seulement par le bouton « Tarif » de « Envie d'en parler ? » ; les gestes, le chevron et le clavier l'ignorent, et depuis elle ils ramènent à « Envie d'en parler ? » (16/12, Gilles) */
