@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 
@@ -137,5 +137,24 @@ describe("PreviewEntree (racine /preview/<slug>/<secret>)", () => {
     ]);
     expect(document.querySelector(".credit .credit-li")).toBeNull();
     expect(document.querySelector(".credit .credit-gc")).not.toBeNull();
+  });
+});
+
+describe("PreviewEntree sur telephone en paysage", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
+  it("n'affiche que l'apercu mobile, meme si le bloc est large", () => {
+    vi.stubGlobal("matchMedia", vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })));
+    vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(780);
+    const { container } = renderAt("/preview/atelier-images/bbbbbbbbbbbbbbbb");
+    const blocs = container.querySelectorAll(".duo-apercu");
+    expect(blocs).toHaveLength(2);
+    for (const bloc of blocs) {
+      expect(bloc).not.toHaveClass("avec-tel");
+      expect(bloc.querySelector(".apercu img")?.getAttribute("src")).toContain("apercu-tel.webp");
+    }
   });
 });
