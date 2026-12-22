@@ -189,7 +189,11 @@ export default function ProjectModalV2({ isOpen, onClose, project }: IProjectMod
               >
                 {/* Image contenue (pas en fond cover) : le mockup affiche le visuel du projet en
                     médaillon centré sur le fond teinté accent, jamais en plein cadre recadré. */}
-                {project.image && <img src={project.image} alt="" />}
+                {isDevProject(project) && project.modalImage ? (
+                  <img src={project.modalImage} alt="" className="h-[55%]" />
+                ) : (
+                  project.image && <img src={project.image} alt="" />
+                )}
                 <button type="button" onClick={onClose} aria-label="Fermer" className="mp-modal-close">
                   ✕
                 </button>
