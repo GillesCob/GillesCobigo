@@ -50,16 +50,17 @@ describe("lireParametres", () => {
 });
 
 describe("construirePayload", () => {
-  it("porte le club (identifiant) et le nom", () => {
-    expect(construirePayload("condom-echecs", "Club de Condom")).toMatchObject({
-      club: "condom-echecs",
+  it("porte le nom du club, son identifiant et la niche", () => {
+    expect(construirePayload("condom-echecs", "Club de Condom")).toEqual({
       nom: "Club de Condom",
-      message: "condom-echecs (Club de Condom) est intéressé(e) par une P1 et une P2 adaptées à son site.",
+      email: "contact@gillescobigo.com",
+      sujet: "Test A - page d'entrée une proposition",
+      message: "condom-echecs (Club de Condom) est intéressé(e) par une P1 et une P2 adaptées à son site.\n\nclub : condom-echecs",
     });
   });
 
-  it("nom de repli : « Non précisé »", () => {
-    expect(construirePayload("c", NOM_REPLI)).toMatchObject({ nom: "Non précisé", message: "c est intéressé(e) par une P1 et une P2 adaptées à son site." });
+  it("sans nom : l'identifiant sert de nom", () => {
+    expect(construirePayload("c", NOM_REPLI)).toMatchObject({ nom: "c" });
   });
 });
 
@@ -80,28 +81,30 @@ describe("envoyerDemande", () => {
     vi.unstubAllGlobals();
   });
   const enLigne = () => true;
+  /* jeton deja mur : aucune attente, un seul appel fetch (le POST) */
+  const relais = () => ({ jeton: Promise.resolve({ token: "t", recuLe: 0 }) });
 
   it("hors ligne (localhost) : succes simule, aucun fetch", async () => {
     expect(await envoyerDemande("condom-echecs", "Club")).toBe("envoye");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("en ligne : POST JSON sur Formspree avec club et nom", async () => {
+  it("en ligne : POST JSON sur le relais avec club et nom", async () => {
     fetchMock.mockResolvedValue({ ok: true });
-    expect(await envoyerDemande("condom-echecs", "Club de Condom", { envoiReel: enLigne })).toBe("envoye");
+    expect(await envoyerDemande("condom-echecs", "Club de Condom", { envoiReel: enLigne, relais: relais() })).toBe("envoye");
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
-    expect(url).toBe("https://formspree.io/f/mykarjar");
+    expect(url).toBe("https://relais-api.gillescobigo.com/forms/proposition");
     expect(init.method).toBe("POST");
     expect(init.headers).toMatchObject({ "Content-Type": "application/json" });
-    expect(JSON.parse(init.body as string)).toMatchObject({ club: "condom-echecs", nom: "Club de Condom" });
+    expect(JSON.parse(init.body as string)).toMatchObject({ nom: "Club de Condom", ts: "t" });
   });
 
   it("un seul envoi par session : le second appel est ignore sans fetch", async () => {
     fetchMock.mockResolvedValue({ ok: true });
-    expect(await envoyerDemande("a", "A", { envoiReel: enLigne })).toBe("envoye");
+    expect(await envoyerDemande("a", "A", { envoiReel: enLigne, relais: relais() })).toBe("envoye");
     expect(window.sessionStorage.getItem(CLE_SESSION_ENVOI)).toBe("1");
-    expect(await envoyerDemande("a", "A", { envoiReel: enLigne })).toBe("ignore");
+    expect(await envoyerDemande("a", "A", { envoiReel: enLigne, relais: relais() })).toBe("ignore");
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -113,20 +116,20 @@ describe("envoyerDemande", () => {
 
   it("reponse non ok : echec, et un nouvel essai reste possible", async () => {
     fetchMock.mockResolvedValue({ ok: false });
-    expect(await envoyerDemande("a", "A", { envoiReel: enLigne })).toBe("echec");
+    expect(await envoyerDemande("a", "A", { envoiReel: enLigne, relais: relais() })).toBe("echec");
     expect(window.sessionStorage.getItem(CLE_SESSION_ENVOI)).toBeNull();
     fetchMock.mockResolvedValue({ ok: true });
-    expect(await envoyerDemande("a", "A", { envoiReel: enLigne })).toBe("envoye");
+    expect(await envoyerDemande("a", "A", { envoiReel: enLigne, relais: relais() })).toBe("envoye");
   });
 
   it("erreur reseau : echec", async () => {
     fetchMock.mockRejectedValue(new Error("reseau"));
-    expect(await envoyerDemande("a", "A", { envoiReel: enLigne })).toBe("echec");
+    expect(await envoyerDemande("a", "A", { envoiReel: enLigne, relais: relais() })).toBe("echec");
   });
 
   it("club invalide ou vide : echec sans fetch", async () => {
-    expect(await envoyerDemande("", "A", { envoiReel: enLigne })).toBe("echec");
-    expect(await envoyerDemande("A B", "A", { envoiReel: enLigne })).toBe("echec");
+    expect(await envoyerDemande("", "A", { envoiReel: enLigne, relais: relais() })).toBe("echec");
+    expect(await envoyerDemande("A B", "A", { envoiReel: enLigne, relais: relais() })).toBe("echec");
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });
