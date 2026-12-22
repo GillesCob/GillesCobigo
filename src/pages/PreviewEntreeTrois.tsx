@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { adapterAuTelephone } from "@/lib/apercuTelephone";
 import TarifCredit from "@/components/preview/tarif/TarifCredit";
 import type { IPreviewProject } from "@/data/previewProjects";
 import { ETAPES_TROIS } from "@/lib/entreeEtapes";
@@ -51,8 +52,9 @@ function Apercu({ url, titre, decoratif, numero, largeurTel, largeurPc }: IAperc
     const t = fin ? 6 : 12;
     function ajuster() {
       if (!el || !pc || !tel || !fPc) return;
+      const telephone = adapterAuTelephone(el);
       const C = el.clientWidth;
-      const large = C >= 420;
+      const large = !telephone && C >= 420;
       el.classList.toggle("avec-tel", large);
       if (!large) {
         const s = (C - 16) / largeurTel;

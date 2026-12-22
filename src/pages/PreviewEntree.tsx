@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { adapterAuTelephone } from "@/lib/apercuTelephone";
 import TarifCredit from "@/components/preview/tarif/TarifCredit";
 import { useLogoAttente } from "@/hooks/useLogoAttente";
 import type { IPreviewProject } from "@/data/previewProjects";
@@ -30,8 +31,9 @@ function Apercu({ url, numero, largeurPc, avecLogo, images, site }: { url: strin
     if (!el || !pc || !tel || !fPc) return;
     function ajuster() {
       if (!el || !pc || !tel || !fPc) return;
+      const telephone = adapterAuTelephone(el);
       const C = el.clientWidth;
-      const large = C >= 420;
+      const large = !telephone && C >= 420;
       el.classList.toggle("avec-tel", large);
       // Images (14/12) : l'image téléphone sert de cadre unique sous 420 px
       if (images && fPc instanceof HTMLImageElement) {

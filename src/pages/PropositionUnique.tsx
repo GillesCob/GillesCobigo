@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { adapterAuTelephone } from "@/lib/apercuTelephone";
 import TarifCredit from "@/components/preview/tarif/TarifCredit";
 import { useDemandeProposition } from "@/hooks/useDemandeProposition";
 import { usePreviewFavicon } from "@/hooks/usePreviewFavicon";
@@ -34,8 +35,9 @@ function Apercu({ pret, niche }: { pret: boolean; niche: INicheProposition }) {
     if (!el || !pc || !tel || !fPc) return;
     function ajuster() {
       if (!el || !pc || !tel || !fPc) return;
+      const telephone = adapterAuTelephone(el);
       const C = el.clientWidth;
-      const large = C >= 420;
+      const large = !telephone && C >= 420;
       el.classList.toggle("avec-tel", large);
       // Images (14/12) : sous 420 px, l'image telephone sert de cadre unique.
       if (fPc instanceof HTMLImageElement) {
