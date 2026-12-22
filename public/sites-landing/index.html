@@ -190,10 +190,9 @@ a{color:inherit}
 .courbe{width:80%;color:var(--green)}
 .monsite{grid-area:site;position:relative;align-self:center;margin:0;aspect-ratio:16/10;border-radius:8px;overflow:hidden;box-shadow:0 10px 22px #0003}
 .monsite img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.abo{position:absolute;left:-10.2rem;top:-2.3rem;z-index:2;display:flex;align-items:center;justify-content:center;width:7.4rem;height:7.4rem;border-radius:50%;background:#D4573A;color:#fff;text-align:center;font:700 .9rem/1.2 Inter,sans-serif;rotate:-8deg;box-shadow:0 12px 28px #0006;padding:.9rem}
 /* grands écrans : les aperçus suivent la largeur de la fenêtre (bornés aussi par la hauteur) */
 @media(min-width:701px){
-  .etape>h2{position:relative;top:-2.5rem}/* titre remonté sur les cinq étapes : la bulle « Avec abonnement » de l'étape 5 ne le touche plus */
+  .etape>h2{position:relative;top:-2.5rem}/* titre remonté sur les cinq étapes : la bulle de l'étape ne le touche plus */
   .duo2{width:min(100%,clamp(25rem,34vw,52rem),68svh)}
   .rg2{width:min(100%,clamp(40rem,56vw,72rem))}
   .laptop{width:min(100%,clamp(40rem,56vw,72rem),calc(68svh * 1.55))}
@@ -284,7 +283,6 @@ a{color:inherit}
   .dossier{width:min(100%,17rem);margin-inline:auto}.fe figcaption{font-size:.62rem;padding:.2rem .3rem}.devant span{font-size:.72rem}
   .esp{gap:.4rem;padding:.6rem;grid-template-columns:1fr 1fr;grid-template-areas:"site site" "actu agenda" "visi suite"}.mod{padding:.35rem .3rem;gap:.2rem;font-size:.74rem}.mod b{width:1.4rem;height:1.4rem;font-size:.75rem}.m-visi small{display:none}.m-suite small{font-size:.62rem}.courbe{width:50%}.monsite{width:62%;justify-self:center}
   .ajout{display:none}
-  .abo{position:static;display:block;width:max-content;height:auto;margin:0 0 .4rem auto;padding:.3rem .8rem;border-radius:99px;rotate:-3deg;font-size:.7rem;box-shadow:0 6px 14px #0005}
   /* avis : les deux cartes ont la même hauteur, Mylène en haut (logo posé dessus), le bas réservé au chevron ; pas de titre (15/12, Gilles) */
   .avis{background:linear-gradient(#3a1726 50%,#0d262e 50%)}
   .temoins{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
@@ -344,9 +342,11 @@ a{color:inherit}
 /* code de parrainage de la page tarif (18/12, Gilles) : champ facultatif, « Appliquer », message d'état ; code valide = forfait barré puis prix remisé ; le fond de la page est sombre, le champ reste lisible (16 px : pas de zoom sur téléphone) */
 #tarif .tar-parrain{margin-top:.9rem}#tarif .tar-parrain label{display:block;font:600 .85rem Inter,sans-serif;margin-bottom:.35rem}#tarif .tar-parrain label span{font-weight:400;opacity:.75}#tarif .tp-ligne{display:flex;gap:.5rem}#tarif .tp-ligne input{flex:1 1 auto;min-width:0;min-height:2.75rem;border-radius:10px;border:1px solid #f4f1ea80;background:#ffffff14;color:inherit;padding:.4rem .8rem;font:500 16px Inter,sans-serif;text-transform:uppercase;letter-spacing:.03em}#tarif .tp-ligne input:focus-visible,#tarif .tp-ligne button:focus-visible{outline:2px solid currentColor;outline-offset:2px}#tarif .tp-ligne button{flex:0 0 auto;min-height:2.75rem;border-radius:10px;border:1px solid var(--coral);background:transparent;color:inherit;padding:0 1rem;font:600 .9rem Inter,sans-serif;cursor:pointer}#tarif .tp-ligne button:hover:not(:disabled){background:var(--coral);color:var(--ink)}#tarif .tp-ligne button:disabled{opacity:.5;cursor:not-allowed}#tarif .tp-ligne input[aria-invalid=true]{border-color:var(--coral);border-width:2px}#tarif .tp-msg{min-height:1.25rem;margin-top:.35rem;font:400 .8rem/1.35 Inter,sans-serif;opacity:.85}#tarif .tp-msg.ok{font-weight:600;opacity:1;color:var(--coral)}#tarif del{opacity:.6;font-weight:400}.tar .prix del{font-size:.6em;margin-right:.35rem}
 @media(max-width:700px){#tarif .tar{grid-template-columns:minmax(0,1fr)}#tarif .tar>*{min-width:0}#tarif .tar-zone{overflow-x:hidden}/* aucun défilement horizontal sur la page tarif (18/12, Gilles) */#tarif .tar-parrain{margin-top:.5rem}#tarif .tar-parrain label{font-size:.78rem;margin-bottom:.25rem}#tarif .tp-ligne input,#tarif .tp-ligne button{min-height:2.4rem}#tarif .tp-msg{margin-top:.25rem;font-size:.72rem;min-height:0}#tarif .tp-msg:empty{display:none}}/* téléphone : le message n'occupe de place que lorsqu'il y a quelque chose à dire (la zone ne défile pas sur un iPhone 12 mini) *//* la virgule garde la couleur du titre, seul le prix est en corail (16/12, Gilles) */
-/* étape 5 : sur téléphone le bandeau « Avec abonnement » est en haut à droite du cadre de texte (18/12, Gilles) */
-.abo-txt{display:none}
-@media(max-width:700px){#etape-5 .abo{display:none}#etape-5 .txt{position:relative}#etape-5 .abo-txt{display:block;position:absolute;top:.1rem;right:.5rem;z-index:2;padding:.45rem .95rem;border-radius:99px;background:#D4573A;color:#fff;font:700 .82rem Inter,sans-serif;rotate:4deg;box-shadow:0 8px 18px #0006}}
+/* une bulle par étape, à cheval sur le coin haut droit du cadre de texte, corail (22/12, Gilles, mockup S-2523 intégré) */
+.etape .txt{position:relative}
+.abo-txt{display:flex;align-items:center;justify-content:center;text-align:center;position:absolute;z-index:3;background:#D4573A;color:#fff;font:700 .9rem/1.2 Inter,sans-serif;box-shadow:0 12px 28px #0006}
+@media(min-width:701px){.abo-txt{width:7.4rem;height:7.4rem;padding:.9rem;border-radius:50%;top:0;right:0;transform:translate(50%,-50%);rotate:-8deg}}
+@media(max-width:700px){.abo-txt{top:-.9rem;right:.5rem;padding:.45rem .95rem;border-radius:99px;font-size:.82rem;rotate:4deg}#etape-5 .abo-txt{top:.1rem}}
 /* page « Envie d'en parler ? », téléphone : la phrase sous les boutons tient sur 2 lignes (18/12, Gilles) */
 @media(max-width:700px){#contact>p{font-size:min(4.05vw,1rem);max-width:none}}
 /* page tarif : détail des options replié derrière un « i », repris de la page tarif des prospects (18/12, Gilles) */
@@ -437,7 +437,7 @@ a{color:inherit}
 
 <section class="p etape" id="etape-1">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step"><div class="txt"><small>1</small><h3>On fait connaissance</h3><p>Après un premier échange, je vous propose deux designs pour vous inspirer et servir de point de départ. C’est gratuit et sans engagement.</p></div>
+  <div class="step"><div class="txt"><small>1</small><h3>On fait connaissance</h3><span class="abo-txt">Gratuit, sans engagement</span><p>Après un premier échange, je vous propose deux designs pour vous inspirer et servir de point de départ.</p></div>
     <div class="viz"><div class="duo2">
       <div class="win a"><div class="shot"><picture><source media="(prefers-color-scheme: dark)" srcset="landing-statique/img/apercu-cave-affiche-sombre.jpg"><img src="landing-statique/img/apercu-cave-affiche.jpg" alt="La Cave Voûtée"></picture></div><em class="cap">Proposition 1</em></div>
       <div class="win b"><div class="shot"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="La Cave Voûtée"></div><em class="cap">Proposition 2</em></div>
@@ -446,7 +446,7 @@ a{color:inherit}
 
 <section class="p etape" id="etape-2">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step wide"><div class="txt"><small>2</small><h3>On peaufine</h3><p>Une fois votre projet lancé, une interface dédiée guide vos retours afin d’améliorer la version que vous avez préférée.<br>Nous progressons ainsi version après version, jusqu’à 5 allers-retours.</p></div>
+  <div class="step wide"><div class="txt"><small>2</small><h3>On peaufine</h3><span class="abo-txt">Forfait</span><p>Une fois votre projet lancé, une interface dédiée guide vos retours afin d’améliorer la version que vous avez préférée.<br>Nous progressons ainsi version après version, jusqu’à 5 allers-retours.</p></div>
     <div class="viz"><div class="rg2"><div class="rg2-prev">
       <div class="pv"><b class="num">Accueil</b><div class="crop"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="Section Accueil de la page"></div></div>
       <div class="pv"><b class="num">À propos</b><div class="crop"><img src="landing-statique/img/apercu-commerce-a-propos.jpg" alt="Section À propos de la page"></div></div>
@@ -456,13 +456,13 @@ a{color:inherit}
 
 <section class="p etape" id="etape-3">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step wide"><div class="txt"><small>3</small><h3>On publie</h3><p>Quand la dernière version vous convient, je m’occupe de toute la technique jusqu’à ce que votre site soit en ligne.<br>Du premier échange à la mise en ligne je reste votre seul interlocuteur.</p></div>
+  <div class="step wide"><div class="txt"><small>3</small><h3>On publie</h3><span class="abo-txt">Forfait</span><p>Quand la dernière version vous convient, je m’occupe de toute la technique jusqu’à ce que votre site soit en ligne.<br>Du premier échange à la mise en ligne je reste votre seul interlocuteur.</p></div>
     <div class="viz"><div class="laptop"><div class="win"><div class="tb"><i></i><i></i><i></i><span class="url"><span class="adr"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-label="Connexion sécurisée"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>https://votre-site.fr</span><em>● En ligne</em></span></div><div class="shot"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="La Cave Voûtée"></div></div><div class="socle" aria-hidden="true"></div></div></div></div>
 </section>
 
 <section class="p etape" id="etape-4">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step"><div class="txt"><small>4</small><h3>Vous restez libre</h3><p>Votre site et son code sont à vous.<br>Je reste disponible pour le modifier et le tenir à jour si besoin.</p></div>
+  <div class="step"><div class="txt"><small>4</small><h3>Vous restez libre</h3><span class="abo-txt">Forfait</span><p>Votre site et son code sont à vous.<br>Je reste disponible pour le faire évoluer, sur demande.</p></div>
     <div class="viz"><div class="dossier"><div class="dos" aria-hidden="true"></div><div class="feuilles"><figure class="fe"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt=""><figcaption>Votre site</figcaption></figure><figure class="fe code"><pre><b>&lt;h1</b> id=<i>"c-t"</i><b>&gt;</b>
   La Cave Voûtée
 <b>&lt;/h1&gt;</b>
@@ -477,7 +477,7 @@ a{color:inherit}
 
 <section class="p etape" id="etape-5">
   <h2>Comment ça <em>se passe.</em></h2>
-  <div class="step"><div class="txt"><small>5</small><h3>Et après ?</h3><span class="abo-txt">Avec abonnement</span><p>Un espace dédié vous permet de faire vivre votre site et de suivre le nombre de visiteurs.<br>Les fonctionnalités à venir s’y ajouteront sans supplément.</p></div>
+  <div class="step"><div class="txt"><small>5</small><h3>Et après ?</h3><span class="abo-txt">Abonnement</span><p>Un espace dédié vous permet de faire vivre votre site et de suivre le nombre de visiteurs.<br>Les fonctionnalités à venir s’y ajouteront sans supplément.</p></div>
     <div class="viz"><div class="espw"><div class="win"><div class="tb"><i></i><i></i><i></i><span class="url">Votre espace<em>● Connecté</em></span></div>
       <div class="esp">
         <div class="mod m-actu"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-3 2M7 9h7M7 12.5h7M7 16h4"/></svg></b><span>Actualités</span><em class="ajout">＋ Ajouter</em></div>
@@ -485,7 +485,7 @@ a{color:inherit}
         <figure class="monsite"><img src="landing-statique/img/apercu-commerce-haut.jpg" alt="Aperçu de votre site"></figure>
         <div class="mod m-visi"><b>↗</b><span>Visiteurs</span><svg class="courbe" viewBox="0 0 100 36" aria-hidden="true"><polyline points="2,32 18,27 32,29 48,20 62,22 78,11 98,4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="mod m-suite"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg></b><span>Fonctionnalités à venir</span><small>Incluses dans votre abonnement</small></div>
-      </div></div><span class="abo">Avec abonnement</span></div></div></div>
+      </div></div></div></div></div>
 </section>
 
 <section class="p avis" id="avis" data-haut="#3a1726" data-bas="#0d262e">
